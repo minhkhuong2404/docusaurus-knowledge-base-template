@@ -72,3 +72,34 @@ describe('Website UX Upgrades & Performance Invariants', () => {
     assert.match(helperSrc, /Flashcard Arena/);
   });
 });
+
+describe('Whole-Site Polish, Focus Mode, PWA & Profile Study Hub', () => {
+  it('provides PWA manifest.json, robots.txt, and custom 404 recovery page', () => {
+    const manifestPath = path.join(ROOT, 'static', 'manifest.json');
+    const robotsPath = path.join(ROOT, 'static', 'robots.txt');
+    const notFoundPath = path.join(ROOT, 'src', 'theme', 'NotFound', 'index.tsx');
+    const configSrc = fs.readFileSync(path.join(ROOT, 'docusaurus.config.ts'), 'utf8');
+
+    assert.ok(fs.existsSync(manifestPath), 'static/manifest.json must exist');
+    const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
+    assert.equal(manifest.display, 'standalone');
+    assert.ok(fs.existsSync(robotsPath), 'static/robots.txt must exist');
+    assert.ok(fs.existsSync(notFoundPath), 'src/theme/NotFound/index.tsx must exist');
+    assert.match(configSrc, /rel:\s*['"]manifest['"]/, 'docusaurus.config.ts must link manifest.json');
+  });
+
+  it('wires ProfileStudyHub (bookmarks + interview countdown), Zen Focus Mode, Print CSS, and KeyboardShortcutsModal', () => {
+    const profileSrc = fs.readFileSync(path.join(ROOT, 'src', 'pages', 'profile', 'index.tsx'), 'utf8');
+    const rootSrc = fs.readFileSync(path.join(ROOT, 'src', 'theme', 'Root.tsx'), 'utf8');
+    const docContentSrc = fs.readFileSync(path.join(ROOT, 'src', 'theme', 'DocItem', 'Content', 'index.tsx'), 'utf8');
+    const customCss = fs.readFileSync(path.join(ROOT, 'src', 'css', 'custom.css'), 'utf8');
+    const landingCssPath = path.join(ROOT, 'src', 'pages', 'landing.css');
+
+    assert.match(profileSrc, /<ProfileStudyHub/, 'Profile page must render ProfileStudyHub');
+    assert.match(rootSrc, /<KeyboardShortcutsModal\s*\/>/, 'Root.tsx must mount KeyboardShortcutsModal');
+    assert.match(docContentSrc, /zen-focus-mode/, 'DocItem/Content must support Zen Focus Mode toggle');
+    assert.match(customCss, /html\.zen-focus-mode/, 'custom.css must style Zen Focus Mode');
+    assert.match(customCss, /@media print/, 'custom.css must include clean print/PDF stylesheet');
+    assert.ok(fs.existsSync(landingCssPath), 'src/pages/landing.css must be extracted from index.tsx');
+  });
+});

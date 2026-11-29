@@ -152,6 +152,13 @@ const config: Config = {
 			{
 				tagName: 'link',
 				attributes: {
+					rel: 'manifest',
+					href: '/manifest.json',
+				},
+			},
+			{
+				tagName: 'link',
+				attributes: {
 					rel: 'dns-prefetch',
 					href: 'https://fonts.googleapis.com',
 				},
@@ -230,6 +237,7 @@ const config: Config = {
 						{ to: '/mock-interview', label: 'Mock Interview Studio' },
 						{ to: '/tech-english', label: 'Tech English' },
 						{ to: '/leaderboard', label: 'Cosmic Leaderboard' },
+						{ to: '/popular', label: 'Most Visited Pages' },
 					],
 				},
 				{

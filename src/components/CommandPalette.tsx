@@ -17,6 +17,7 @@ const STATIC_COMMANDS: CommandPaletteItem[] = [
   { id: 'app-hub', title: 'Career Hub', subtitle: 'Senior interview playbooks, code battles & career strategy', category: 'Interactive', href: '/hub', keywords: 'career senior staff' },
   { id: 'app-english', title: 'Tech English & Acronyms', subtitle: 'Master technical vocabulary, pronunciation & engineering acronyms', category: 'Interactive', href: '/tech-english', keywords: 'vocabulary glossary' },
   { id: 'app-leaderboard', title: 'Cosmic Leaderboard', subtitle: 'Global XP rankings, streaks & cosmic engineer ranks', category: 'Interactive', href: '/leaderboard', keywords: 'rank xp streak' },
+  { id: 'app-popular', title: 'Most Visited Pages', subtitle: 'Live whole-site rankings of top engineering guides & interactive apps', category: 'Interactive', href: '/popular', keywords: 'analytics traffic popular trending views' },
   { id: 'app-profile', title: 'My Profile & Progress', subtitle: 'View completed articles, streaks, achievements & stats', category: 'Interactive', href: '/profile', keywords: 'stats progress' },
   { id: 'path-java', title: 'Java & JVM', subtitle: 'Fundamentals, OOP, collections, JVM internals, concurrency', category: 'Learning Path', href: '/technical-knowledge/java/java-overview' },
   { id: 'path-spring', title: 'Spring & Spring Boot', subtitle: 'Boot, Data JPA, Security, Cloud, Batch', category: 'Learning Path', href: '/technical-knowledge/spring/spring-overview' },

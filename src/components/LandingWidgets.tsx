@@ -1,8 +1,17 @@
 import React, { Suspense, useEffect, useRef, useState } from 'react';
 import Link from '@docusaurus/Link';
 import { useUserProgress } from '../context/UserProgressContext';
-import { getBookmarkedDocs, getLastVisitedDoc, LastVisitedDoc, BookmarkedDoc } from '../utils/learningHelpers';
+import {
+  getBookmarkedDocs,
+  getDaysUntilDate,
+  getInterviewGoal,
+  getLastVisitedDoc,
+  InterviewGoal,
+  LastVisitedDoc,
+  BookmarkedDoc,
+} from '../utils/learningHelpers';
 import { isTrackableArticle } from '../utils/trackablePages';
+import { fetchLivePopularPages } from '../services/pageViewsService';
 
 // Lazy-load ONLY the selected diagram when the user scrolls near the spotlight
 const SPOTLIGHT_DIAGRAMS = [
@@ -226,18 +235,21 @@ export function ResumeLearningCockpit() {
   const { progress, gamification, totalArticlesCount } = useUserProgress();
   const [lastDoc, setLastDoc] = useState<LastVisitedDoc | null>(null);
   const [bookmarks, setBookmarks] = useState<BookmarkedDoc[]>([]);
+  const [interviewGoal, setInterviewGoal] = useState<InterviewGoal | null>(null);
 
   useEffect(() => {
     setLastDoc(getLastVisitedDoc());
     setBookmarks(getBookmarkedDocs());
+    setInterviewGoal(getInterviewGoal());
   }, []);
 
   const readCount = (progress.readPages || []).filter(isTrackableArticle).length;
   const streak = gamification?.streak?.currentStreak || 0;
   const level = gamification?.level || 1;
   const exp = gamification?.exp || 0;
+  const daysUntilInterview = interviewGoal ? getDaysUntilDate(interviewGoal.targetDate) : null;
 
-  if (!lastDoc && readCount === 0 && bookmarks.length === 0 && streak === 0) {
+  if (!lastDoc && readCount === 0 && bookmarks.length === 0 && streak === 0 && !interviewGoal) {
     return null;
   }
 
@@ -254,6 +266,11 @@ export function ResumeLearningCockpit() {
             <span className="lp-cockpit-pill lp-cockpit-pill--read">
               {readCount} / {totalArticlesCount} Docs Read
             </span>
+            {interviewGoal && daysUntilInterview !== null && daysUntilInterview >= 0 && (
+              <span className="lp-cockpit-pill lp-cockpit-pill--streak">
+                🎯 {daysUntilInterview === 0 ? 'Interview Today!' : `${daysUntilInterview}d to ${interviewGoal.targetRole}`}
+              </span>
+            )}
           </div>
           {lastDoc ? (
             <div className="lp-cockpit-resume">
@@ -504,6 +521,102 @@ export function LiveDiagramSpotlight() {
             Interactive diagram ready on scroll...
           </div>
         )}
+      </div>
+    </section>
+  );
+}
+
+interface TrendingItem {
+  path: string;
+  title: string;
+  category: string;
+  viewsLabel: string;
+}
+
+const CURATED_TRENDING_FALLBACK: TrendingItem[] = [
+  { path: '/diagrams', title: 'Visual Architecture Atlas (765+ SVGs)', category: 'Interactive Apps', viewsLabel: 'Popular' },
+  { path: '/arcade', title: 'Engineering Arcade (5 Games)', category: 'Interactive Apps', viewsLabel: 'Popular' },
+  { path: '/technical-knowledge/system-design/interview-framework', title: 'System Design Interview Framework', category: 'System Design', viewsLabel: 'Featured' },
+  { path: '/technical-knowledge/database/acid-transactions', title: 'ACID, MVCC & WAL Internals', category: 'Database Internals', viewsLabel: 'Featured' },
+  { path: '/technical-knowledge/kafka/intro', title: 'Apache Kafka Architecture', category: 'Kafka & Streaming', viewsLabel: 'Featured' },
+];
+
+/**
+ * Compact "Trending Across the Site" strip for the Homepage.
+ * Lazily queries live Firestore page views once scrolled near viewport, with curated fallback.
+ */
+export function TrendingSiteStrip() {
+  const [items, setItems] = useState<TrendingItem[]>(CURATED_TRENDING_FALLBACK);
+  const [sourceLabel, setSourceLabel] = useState<string>('Top Destinations');
+  const stripRef = useRef<HTMLElement | null>(null);
+
+  useEffect(() => {
+    const node = stripRef.current;
+    if (!node || typeof window === 'undefined' || !('IntersectionObserver' in window)) return;
+
+    let cancelled = false;
+    const obs = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          obs.disconnect();
+          fetchLivePopularPages(5)
+            .then((live) => {
+              if (cancelled || live.length === 0) return;
+              setItems(
+                live.slice(0, 5).map((entry) => ({
+                  path: entry.path,
+                  title: entry.title,
+                  category: entry.category,
+                  viewsLabel: `${entry.views.toLocaleString()} views`,
+                }))
+              );
+              setSourceLabel('Live Site Traffic');
+            })
+            .catch(() => {
+              // Keep curated fallback silently
+            });
+        }
+      },
+      { rootMargin: '200px 0px' }
+    );
+    obs.observe(node);
+    return () => {
+      cancelled = true;
+      obs.disconnect();
+    };
+  }, []);
+
+  return (
+    <section
+      ref={stripRef}
+      aria-label="Trending across the site"
+      style={{ maxWidth: 1100, margin: '0 auto', padding: '1rem 1.5rem 2.5rem' }}
+    >
+      <div className="lp-trending-shell">
+        <div className="lp-trending-header">
+          <div>
+            <div className="lp-section-label" style={{ marginBottom: '0.2rem' }}>
+              Most Visited · {sourceLabel}
+            </div>
+            <h2 className="lp-trending-heading">Trending Across the Site</h2>
+          </div>
+          <Link to="/popular" className="lp-atlas-cta">
+            View Full Rankings →
+          </Link>
+        </div>
+
+        <div className="lp-trending-grid">
+          {items.map((item, idx) => (
+            <Link key={item.path} to={item.path} className="lp-trending-item">
+              <div className="lp-trending-top">
+                <span className="lp-trending-rank">#{idx + 1}</span>
+                <span className="lp-trending-views">{item.viewsLabel}</span>
+              </div>
+              <div className="lp-trending-title">{item.title}</div>
+              <div className="lp-trending-cat">{item.category}</div>
+            </Link>
+          ))}
+        </div>
       </div>
     </section>
   );

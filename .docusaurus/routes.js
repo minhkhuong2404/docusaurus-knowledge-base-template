@@ -68,6 +68,11 @@ export default [
     exact: true
   },
   {
+    path: '/popular/',
+    component: ComponentCreator('/popular/', '89d'),
+    exact: true
+  },
+  {
     path: '/profile/',
     component: ComponentCreator('/profile/', 'fe0'),
     exact: true

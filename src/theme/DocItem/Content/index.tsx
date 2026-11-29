@@ -13,8 +13,29 @@ export default function ContentWrapper(props: Props): React.ReactNode {
   const [readMinutes, setReadMinutes] = useState<number | null>(null);
   const [diagramCount, setDiagramCount] = useState<number>(0);
   const [isBookmarked, setIsBookmarked] = useState<boolean>(false);
+  const [zenMode, setZenMode] = useState<boolean>(false);
+  const [copiedLink, setCopiedLink] = useState<boolean>(false);
 
   const trackable = isTrackableArticle(location.pathname);
+
+  useEffect(() => {
+    if (typeof document === 'undefined') return;
+    setZenMode(document.documentElement.classList.contains('zen-focus-mode'));
+  }, [location.pathname]);
+
+  const handleToggleZen = () => {
+    if (typeof document === 'undefined') return;
+    const active = document.documentElement.classList.toggle('zen-focus-mode');
+    setZenMode(active);
+  };
+
+  const handleCopyLink = () => {
+    if (typeof window === 'undefined' || !navigator.clipboard) return;
+    navigator.clipboard.writeText(window.location.href).then(() => {
+      setCopiedLink(true);
+      window.setTimeout(() => setCopiedLink(false), 1800);
+    }).catch(() => {});
+  };
 
   useEffect(() => {
     if (!trackable || typeof window === 'undefined') {
@@ -84,6 +105,28 @@ export default function ContentWrapper(props: Props): React.ReactNode {
               <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
             </svg>
             {isBookmarked ? 'Saved to Study List' : 'Save Article'}
+          </button>
+          <button
+            type="button"
+            onClick={handleToggleZen}
+            title="Toggle Zen Focus Mode (Shift+F)"
+            className={`doc-meta-pill doc-meta-pill--btn ${zenMode ? 'doc-meta-pill--accent' : ''}`}
+          >
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
+              <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3" />
+            </svg>
+            {zenMode ? 'Exit Focus (Shift+F)' : 'Focus Mode'}
+          </button>
+          <button
+            type="button"
+            onClick={handleCopyLink}
+            className="doc-meta-pill doc-meta-pill--btn"
+          >
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
+              <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+              <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+            </svg>
+            {copiedLink ? 'Link Copied!' : 'Share'}
           </button>
         </div>
       )}

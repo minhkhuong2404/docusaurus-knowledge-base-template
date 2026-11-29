@@ -1,0 +1,21 @@
+{
+  "name": "Engineering Knowledge Base",
+  "short_name": "EngKB",
+  "description": "Deep-dive technical documentation on Distributed Systems, JVM Concurrency, Database Internals, System Design, and Interactive Engineering Arcade.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#04060f",
+  "theme_color": "#10b981",
+  "icons": [
+    {
+      "src": "/logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "/favicon.ico",
+      "sizes": "64x64 32x32 24x24 16x16",
+      "type": "image/x-icon"
+    }
+  ]
+}

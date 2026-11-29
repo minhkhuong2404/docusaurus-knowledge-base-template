@@ -243,6 +243,13 @@ export default {
       {
         "tagName": "link",
         "attributes": {
+          "rel": "manifest",
+          "href": "/manifest.json"
+        }
+      },
+      {
+        "tagName": "link",
+        "attributes": {
           "rel": "dns-prefetch",
           "href": "https://fonts.googleapis.com"
         }
@@ -333,6 +340,10 @@ export default {
             {
               "to": "/leaderboard",
               "label": "Cosmic Leaderboard"
+            },
+            {
+              "to": "/popular",
+              "label": "Most Visited Pages"
             }
           ]
         },

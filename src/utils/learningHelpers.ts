@@ -135,3 +135,51 @@ export function toggleBookmarkedDoc(docPath: string, title: string): { bookmarke
   }
   return { bookmarked: !exists, list: next };
 }
+
+export interface InterviewGoal {
+  targetRole: string;
+  targetDate: string; // YYYY-MM-DD
+}
+
+export const INTERVIEW_GOAL_KEY = 'kb_interview_goal_v1';
+
+export function getInterviewGoal(): InterviewGoal | null {
+  if (typeof window === 'undefined') return null;
+  try {
+    const raw = window.localStorage.getItem(INTERVIEW_GOAL_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as InterviewGoal;
+    if (parsed && typeof parsed.targetRole === 'string' && typeof parsed.targetDate === 'string') {
+      return parsed;
+    }
+    return null;
+  } catch {
+    return null;
+  }
+}
+
+export function saveInterviewGoal(goal: InterviewGoal): void {
+  if (typeof window === 'undefined') return;
+  try {
+    window.localStorage.setItem(INTERVIEW_GOAL_KEY, JSON.stringify(goal));
+  } catch {
+    // Ignore storage errors
+  }
+}
+
+export function clearInterviewGoal(): void {
+  if (typeof window === 'undefined') return;
+  try {
+    window.localStorage.removeItem(INTERVIEW_GOAL_KEY);
+  } catch {
+    // Ignore storage errors
+  }
+}
+
+export function getDaysUntilDate(isoDate: string): number {
+  if (!isoDate) return 0;
+  const target = new Date(`${isoDate}T00:00:00`);
+  const now = new Date();
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  return Math.ceil((target.getTime() - today.getTime()) / (1000 * 60 * 60 * 24));
+}
