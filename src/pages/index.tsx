@@ -1,7 +1,16 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Layout from "@theme/Layout";
 import Link from "@docusaurus/Link";
 import useDocusaurusContext from "@docusaurus/useDocusaurusContext";
+import { triggerCommandPalette } from "../components/CommandPalette";
+import {
+  AnimatedStatNumber,
+  BentoFeatureShowcase,
+  DomainIcon,
+  LiveDiagramSpotlight,
+  ResumeLearningCockpit,
+  TrendingSiteStrip,
+} from "../components/LandingWidgets";
 
 const DailyQuizGallery = React.lazy(() => import('../components/DailyQuizGallery'));
 const LeetCodeDaily = React.lazy(() => import('../components/LeetCodeDaily'));
@@ -10,360 +19,7 @@ const DSADashboard = React.lazy(() => import('../components/DSADashboard'));
 /* ─────────────────────────────────────────────────────────────────────────────
    Global CSS injected into <head> via <style> — only active on this page
 ───────────────────────────────────────────────────────────────────────────── */
-const GLOBAL_STYLES = `
-  /* ── Hide navbar search & premium button on landing page ── */
-  .lp-active .premium-nav-button,
-  .lp-active .DocSearch-Button,
-  .lp-active [class*="searchBox"],
-  .lp-active [class*="navbarSearchContainer"] {
-    display: none !important;
-  }
-
-  /* ── Keyframes ── */
-  @keyframes lp-pulse {
-    0%, 100% { opacity: 1; }
-    50%       { opacity: 0.35; }
-  }
-  @keyframes lp-fadeUp {
-    from { opacity: 0; transform: translateY(22px); }
-    to   { opacity: 1; transform: translateY(0); }
-  }
-  @keyframes lp-slideIn {
-    from { opacity: 0; transform: translateX(-16px); }
-    to   { opacity: 1; transform: translateX(0); }
-  }
-  @keyframes lp-shimmer {
-    0%   { background-position: -400% center; }
-    100% { background-position: 400% center; }
-  }
-  @keyframes lp-bgOrb {
-    0%, 100% { transform: scale(1) translate(0, 0); }
-    33%      { transform: scale(1.12) translate(20px, -15px); }
-    66%      { transform: scale(0.92) translate(-15px, 20px); }
-  }
-  @keyframes lp-cardReveal {
-    from { opacity: 0; transform: translateY(20px) scale(0.97); }
-    to   { opacity: 1; transform: translateY(0) scale(1); }
-  }
-  @keyframes lp-borderGlow {
-    0%, 100% { box-shadow: 0 0 12px -4px rgba(74,222,128,0.0); }
-    50%      { box-shadow: 0 0 22px -4px rgba(74,222,128,0.25); }
-  }
-  @keyframes lp-h1Enter {
-    from { opacity: 0; transform: translateY(20px) scale(0.96); }
-    to   { opacity: 1; transform: translateY(0)    scale(1); }
-  }
-  @keyframes lp-barGrow {
-    from { transform: scaleX(0); }
-    to   { transform: scaleX(1); }
-  }
-
-  /* ── Shimmer title ── */
-  .lp-hero-h1 {
-    display: block;
-    width: 100%;
-    text-align: center;
-    font-size: clamp(2.94rem, 8vw, 5.56rem);
-    font-weight: 900;
-    line-height: 1.2;
-    letter-spacing: -0.03em;
-    margin: 0 auto 1rem;
-    padding-bottom: 1.25rem; /* space for the accent bar */
-    background: linear-gradient(
-      90deg,
-      #4ade80 0%,
-      #86efac 22%,
-      #4ade80 44%,
-      #86efac 66%,
-      #4ade80 88%,
-      #86efac 100%
-    );
-    background-size: 250% auto;
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-    animation: lp-h1Enter 0.7s cubic-bezier(0.22,1,0.36,1) 0.15s both,
-               lp-shimmer 5s linear 0.85s infinite;
-  }
-  /* accent bar — use a separate centered div, not ::after,
-     to avoid transform conflicts with the entrance animation */
-  .lp-hero-bar {
-    display: flex;
-    justify-content: center;
-    margin-bottom: 1.5rem;
-  }
-  .lp-hero-bar span {
-    display: block;
-    width: 80px;
-    height: 3px;
-    border-radius: 999px;
-    background: linear-gradient(90deg, #4ade80, #86efac);
-    transform: scaleX(0);
-    transform-origin: center;
-    animation: lp-barGrow 0.6s cubic-bezier(0.22,1,0.36,1) 0.85s both;
-  }
-
-  /* ── Word-by-word hero banner ── */
-  .lp-wbw-wrap {
-    min-height: clamp(6.25rem, 13.75vw, 11.25rem);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin: 0 auto 0.75rem;
-  }
-  .lp-wbw-h1 {
-    display: block;
-    text-align: center;
-    font-size: clamp(3.00rem, 6.75vw, 7.00rem) !important;
-    font-weight: 900;
-    line-height: 1.15;
-    letter-spacing: -0.04em;
-    margin: 0;
-    padding: 0 1rem;
-  }
-  .lp-wbw {
-    display: inline-block;
-    margin: 0 0.18em;
-    background: linear-gradient(
-      90deg,
-      #4ade80 0%, #86efac 25%, #22d3ee 55%, #86efac 80%, #4ade80 100%
-    );
-    background-size: 250% auto;
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-    animation: lp-shimmer 14s linear infinite;
-    transition: opacity 0.32s cubic-bezier(0.22,1,0.36,1),
-                transform 0.32s cubic-bezier(0.22,1,0.36,1),
-                filter 0.32s ease;
-  }
-  .lp-wbw-off {
-    opacity: 0;
-    transform: translateY(16px);
-    filter: blur(5px);
-  }
-  .lp-wbw-on {
-    opacity: 1;
-    transform: translateY(0);
-    filter: blur(0);
-  }
-
-  /* ── Eyebrow fade-up ── */
-  .lp-eyebrow   { animation: lp-fadeUp 0.5s cubic-bezier(0.22,1,0.36,1) 0.0s both; }
-  .lp-eyebrow-2 { animation: lp-fadeUp 0.5s cubic-bezier(0.22,1,0.36,1) 0.08s both; }
-  .lp-sub       { animation: lp-fadeUp 0.6s cubic-bezier(0.22,1,0.36,1) 0.5s both; }
-  .lp-ctas      { animation: lp-fadeUp 0.6s cubic-bezier(0.22,1,0.36,1) 0.68s both; }
-
-  /* ── Scroll-reveal cards ── */
-  .lp-card-hidden {
-    opacity: 0;
-    transform: translateY(20px) scale(0.97);
-  }
-  .lp-card-visible {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-    transition: opacity 0.5s cubic-bezier(0.22,1,0.36,1),
-                transform 0.5s cubic-bezier(0.22,1,0.36,1);
-  }
-
-  /* ── Card hover ── */
-  .lp-hcard {
-    transition: transform 0.22s cubic-bezier(0.22,1,0.36,1),
-                box-shadow 0.22s ease,
-                border-color 0.22s ease !important;
-  }
-  .lp-hcard:hover {
-    transform: translateY(-4px) scale(1.015) !important;
-    box-shadow: 0 10px 32px -8px rgba(74,222,128,0.28),
-                0 0 0 1px rgba(74,222,128,0.3) !important;
-    border-color: rgba(74,222,128,0.4) !important;
-    text-decoration: none;
-  }
-
-  /* ── CTA button hover ── */
-  .lp-cta-primary {
-    transition: transform 0.18s ease, box-shadow 0.18s ease, opacity 0.18s ease;
-  }
-  .lp-cta-primary:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 0 32px -6px rgba(74,222,128,0.65) !important;
-  }
-  .lp-cta-secondary {
-    transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease;
-  }
-  .lp-cta-secondary:hover {
-    transform: translateY(-2px);
-    background: rgba(74,222,128,0.12) !important;
-    border-color: rgba(74,222,128,0.5) !important;
-  }
-
-  /* ── Stats counter ── */
-  .lp-stat-num {
-    font-size: 3.25rem;
-    font-weight: 900;
-    line-height: 1;
-    background: var(--gradient-brand);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-    animation: lp-fadeUp 0.5s ease both;
-  }
-
-  /* ── Animated background orbs ── */
-  .lp-orb {
-    position: absolute;
-    border-radius: 50%;
-    filter: blur(80px);
-    pointer-events: none;
-    animation: lp-bgOrb 12s ease-in-out infinite;
-  }
-
-  /* ── Section heading ── */
-  .lp-section-label {
-    font-size: 0.98rem;
-    font-weight: 700;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: var(--brand-blue);
-    margin-bottom: 0.5rem;
-  }
-  .lp-section-title {
-    font-size: clamp(2.25rem, 4.38vw, 3.25rem);
-    font-weight: 800;
-    letter-spacing: -0.03em;
-    line-height: 1.15;
-    margin-bottom: 0.75rem;
-    background: var(--gradient-brand);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-  /* ── Global body-text scale-up for the landing page ── */
-  .lp-root {
-    font-size: 1.35rem; /* bumps all relative rem sizes ~8% */
-    position: relative;
-    min-height: 100vh;
-    overflow-x: hidden;
-    background: transparent;
-  }
-
-  /* ── Cosmic backdrop (fixed, behind content) ── */
-  .lp-cosmos {
-    position: fixed;
-    inset: 0;
-    z-index: 0;
-    pointer-events: none;
-    overflow: hidden;
-  }
-  .lp-cosmos-base {
-    position: absolute;
-    inset: 0;
-    background:
-      radial-gradient(ellipse 120% 85% at 50% -15%, rgba(45, 212, 191, 0.14) 0%, transparent 52%),
-      radial-gradient(ellipse 95% 70% at 100% 38%, rgba(139, 92, 246, 0.11) 0%, transparent 48%),
-      radial-gradient(ellipse 85% 65% at 0% 78%, rgba(74, 222, 128, 0.07) 0%, transparent 42%),
-      linear-gradient(180deg, #04060f 0%, #0a1020 38%, #0c1526 100%);
-  }
-  [data-theme="light"] .lp-cosmos-base {
-    background:
-      radial-gradient(ellipse 120% 85% at 50% -12%, rgba(45, 160, 120, 0.09) 0%, transparent 52%),
-      radial-gradient(ellipse 95% 70% at 100% 35%, rgba(110, 90, 190, 0.07) 0%, transparent 48%),
-      linear-gradient(180deg, #e4eaf4 0%, #f2f6fb 45%, #e8eef6 100%);
-  }
-  .lp-cosmos-nebula {
-    position: absolute;
-    border-radius: 50%;
-    filter: blur(76px);
-    opacity: 0.5;
-    animation: lp-nebulaDrift 26s ease-in-out infinite;
-  }
-  [data-theme="light"] .lp-cosmos-nebula {
-    opacity: 0.32;
-    filter: blur(64px);
-  }
-  .lp-cosmos-nebula--a {
-    width: min(58vw, 540px);
-    height: min(58vw, 540px);
-    top: 5%;
-    right: -10%;
-    background: rgba(34, 197, 211, 0.14);
-  }
-  .lp-cosmos-nebula--b {
-    width: min(52vw, 500px);
-    height: min(52vw, 500px);
-    bottom: 8%;
-    left: -14%;
-    background: rgba(139, 92, 246, 0.12);
-    animation-delay: -11s;
-  }
-  [data-theme="light"] .lp-cosmos-nebula--a {
-    background: rgba(34, 150, 130, 0.09);
-  }
-  [data-theme="light"] .lp-cosmos-nebula--b {
-    background: rgba(115, 95, 185, 0.08);
-  }
-  @keyframes lp-nebulaDrift {
-    0%, 100% { transform: translate(0, 0) scale(1); }
-    50% { transform: translate(-22px, 16px) scale(1.04); }
-  }
-
-
-  /* ── Rockets ── */
-  .lp-rocket {
-    position: absolute;
-    pointer-events: none;
-    opacity: 0.72;
-    filter: drop-shadow(0 0 6px rgba(74,222,128,0.4));
-    animation: lp-rocketFloat 9s ease-in-out infinite;
-  }
-  [data-theme="light"] .lp-rocket {
-    opacity: 0.45;
-    filter: drop-shadow(0 0 5px rgba(47,143,78,0.3));
-  }
-  .lp-rocket--a { width: 36px; bottom: 28%; left: 5%;  transform: rotate(-38deg); animation-delay: 0s;   animation-duration: 10s;  }
-  .lp-rocket--b { width: 28px; top: 18%;    right: 7%;  transform: rotate(22deg);  animation-delay: -4s;  animation-duration: 12s;  }
-  .lp-rocket--c { width: 22px; top: 52%;    left: 12%;  transform: rotate(-55deg); animation-delay: -7s;  animation-duration: 8s;   }
-  .lp-rocket--d { width: 32px; bottom: 8%;  right: 18%; transform: rotate(14deg);  animation-delay: -2s;  animation-duration: 11s;  }
-  @keyframes lp-rocketFloat {
-    0%, 100% { transform: rotate(inherit) translateY(0)   translateX(0); }
-    25%      { transform: rotate(inherit) translateY(-8px) translateX(4px); }
-    75%      { transform: rotate(inherit) translateY(6px)  translateX(-3px); }
-  }
-  .lp-cosmos-vignette {
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(ellipse 85% 75% at 50% 45%, transparent 0%, rgba(0,0,0,0.35) 100%);
-    pointer-events: none;
-  }
-  [data-theme="light"] .lp-cosmos-vignette {
-    background: radial-gradient(ellipse 90% 80% at 50% 50%, transparent 35%, rgba(255,255,255,0.5) 100%);
-  }
-
-  .lp-content-layer {
-    position: relative;
-    z-index: 1;
-  }
-
-  .lp-phase-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.75rem;
-  }
-
-  /* ── Respect reduced motion ── */
-  @media (prefers-reduced-motion: reduce) {
-    .lp-wbw, .lp-eyebrow, .lp-eyebrow-2,
-    .lp-sub, .lp-ctas, .lp-stat-num, .lp-orb { animation: none !important; }
-    .lp-wbw { opacity: 1 !important; transform: none !important; filter: none !important;
-               -webkit-text-fill-color: unset; color: #4ade80; }
-    .lp-card-hidden { opacity: 1; transform: none; }
-    .lp-hcard:hover { transform: none !important; }
-    .lp-cosmos-nebula,
-    .lp-rocket { animation: none !important; }
-  }
-`;
-
+import './landing.css';
 /* ─────────────────────────────────────────────────────────────────────────────
    Hook: watch an element with IntersectionObserver and reveal cards in a grid
 ───────────────────────────────────────────────────────────────────────────── */
@@ -1016,8 +672,41 @@ const viewAllStyle: React.CSSProperties = {
 // @ts-ignore
 export default function Home(): React.ReactNode {
   useDocusaurusContext();
-  const [activeQuiz, setActiveQuiz] = useState<'java' | 'springboot'>('java');
   const [activeHubTab, setActiveHubTab] = useState<'leetcode' | 'quiz'>('leetcode');
+  const [pathFilter, setPathFilter] = useState<string>('All');
+  const [dsaPhase, setDsaPhase] = useState<'1-5' | '6-10' | '11-15' | '16-20' | 'all'>('1-5');
+  const [showAllAws, setShowAllAws] = useState<boolean>(false);
+
+  const handleCardMouseMove = useCallback((e: React.MouseEvent<HTMLElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    e.currentTarget.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+    e.currentTarget.style.setProperty('--my', `${e.clientY - rect.top}px`);
+  }, []);
+
+  const filteredPaths = useMemo(() => {
+    if (pathFilter === 'All') return LEARNING_PATHS;
+    if (pathFilter === 'Infra & Cloud') {
+      return LEARNING_PATHS.filter((p) => ['Infra', 'Cloud', 'Security'].includes(p.tag));
+    }
+    if (pathFilter === 'Architecture') {
+      return LEARNING_PATHS.filter((p) => ['Architecture', 'Messaging', 'Cache'].includes(p.tag));
+    }
+    if (pathFilter === 'Domain & Tooling') {
+      return LEARNING_PATHS.filter((p) => ['Domain', 'Tooling'].includes(p.tag));
+    }
+    return LEARNING_PATHS.filter((p) => p.tag === pathFilter);
+  }, [pathFilter]);
+
+  const filteredDsaWeeks = useMemo(() => {
+    if (dsaPhase === 'all') return DSA_WEEKS;
+    const [start, end] = dsaPhase.split('-').map(Number);
+    return DSA_WEEKS.filter((w) => w.wk >= start && w.wk <= end);
+  }, [dsaPhase]);
+
+  const visibleAwsTopics = useMemo(
+    () => (showAllAws ? AWS_TOPICS : AWS_TOPICS.slice(0, 8)),
+    [showAllAws]
+  );
 
   /* Add / remove body class so global CSS can target search & premium btn */
   useEffect(() => {
@@ -1038,9 +727,7 @@ export default function Home(): React.ReactNode {
       title="Engineering Knowledge Base"
       description="Practical learning paths for Java engineers — interview prep, DSA training, engineering books, and AWS cloud certification."
     >
-      <style>{GLOBAL_STYLES}</style>
-
-      <div className="lp-root">
+<div className="lp-root">
         <div className="lp-cosmos" aria-hidden>
           <div className="lp-cosmos-base" />
           <div className="lp-cosmos-nebula lp-cosmos-nebula--a" />
@@ -1338,6 +1025,25 @@ export default function Home(): React.ReactNode {
               and cloud certification — all in one place.
             </p>
 
+            {/* Hero Quick-Search Command Palette Trigger */}
+            <div className="lp-ctas" style={{ display: "flex", justifyContent: "center" }}>
+              <button
+                type="button"
+                className="lp-hero-search-btn"
+                onClick={triggerCommandPalette}
+                aria-label="Open Quick Command Palette"
+              >
+                <span style={{ display: "inline-flex", alignItems: "center", gap: "0.55rem" }}>
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
+                    <circle cx="11" cy="11" r="8" />
+                    <path d="m21 21-4.3-4.3" />
+                  </svg>
+                  Search docs, 765+ diagrams, or launch Arcade...
+                </span>
+                <kbd className="lp-hero-search-kbd">⌘K</kbd>
+              </button>
+            </div>
+
             {/* CTAs */}
             <div
               className="lp-ctas"
@@ -1406,6 +1112,10 @@ export default function Home(): React.ReactNode {
                 DSA Roadmap
               </Link>
             </div>
+            {/* Personalized Resume Learning Cockpit */}
+            <div style={{ marginTop: "2.5rem" }}>
+              <ResumeLearningCockpit />
+            </div>
           </section>
 
           {/* ══════════════════════════════════════════════════════════════════
@@ -1425,12 +1135,12 @@ export default function Home(): React.ReactNode {
             }}
           >
             {[
-              { num: "13+", label: "Learning Paths" },
-              { num: "20", label: "DSA Weeks" },
-              { num: "8", label: "Engineering Books" },
-              { num: "15+", label: "AWS Topics" },
-              { num: "500+", label: "Pages of Content" },
-            ].map(({ num, label }, i) => (
+              { target: 765, suffix: "+", label: "Interactive Diagrams" },
+              { target: 5, suffix: "", label: "Arcade Games" },
+              { target: 13, suffix: "+", label: "Learning Paths" },
+              { target: 20, suffix: "", label: "DSA Weeks" },
+              { target: 500, suffix: "+", label: "Deep-Dive Docs" },
+            ].map(({ target, suffix, label }, i) => (
               <div
                 key={label}
                 style={{
@@ -1438,7 +1148,7 @@ export default function Home(): React.ReactNode {
                   animation: `lp-fadeUp 0.5s ease ${0.8 + i * 0.08}s both`,
                 }}
               >
-                <div className="lp-stat-num">{num}</div>
+                <AnimatedStatNumber target={target} suffix={suffix} />
                 <div
                   style={{
                     fontSize: "0.94rem",
@@ -1454,6 +1164,13 @@ export default function Home(): React.ReactNode {
               </div>
             ))}
           </div>
+
+          {/* ══════════════════════════════════════════════════════════════════
+            BENTO FEATURE SHOWCASE & LIVE DIAGRAM SPOTLIGHT
+        ══════════════════════════════════════════════════════════════════ */}
+          <BentoFeatureShowcase onCardMouseMove={handleCardMouseMove} />
+          <TrendingSiteStrip />
+          <LiveDiagramSpotlight />
 
           {/* ══════════════════════════════════════════════════════════════════
             SECTION 1 — Learning Paths
@@ -1476,6 +1193,18 @@ export default function Home(): React.ReactNode {
               senior-level topics with practical examples, interview questions,
               and real-world context.
             </p>
+            <div className="lp-filter-bar" role="tablist" aria-label="Filter learning paths">
+              {["All", "Core", "Architecture", "Infra & Cloud", "Domain & Tooling"].map((tab) => (
+                <button
+                  key={tab}
+                  type="button"
+                  onClick={() => setPathFilter(tab)}
+                  className={`lp-filter-pill ${pathFilter === tab ? "lp-filter-pill--active" : ""}`}
+                >
+                  {tab}
+                </button>
+              ))}
+            </div>
             <div
               style={{
                 display: "grid",
@@ -1483,22 +1212,25 @@ export default function Home(): React.ReactNode {
                 gap: "1rem",
               }}
             >
-              {LEARNING_PATHS.map((p, i) => (
+              {filteredPaths.map((p, i) => (
                 <Link
                   key={p.name}
                   to={p.href}
                   ref={paths.setRef(i) as any}
-                  className={`lp-hcard ${paths.visible[i] ? "lp-card-visible" : "lp-card-hidden"}`}
+                  onMouseMove={handleCardMouseMove}
+                  className="lp-hcard lp-spotlight-card lp-card-visible"
                   style={{
                     ...card,
+                    position: "relative",
+                    overflow: "hidden",
                     padding: "1.4rem 1.2rem",
                     display: "flex",
                     flexDirection: "column",
-                    gap: "0.5rem",
+                    gap: "0.55rem",
                   }}
                 >
-                  <span style={{ fontSize: "2rem", lineHeight: 1 }}>
-                    {p.icon}
+                  <span className="lp-icon-badge" aria-hidden="true">
+                    <DomainIcon name={p.name} color="#10b981" />
                   </span>
                   <span
                     style={{
@@ -2047,9 +1779,28 @@ export default function Home(): React.ReactNode {
               <DSADashboard />
             </React.Suspense>
 
-            <h3 style={{ color: "var(--brand-purple)", fontWeight: 800, marginTop: "3.5rem", marginBottom: "1.5rem", fontSize: "1.3rem" }}>
-              🗺️ 20-Week Lesson Navigation Blueprint
+            <h3 style={{ color: "var(--brand-purple)", fontWeight: 800, marginTop: "3.5rem", marginBottom: "1rem", fontSize: "1.3rem" }}>
+              20-Week Lesson Navigation Blueprint
             </h3>
+
+            <div className="lp-filter-bar" role="tablist" aria-label="Filter DSA weeks">
+              {[
+                { id: '1-5' as const, label: 'Phase 1 · Weeks 1–5' },
+                { id: '6-10' as const, label: 'Phase 2 · Weeks 6–10' },
+                { id: '11-15' as const, label: 'Phase 3 · Weeks 11–15' },
+                { id: '16-20' as const, label: 'Phase 4 · Weeks 16–20' },
+                { id: 'all' as const, label: 'All 20 Weeks' },
+              ].map((tab) => (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => setDsaPhase(tab.id)}
+                  className={`lp-filter-pill ${dsaPhase === tab.id ? "lp-filter-pill--active" : ""}`}
+                >
+                  {tab.label}
+                </button>
+              ))}
+            </div>
 
             <div
               style={{
@@ -2058,14 +1809,17 @@ export default function Home(): React.ReactNode {
                 gap: "0.75rem",
               }}
             >
-              {DSA_WEEKS.map(({ wk, title, sub, href }, i) => (
+              {filteredDsaWeeks.map(({ wk, title, sub, href }, i) => (
                 <Link
                   key={wk}
                   to={href}
                   ref={dsaWks.setRef(i) as any}
-                  className={`lp-hcard ${dsaWks.visible[i] ? "lp-card-visible" : "lp-card-hidden"}`}
+                  onMouseMove={handleCardMouseMove}
+                  className="lp-hcard lp-spotlight-card lp-card-visible"
                   style={{
                     ...card,
+                    position: "relative",
+                    overflow: "hidden",
                     borderRadius: 10,
                     padding: "0.9rem 1rem",
                     display: "block",
@@ -2364,14 +2118,17 @@ export default function Home(): React.ReactNode {
                 gap: "0.85rem",
               }}
             >
-              {AWS_TOPICS.map(({ n, title, desc, href }, i) => (
+              {visibleAwsTopics.map(({ n, title, desc, href }, i) => (
                 <Link
                   key={title}
                   to={href}
                   ref={awsTop.setRef(i) as any}
-                  className={`lp-hcard ${awsTop.visible[i] ? "lp-card-visible" : "lp-card-hidden"}`}
+                  onMouseMove={handleCardMouseMove}
+                  className="lp-hcard lp-spotlight-card lp-card-visible"
                   style={{
                     ...card,
+                    position: "relative",
+                    overflow: "hidden",
                     borderRadius: 10,
                     padding: "1rem 1.1rem",
                     display: "block",
@@ -2412,6 +2169,16 @@ export default function Home(): React.ReactNode {
                   </span>
                 </Link>
               ))}
+            </div>
+
+            <div style={{ marginTop: "1.1rem" }}>
+              <button
+                type="button"
+                onClick={() => setShowAllAws((v) => !v)}
+                className="lp-filter-pill"
+              >
+                {showAllAws ? "Show fewer AWS topics ↑" : `Show all ${AWS_TOPICS.length} AWS topics ↓`}
+              </button>
             </div>
 
             <div

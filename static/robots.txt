@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /login
+Disallow: /profile
+Disallow: /stats
+
+Sitemap: https://luminhkhuong.dev/sitemap.xml

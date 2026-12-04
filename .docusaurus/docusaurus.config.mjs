@@ -9,7 +9,7 @@ export default {
   "url": "https://luminhkhuong.dev",
   "baseUrl": "/",
   "customFields": {
-    "firebaseApiKey": "",
+    "firebaseApiKey": "AIzaSyCfKNL2b9lwvZjOA916DoYDR5B5-Xz7NNE",
     "firebaseAuthDomain": "khuong-tjfxef.firebaseapp.com",
     "firebaseProjectId": "khuong-tjfxef",
     "firebaseStorageBucket": "khuong-tjfxef.firebasestorage.app",
@@ -243,6 +243,13 @@ export default {
       {
         "tagName": "link",
         "attributes": {
+          "rel": "manifest",
+          "href": "/manifest.json"
+        }
+      },
+      {
+        "tagName": "link",
+        "attributes": {
           "rel": "dns-prefetch",
           "href": "https://fonts.googleapis.com"
         }
@@ -309,18 +316,40 @@ export default {
           "label": "Docs"
         },
         {
+          "to": "/diagrams",
+          "label": "Diagrams",
+          "position": "left"
+        },
+        {
+          "type": "dropdown",
+          "label": "Practice",
+          "position": "left",
+          "items": [
+            {
+              "to": "/arcade",
+              "label": "Engineering Arcade"
+            },
+            {
+              "to": "/mock-interview",
+              "label": "Mock Interview Studio"
+            },
+            {
+              "to": "/tech-english",
+              "label": "Tech English"
+            },
+            {
+              "to": "/leaderboard",
+              "label": "Cosmic Leaderboard"
+            },
+            {
+              "to": "/popular",
+              "label": "Most Visited Pages"
+            }
+          ]
+        },
+        {
           "to": "/hub",
           "label": "Career Hub",
-          "position": "left"
-        },
-        {
-          "to": "/tech-english",
-          "label": "Tech English",
-          "position": "left"
-        },
-        {
-          "to": "/arcade",
-          "label": "Arcade",
           "position": "left"
         },
         {

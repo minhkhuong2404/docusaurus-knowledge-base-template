@@ -8,6 +8,9 @@ import PremiumGate from "../components/PremiumGate";
 import ScrollProgressButton from "../components/ScrollProgressButton";
 import LevelUpToast from "../components/gamification/LevelUpToast";
 import FocusMusicPlayer from "../components/FocusMusicPlayer";
+import CommandPalette from "../components/CommandPalette";
+import KeyboardShortcutsModal from "../components/KeyboardShortcutsModal";
+import { recordLivePageView, isTrackableSitePath } from "../services/pageViewsService";
 
 const PREMIUM_STATE_KEY = "premium_session_state";
 
@@ -82,6 +85,26 @@ export default function Root({ children }: { children: React.ReactNode }) {
     }
   }, [location.pathname]);
 
+  // Whole-site idle-scheduled live pageview tracking (docs, Arcade, Diagrams, Mock Interview, Hub, Home)
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    if (!isTrackableSitePath(location.pathname)) return;
+
+    const timerId = window.setTimeout(() => {
+      const h1 = document.querySelector("article h1, main h1")?.textContent?.trim();
+      const docTitle = document.title
+        .replace(/\s*\|\s*Engineering Knowledge Base.*$/i, "")
+        .trim();
+      const resolvedTitle =
+        location.pathname === "/"
+          ? "Home — Engineering Knowledge Base"
+          : h1 || docTitle || location.pathname;
+      recordLivePageView(location.pathname, resolvedTitle);
+    }, 450);
+
+    return () => window.clearTimeout(timerId);
+  }, [location.pathname]);
+
   const isPremiumRoute = isPremiumPath(location.pathname);
 
 
@@ -111,6 +134,8 @@ export default function Root({ children }: { children: React.ReactNode }) {
           <LevelUpToast />
           <ScrollProgressButton />
           <FocusMusicPlayer />
+          <CommandPalette />
+          <KeyboardShortcutsModal />
           {isPremiumRoute ? <PremiumGate>{children}</PremiumGate> : children}
         </FocusMusicProvider>
       </UserProgressProvider>
