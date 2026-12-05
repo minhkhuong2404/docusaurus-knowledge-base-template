@@ -80,23 +80,23 @@ export default function HashRingMechanicsDiagram() {
 
             {/* Position 0 Marker */}
             <line x1="150" y1="42" x2="150" y2="54" stroke="#64748b" strokeWidth="2" />
-            <text x="150" y="36" fill="#64748b" fontSize="10" textAnchor="middle" fontWeight="bold">0 / 255</text>
+            <text x="150" y="36" fill="#94a3b8" fontSize="10" textAnchor="middle" fontWeight="bold">0 / 255</text>
 
             {/* Server Nodes */}
             {/* Server A */}
             <circle cx={serverA.x} cy={serverA.y} r="14" fill="#1e293b" stroke="#34d399" strokeWidth="2.5" />
             <text x={serverA.x} y={serverA.y + 4} fill="#34d399" fontSize="10" textAnchor="middle" fontWeight="bold">A</text>
-            <text x={serverA.x + 22} y={serverA.y + 4} fill="#94a3b8" fontSize="9">pos 42</text>
+            <text x={serverA.x + 22} y={serverA.y + 4} fill="#94a3b8" fontSize="10.5">pos 42</text>
 
             {/* Server B */}
             <circle cx={serverB.x} cy={serverB.y} r="14" fill="#1e293b" stroke="#38bdf8" strokeWidth="2.5" />
             <text x={serverB.x} y={serverB.y + 4} fill="#38bdf8" fontSize="10" textAnchor="middle" fontWeight="bold">B</text>
-            <text x={serverB.x - 22} y={serverB.y + 16} fill="#94a3b8" fontSize="9">pos 150</text>
+            <text x={serverB.x - 22} y={serverB.y + 16} fill="#94a3b8" fontSize="10.5">pos 150</text>
 
             {/* Server C */}
             <circle cx={serverC.x} cy={serverC.y} r="14" fill="#1e293b" stroke="#f43f5e" strokeWidth="2.5" />
             <text x={serverC.x} y={serverC.y + 4} fill="#f43f5e" fontSize="10" textAnchor="middle" fontWeight="bold">C</text>
-            <text x={serverC.x - 24} y={serverC.y + 4} fill="#94a3b8" fontSize="9">pos 210</text>
+            <text x={serverC.x - 24} y={serverC.y + 4} fill="#94a3b8" fontSize="10.5">pos 210</text>
 
             {/* Key Marker & Direction line */}
             <circle cx={keyCoords.x} cy={keyCoords.y} r="8" fill={active.color} stroke="#ffffff" strokeWidth="2" />
@@ -104,7 +104,7 @@ export default function HashRingMechanicsDiagram() {
 
             {/* Center Clockwise Indicator */}
             <circle cx="150" cy="150" r="28" fill="#0f172a" stroke="rgba(255,255,255,0.1)" strokeWidth="1" />
-            <text x="150" y="146" fill="#94a3b8" fontSize="9" textAnchor="middle">CLOCKWISE</text>
+            <text x="150" y="146" fill="#94a3b8" fontSize="10.5" textAnchor="middle">CLOCKWISE</text>
             <text x="150" y="158" fill={active.color} fontSize="10" textAnchor="middle" fontWeight="bold">↻ WALK</text>
           </svg>
         </div>

@@ -509,50 +509,10 @@ export default function RealWorldEngineeringSecretsDiagram({
 
             <svg viewBox="0 0 765 240" style={{ width: '100%', height: 'auto', display: 'block' }}>
               <defs>
-                <marker
-                  id="eng-arrow-cyan"
-                  viewBox="0 0 10 10"
-                  refX="7"
-                  refY="5"
-                  markerWidth="6"
-                  markerHeight="6"
-                  orient="auto-start-reverse"
-                >
-                  <path d="M 0 1 L 8 5 L 0 9 z" fill="#38bdf8" />
-                </marker>
-                <marker
-                  id="eng-arrow-emerald"
-                  viewBox="0 0 10 10"
-                  refX="7"
-                  refY="5"
-                  markerWidth="6"
-                  markerHeight="6"
-                  orient="auto-start-reverse"
-                >
-                  <path d="M 0 1 L 8 5 L 0 9 z" fill="#34d399" />
-                </marker>
-                <marker
-                  id="eng-arrow-amber"
-                  viewBox="0 0 10 10"
-                  refX="7"
-                  refY="5"
-                  markerWidth="6"
-                  markerHeight="6"
-                  orient="auto-start-reverse"
-                >
-                  <path d="M 0 1 L 8 5 L 0 9 z" fill="#fbbf24" />
-                </marker>
-                <marker
-                  id="eng-arrow-pink"
-                  viewBox="0 0 10 10"
-                  refX="7"
-                  refY="5"
-                  markerWidth="6"
-                  markerHeight="6"
-                  orient="auto-start-reverse"
-                >
-                  <path d="M 0 1 L 8 5 L 0 9 z" fill="#f472b6" />
-                </marker>
+                <marker id="eng-arrow-cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38bdf8" /></marker>
+                <marker id="eng-arrow-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#34d399" /></marker>
+                <marker id="eng-arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#fbbf24" /></marker>
+                <marker id="eng-arrow-pink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#f472b6" /></marker>
               </defs>
 
               {/* Directed Flowing Edges */}
@@ -741,17 +701,7 @@ export default function RealWorldEngineeringSecretsDiagram({
 
             <svg viewBox="0 0 765 180" style={{ width: '100%', height: 'auto', display: 'block' }}>
               <defs>
-                <marker
-                  id="war-arrow"
-                  viewBox="0 0 10 10"
-                  refX="7"
-                  refY="5"
-                  markerWidth="6"
-                  markerHeight="6"
-                  orient="auto-start-reverse"
-                >
-                  <path d="M 0 1 L 8 5 L 0 9 z" fill="#38bdf8" />
-                </marker>
+                <marker id="war-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38bdf8" /></marker>
               </defs>
 
               {/* Connecting flowing arrows across the 4 phases */}
@@ -816,7 +766,7 @@ export default function RealWorldEngineeringSecretsDiagram({
                     >
                       {step.phase}
                     </text>
-                    <text x={step.x + 10} y={step.y + 64} fill="#94a3b8" fontSize="9.5">
+                    <text x={step.x + 10} y={step.y + 64} fill="#94a3b8" fontSize="10.5">
                       Click to inspect runbook
                     </text>
                   </g>

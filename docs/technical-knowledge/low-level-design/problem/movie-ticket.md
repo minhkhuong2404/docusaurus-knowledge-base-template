@@ -3,6 +3,8 @@ id: movie-ticket
 title: "Problem: Movie Ticket Booking"
 sidebar_label: 🎬 Movie Ticket Booking
 ---
+import InteractiveFlowDiagram from '@site/src/components/InteractiveFlowDiagram';
+
 
 # Movie Ticket Booking
 
@@ -36,15 +38,11 @@ This problem is deceptively complex due to the **seat hold / concurrency** requi
 
 ## Step 2: Entity Map
 
-```
-Theater     → has many Screens
-Screen      → has a seating layout (rows × seats)
-Movie       → catalog entry (title, duration, genre)
-Show        → Movie at a Screen at a DateTime; has a SeatMatrix
-Seat        → physical position in screen; has SeatType
-SeatStatus  → AVAILABLE, HELD, BOOKED
-Booking     → User + Show + List<Seat> + Payment; has BookingStatus
-```
+<InteractiveFlowDiagram
+  title={"Step 2: Entity Map"}
+  variant={"flow"}
+  nodes={[{"label":"Theater","sub":"has many Screens","detail":"Theater → has many Screens"},{"label":"Screen","sub":"has a seating layout (rows × seats)","detail":"Screen → has a seating layout (rows × seats)"},{"label":"Movie","sub":"catalog entry (title, duration, genre)","detail":"Movie → catalog entry (title, duration, genre)"},{"label":"Show","sub":"Movie at a Screen at a DateTime; has a SeatMatrix","detail":"Show → Movie at a Screen at a DateTime; has a SeatMatrix"},{"label":"Seat","sub":"physical position in screen; has SeatType","detail":"Seat → physical position in screen; has SeatType"},{"label":"SeatStatus","sub":"AVAILABLE, HELD, BOOKED","detail":"SeatStatus → AVAILABLE, HELD, BOOKED"},{"label":"Booking","sub":"User + Show + List<Seat> + Payment; has BookingStatus","detail":"Booking → User + Show + List<Seat> + Payment; has BookingStatus"}]}
+/>
 
 ---
 
@@ -384,16 +382,11 @@ public class Booking {
 
 The key challenge: **two users try to book the same seat at the same time**.
 
-```
-User A                          User B
-  |                               |
-  | holdSeats(["A1","A2"])        | holdSeats(["A2","A3"])
-  |                               |
-  | -- tryHold("A1") → true       |
-  | -- tryHold("A2") → true       | -- tryHold("A2") → false ← synchronized!
-  |                               |    throws SeatNotAvailableException
-  |                               |    User B must choose different seats
-```
+<InteractiveFlowDiagram
+  title={"Concurrency Correctness"}
+  variant={"flow"}
+  nodes={[{"label":"User A User B"},{"label":"| holdSeats([\"A1\",\"A2\"]) | holdSeats([\"A2\",\"A3\"])"},{"label":"| -- tryHold(\"A1\")","sub":"true |","detail":"| -- tryHold(\"A1\") → true |"},{"label":"| -- tryHold(\"A2\") → true | -- tryHold(\"A2\") → false","sub":"synchronized!","detail":"| -- tryHold(\"A2\") → true | -- tryHold(\"A2\") → false ← synchronized!"},{"label":"| | throws SeatNotAvailableException"},{"label":"| | User B must choose different seats"}]}
+/>
 
 The `tryHold()` method uses a per-`ShowSeat` lock — fine-grained locking for high concurrency.
 

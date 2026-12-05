@@ -6,6 +6,8 @@ sidebar_position: 4
 description: Overview of BPAY — Bill Payment System.
 tags: [banking, bpay, bill, payment, system]
 ---
+import InteractiveFlowDiagram from '@site/src/components/InteractiveFlowDiagram';
+
 
 # BPAY — Bill Payment System
 
@@ -23,44 +25,11 @@ tags: [banking, bpay, bill, payment, system]
 
 ## How BPAY Works
 
-```
-Customer (Payer)
-     │
-     │  1. Gets bill with:
-     │     - Biller Code (4-6 digits)
-     │     - CRN (up to 20 digits)
-     │     - Amount
-     │
-     │  2. Logs into banking app / phone banking
-     │  3. Selects "Pay Bill" → enters Biller Code + CRN + Amount
-     │
-     ▼
-Customer's Bank (Financial Institution)
-     │
-     │  4. Validates Biller Code against BPAY register
-     │  5. Validates CRN format (Luhn check variant)
-     │  6. Debits customer account
-     │  7. Batches into BPAY file
-     │
-     ▼
-BPAY Clearing (via BECS)
-     │
-     │  8. Files submitted by 5 PM cut-off
-     │  9. BPAY clears and routes to biller's bank
-     │
-     ▼
-Biller's Bank
-     │
-     │  10. Credits biller's account
-     │  11. Provides remittance file to biller
-     │      (Biller Code + CRN + Amount + Date)
-     │
-     ▼
-Biller (Creditor)
-     │
-     │  12. Matches CRN to invoice / customer record
-     │  13. Marks invoice as paid
-```
+<InteractiveFlowDiagram
+  title={"How BPAY Works"}
+  variant={"hierarchy"}
+  nodes={[{"label":"Customer","sub":"Payer","detail":"Customer (Payer)"},{"label":"1. Gets bill with:","level":2},{"label":"Biller Code","sub":"4-6 digits","detail":"Biller Code (4-6 digits)","level":3},{"label":"CRN","sub":"up to 20 digits","detail":"CRN (up to 20 digits)","level":3},{"label":"Amount","level":3},{"label":"2. Logs into banking app / phone banking","level":2},{"label":"3. Selects \"Pay Bill\"","sub":"enters Biller Code + CRN + Amount","detail":"3. Selects \"Pay Bill\" → enters Biller Code + CRN + Amount","level":2},{"label":"Customer's Bank","sub":"Financial Institution","detail":"Customer's Bank (Financial Institution)"},{"label":"4. Validates Biller Code against BPAY register","detail":"4. Validates Biller Code against BPAY register · Additional stages: 5. Validates CRN format (Luhn check variant) · 6. Debits customer account · 7. Batches into BPAY file · BPAY Clearing (via BECS) · 8. Files submitted by 5 PM cut-off · 9. BPAY clears and routes to biller's bank · Biller's Bank · 10. Credits biller's account · 11. Provides remittance file to biller · (Biller Code + CRN + Amount + Date) · Biller (Creditor) · 12. Matches CRN to invoice / customer record · 13. Marks invoice as paid","level":2}]}
+/>
 
 ---
 
@@ -111,19 +80,11 @@ public boolean validateCrn(String crn) {
 
 BPAY uses a **proprietary flat file** based on BECS DE format with BPAY-specific extensions:
 
-```
-Record Type 0  — File Header
-Record Type 2  — BPAY Credit Transaction
-  Fields:
-  ├── BSB (biller's bank BSB)
-  ├── Account (biller's account)
-  ├── Amount (in cents)
-  ├── Biller Code
-  ├── CRN (Customer Reference Number)
-  ├── Payment date
-  └── Lodgement reference
-Record Type 7  — File Trailer (net totals)
-```
+<InteractiveFlowDiagram
+  title={"BPAY File Format"}
+  variant={"hierarchy"}
+  nodes={[{"label":"Record Type 0","sub":"File Header","detail":"Record Type 0 — File Header"},{"label":"Record Type 2","sub":"BPAY Credit Transaction","detail":"Record Type 2 — BPAY Credit Transaction"},{"label":"Fields:"},{"label":"BSB","sub":"biller's bank BSB","detail":"BSB (biller's bank BSB)","level":2},{"label":"Account","sub":"biller's account","detail":"Account (biller's account)","level":2},{"label":"Amount","sub":"in cents","detail":"Amount (in cents)","level":2},{"label":"Biller Code","level":2},{"label":"CRN","sub":"Customer Reference Number","detail":"CRN (Customer Reference Number)","level":2},{"label":"Payment date","detail":"Payment date · Additional stages: Lodgement reference · Record Type 7 — File Trailer (net totals)","level":2}]}
+/>
 
 ---
 
@@ -176,18 +137,11 @@ The biller's **accounts receivable system** must match these records to open inv
 
 **BPAY View** is an e-billing extension that allows billers to present digital bills directly in customers' banking apps:
 
-```
-Biller generates bill
-     │  [Electronic bill via BPAY View]
-     ▼
-Customer sees bill in banking app
-     │  Biller Code, CRN, amount pre-filled
-     ▼
-Customer clicks "Pay"  (no manual data entry)
-     │
-     ▼
-Standard BPAY payment flow
-```
+<InteractiveFlowDiagram
+  title={"BPAY View"}
+  variant={"hierarchy"}
+  nodes={[{"label":"Biller generates bill"},{"label":"[Electronic bill via BPAY View]","level":2},{"label":"Customer sees bill in banking app"},{"label":"Biller Code, CRN, amount pre-filled","level":2},{"label":"Customer clicks \"Pay\"","sub":"no manual data entry","detail":"Customer clicks \"Pay\" (no manual data entry)"},{"label":"Standard BPAY payment flow"}]}
+/>
 
 ---
 

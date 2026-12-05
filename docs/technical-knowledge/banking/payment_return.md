@@ -5,6 +5,8 @@ sidebar_label: Payment Return
 description: Comprehensive senior architectural guide to payment returns in banking systems, pacs.004 ISO 20022 return mechanics, return reason codes (AC01, AC04, BE04), double-entry suspense accounting, and settlement cut-off windows.
 tags: [banking, ledger, returns, pacs004, iso20022, swift, npp, fednow, sepa]
 ---
+import InteractiveFlowDiagram from '@site/src/components/InteractiveFlowDiagram';
+
 
 # Payment Returns — Interbank pacs.004 Mechanics & Accounting
 
@@ -18,27 +20,11 @@ Unlike an immediate technical rejection (`pacs.002` RJCT) or an originating-side
 
 Understanding where a payment fails determines which protocol message and accounting workflow must execute:
 
-```
-┌────────────────────────────────────────────────────────────────────────────────────────┐
-│                        PAYMENT FAILURE TAXONOMY & PROTOCOLS                            │
-│                                                                                        │
-│  PHASE 1: PRE-NETWORK VALIDATION                                                       │
-│  Debtor Bank catches error before dispatching message.                                 │
-│  ──► Action: Internal Ledger Cancellation / pain.002 (RJCT). NO INTERBANK MESSAGE.     │
-│                                                                                        │
-│  PHASE 2: IN-FLIGHT TECHNICAL NETWORK TIMEOUT                                          │
-│  Debtor Bank sends pacs.008, but gateway times out or encounters socket disconnect.   │
-│  ──► Action: Debit Reversal (pacs.007 / ISO 8583 0420). Compensating Ledger Saga.      │
-│                                                                                        │
-│  PHASE 3: SCHEME CLEARING GATEWAY REJECTION                                            │
-│  Clearing switch rejects message due to schema validation or closed settlement cycle.  │
-│  ──► Action: Negative Status Report (pacs.002 RJCT). No central bank funds settled.   │
-│                                                                                        │
-│  PHASE 4: POST-SETTLEMENT CREDITOR BANK FAILURE (PAYMENT RETURN)                       │
-│  Funds cleared central bank reserves, but Creditor Bank cannot post to recipient.      │
-│  ──► Action: PAYMENT RETURN (pacs.004). Funds wired backwards across clearing rails.   │
-└────────────────────────────────────────────────────────────────────────────────────────┘
-```
+<InteractiveFlowDiagram
+  title={"Architectural Distinction: Return vs. Reversal vs. Rejection"}
+  variant={"hierarchy"}
+  nodes={[{"label":"PAYMENT FAILURE TAXONOMY & PROTOCOLS","level":3},{"label":"PHASE 1: PRE-NETWORK VALIDATION","level":1},{"label":"Debtor Bank catches error before dispatching message.","level":1},{"label":"Action: Internal Ledger Cancellation / pain.002 (RJCT). NO INTERBANK MESSAGE.","level":1},{"label":"PHASE 2: IN-FLIGHT TECHNICAL NETWORK TIMEOUT","level":1},{"label":"Debtor Bank sends pacs.008, but gateway times out or encounters socket disconnect.","level":1},{"label":"Action: Debit Reversal (pacs.007 / ISO 8583 0420). Compensating Ledger Saga.","level":1},{"label":"PHASE 3: SCHEME CLEARING GATEWAY REJECTION","level":1},{"label":"Clearing switch rejects message due to schema validation or closed settlement cycle.","detail":"Clearing switch rejects message due to schema validation or closed settlement cycle. · Additional stages: Action: Negative Status Report (pacs.002 RJCT). No central bank funds settled. · PHASE 4: POST-SETTLEMENT CREDITOR BANK FAILURE (PAYMENT RETURN) · Funds cleared central bank reserves, but Creditor Bank cannot post to recipient. · Action: PAYMENT RETURN (pacs.004). Funds wired backwards across clearing rails.","level":1}]}
+/>
 
 ---
 
@@ -120,34 +106,11 @@ Payment system rulebooks (e.g. EPC SEPA Rulebook, Federal Reserve FedNow Operati
 
 Because a payment return occurs after interbank settlement, handling the returned funds requires a multi-stage general ledger (GL) workflow:
 
-```
-┌────────────────────────────────────────────────────────────────────────────────────────┐
-│                        DOUBLE-ENTRY PAYMENT RETURN WORKFLOW                            │
-│                                                                                        │
-│  STEP 1: INBOUND SETTLEMENT CREDITED TO DEBTOR BANK                                    │
-│  Central clearing rail deposits funds back into Debtor Bank's reserve account.         │
-│                                                                                        │
-│       DR (Debit)  Central Bank Reserve Settlement Account (#1001)       $4,500.00      │
-│       CR (Credit) Inward Return Suspense Account (#2099)                     $4,500.00 │
-│                                                                                        │
-│  ────────────────────────────────────────────────────────────────────────────────────  │
-│                                                                                        │
-│  STEP 2: AUTOMATED MATCHING ENGINE                                                     │
-│  Engine extracts OrgnlEndToEndId ("E2E-INV-44019") and OrgnlUETR.                     │
-│  Queries internal Transaction Ledger to locate original customer debit.                │
-│                                                                                        │
-│  ────────────────────────────────────────────────────────────────────────────────────  │
-│                                                                                        │
-│  STEP 3: CUSTOMER ACCOUNT RESTORATION                                                  │
-│  Matched successfully! Customer deposit balance is credited back.                      │
-│                                                                                        │
-│       DR (Debit)  Inward Return Suspense Account (#2099)               $4,500.00      │
-│       CR (Credit) Customer Deposit Account (#2001-Alice)                     $4,500.00 │
-│                                                                                        │
-│  Net Suspense Balance: $0.00  |  Customer Balance: Fully Restored                      │
-│  Customer Statement: "Payment Returned: AC04 - Target Account Closed"                  │
-└────────────────────────────────────────────────────────────────────────────────────────┘
-```
+<InteractiveFlowDiagram
+  title={"Double-Entry Accounting & Suspense Account Reconciliation"}
+  variant={"hierarchy"}
+  nodes={[{"label":"DOUBLE-ENTRY PAYMENT RETURN WORKFLOW","level":3},{"label":"STEP 1: INBOUND SETTLEMENT CREDITED TO DEBTOR BANK","level":1},{"label":"Central clearing rail deposits funds back into Debtor Bank's reserve account.","level":1},{"label":"DR (Debit) Central Bank Reserve Settlement Account (#1001) $4,500.00","level":2},{"label":"CR (Credit) Inward Return Suspense Account (#2099) $4,500.00","level":2},{"label":"STEP 2: AUTOMATED MATCHING ENGINE","level":1},{"label":"Engine extracts OrgnlEndToEndId (\"E2E-INV-44019\") and OrgnlUETR.","level":1},{"label":"Queries internal Transaction Ledger to locate original customer debit.","level":1},{"label":"STEP 3: CUSTOMER ACCOUNT RESTORATION","detail":"STEP 3: CUSTOMER ACCOUNT RESTORATION · Additional stages: Matched successfully! Customer deposit balance is credited back. · DR (Debit) Inward Return Suspense Account (#2099) $4,500.00 · CR (Credit) Customer Deposit Account (#2001-Alice) $4,500.00 · Net Suspense Balance: $0.00 | Customer Balance: Fully Restored · Customer Statement: \"Payment Returned: AC04 - Target Account Closed\"","level":1}]}
+/>
 
 ### The Unmatched Exception Workflow
 If an incoming `pacs.004` arrives with corrupted or truncated references (e.g. from an intermediary correspondent bank that scrubbed the `OrgnlEndToEndId`):

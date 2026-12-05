@@ -181,15 +181,9 @@ export default function HttpEvolutionDiagram(): React.JSX.Element {
             {tab === 'h10' && (
               <svg viewBox="0 0 760 220" className="interactive-diagram-svg">
                 <defs>
-                  <marker id="arrow-h10-blue" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                    <path d="M 0 1 L 8 5 L 0 9 z" fill="#38bdf8" />
-                  </marker>
-                  <marker id="arrow-h10-green" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                    <path d="M 0 1 L 8 5 L 0 9 z" fill="#34d399" />
-                  </marker>
-                  <marker id="arrow-h10-red" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                    <path d="M 0 1 L 8 5 L 0 9 z" fill="#f87171" />
-                  </marker>
+                  <marker id="arrow-h10-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38bdf8" /></marker>
+                  <marker id="arrow-h10-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#34d399" /></marker>
+                  <marker id="arrow-h10-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#f87171" /></marker>
                 </defs>
 
                 {/* Client / Server Nodes */}
@@ -199,7 +193,7 @@ export default function HttpEvolutionDiagram(): React.JSX.Element {
                 <circle cx="75" cy="110" r="24" fill="rgba(56, 189, 248, 0.1)" stroke="#38bdf8" strokeDasharray="3 3" />
                 <text x="75" y="115" fill="#38bdf8" fontSize="18" textAnchor="middle">💻</text>
                 <text x="75" y="165" fill="#f87171" fontSize="10" fontWeight="700" textAnchor="middle">1 Socket Open</text>
-                <text x="75" y="180" fill="#94a3b8" fontSize="9" textAnchor="middle">at any instant</text>
+                <text x="75" y="180" fill="#94a3b8" fontSize="10.5" textAnchor="middle">at any instant</text>
 
                 <rect x="630" y="20" width="110" height="180" rx="8" fill="#1e293b" stroke="#34d399" strokeWidth="1.5" />
                 <text x="685" y="45" fill="#34d399" fontWeight="800" fontSize="13" textAnchor="middle">Web Server</text>
@@ -207,15 +201,15 @@ export default function HttpEvolutionDiagram(): React.JSX.Element {
                 <circle cx="685" cy="110" r="24" fill="rgba(52, 211, 153, 0.1)" stroke="#34d399" strokeDasharray="3 3" />
                 <text x="685" y="115" fill="#34d399" fontSize="18" textAnchor="middle">🖥️</text>
                 <text x="685" y="165" fill="#fbbf24" fontSize="10" fontWeight="700" textAnchor="middle">Port 80 / 443</text>
-                <text x="685" y="180" fill="#94a3b8" fontSize="9" textAnchor="middle">SSL 3.0 (No SNI)</text>
+                <text x="685" y="180" fill="#94a3b8" fontSize="10.5" textAnchor="middle">SSL 3.0 (No SNI)</text>
 
                 {/* Connection 1 */}
                 <g>
                   <rect x="160" y="30" width="440" height="42" rx="6" fill="#0f172a" stroke="#38bdf8" strokeWidth="1" strokeDasharray="4 2" />
                   <path d="M 170 51 L 590 51" stroke="#38bdf8" strokeWidth="1.5" markerEnd="url(#arrow-h10-blue)" className="interactive-diagram-flowing-path" />
                   <text x="175" y="44" fill="#38bdf8" fontSize="10" fontWeight="700">TCP Conn #1: HTML</text>
-                  <text x="380" y="44" fill="#cbd5e1" fontSize="9" textAnchor="middle">3-Way Handshake ➔ GET /index.html ➔ 200 OK (HTML) ➔ FIN/ACK Closed</text>
-                  <text x="585" y="65" fill="#f87171" fontSize="9" fontWeight="700" textAnchor="end">Socket Closed ✕</text>
+                  <text x="380" y="44" fill="#cbd5e1" fontSize="10.5" textAnchor="middle">Handshake ➔ GET /index.html ➔ 200 OK ➔ FIN Closed</text>
+                  <text x="585" y="65" fill="#f87171" fontSize="10.5" fontWeight="700" textAnchor="end">Socket Closed ✕</text>
                 </g>
 
                 {/* Connection 2 */}
@@ -223,8 +217,8 @@ export default function HttpEvolutionDiagram(): React.JSX.Element {
                   <rect x="160" y="85" width="440" height="42" rx="6" fill="#0f172a" stroke="#fbbf24" strokeWidth="1" strokeDasharray="4 2" />
                   <path d="M 170 106 L 590 106" stroke="#fbbf24" strokeWidth="1.5" markerEnd="url(#arrow-h10-blue)" />
                   <text x="175" y="99" fill="#fbbf24" fontSize="10" fontWeight="700">TCP Conn #2: CSS</text>
-                  <text x="380" y="99" fill="#cbd5e1" fontSize="9" textAnchor="middle">NEW 3-Way Handshake ➔ GET /style.css ➔ 200 OK (CSS) ➔ FIN/ACK Closed</text>
-                  <text x="585" y="120" fill="#f87171" fontSize="9" fontWeight="700" textAnchor="end">Socket Closed ✕</text>
+                  <text x="380" y="99" fill="#cbd5e1" fontSize="10.5" textAnchor="middle">NEW Handshake ➔ GET /style.css ➔ 200 OK ➔ FIN Closed</text>
+                  <text x="585" y="120" fill="#f87171" fontSize="10.5" fontWeight="700" textAnchor="end">Socket Closed ✕</text>
                 </g>
 
                 {/* Connection 3 */}
@@ -232,8 +226,8 @@ export default function HttpEvolutionDiagram(): React.JSX.Element {
                   <rect x="160" y="140" width="440" height="42" rx="6" fill="#0f172a" stroke="#34d399" strokeWidth="1" strokeDasharray="4 2" />
                   <path d="M 170 161 L 590 161" stroke="#34d399" strokeWidth="1.5" markerEnd="url(#arrow-h10-green)" />
                   <text x="175" y="154" fill="#34d399" fontSize="10" fontWeight="700">TCP Conn #3: Image</text>
-                  <text x="380" y="154" fill="#cbd5e1" fontSize="9" textAnchor="middle">NEW 3-Way Handshake ➔ GET /logo.png ➔ 200 OK (PNG) ➔ FIN/ACK Closed</text>
-                  <text x="585" y="175" fill="#f87171" fontSize="9" fontWeight="700" textAnchor="end">Socket Closed ✕</text>
+                  <text x="380" y="154" fill="#cbd5e1" fontSize="10.5" textAnchor="middle">NEW Handshake ➔ GET /logo.png ➔ 200 OK ➔ FIN Closed</text>
+                  <text x="585" y="175" fill="#f87171" fontSize="10.5" fontWeight="700" textAnchor="end">Socket Closed ✕</text>
                 </g>
 
                 <text x="380" y="208" fill="#f87171" fontSize="11" fontWeight="700" textAnchor="middle">
@@ -246,15 +240,9 @@ export default function HttpEvolutionDiagram(): React.JSX.Element {
             {tab === 'h11' && (
               <svg viewBox="0 0 760 220" className="interactive-diagram-svg">
                 <defs>
-                  <marker id="arrow-h11-blue" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                    <path d="M 0 1 L 8 5 L 0 9 z" fill="#38bdf8" />
-                  </marker>
-                  <marker id="arrow-h11-green" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                    <path d="M 0 1 L 8 5 L 0 9 z" fill="#34d399" />
-                  </marker>
-                  <marker id="arrow-h11-red" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                    <path d="M 0 1 L 8 5 L 0 9 z" fill="#f87171" />
-                  </marker>
+                  <marker id="arrow-h11-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38bdf8" /></marker>
+                  <marker id="arrow-h11-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#34d399" /></marker>
+                  <marker id="arrow-h11-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#f87171" /></marker>
                 </defs>
 
                 {/* Client / Server Nodes */}
@@ -264,7 +252,7 @@ export default function HttpEvolutionDiagram(): React.JSX.Element {
                 <circle cx="77" cy="110" r="24" fill="rgba(56, 189, 248, 0.1)" stroke="#38bdf8" />
                 <text x="77" y="115" fill="#38bdf8" fontSize="18" textAnchor="middle">🌐</text>
                 <text x="77" y="165" fill="#34d399" fontSize="10" fontWeight="700" textAnchor="middle">Keep-Alive: ON</text>
-                <text x="77" y="180" fill="#cbd5e1" fontSize="9" textAnchor="middle">Socket Reuse</text>
+                <text x="77" y="180" fill="#cbd5e1" fontSize="10.5" textAnchor="middle">Socket Reuse</text>
 
                 <rect x="625" y="20" width="115" height="180" rx="8" fill="#1e293b" stroke="#a78bfa" strokeWidth="1.5" />
                 <text x="682" y="45" fill="#a78bfa" fontWeight="800" fontSize="13" textAnchor="middle">Origin Server</text>
@@ -272,17 +260,17 @@ export default function HttpEvolutionDiagram(): React.JSX.Element {
                 <circle cx="682" cy="110" r="24" fill="rgba(167, 139, 250, 0.1)" stroke="#a78bfa" />
                 <text x="682" y="115" fill="#a78bfa" fontSize="18" textAnchor="middle">🏢</text>
                 <text x="682" y="165" fill="#38bdf8" fontSize="10" fontWeight="700" textAnchor="middle">TLS 1.2 + SNI</text>
-                <text x="682" y="180" fill="#94a3b8" fontSize="9" textAnchor="middle">Virtual Hosting</text>
+                <text x="682" y="180" fill="#94a3b8" fontSize="10.5" textAnchor="middle">Virtual Hosting</text>
 
                 {/* Persistent Socket 1 (HOL Blocked) */}
                 <g>
                   <rect x="160" y="30" width="440" height="48" rx="6" fill="#0f172a" stroke="#f87171" strokeWidth="1.5" />
                   <text x="170" y="46" fill="#f87171" fontSize="10" fontWeight="800">TCP Socket #1 [STALLED BY SLOW DB QUERY]</text>
                   <rect x="170" y="52" width="160" height="18" rx="3" fill="rgba(248, 113, 113, 0.2)" stroke="#f87171" />
-                  <text x="250" y="65" fill="#f87171" fontSize="9" fontWeight="700" textAnchor="middle">Req 1: /api/checkout (2.5s)</text>
+                  <text x="250" y="65" fill="#f87171" fontSize="10.5" fontWeight="700" textAnchor="middle">Req 1: /api/checkout (2.5s)</text>
 
                   <rect x="345" y="52" width="150" height="18" rx="3" fill="rgba(255, 255, 255, 0.04)" stroke="#94a3b8" strokeDasharray="2 2" />
-                  <text x="420" y="65" fill="#94a3b8" fontSize="9" textAnchor="middle">Req 2: /api/user (BLOCKED)</text>
+                  <text x="420" y="65" fill="#94a3b8" fontSize="10.5" textAnchor="middle">Req 2: /api/user (BLOCKED)</text>
 
                   <text x="590" y="65" fill="#f87171" fontSize="10" fontWeight="800" textAnchor="end">HoL Blocked!</text>
                 </g>
@@ -292,9 +280,9 @@ export default function HttpEvolutionDiagram(): React.JSX.Element {
                   <rect x="160" y="90" width="440" height="44" rx="6" fill="#0f172a" stroke="#34d399" strokeWidth="1" />
                   <text x="170" y="105" fill="#34d399" fontSize="10" fontWeight="700">TCP Socket #2 [REUSED - FAST PIPELINE]</text>
                   <rect x="170" y="110" width="140" height="18" rx="3" fill="rgba(52, 211, 153, 0.2)" stroke="#34d399" />
-                  <text x="240" y="123" fill="#34d399" fontSize="9" textAnchor="middle">Req 3: /style.css (15ms)</text>
+                  <text x="240" y="123" fill="#34d399" fontSize="10.5" textAnchor="middle">Req 3: /style.css (15ms)</text>
                   <rect x="320" y="110" width="140" height="18" rx="3" fill="rgba(52, 211, 153, 0.2)" stroke="#34d399" />
-                  <text x="390" y="123" fill="#34d399" fontSize="9" textAnchor="middle">Req 4: /app.js (25ms)</text>
+                  <text x="390" y="123" fill="#34d399" fontSize="10.5" textAnchor="middle">Req 4: /app.js (25ms)</text>
                 </g>
 
                 {/* Persistent Socket 3 (Domain Sharding) */}
@@ -302,7 +290,7 @@ export default function HttpEvolutionDiagram(): React.JSX.Element {
                   <rect x="160" y="145" width="440" height="44" rx="6" fill="#0f172a" stroke="#38bdf8" strokeWidth="1" />
                   <text x="170" y="160" fill="#38bdf8" fontSize="10" fontWeight="700">TCP Socket #3 [Domain Shard: cdn.domain.com]</text>
                   <rect x="170" y="165" width="220" height="18" rx="3" fill="rgba(56, 189, 248, 0.2)" stroke="#38bdf8" />
-                  <text x="280" y="178" fill="#38bdf8" fontSize="9" textAnchor="middle">Req 5: /banner.webp (Chunked Transfer)</text>
+                  <text x="280" y="178" fill="#38bdf8" fontSize="10.5" textAnchor="middle">Req 5: /banner.webp (Chunked Transfer)</text>
                 </g>
 
                 <text x="380" y="210" fill="#fbbf24" fontSize="10" fontWeight="600" textAnchor="middle">
@@ -315,9 +303,7 @@ export default function HttpEvolutionDiagram(): React.JSX.Element {
             {tab === 'h2' && (
               <svg viewBox="0 0 760 220" className="interactive-diagram-svg">
                 <defs>
-                  <marker id="arrow-h2" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                    <path d="M 0 1 L 8 5 L 0 9 z" fill="#a78bfa" />
-                  </marker>
+                  <marker id="arrow-h2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#a78bfa" /></marker>
                 </defs>
 
                 {/* Client / Server Nodes */}
@@ -327,7 +313,7 @@ export default function HttpEvolutionDiagram(): React.JSX.Element {
                 <circle cx="77" cy="110" r="24" fill="rgba(167, 139, 250, 0.1)" stroke="#a78bfa" />
                 <text x="77" y="115" fill="#a78bfa" fontSize="18" textAnchor="middle">⚡</text>
                 <text x="77" y="165" fill="#34d399" fontSize="10" fontWeight="700" textAnchor="middle">1 TCP Conn</text>
-                <text x="77" y="180" fill="#cbd5e1" fontSize="9" textAnchor="middle">HPACK Compression</text>
+                <text x="77" y="180" fill="#cbd5e1" fontSize="10.5" textAnchor="middle">HPACK Compression</text>
 
                 <rect x="625" y="20" width="115" height="180" rx="8" fill="#1e293b" stroke="#a78bfa" strokeWidth="1.5" />
                 <text x="682" y="45" fill="#a78bfa" fontWeight="800" fontSize="13" textAnchor="middle">H2 Server</text>
@@ -335,7 +321,7 @@ export default function HttpEvolutionDiagram(): React.JSX.Element {
                 <circle cx="682" cy="110" r="24" fill="rgba(167, 139, 250, 0.1)" stroke="#a78bfa" />
                 <text x="682" y="115" fill="#a78bfa" fontSize="18" textAnchor="middle">🚀</text>
                 <text x="682" y="165" fill="#38bdf8" fontSize="10" fontWeight="700" textAnchor="middle">Stream Dep/Weights</text>
-                <text x="682" y="180" fill="#cbd5e1" fontSize="9" textAnchor="middle">Flow Control Windows</text>
+                <text x="682" y="180" fill="#cbd5e1" fontSize="10.5" textAnchor="middle">Flow Control Windows</text>
 
                 {/* Single TCP Pipe Background */}
                 <rect x="155" y="40" width="450" height="130" rx="10" fill="#0c101c" stroke="#a78bfa" strokeWidth="1.5" />
@@ -344,11 +330,11 @@ export default function HttpEvolutionDiagram(): React.JSX.Element {
                 {/* Interleaved Binary Frames */}
                 {/* Stream 1 */}
                 <rect x="170" y="70" width="70" height="26" rx="4" fill="rgba(56, 189, 248, 0.25)" stroke="#38bdf8" />
-                <text x="205" y="86" fill="#38bdf8" fontSize="9" fontWeight="700" textAnchor="middle">Str 1: HEAD</text>
+                <text x="205" y="86" fill="#38bdf8" fontSize="10.5" fontWeight="700" textAnchor="middle">Str 1: HEAD</text>
 
                 {/* Stream 3 */}
                 <rect x="250" y="70" width="70" height="26" rx="4" fill="rgba(52, 211, 153, 0.25)" stroke="#34d399" />
-                <text x="285" y="86" fill="#34d399" fontSize="9" fontWeight="700" textAnchor="middle">Str 3: DATA</text>
+                <text x="285" y="86" fill="#34d399" fontSize="10.5" fontWeight="700" textAnchor="middle">Str 3: DATA</text>
 
                 {/* Stream 1 DROPPED PACKET (Simulated Loss) */}
                 <rect
@@ -361,17 +347,17 @@ export default function HttpEvolutionDiagram(): React.JSX.Element {
                   stroke={h2PacketLoss ? '#ef4444' : '#38bdf8'}
                   strokeWidth={h2PacketLoss ? 2 : 1}
                 />
-                <text x="367" y="86" fill={h2PacketLoss ? '#fca5a5' : '#38bdf8'} fontSize="9" fontWeight="800" textAnchor="middle">
+                <text x="367" y="86" fill={h2PacketLoss ? '#fca5a5' : '#38bdf8'} fontSize="10.5" fontWeight="800" textAnchor="middle">
                   {h2PacketLoss ? '⚠️ Str 1: LOST' : 'Str 1: DATA'}
                 </text>
 
                 {/* Stream 5 */}
                 <rect x="415" y="70" width="70" height="26" rx="4" fill="rgba(167, 139, 250, 0.25)" stroke="#a78bfa" />
-                <text x="450" y="86" fill="#a78bfa" fontSize="9" fontWeight="700" textAnchor="middle">Str 5: HEAD</text>
+                <text x="450" y="86" fill="#a78bfa" fontSize="10.5" fontWeight="700" textAnchor="middle">Str 5: HEAD</text>
 
                 {/* Stream 3 */}
                 <rect x="495" y="70" width="70" height="26" rx="4" fill="rgba(52, 211, 153, 0.25)" stroke="#34d399" />
-                <text x="530" y="86" fill="#34d399" fontSize="9" fontWeight="700" textAnchor="middle">Str 3: DATA</text>
+                <text x="530" y="86" fill="#34d399" fontSize="10.5" fontWeight="700" textAnchor="middle">Str 3: DATA</text>
 
                 {/* Kernel TCP Stall Diagnostic Callout */}
                 {h2PacketLoss ? (
@@ -380,7 +366,7 @@ export default function HttpEvolutionDiagram(): React.JSX.Element {
                     <text x="180" y="128" fill="#fca5a5" fontSize="10" fontWeight="800">
                       🚨 TCP-Level Head-of-Line Blocking Triggered:
                     </text>
-                    <text x="180" y="145" fill="#fecaca" fontSize="9">
+                    <text x="180" y="145" fill="#fecaca" fontSize="10.5">
                       Lost TCP segment for Stream 1 causes OS Kernel TCP buffer to block Streams 3 & 5 until retransmission completes!
                     </text>
                   </g>
@@ -403,9 +389,7 @@ export default function HttpEvolutionDiagram(): React.JSX.Element {
             {tab === 'h3' && (
               <svg viewBox="0 0 760 220" className="interactive-diagram-svg">
                 <defs>
-                  <marker id="arrow-h3" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                    <path d="M 0 1 L 8 5 L 0 9 z" fill="#34d399" />
-                  </marker>
+                  <marker id="arrow-h3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#34d399" /></marker>
                 </defs>
 
                 {/* Client / Server Nodes */}
@@ -415,7 +399,7 @@ export default function HttpEvolutionDiagram(): React.JSX.Element {
                 <circle cx="77" cy="110" r="24" fill="rgba(52, 211, 153, 0.1)" stroke="#34d399" />
                 <text x="77" y="115" fill="#34d399" fontSize="18" textAnchor="middle">📱</text>
                 <text x="77" y="165" fill="#38bdf8" fontSize="10" fontWeight="700" textAnchor="middle">CID: 0x8a92f4c1</text>
-                <text x="77" y="180" fill="#cbd5e1" fontSize="9" textAnchor="middle">0-RTT Resumption</text>
+                <text x="77" y="180" fill="#cbd5e1" fontSize="10.5" textAnchor="middle">0-RTT Resumption</text>
 
                 <rect x="625" y="20" width="115" height="180" rx="8" fill="#1e293b" stroke="#34d399" strokeWidth="1.5" />
                 <text x="682" y="45" fill="#34d399" fontWeight="800" fontSize="13" textAnchor="middle">HTTP/3 Edge</text>
@@ -423,7 +407,7 @@ export default function HttpEvolutionDiagram(): React.JSX.Element {
                 <circle cx="682" cy="110" r="24" fill="rgba(52, 211, 153, 0.1)" stroke="#34d399" />
                 <text x="682" y="115" fill="#34d399" fontSize="18" textAnchor="middle">🛡️</text>
                 <text x="682" y="165" fill="#a78bfa" fontSize="10" fontWeight="700" textAnchor="middle">Embedded TLS 1.3</text>
-                <text x="682" y="180" fill="#cbd5e1" fontSize="9" textAnchor="middle">QPACK Compression</text>
+                <text x="682" y="180" fill="#cbd5e1" fontSize="10.5" textAnchor="middle">QPACK Compression</text>
 
                 {/* QUIC User-Space Container */}
                 <rect x="155" y="30" width="450" height="150" rx="10" fill="#09131d" stroke="#34d399" strokeWidth="1.5" />
@@ -435,7 +419,7 @@ export default function HttpEvolutionDiagram(): React.JSX.Element {
                 <g>
                   <rect x="170" y="58" width="420" height="32" rx="4" fill="rgba(239, 68, 68, 0.1)" stroke="#ef4444" strokeWidth="1" />
                   <text x="180" y="78" fill="#fca5a5" fontSize="10" fontWeight="700">Stream 1: Checkout API (Packet #4 Lost)</text>
-                  <text x="470" y="78" fill="#ef4444" fontSize="9" fontWeight="800">Isolated Recovery ➔</text>
+                  <text x="470" y="78" fill="#ef4444" fontSize="10.5" fontWeight="800">Isolated Recovery ➔</text>
                 </g>
 
                 {/* Stream 3 (Flowing smoothly!) */}
@@ -443,7 +427,7 @@ export default function HttpEvolutionDiagram(): React.JSX.Element {
                   <rect x="170" y="96" width="420" height="32" rx="4" fill="rgba(52, 211, 153, 0.15)" stroke="#34d399" strokeWidth="1" />
                   <path d="M 180 112 L 570 112" stroke="#34d399" strokeWidth="1.5" markerEnd="url(#arrow-h3)" className="interactive-diagram-flowing-path" />
                   <text x="180" y="110" fill="#86efac" fontSize="10" fontWeight="700">Stream 3: Style CSS (Uninterrupted Flowing Delivery!)</text>
-                  <text x="575" y="110" fill="#34d399" fontSize="9" fontWeight="800" textAnchor="end">Active ✓</text>
+                  <text x="575" y="110" fill="#34d399" fontSize="10.5" fontWeight="800" textAnchor="end">Active ✓</text>
                 </g>
 
                 {/* Stream 5 (Flowing smoothly!) */}
@@ -451,7 +435,7 @@ export default function HttpEvolutionDiagram(): React.JSX.Element {
                   <rect x="170" y="134" width="420" height="32" rx="4" fill="rgba(56, 189, 248, 0.15)" stroke="#38bdf8" strokeWidth="1" />
                   <path d="M 180 150 L 570 150" stroke="#38bdf8" strokeWidth="1.5" markerEnd="url(#arrow-h3)" className="interactive-diagram-flowing-path" />
                   <text x="180" y="148" fill="#7dd3fc" fontSize="10" fontWeight="700">Stream 5: Avatar WebP (Zero Delay from Stream 1 Loss!)</text>
-                  <text x="575" y="148" fill="#38bdf8" fontSize="9" fontWeight="800" textAnchor="end">Active ✓</text>
+                  <text x="575" y="148" fill="#38bdf8" fontSize="10.5" fontWeight="800" textAnchor="end">Active ✓</text>
                 </g>
 
                 <text x="380" y="208" fill="#34d399" fontSize="10" fontWeight="700" textAnchor="middle">

@@ -19,6 +19,8 @@ tags:
   - dva-c02
   - domain-1
 ---
+import InteractiveFlowDiagram from '@site/src/components/InteractiveFlowDiagram';
+
 
 # Amazon API Gateway
 
@@ -146,10 +148,11 @@ API Gateway → VPC Link → NLB/ALB → Private EC2/ECS/Fargate
 
 ### 1. Cognito User Pool Authorizer
 
-```
-Client → Login to Cognito → Receives JWT token
-Client → API Gateway (Authorization: Bearer <JWT>) → Cognito validates → Allow/Deny
-```
+<InteractiveFlowDiagram
+  title={"Cognito User Pool Authorizer"}
+  variant={"flow"}
+  nodes={[{"label":"Client","detail":"Client → Login to Cognito → Receives JWT token"},{"label":"Login to Cognito","detail":"Client → Login to Cognito → Receives JWT token"},{"label":"Receives JWT token","detail":"Client → Login to Cognito → Receives JWT token"},{"label":"Client","detail":"Client → API Gateway (Authorization: Bearer <JWT>) → Cognito validates → Allow/Deny"},{"label":"API Gateway (Authorization: Bearer <JWT>)","detail":"Client → API Gateway (Authorization: Bearer <JWT>) → Cognito validates → Allow/Deny"},{"label":"Cognito validates","detail":"Client → API Gateway (Authorization: Bearer <JWT>) → Cognito validates → Allow/Deny"},{"label":"Allow/Deny","detail":"Client → API Gateway (Authorization: Bearer <JWT>) → Cognito validates → Allow/Deny"}]}
+/>
 
 - Built-in, no Lambda needed
 - Validates JWT signature and expiration
@@ -157,11 +160,11 @@ Client → API Gateway (Authorization: Bearer <JWT>) → Cognito validates → A
 
 ### 2. Lambda Authorizer (Custom)
 
-```
-Client → API Gateway → Lambda Authorizer → Returns IAM Policy
-                                           ↓
-                                     {Allow/Deny, Context}
-```
+<InteractiveFlowDiagram
+  title={"Lambda Authorizer (Custom)"}
+  variant={"flow"}
+  nodes={[{"label":"Client","detail":"Client → API Gateway → Lambda Authorizer → Returns IAM Policy"},{"label":"API Gateway","detail":"Client → API Gateway → Lambda Authorizer → Returns IAM Policy"},{"label":"Lambda Authorizer","detail":"Client → API Gateway → Lambda Authorizer → Returns IAM Policy"},{"label":"Returns IAM Policy","detail":"Client → API Gateway → Lambda Authorizer → Returns IAM Policy"},{"label":"{Allow/Deny, Context}"}]}
+/>
 
 Two subtypes:
 - **Token-based**: Receives Bearer token header
@@ -224,21 +227,22 @@ public class AuthorizerHandler implements RequestHandler<Map<String, Object>, Ma
 
 ## Deployment Stages & Stage Variables
 
-```
-API → [dev stage]   → https://xyz.execute-api.us-east-1.amazonaws.com/dev
-    → [staging]     → https://xyz.execute-api.us-east-1.amazonaws.com/staging
-    → [prod stage]  → https://xyz.execute-api.us-east-1.amazonaws.com/prod
-```
+<InteractiveFlowDiagram
+  title={"Deployment Stages & Stage Variables"}
+  variant={"flow"}
+  nodes={[{"label":"API","detail":"API → [dev stage] → https://xyz.execute-api.us-east-1.amazonaws.com/dev"},{"label":"[dev stage]","detail":"API → [dev stage] → https://xyz.execute-api.us-east-1.amazonaws.com/dev"},{"label":"https://xyz.execute-api.us-east-1.amazonaws.com/dev","detail":"API → [dev stage] → https://xyz.execute-api.us-east-1.amazonaws.com/dev"},{"label":"→ [staging]","sub":"https://xyz.execute-api.us-east-1.amazonaws.com/staging","detail":"→ [staging] → https://xyz.execute-api.us-east-1.amazonaws.com/staging"},{"label":"→ [prod stage]","sub":"https://xyz.execute-api.us-east-1.amazonaws.com/prod","detail":"→ [prod stage] → https://xyz.execute-api.us-east-1.amazonaws.com/prod"}]}
+/>
 
 - Changes require **deployment** to a stage to take effect
 - **Stage variables** = environment variables for API Gateway
 
 ### Stage Variables + Lambda Aliases
 
-```
-dev stage:  lambdaAlias = "dev"   → Lambda:dev ($LATEST)
-prod stage: lambdaAlias = "prod"  → Lambda:prod (version 5)
-```
+<InteractiveFlowDiagram
+  title={"Stage Variables + Lambda Aliases"}
+  variant={"flow"}
+  nodes={[{"label":"dev stage: lambdaAlias = \"dev\"","sub":"Lambda:dev ($LATEST)","detail":"dev stage: lambdaAlias = \"dev\" → Lambda:dev ($LATEST)"},{"label":"prod stage: lambdaAlias = \"prod\"","sub":"Lambda:prod (version 5)","detail":"prod stage: lambdaAlias = \"prod\" → Lambda:prod (version 5)"}]}
+/>
 
 Integration URI: `arn:aws:lambda:...:my-function:${stageVariables.lambdaAlias}`
 
@@ -248,10 +252,11 @@ API Gateway needs `lambda:InvokeFunction` permission on each specific Lambda ali
 
 ### Canary Deployments
 
-```
-prod stage → 95% → stable deployment
-           →  5% → canary deployment (testing new changes)
-```
+<InteractiveFlowDiagram
+  title={"Canary Deployments"}
+  variant={"flow"}
+  nodes={[{"label":"prod stage","detail":"prod stage → 95% → stable deployment"},{"label":"95%","detail":"prod stage → 95% → stable deployment"},{"label":"stable deployment","detail":"prod stage → 95% → stable deployment"},{"label":"→ 5%","sub":"canary deployment (testing new changes)","detail":"→ 5% → canary deployment (testing new changes)"}]}
+/>
 
 ---
 
@@ -303,19 +308,11 @@ For **Non-Proxy** integration, configure CORS via **Mock Integration** on the OP
 
 ### Usage Plans & API Keys
 
-```
-Usage Plan "Basic":
-  Rate: 100 RPS
-  Burst: 200
-  Quota: 10,000 requests/month
-  → Assigned to API Key "customer-A-key"
-
-Usage Plan "Premium":
-  Rate: 1000 RPS
-  Burst: 2000
-  Quota: Unlimited
-  → Assigned to API Key "customer-B-key"
-```
+<InteractiveFlowDiagram
+  title={"Usage Plans & API Keys"}
+  variant={"flow"}
+  nodes={[{"label":"Usage Plan \"Basic\":"},{"label":"Rate: 100 RPS"},{"label":"Burst: 200"},{"label":"Quota: 10,000 requests/month"},{"label":"→ Assigned to API Key \"customer-A-key\""},{"label":"Usage Plan \"Premium\":"},{"label":"Rate: 1000 RPS"},{"label":"Burst: 2000"},{"label":"Quota: Unlimited","detail":"Quota: Unlimited · Additional stages: → Assigned to API Key \"customer-B-key\""}]}
+/>
 
 ---
 
@@ -323,12 +320,11 @@ Usage Plan "Premium":
 
 ### Connection Lifecycle
 
-```
-Client → $connect    → Lambda (save connectionId to DynamoDB)
-Client → $default    → Lambda (process messages)
-Client → $disconnect → Lambda (remove connectionId from DynamoDB)
-Client → customRoute → Lambda (custom action)
-```
+<InteractiveFlowDiagram
+  title={"Connection Lifecycle"}
+  variant={"flow"}
+  nodes={[{"label":"Client","sub":"$connect → Lambda (save connectionId to DynamoDB)","detail":"Client → $connect → Lambda (save connectionId to DynamoDB)"},{"label":"Client","sub":"$default → Lambda (process messages)","detail":"Client → $default → Lambda (process messages)"},{"label":"Client","sub":"$disconnect → Lambda (remove connectionId from DynamoDB)","detail":"Client → $disconnect → Lambda (remove connectionId from DynamoDB)"},{"label":"Client","sub":"customRoute → Lambda (custom action)","detail":"Client → customRoute → Lambda (custom action)"}]}
+/>
 
 ### Send Message to Client
 

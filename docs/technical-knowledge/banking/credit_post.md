@@ -5,6 +5,8 @@ sidebar_label: Credit Posting
 description: Detailed explanation of core banking credit posting, funds availability, double-entry accounting, settlement risk, holds, and exception handling.
 tags: [banking, ledger, credit, posting, funds-availability, settlement, double-entry, reconciliation]
 ---
+import InteractiveFlowDiagram from '@site/src/components/InteractiveFlowDiagram';
+
 
 # Credit Posting
 
@@ -228,27 +230,11 @@ Before making funds available — even after settlement — the bank may impose 
 
 ### Hold Lifecycle
 
-```
-Credit arrives
-     │
-     ▼
-Compliance Screening ──── Match Found ────► HOLD applied
-     │                                          │
-  No Match                               Manual Review
-     │                                      │        │
-     ▼                                   Clear    Escalate
-Fraud Rules ──── Anomaly ────────────────► HOLD
-     │
-  Clean
-     │
-     ▼
-Clearance Rules ──── Memo ────────────────► HOLD (pending settlement)
-     │
-  Settled
-     │
-     ▼
-  HARD CREDIT — funds released to Available Balance
-```
+<InteractiveFlowDiagram
+  title={"Hold Lifecycle"}
+  variant={"hierarchy"}
+  nodes={[{"label":"Credit arrives"},{"label":"Compliance Screening Match Found HOLD applied"},{"label":"No Match Manual Review"},{"label":"Clear Escalate","level":1},{"label":"Fraud Rules Anomaly HOLD"},{"label":"Clean"},{"label":"Clearance Rules Memo HOLD","sub":"pending settlement","detail":"Clearance Rules Memo HOLD (pending settlement)"},{"label":"Settled"},{"label":"HARD CREDIT","sub":"funds released to Available Balance","detail":"HARD CREDIT — funds released to Available Balance"}]}
+/>
 
 ---
 

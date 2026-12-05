@@ -233,21 +233,9 @@ export default function OutboxFailureRecoveryDiagram(): React.JSX.Element {
             <svg viewBox="0 0 930 185" style={{ width: '100%', minWidth: '760px', height: 'auto', display: 'block' }}>
               <defs>
                 {RECOVERY_NODES.map((node) => (
-                  <marker
-                    key={node.id}
-                    id={`ofr-arr-${node.id}`}
-                    markerWidth="8"
-                    markerHeight="8"
-                    refX="6"
-                    refY="3"
-                    orient="auto"
-                  >
-                    <path d="M0,0 L0,6 L8,3 z" fill={node.color} />
-                  </marker>
+                  <marker key={node.id} id={`ofr-arr-${node.id}`} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill={node.color} /></marker>
                 ))}
-                <marker id="ofr-arr-retry" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-                  <path d="M0,0 L0,6 L8,3 z" fill="#fbbf24" />
-                </marker>
+                <marker id="ofr-arr-retry" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#fbbf24" /></marker>
               </defs>
 
               {RECOVERY_NODES.slice(0, -1).map((node, idx) => {
@@ -305,7 +293,7 @@ export default function OutboxFailureRecoveryDiagram(): React.JSX.Element {
                       stroke={node.color}
                       strokeWidth={isSelected ? 2.4 : 1.3}
                     />
-                    <text x={node.x + 10} y={node.y + 20} fill={node.color} fontSize="9.5" fontWeight="700">
+                    <text x={node.x + 10} y={node.y + 20} fill={node.color} fontSize="10.5" fontWeight="700">
                       {node.phase}
                     </text>
                     <text x={node.x + 10} y={node.y + 40} fill="#ffffff" fontSize="11.5" fontWeight="700">
@@ -358,17 +346,7 @@ export default function OutboxFailureRecoveryDiagram(): React.JSX.Element {
             <svg viewBox="0 0 925 205" style={{ width: '100%', minWidth: '760px', height: 'auto', display: 'block' }}>
               <defs>
                 {DB_ERROR_ROUTES.map((route) => (
-                  <marker
-                    key={route.id}
-                    id={`dberr-arr-${route.id}`}
-                    markerWidth="8"
-                    markerHeight="8"
-                    refX="6"
-                    refY="3"
-                    orient="auto"
-                  >
-                    <path d="M0,0 L0,6 L8,3 z" fill={route.color} />
-                  </marker>
+                  <marker key={route.id} id={`dberr-arr-${route.id}`} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill={route.color} /></marker>
                 ))}
               </defs>
 

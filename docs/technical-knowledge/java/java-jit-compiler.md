@@ -6,6 +6,8 @@ sidebar_position: 9
 description: Comprehensive principal engineering guide to HotSpot Tiered Compilation (Level 0-4), C1 client profiling, C2 server optimizations, Escape Analysis, scalar replacement, inlining thresholds, and deoptimization uncommon traps.
 tags: [java, jvm, jit, c1, c2, tiered-compilation, escape-analysis, scalar-replacement, inlining, deoptimization]
 ---
+import InteractiveFlowDiagram from '@site/src/components/InteractiveFlowDiagram';
+
 
 # ⚡ HotSpot Tiered JIT Compilation, C1/C2 & Escape Analysis
 
@@ -17,31 +19,11 @@ The HotSpot Java Virtual Machine achieves near-native C/C++ execution performanc
 
 HotSpot deploys **Tiered Compilation** (`-XX:+TieredCompilation`, default since Java 8) to bridge the trade-off between rapid application startup and maximum steady-state execution throughput:
 
-```
-               BYTECODE CLASS EXECUTION
-                          │
-                          ▼
-            ┌───────────────────────────┐
-            │ Level 0: Interpreter      │  Instant execution; zero compilation cost
-            └─────────────┬─────────────┘
-                          │ (Invocation + Backedge Counter Threshold)
-                          ▼
-            ┌───────────────────────────┐
-            │ Level 1: C1 (No Profiling)│  Simple JIT compile for trivial methods
-            └─────────────┬─────────────┘
-                          │
-                          ▼
-            ┌───────────────────────────┐
-            │ Level 2/3: C1 (Full MDO)  │  Compiles with telemetry profiling:
-            │            Profiling      │  branch probabilities, type distributions
-            └─────────────┬─────────────┘
-                          │ (Method reaches "Hot" invocation count)
-                          ▼
-            ┌───────────────────────────┐
-            │ Level 4: C2 Server JIT    │  Heavyweight global optimizations:
-            │          (Opto Engine)    │  Escape analysis, inlining, loop unrolling
-            └───────────────────────────┘
-```
+<InteractiveFlowDiagram
+  title={"HotSpot Tiered Compilation Architecture"}
+  variant={"hierarchy"}
+  nodes={[{"label":"BYTECODE CLASS EXECUTION","level":3},{"label":"Level 0: Interpreter Instant execution; zero compilation cost","level":3},{"label":"(Invocation + Backedge Counter Threshold)","level":3},{"label":"Level 1: C1 (No Profiling) Simple JIT compile for trivial methods","level":3},{"label":"Level 2/3: C1 (Full MDO) Compiles with telemetry profiling:","level":3},{"label":"Profiling branch probabilities, type distributions","level":3},{"label":"(Method reaches \"Hot\" invocation count)","level":3},{"label":"Level 4: C2 Server JIT Heavyweight global optimizations:","level":3},{"label":"(Opto Engine) Escape analysis, inlining, loop unrolling","level":3}]}
+/>
 
 ### The 5 Compilation Tiers
 
@@ -59,23 +41,11 @@ HotSpot deploys **Tiered Compilation** (`-XX:+TieredCompilation`, default since 
 
 The C2 compiler executes aggressive inter-procedural optimizations driven by **Escape Analysis** (JEP 64):
 
-```
-┌─────────────────────────────────────────────────────────────────────────────┐
-│ ESCAPE ANALYSIS CLASSIFICATION                                              │
-│                                                                             │
-│ 1. NoEscape:                                                                │
-│    • The object reference never escapes the allocating method frame.        │
-│    • Candidate for SCALAR REPLACEMENT and LOCK ELISION.                     │
-├─────────────────────────────────────────────────────────────────────────────┤
-│ 2. ArgEscape:                                                               │
-│    • Passed as an argument to another method, but does not escape thread.   │
-│    • Cannot be scalar replaced unless the callee method is inlined.         │
-├─────────────────────────────────────────────────────────────────────────────┤
-│ 3. GlobalEscape:                                                            │
-│    • Stored in a static field, returned from method, or shared across       │
-│      threads. Must be allocated on the physical Java heap.                  │
-└─────────────────────────────────────────────────────────────────────────────┘
-```
+<InteractiveFlowDiagram
+  title={"C2 Optimizations: Escape Analysis & Scalar Replacement"}
+  variant={"hierarchy"}
+  nodes={[{"label":"ESCAPE ANALYSIS CLASSIFICATION"},{"label":"1. NoEscape:"},{"label":"The object reference never escapes the allocating method frame.","level":1},{"label":"Candidate for SCALAR REPLACEMENT and LOCK ELISION.","level":1},{"label":"2. ArgEscape:"},{"label":"Passed as an argument to another method, but does not escape thread.","level":1},{"label":"Cannot be scalar replaced unless the callee method is inlined.","level":1},{"label":"3. GlobalEscape:"},{"label":"Stored in a static field, returned from method, or shared across","detail":"Stored in a static field, returned from method, or shared across · Additional stages: threads. Must be allocated on the physical Java heap.","level":1}]}
+/>
 
 ### Scalar Replacement in Action
 When C2 proves an object is `NoEscape`, it **does not allocate the object on the stack or heap**. Instead, it breaks the object into its constituent primitive fields (**scalars**) and assigns them directly to **CPU hardware registers**:
@@ -120,18 +90,11 @@ JIT compilation is **speculative**. HotSpot assumes the future resembles the pas
 ### Class Hierarchy Analysis (CHA) & Devirtualization
 When HotSpot observes an interface method (e.g. `PaymentProcessor.process()`) that currently has **only one loaded implementation** (`StripeProcessor`), C2 devirtualizes the call into a direct branch, inlines the method body, and embeds an **uncommon trap**:
 
-```
-[Inlined StripeProcessor.process() Machine Code]
-      │
-      ├── Guard Check: Is receiver class STILL StripeProcessor?
-      │   ├── YES ──► Continue execution at maximum speed
-      │   │
-      │   └── NO (Uncommon Trap Triggered! e.g. PaypalProcessor class loaded)
-      │
-      ▼
-[Deoptimization Engine] ──► Flushes compiled C2 frame from CPU stack
-                            Reverts execution to Level 0 Interpreter on-the-fly!
-```
+<InteractiveFlowDiagram
+  title={"Class Hierarchy Analysis (CHA) & Devirtualization"}
+  variant={"hierarchy"}
+  nodes={[{"label":"[Inlined StripeProcessor.process() Machine Code]"},{"label":"Guard Check: Is receiver class STILL StripeProcessor?","level":3},{"label":"YES Continue execution at maximum speed","level":3},{"label":"NO","sub":"Uncommon Trap Triggered! e.g. PaypalProcessor class loaded","detail":"NO (Uncommon Trap Triggered! e.g. PaypalProcessor class loaded)","level":3},{"label":"[Deoptimization Engine] Flushes compiled C2 frame from CPU stack"},{"label":"Reverts execution to Level 0 Interpreter on-the-fly!","level":3}]}
+/>
 
 ### On-Stack Replacement (OSR)
 If a method contains a long-running loop that is taking thousands of iterations while running in the Level 0 Interpreter, the JVM does not wait for the method to complete and be invoked again. Instead, it compiles the loop body in C1/C2 and performs **On-Stack Replacement (OSR)**, swapping the interpreter frame for a compiled machine code frame while the loop is actively executing.

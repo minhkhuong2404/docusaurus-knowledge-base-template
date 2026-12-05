@@ -5,6 +5,8 @@ sidebar_label: Log Aggregation
 description: Comprehensive guide to the Log Aggregation pattern — ELK/EFK stack, structured logging, MDC enrichment, Spring Boot implementation, Loki/Grafana alternative, alerting, and production gotchas.
 tags: [system-design, microservices, observability, logging, elk, fluentd, loki, spring-boot]
 ---
+import InteractiveFlowDiagram from '@site/src/components/InteractiveFlowDiagram';
+
 
 # Log Aggregation
 
@@ -18,21 +20,11 @@ tags: [system-design, microservices, observability, logging, elk, fluentd, loki,
 
 In a monolith, all logs live on one server. You `ssh` in, `tail -f app.log`, and you see everything. In microservices:
 
-```text
-User reports: "My order #12345 failed at 10:15am"
-
-WITHOUT Log Aggregation:
-Step 1: Which of 30 Order Service pods handled that request? (pods are named randomly)
-Step 2: kubectl exec into it... container was restarted at 10:20am. Logs are gone.
-Step 3: Check Payment Service... which of 15 pods? Running on 4 nodes.
-Step 4: Was it the Stripe integration? Let me check 8 Payment Service pods...
-→ Debugging time: 4 hours. Incident still open.
-
-WITH Log Aggregation (Kibana):
-Search: service:"order-service" AND orderId:"12345" AND @timestamp:[10:10 TO 10:20]
-→ Full trace of the request across all 30 Order Service pods AND Payment Service.
-→ Debugging time: 4 minutes. Incident resolved.
-```
+<InteractiveFlowDiagram
+  title={"Beginner: Why You Can't grep Logs in Microservices"}
+  variant={"flow"}
+  nodes={[{"label":"User reports: \"My order #12345 failed at 10:15am\""},{"label":"WITHOUT Log Aggregation:"},{"label":"Step 1: Which of 30 Order Service pods handled that request?","sub":"pods are named randomly","detail":"Step 1: Which of 30 Order Service pods handled that request? (pods are named randomly)"},{"label":"Step 2: kubectl exec into it... container was restarted at 10:20am. Logs are gone."},{"label":"Step 3: Check Payment Service... which of 15 pods? Running on 4 nodes."},{"label":"Step 4: Was it the Stripe integration? Let me check 8 Payment Service pods..."},{"label":"→ Debugging time: 4 hours. Incident still open."},{"label":"WITH Log Aggregation (Kibana):"},{"label":"Search: service:\"order-service\" AND orderId:\"12345\" AND @timestamp:[10:10 TO 10:20]","detail":"Search: service:\"order-service\" AND orderId:\"12345\" AND @timestamp:[10:10 TO 10:20] · Additional stages: → Full trace of the request across all 30 Order Service pods AND Payment Service. · → Debugging time: 4 minutes. Incident resolved."}]}
+/>
 
 ---
 
@@ -455,32 +447,11 @@ When an enterprise scales from gigabytes to **10–100+ Terabytes of logs per da
 
 ### 1. End-to-End Ingestion Pipeline & Backpressure Mechanics
 
-```
-┌─────────────────────────────────────────────────────────────────────────────────────────┐
-│                       HYPERSCALE DISTRIBUTED LOGGING PIPELINE                           │
-├─────────────────────────────────────────────────────────────────────────────────────────┤
-│ [K8s Container stdout/stderr]                                                           │
-│       │ (CRI log rotation on /var/log/pods/*)                                           │
-│       ▼                                                                                 │
-│ [Node-Level DaemonSet Agent: Vector / Fluent Bit]                                       │
-│   • Zero-allocation C/Rust tailing via inotify / epoll                                  │
-│   • Local Disk Ring-Buffer (WAL) when downstream is unreachable                         │
-│       │ (Zstd / Snappy compressed batches)                                              │
-│       ▼                                                                                 │
-│ [Ingestion Buffer: Apache Kafka]                                                        │
-│   • Absorbs 10x incident log storms without dropping events or blocking apps            │
-│   • Partitioned by (service_name, log_tier) for isolated consumer lag                   │
-│       │                                                                                 │
-│       ▼                                                                                 │
-│ [Stream Processor / Enricher: Vector Aggregator / Flink / Data Prepper]                 │
-│   • Regex / SIMD-JSON parsing, K8s metadata enrichment                                  │
-│   • Regex/Entropy PII Scrubbing (Credit cards, JWTs, SSNs) & Schema Enforcement         │
-│   • Per-service Token-Bucket Rate Limiting & Dynamic Tail Sampling                      │
-│       │                                                                                 │
-│       ├──► [Hot/Warm Index: OpenSearch / ClickHouse / Loki] (Real-time debugging)       │
-│       └──► [Cold Archive: S3 Parquet / Zstd Chunks] (Compliance & Replay)               │
-└─────────────────────────────────────────────────────────────────────────────────────────┘
-```
+<InteractiveFlowDiagram
+  title={"End-to-End Ingestion Pipeline & Backpressure Mechanics"}
+  variant={"hierarchy"}
+  nodes={[{"label":"HYPERSCALE DISTRIBUTED LOGGING PIPELINE","level":3},{"label":"[K8s Container stdout/stderr]"},{"label":"(CRI log rotation on /var/log/pods/*)","level":3},{"label":"[Node-Level DaemonSet Agent: Vector / Fluent Bit]"},{"label":"Zero-allocation C/Rust tailing via inotify / epoll","level":1},{"label":"Local Disk Ring-Buffer (WAL) when downstream is unreachable","level":1},{"label":"(Zstd / Snappy compressed batches)","level":3},{"label":"[Ingestion Buffer: Apache Kafka]"},{"label":"Absorbs 10x incident log storms without dropping events or blocking apps","detail":"Absorbs 10x incident log storms without dropping events or blocking apps · Additional stages: Partitioned by (service_name, log_tier) for isolated consumer lag · [Stream Processor / Enricher: Vector Aggregator / Flink / Data Prepper] · Regex / SIMD-JSON parsing, K8s metadata enrichment · Regex/Entropy PII Scrubbing (Credit cards, JWTs, SSNs) & Schema Enforcement · Per-service Token-Bucket Rate Limiting & Dynamic Tail Sampling · [Hot/Warm Index: OpenSearch / ClickHouse / Loki] (Real-time debugging) · [Cold Archive: S3 Parquet / Zstd Chunks] (Compliance & Replay)","level":1}]}
+/>
 
 #### Why Applications Must Never Ship Logs Over the Network Directly
 - **Non-Blocking Application I/O**: If an application uses a synchronous TCP/HTTP Logback appender and the logging cluster slows down, application worker threads block waiting on socket writes—turning an observability hiccup into a full production outage.

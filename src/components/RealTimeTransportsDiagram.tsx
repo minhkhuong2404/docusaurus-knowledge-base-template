@@ -163,10 +163,10 @@ export default function RealTimeTransportsDiagram({ initialTransport = 'websocke
         <div className="interactive-diagram-svg-wrapper interactive-diagram-grid-bg" style={{ borderRadius: '10px', overflow: 'hidden', marginBottom: '14px' }}>
           <svg viewBox="0 0 740 250" className="interactive-diagram-svg">
             <defs>
-              <marker id="rt-blue" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto"><path d="M 0 0 L 6 3 L 0 6 Z" fill="#38bdf8" /></marker>
-              <marker id="rt-green" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto"><path d="M 0 0 L 6 3 L 0 6 Z" fill="#34d399" /></marker>
-              <marker id="rt-amber" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto"><path d="M 0 0 L 6 3 L 0 6 Z" fill="#fbbf24" /></marker>
-              <marker id="rt-purple" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto"><path d="M 0 0 L 6 3 L 0 6 Z" fill="#a78bfa" /></marker>
+              <marker id="rt-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38bdf8" /></marker>
+              <marker id="rt-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#34d399" /></marker>
+              <marker id="rt-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#fbbf24" /></marker>
+              <marker id="rt-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#a78bfa" /></marker>
             </defs>
 
             {/* Client Lifeline */}
@@ -216,7 +216,7 @@ export default function RealTimeTransportsDiagram({ initialTransport = 'websocke
                     y={y - 2}
                     textAnchor="middle"
                     fill="var(--ifm-color-content)"
-                    fontSize="9.5"
+                    fontSize="10.5"
                     fontWeight="600"
                   >
                     {step.label}

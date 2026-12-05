@@ -4,6 +4,8 @@ title: NoSQL & MongoDB — Complete Guide
 description: What MongoDB is, why to use it, core concepts, data modelling, CRUD, aggregation, indexes, advanced architecture, and schema patterns. Covers beginner through senior depth.
 tags: [database, nosql, mongodb, document-store, aggregation, indexes, replica-set, sharding, bson, schema-design]
 ---
+import InteractiveFlowDiagram from '@site/src/components/InteractiveFlowDiagram';
+
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -80,22 +82,11 @@ Financial ledgers, stock inventory, reservation systems — anywhere **strict AC
 
 ### Decision guide
 
-```
-Is data hierarchical / document-shaped?
-  → MongoDB ✅
-
-Do you need complex multi-table JOINs + referential integrity?
-  → PostgreSQL
-
-Is it high-volume time-series (IoT, monitoring)?
-  → MongoDB time-series collections (v5+) or InfluxDB/TimescaleDB
-
-Need full-text search as the primary feature?
-  → Elasticsearch (or Atlas Search on top of MongoDB)
-
-Need sub-millisecond caching?
-  → Redis (MongoDB is a disk database)
-```
+<InteractiveFlowDiagram
+  title={"Decision guide"}
+  variant={"flow"}
+  nodes={[{"label":"Is data hierarchical / document-shaped?"},{"label":"→ MongoDB ✅"},{"label":"Do you need complex multi-table JOINs + referential integrity?"},{"label":"→ PostgreSQL"},{"label":"Is it high-volume time-series (IoT, monitoring)?"},{"label":"→ MongoDB time-series collections (v5+) or InfluxDB/TimescaleDB"},{"label":"Need full-text search as the primary feature?"},{"label":"→ Elasticsearch","sub":"or Atlas Search on top of MongoDB","detail":"→ Elasticsearch (or Atlas Search on top of MongoDB)"},{"label":"Need sub-millisecond caching?","detail":"Need sub-millisecond caching? · Additional stages: → Redis (MongoDB is a disk database)"}]}
+/>
 
 ---
 

@@ -6,6 +6,8 @@ sidebar_position: 11
 description: Comprehensive principal engineering guide to modern high-performance binary serialization protocols (Kryo, Protocol Buffers, FlatBuffers), off-heap memory mapping, and zero-allocation message traversal.
 tags: [java, serialization, zero-copy, flatbuffers, protobuf, kryo, off-heap, bytebuffer, low-latency]
 ---
+import InteractiveFlowDiagram from '@site/src/components/InteractiveFlowDiagram';
+
 
 # ⚡ High-Performance Binary & Zero-Copy Serialization
 
@@ -46,18 +48,11 @@ Even optimized protocols like Protobuf incur heap allocation overhead: every mes
 
 **FlatBuffers** eliminates heap allocation completely through internal offset tables (**vtable pointers**):
 
-```
-┌─────────────────────────────────────────────────────────────────────────────┐
-│ FLATBUFFERS OFF-HEAP ZERO-COPY BUFFER                                       │
-│                                                                             │
-│ [vtable offset: 4] [field 1 offset: 12] [field 2 offset: 20] [Data Payload] │
-│        ▲                                                                    │
-│        │                                                                    │
-│ Java Reader simply points a BytePointer into this memory address!           │
-│ Reads values directly using memory offset math: (buffer_address + 12)       │
-│ ZERO heap objects allocated! ZERO Garbage Collection pauses!               │
-└─────────────────────────────────────────────────────────────────────────────┘
-```
+<InteractiveFlowDiagram
+  title={"Zero-Copy Architecture with FlatBuffers & Off-Heap Memory"}
+  variant={"hierarchy"}
+  nodes={[{"label":"FLATBUFFERS OFF-HEAP ZERO-COPY BUFFER"},{"label":"[vtable offset: 4] [field 1 offset: 12] [field 2 offset: 20] [Data Payload]"},{"label":"Java Reader simply points a BytePointer into this memory address!"},{"label":"Reads values directly using memory offset math:","sub":"buffer_address + 12","detail":"Reads values directly using memory offset math: (buffer_address + 12)"},{"label":"ZERO heap objects allocated! ZERO Garbage Collection pauses!"}]}
+/>
 
 ### Accessing Data In-Place via Direct ByteBuffers
 ```java

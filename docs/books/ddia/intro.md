@@ -10,6 +10,8 @@ tags:
 - ddia
 - intro
 ---
+import InteractiveFlowDiagram from '@site/src/components/InteractiveFlowDiagram';
+
 # Designing Data-Intensive Applications
 
 > *The Big Ideas Behind Reliable, Scalable, and Maintainable Systems*
@@ -75,11 +77,11 @@ You should be comfortable with SQL and basic backend development. Everything els
 
 ## Key Themes
 
-```
-Reliability   →  Working correctly even when things go wrong
-Scalability   →  Handling growth in data, traffic, and complexity  
-Maintainability → Being easy to work on over time by different teams
-```
+<InteractiveFlowDiagram
+  title={"Key Themes"}
+  variant={"flow"}
+  nodes={[{"label":"Reliability","sub":"Working correctly even when things go wrong","detail":"Reliability → Working correctly even when things go wrong"},{"label":"Scalability","sub":"Handling growth in data, traffic, and complexity","detail":"Scalability → Handling growth in data, traffic, and complexity"},{"label":"Maintainability","sub":"Being easy to work on over time by different teams","detail":"Maintainability → Being easy to work on over time by different teams"}]}
+/>
 
 These three properties appear in every chapter and tie the whole book together.
 

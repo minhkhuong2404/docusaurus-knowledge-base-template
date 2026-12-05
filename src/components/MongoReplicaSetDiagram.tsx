@@ -84,16 +84,16 @@ export default function MongoReplicaSetDiagram(): React.JSX.Element {
         <div className="interactive-diagram-svg-wrapper interactive-diagram-grid-bg" style={{ borderRadius: '10px', overflow: 'hidden', marginBottom: '14px' }}>
           <svg viewBox="0 0 760 270" style={{ width: '100%', height: 'auto', display: 'block' }}>
             <defs>
-              <marker id="repl-green" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto"><path d="M 0 0 L 6 3 L 0 6 Z" fill="#34d399" /></marker>
-              <marker id="repl-blue" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto"><path d="M 0 0 L 6 3 L 0 6 Z" fill="#38bdf8" /></marker>
-              <marker id="repl-amber" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto"><path d="M 0 0 L 6 3 L 0 6 Z" fill="#fbbf24" /></marker>
+              <marker id="repl-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#34d399" /></marker>
+              <marker id="repl-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38bdf8" /></marker>
+              <marker id="repl-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#fbbf24" /></marker>
             </defs>
 
             {/* Client App */}
             <g transform="translate(30, 100)">
               <rect width="130" height="70" rx="8" fill="rgba(15, 23, 42, 0.9)" stroke="#38bdf8" strokeWidth="1.5" />
               <text x="65" y="30" textAnchor="middle" fill="#38bdf8" fontSize="12" fontWeight="700">Client Driver</text>
-              <text x="65" y="50" textAnchor="middle" fill="#cbd5e1" fontSize="9">
+              <text x="65" y="50" textAnchor="middle" fill="#cbd5e1" fontSize="10.5">
                 {writeConcern === 'w1' ? 'W: 1 (Primary ACK)' : 'W: MAJORITY ACK'}
               </text>
             </g>
@@ -112,10 +112,10 @@ export default function MongoReplicaSetDiagram(): React.JSX.Element {
               <text x="100" y="28" textAnchor="middle" fill={primaryStatus === 'crashed' ? '#f87171' : '#34d399'} fontSize="13" fontWeight="800">
                 {primaryStatus === 'crashed' ? 'Node 1 (CRASHED / DEAD)' : 'Node 1: PRIMARY'}
               </text>
-              <text x="100" y="48" textAnchor="middle" fill="#e2e8f0" fontSize="9.5">
+              <text x="100" y="48" textAnchor="middle" fill="#e2e8f0" fontSize="10.5">
                 {primaryStatus === 'crashed' ? 'Heartbeat lost (election fired)' : 'Accepts writes ➔ oplog.rs'}
               </text>
-              <text x="100" y="65" textAnchor="middle" fill="#86efac" fontSize="8.5">
+              <text x="100" y="65" textAnchor="middle" fill="#86efac" fontSize="10.5">
                 {primaryStatus === 'healthy' && (writeConcern === 'w1' ? '⚡ ACKs client immediately' : 'Waits for majority')}
               </text>
             </g>
@@ -133,10 +133,10 @@ export default function MongoReplicaSetDiagram(): React.JSX.Element {
               <text x="100" y="28" textAnchor="middle" fill={primaryStatus === 'crashed' ? '#34d399' : '#38bdf8'} fontSize="13" fontWeight="800">
                 {primaryStatus === 'crashed' ? 'Node 2: NEW PRIMARY (Elected)' : 'Node 2: SECONDARY'}
               </text>
-              <text x="100" y="48" textAnchor="middle" fill="#cbd5e1" fontSize="9.5">
+              <text x="100" y="48" textAnchor="middle" fill="#cbd5e1" fontSize="10.5">
                 {primaryStatus === 'crashed' ? 'Won election via Arbiter vote' : 'Async oplog pull &amp; read queries'}
               </text>
-              <text x="100" y="65" textAnchor="middle" fill={writeConcern === 'w_majority' && primaryStatus === 'healthy' ? '#34d399' : '#94a3b8'} fontSize="8.5" fontWeight={writeConcern === 'w_majority' ? '700' : 'normal'}>
+              <text x="100" y="65" textAnchor="middle" fill={writeConcern === 'w_majority' && primaryStatus === 'healthy' ? '#34d399' : '#94a3b8'} fontSize="10.5" fontWeight={writeConcern === 'w_majority' ? '700' : 'normal'}>
                 {primaryStatus === 'healthy' ? (writeConcern === 'w_majority' ? '✅ Acknowledges majority write' : 'Oplog sync behind primary') : 'Accepts incoming client writes'}
               </text>
             </g>
@@ -145,8 +145,8 @@ export default function MongoReplicaSetDiagram(): React.JSX.Element {
             <g transform="translate(530, 95)">
               <rect width="180" height="75" rx="8" fill="rgba(167, 139, 250, 0.12)" stroke="#a78bfa" strokeWidth="1.5" strokeDasharray="3 3" />
               <text x="90" y="28" textAnchor="middle" fill="#c4b5fd" fontSize="12" fontWeight="700">ARBITER Node</text>
-              <text x="90" y="48" textAnchor="middle" fill="#cbd5e1" fontSize="9">Zero Data / Zero Oplog</text>
-              <text x="90" y="64" textAnchor="middle" fill="#fbbf24" fontSize="8.5">Holds 1 vote to break ties</text>
+              <text x="90" y="48" textAnchor="middle" fill="#cbd5e1" fontSize="10.5">Zero Data / Zero Oplog</text>
+              <text x="90" y="64" textAnchor="middle" fill="#fbbf24" fontSize="10.5">Holds 1 vote to break ties</text>
             </g>
 
             {/* Connection Paths */}

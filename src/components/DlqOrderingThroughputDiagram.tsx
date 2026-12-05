@@ -88,12 +88,8 @@ export default function DlqOrderingThroughputDiagram(): React.JSX.Element {
         <div className="interactive-diagram-svg-wrapper interactive-diagram-grid-bg">
           <svg viewBox="0 0 350 200" className="interactive-diagram-svg">
             <defs>
-              <marker id="ord-arr" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
-                <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="rgba(148,163,184,0.3)" />
-              </marker>
-              <marker id="ord-arr-color" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
-                <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill={current.color} />
-              </marker>
+              <marker id="ord-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="rgba(148,163,184,0.3)" /></marker>
+              <marker id="ord-arr-color" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill={current.color} /></marker>
             </defs>
 
             {/* Queue items pipeline */}
@@ -154,7 +150,7 @@ export default function DlqOrderingThroughputDiagram(): React.JSX.Element {
 
             {/* Consumer box */}
             <rect x="235" y="125" width="85" height="40" rx="5" fill="rgba(255,255,255,0.02)" stroke="rgba(255,255,255,0.1)" strokeWidth="1.5" />
-            <text x="277.5" y="142" textAnchor="middle" fill="#94a3b8" fontSize="8" fontWeight="bold">Consumer</text>
+            <text x="277.5" y="142" textAnchor="middle" fill="#94a3b8" fontSize="10.5" fontWeight="bold">Consumer</text>
 
             {activeStrategy === 'STANDARD_DLQ' ? (
               <text x="277.5" y="154" textAnchor="middle" fill="#38bdf8" fontSize="6.5">Processing TXN-102</text>

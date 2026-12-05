@@ -26,9 +26,7 @@ export default function AnycastRoutingDiagram() {
         <div className="interactive-diagram-svg-wrapper interactive-diagram-grid-bg">
           <svg viewBox="0 0 500 280" className="interactive-diagram">
             <defs>
-              <marker id="arr-blue" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto">
-                <path d="M0,0 L0,6 L6,3 z" fill="#38bdf8" />
-              </marker>
+              <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38bdf8" /></marker>
             </defs>
 
             {/* Clients */}
@@ -57,13 +55,13 @@ export default function AnycastRoutingDiagram() {
             <g>
               <rect x="60" y="170" width="120" height="60" rx="8" fill="#0f172a" stroke="rgba(255,255,255,0.1)" strokeWidth="1.5" />
               <text x="120" y="195" textAnchor="middle" fill="#e2e8f0" fontSize="12" fontWeight="bold">US Edge PoP</text>
-              <text x="120" y="215" textAnchor="middle" fill="#64748b" fontSize="10">IP: 104.16.82.100</text>
+              <text x="120" y="215" textAnchor="middle" fill="#94a3b8" fontSize="10">IP: 104.16.82.100</text>
             </g>
 
             <g>
               <rect x="320" y="170" width="120" height="60" rx="8" fill="#0f172a" stroke="rgba(255,255,255,0.1)" strokeWidth="1.5" />
               <text x="380" y="195" textAnchor="middle" fill="#e2e8f0" fontSize="12" fontWeight="bold">EU Edge PoP</text>
-              <text x="380" y="215" textAnchor="middle" fill="#64748b" fontSize="10">IP: 104.16.82.100</text>
+              <text x="380" y="215" textAnchor="middle" fill="#94a3b8" fontSize="10">IP: 104.16.82.100</text>
             </g>
 
             {/* Routing Paths */}

@@ -122,18 +122,7 @@ export default function DirectoryLookupServiceDiagram(): React.JSX.Element {
         <svg viewBox="0 0 680 215" className="interactive-diagram-svg">
           <defs>
             {STEPS.map(s => (
-              <marker
-                key={`arr-lookup-${s.id}`}
-                id={`arr-lookup-marker-${s.id}`}
-                viewBox="0 0 10 10"
-                refX="6"
-                refY="5"
-                markerWidth="6"
-                markerHeight="6"
-                orient="auto"
-              >
-                <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill={s.color} />
-              </marker>
+              <marker key={`arr-lookup-${s.id}`} id={`arr-lookup-marker-${s.id}`} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill={s.color} /></marker>
             ))}
           </defs>
 
@@ -164,7 +153,7 @@ export default function DirectoryLookupServiceDiagram(): React.JSX.Element {
                 y={31}
                 textAnchor="middle"
                 fill={actor.color}
-                fontSize="9"
+                fontSize="10.5"
                 fontWeight="800"
               >
                 {actor.name}
@@ -223,7 +212,7 @@ export default function DirectoryLookupServiceDiagram(): React.JSX.Element {
                   y={step.y - 4}
                   textAnchor="middle"
                   fill={isSelected ? step.color : 'var(--ifm-color-content-secondary)'}
-                  fontSize="8.5"
+                  fontSize="10.5"
                   fontWeight={isSelected ? 'bold' : 'normal'}
                 >
                   {step.label}

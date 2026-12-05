@@ -18,6 +18,8 @@ tags:
   - dva-c02
   - domain-1
 ---
+import InteractiveFlowDiagram from '@site/src/components/InteractiveFlowDiagram';
+
 
 # Amazon RDS & Aurora
 
@@ -64,16 +66,11 @@ Aurora is AWS's **cloud-native** relational database — up to 5× faster than M
 
 ### Aurora Architecture
 
-```
-Aurora Cluster Endpoint (writer)
-   ├── Primary Instance (writer)
-   ├── Aurora Replica 1 (reader)     ←── Reader Endpoint
-   ├── Aurora Replica 2 (reader)
-   └── Aurora Replica 3 (reader)
-
-Shared distributed storage (6 copies across 3 AZs, auto-replicates)
-Storage auto-grows: 10GB → up to 128TB
-```
+<InteractiveFlowDiagram
+  title={"Aurora Architecture"}
+  variant={"hierarchy"}
+  nodes={[{"label":"Aurora Cluster Endpoint","sub":"writer","detail":"Aurora Cluster Endpoint (writer)"},{"label":"Primary Instance","sub":"writer","detail":"Primary Instance (writer)","level":2},{"label":"Aurora Replica 1 (reader)","sub":"Reader Endpoint","detail":"Aurora Replica 1 (reader) ← Reader Endpoint","level":2},{"label":"Aurora Replica 2","sub":"reader","detail":"Aurora Replica 2 (reader)","level":2},{"label":"Aurora Replica 3","sub":"reader","detail":"Aurora Replica 3 (reader)","level":2},{"label":"Shared distributed storage","sub":"6 copies across 3 AZs, auto-replicates","detail":"Shared distributed storage (6 copies across 3 AZs, auto-replicates)"},{"label":"Storage auto-grows: 10GB","sub":"up to 128TB","detail":"Storage auto-grows: 10GB → up to 128TB"}]}
+/>
 
 ### Aurora vs RDS
 
@@ -99,14 +96,11 @@ Storage auto-grows: 10GB → up to 128TB
 
 **Problem**: Lambda functions create a new DB connection on every invocation → connection pool exhaustion.
 
-```
-Without RDS Proxy:
-Lambda (1000 concurrent) → 1000 DB connections → DB overwhelmed
-
-With RDS Proxy:
-Lambda (1000 concurrent) → RDS Proxy (pool: 20-100 connections) → DB
-                                  (multiplexes + queues connections)
-```
+<InteractiveFlowDiagram
+  title={"RDS Proxy"}
+  variant={"flow"}
+  nodes={[{"label":"Without RDS Proxy:"},{"label":"Lambda (1000 concurrent)","sub":"1000 DB connections → DB overwhelmed","detail":"Lambda (1000 concurrent) → 1000 DB connections → DB overwhelmed"},{"label":"With RDS Proxy:"},{"label":"Lambda (1000 concurrent)","sub":"RDS Proxy (pool: 20-100 connections) → DB","detail":"Lambda (1000 concurrent) → RDS Proxy (pool: 20-100 connections) → DB"},{"label":"(multiplexes + queues connections)"}]}
+/>
 
 ### Benefits
 - Connection pooling — fewer DB connections

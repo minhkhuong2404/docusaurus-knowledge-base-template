@@ -194,9 +194,7 @@ export default function VectorHnswVsIvfDiagram(): React.JSX.Element {
 
           <svg viewBox="0 0 760 210" className="interactive-diagram-svg" style={{ maxHeight: '220px' }}>
             <defs>
-              <marker id="algo-arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                <path d="M 0 1 L 10 5 L 0 9 z" fill={cur.color} />
-              </marker>
+              <marker id="algo-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill={cur.color} /></marker>
               <filter id="glowBall" x="-30%" y="-30%" width="160%" height="160%">
                 <feGaussianBlur stdDeviation="4" result="blur" />
                 <feComposite in="SourceGraphic" in2="blur" operator="over" />
@@ -219,7 +217,7 @@ export default function VectorHnswVsIvfDiagram(): React.JSX.Element {
                       </animateMotion>
                     </circle>
                   )}
-                  <text x="380" y="32" fill="#94a3b8" fontSize="9.5" textAnchor="middle">Coarse Hop (greedy descent)</text>
+                  <text x="380" y="32" fill="#94a3b8" fontSize="10.5" textAnchor="middle">Coarse Hop (greedy descent)</text>
                 </g>
 
                 {/* Layer 1 (Mid Layer) */}
@@ -257,7 +255,7 @@ export default function VectorHnswVsIvfDiagram(): React.JSX.Element {
                       </animateMotion>
                     </circle>
                   )}
-                  <text x="480" y="196" fill="#fbbf24" fontSize="9.5" fontWeight="700" textAnchor="middle">Target top-k Neighborhood Converged</text>
+                  <text x="480" y="196" fill="#fbbf24" fontSize="10.5" fontWeight="700" textAnchor="middle">Target top-k Neighborhood Converged</text>
                 </g>
               </>
             )}
@@ -277,7 +275,7 @@ export default function VectorHnswVsIvfDiagram(): React.JSX.Element {
                     <mpath href="#ivf-probe-path" />
                   </animateMotion>
                 </circle>
-                <text x="140" y="80" fill="#38bdf8" fontSize="9.5" textAnchor="middle">Query probe (nprobe=16)</text>
+                <text x="140" y="80" fill="#38bdf8" fontSize="10.5" textAnchor="middle">Query probe (nprobe=16)</text>
 
                 {/* PQ Product Quantization */}
                 <rect x="360" y="25" width="360" height="160" rx="8" fill="#0d111d" stroke="#38bdf8" strokeWidth="1.5" />
@@ -292,7 +290,7 @@ export default function VectorHnswVsIvfDiagram(): React.JSX.Element {
                   <text x="195" y="19" fill="#38bdf8" fontSize="10" textAnchor="middle">... 64 bytes</text>
                 </g>
                 <text x="380" y="145" fill="#34d399" fontSize="11" fontWeight="600">ADC Asymmetric Distance Computation</text>
-                <text x="380" y="162" fill="#94a3b8" fontSize="9.5">O(1) memory table lookup without FP32 multiplications</text>
+                <text x="380" y="162" fill="#94a3b8" fontSize="10.5">O(1) memory table lookup without FP32 multiplications</text>
               </>
             )}
 

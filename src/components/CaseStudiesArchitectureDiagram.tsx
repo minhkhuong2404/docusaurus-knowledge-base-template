@@ -120,28 +120,8 @@ export default function CaseStudiesArchitectureDiagram(): React.JSX.Element {
           aria-label="Hyper-scale traffic routing and sharding architecture"
         >
           <defs>
-            <marker
-              id="arrow-green-arch"
-              viewBox="0 0 10 10"
-              refX="7"
-              refY="5"
-              markerWidth="6"
-              markerHeight="6"
-              orient="auto-start-reverse"
-            >
-              <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#34d399" />
-            </marker>
-            <marker
-              id="arrow-blue-arch"
-              viewBox="0 0 10 10"
-              refX="7"
-              refY="5"
-              markerWidth="6"
-              markerHeight="6"
-              orient="auto-start-reverse"
-            >
-              <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#38bdf8" />
-            </marker>
+            <marker id="arrow-green-arch" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#34d399" /></marker>
+            <marker id="arrow-blue-arch" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38bdf8" /></marker>
           </defs>
 
           {/* Client Edge Request */}
@@ -151,7 +131,7 @@ export default function CaseStudiesArchitectureDiagram(): React.JSX.Element {
             <text x="55" y="77" textAnchor="middle" fill="#38bdf8" fontSize="12" fontWeight="800">🌐</text>
             <text x="115" y="70" textAnchor="middle" fill="var(--ifm-color-content)" fontSize="12" fontWeight="700">Client / App</text>
             <text x="115" y="88" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10">Anycast DNS / CDN</text>
-            <text x="115" y="112" textAnchor="middle" fill="#38bdf8" fontSize="9.5" fontWeight="600">Millions of Req/s</text>
+            <text x="115" y="112" textAnchor="middle" fill="#38bdf8" fontSize="10.5" fontWeight="600">Millions of Req/s</text>
           </g>
 
           {/* Flow Line to Router */}
@@ -174,7 +154,7 @@ export default function CaseStudiesArchitectureDiagram(): React.JSX.Element {
             <text x="310" y="77" textAnchor="middle" fill="#fbbf24" fontSize="12" fontWeight="800">⚡</text>
             <text x="380" y="70" textAnchor="middle" fill="var(--ifm-color-content)" fontSize="12" fontWeight="700">Edge Gateway</text>
             <text x="380" y="88" textAnchor="middle" fill="#fbbf24" fontSize="10">NGINX / Envoy / DOMA</text>
-            <text x="380" y="112" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="9.5">Partition Key Extract</text>
+            <text x="380" y="112" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">Partition Key Extract</text>
           </g>
 
           {/* Forking Paths to Isolated Pods / Caches */}
@@ -202,14 +182,14 @@ export default function CaseStudiesArchitectureDiagram(): React.JSX.Element {
           <g>
             <rect x="605" y="30" width="140" height="42" rx="6" fill="rgba(15, 23, 42, 0.9)" stroke="#34d399" strokeWidth="1.2" />
             <text x="675" y="47" textAnchor="middle" fill="var(--ifm-color-content)" fontSize="11" fontWeight="700">Pod 01 / Follower Cache</text>
-            <text x="675" y="63" textAnchor="middle" fill="#34d399" fontSize="9.5">Shared-Nothing Cell</text>
+            <text x="675" y="63" textAnchor="middle" fill="#34d399" fontSize="10.5">Shared-Nothing Cell</text>
           </g>
 
           {/* Pod / Tier 2 (Bottom) */}
           <g>
             <rect x="605" y="110" width="140" height="42" rx="6" fill="rgba(15, 23, 42, 0.9)" stroke="#34d399" strokeWidth="1.2" />
             <text x="675" y="127" textAnchor="middle" fill="var(--ifm-color-content)" fontSize="11" fontWeight="700">Pod 02 / Sharded Store</text>
-            <text x="675" y="143" textAnchor="middle" fill="#34d399" fontSize="9.5">Isolated Blast Radius</text>
+            <text x="675" y="143" textAnchor="middle" fill="#34d399" fontSize="10.5">Isolated Blast Radius</text>
           </g>
 
           {/* Final Sink / Storage Line */}
@@ -231,8 +211,8 @@ export default function CaseStudiesArchitectureDiagram(): React.JSX.Element {
             <circle cx="825" cy="72" r="14" fill="#34d39922" stroke="#34d399" strokeWidth="1.5" />
             <text x="825" y="77" textAnchor="middle" fill="#34d399" fontSize="12" fontWeight="800">🗄️</text>
             <text x="868" y="70" textAnchor="middle" fill="var(--ifm-color-content)" fontSize="11" fontWeight="700">Storage Core</text>
-            <text x="868" y="88" textAnchor="middle" fill="#34d399" fontSize="9.5">MySQL / Vitess</text>
-            <text x="868" y="112" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="9">Sharded Datastore</text>
+            <text x="868" y="88" textAnchor="middle" fill="#34d399" fontSize="10.5">MySQL / Vitess</text>
+            <text x="868" y="112" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">Sharded Datastore</text>
           </g>
         </svg>
       </div>

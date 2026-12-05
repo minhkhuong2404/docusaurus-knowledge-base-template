@@ -3,6 +3,8 @@ id: parking-lot
 title: "Problem: Parking Lot"
 sidebar_label: 🚗 Parking Lot
 ---
+import InteractiveFlowDiagram from '@site/src/components/InteractiveFlowDiagram';
+
 
 # Parking Lot
 
@@ -40,14 +42,11 @@ Ask the interviewer these questions before touching the keyboard:
 
 ## Step 2: Core Entities
 
-```
-ParkingLot        ← entry point, has multiple Levels
-  Level           ← has rows of ParkingSpot
-    ParkingSpot   ← knows its type and current Vehicle
-      Vehicle     ← Motorcycle | Car | Truck
-Ticket            ← issued on entry, calculated on exit
-PricingStrategy   ← calculates fee given duration + spot type
-```
+<InteractiveFlowDiagram
+  title={"Step 2: Core Entities"}
+  variant={"flow"}
+  nodes={[{"label":"ParkingLot","sub":"entry point, has multiple Levels","detail":"ParkingLot ← entry point, has multiple Levels"},{"label":"Level","sub":"has rows of ParkingSpot","detail":"Level ← has rows of ParkingSpot"},{"label":"ParkingSpot","sub":"knows its type and current Vehicle","detail":"ParkingSpot ← knows its type and current Vehicle"},{"label":"Vehicle","sub":"Motorcycle | Car | Truck","detail":"Vehicle ← Motorcycle | Car | Truck"},{"label":"Ticket","sub":"issued on entry, calculated on exit","detail":"Ticket ← issued on entry, calculated on exit"},{"label":"PricingStrategy","sub":"calculates fee given duration + spot type","detail":"PricingStrategy ← calculates fee given duration + spot type"}]}
+/>
 
 ---
 

@@ -164,7 +164,7 @@ export default function SystemDesign60DaysDiagram({
                         <text x={m.x + 45} y={34} textAnchor="middle" fill={m.color} fontSize="10.5" fontWeight="700">
                           {`M${m.id}: ${m.name}`}
                         </text>
-                        <text x={m.x + 45} y={48} textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="8.5">
+                        <text x={m.x + 45} y={48} textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">
                           {`Days ${m.daysRange}`}
                         </text>
                         {isSelected && (
@@ -546,15 +546,9 @@ export default function SystemDesign60DaysDiagram({
                 >
                   <svg viewBox="0 0 500 130" style={{ width: '100%', height: 'auto', display: 'block' }}>
                     <defs>
-                      <marker id="arr-sim-blue" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-                        <path d="M0,0 L0,6 L8,3 z" fill="#38bdf8" />
-                      </marker>
-                      <marker id="arr-sim-green" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-                        <path d="M0,0 L0,6 L8,3 z" fill="#34d399" />
-                      </marker>
-                      <marker id="arr-sim-amber" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-                        <path d="M0,0 L0,6 L8,3 z" fill="#fbbf24" />
-                      </marker>
+                      <marker id="arr-sim-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38bdf8" /></marker>
+                      <marker id="arr-sim-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#34d399" /></marker>
+                      <marker id="arr-sim-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#fbbf24" /></marker>
                     </defs>
 
                     {/* Flowing animated conduit paths */}
@@ -574,19 +568,19 @@ export default function SystemDesign60DaysDiagram({
 
                     {/* Node 2: Core Subsystem / Handler */}
                     <rect x="185" y="38" width="130" height="54" rx="7" fill={`${curScenarioMod.color}15`} stroke={curScenarioMod.color} strokeWidth="1.5" />
-                    <text x="250" y="60" textAnchor="middle" fill={curScenarioMod.color} fontSize="9.5" fontWeight="700">
+                    <text x="250" y="60" textAnchor="middle" fill={curScenarioMod.color} fontSize="10.5" fontWeight="700">
                       {curScenario.title.split('(')[0].slice(0, 18)}
                     </text>
                     <text x="250" y="76" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="7.5">Domain Strategy</text>
 
                     {/* Node 3: Target Store / Service */}
                     <rect x="365" y="20" width="115" height="38" rx="7" fill="#34d39915" stroke="#34d399" strokeWidth="1.5" />
-                    <text x="422" y="38" textAnchor="middle" fill="#34d399" fontSize="9.5" fontWeight="700">Committed State</text>
+                    <text x="422" y="38" textAnchor="middle" fill="#34d399" fontSize="10.5" fontWeight="700">Committed State</text>
                     <text x="422" y="50" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="7">ACID / Replicas</text>
 
                     {/* Node 4: Fallback / Invalidation */}
                     <rect x="365" y="72" width="115" height="38" rx="7" fill="#fbbf2415" stroke="#fbbf24" strokeWidth="1.5" />
-                    <text x="422" y="90" textAnchor="middle" fill="#fbbf24" fontSize="9.5" fontWeight="700">Async Projection</text>
+                    <text x="422" y="90" textAnchor="middle" fill="#fbbf24" fontSize="10.5" fontWeight="700">Async Projection</text>
                     <text x="422" y="102" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="7">CDC / Event Bus</text>
                   </svg>
                 </div>

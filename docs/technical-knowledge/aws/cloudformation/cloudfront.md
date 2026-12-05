@@ -17,6 +17,8 @@ tags:
   - domain-1
   - domain-2
 ---
+import InteractiveFlowDiagram from '@site/src/components/InteractiveFlowDiagram';
+
 
 # Amazon CloudFront
 
@@ -39,17 +41,11 @@ tags:
 
 ## Origins
 
-```
-Distribution
-  ├── Origin 1: S3 Bucket (static assets)
-  ├── Origin 2: ALB (dynamic API)
-  └── Origin 3: Custom HTTP (on-premises)
-
-Cache Behaviors:
-  /api/*      → Origin 2 (ALB), cache TTL = 0
-  /static/*   → Origin 1 (S3), cache TTL = 86400
-  /*          → Origin 1 (S3) [default]
-```
+<InteractiveFlowDiagram
+  title={"Origins"}
+  variant={"hierarchy"}
+  nodes={[{"label":"Distribution"},{"label":"Origin 1: S3 Bucket","sub":"static assets","detail":"Origin 1: S3 Bucket (static assets)","level":2},{"label":"Origin 2: ALB","sub":"dynamic API","detail":"Origin 2: ALB (dynamic API)","level":2},{"label":"Origin 3: Custom HTTP","sub":"on-premises","detail":"Origin 3: Custom HTTP (on-premises)","level":2},{"label":"Cache Behaviors:"},{"label":"/api/*","sub":"Origin 2 (ALB), cache TTL = 0","detail":"/api/* → Origin 2 (ALB), cache TTL = 0"},{"label":"/static/*","sub":"Origin 1 (S3), cache TTL = 86400","detail":"/static/* → Origin 1 (S3), cache TTL = 86400"},{"label":"/* → Origin 1 (S3) [default]"}]}
+/>
 
 ---
 

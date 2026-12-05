@@ -12,6 +12,8 @@ tags:
 - part1-foundations
 - chapter-04
 ---
+import InteractiveFlowDiagram from '@site/src/components/InteractiveFlowDiagram';
+
 # Chapter 4: Encoding and Evolution
 
 ## The Big Idea
@@ -105,12 +107,11 @@ Key difference from JSON: **field tags (numbers)** replace field names in the en
 
 Avro takes a different approach — there are **no field tags** in the schema or the binary encoding. Instead, the writer's and reader's schemas are compared side by side:
 
-```
-Writer schema:        Reader schema:
-name (string)     →  name (string)
-age (int)         →  (no 'age' field → ignored)
-(no 'email')      ←  email (string, default null)
-```
+<InteractiveFlowDiagram
+  title={"Apache Avro"}
+  variant={"flow"}
+  nodes={[{"label":"Writer schema: Reader schema:"},{"label":"name (string)","sub":"name (string)","detail":"name (string) → name (string)"},{"label":"age (int)","sub":"(no 'age' field → ignored)","detail":"age (int) → (no 'age' field → ignored)"},{"label":"(no 'email')","sub":"email (string, default null)","detail":"(no 'email') ← email (string, default null)"}]}
+/>
 
 Avro can resolve schema differences automatically. This makes it ideal for **Hadoop / data pipelines** where data is written once and read by many different consumers over time.
 

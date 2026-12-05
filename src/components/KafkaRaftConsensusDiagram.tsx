@@ -115,9 +115,7 @@ export default function KafkaRaftConsensusDiagram(): React.JSX.Element {
           <svg viewBox="0 0 600 200" style={{ width: '100%', height: 'auto' }}>
             <defs>
               {['#34d399', '#38bdf8', '#fbbf24', '#f97316', '#f87171'].map(c => (
-                <marker key={c} id={`raft-arr-${c.slice(1)}`} markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto">
-                  <path d="M0,0 L0,6 L7,3 z" fill={c} />
-                </marker>
+                <marker key={c} id={`raft-arr-${c.slice(1)}`} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill={c} /></marker>
               ))}
             </defs>
 
@@ -130,8 +128,8 @@ export default function KafkaRaftConsensusDiagram(): React.JSX.Element {
               return (
                 <g key={i}>
                   <line x1={from.cx + 40} y1={arrowY} x2={to.cx - 40} y2={arrowY}
-                    stroke={arrow.color} strokeWidth="1.8" markerEnd={`url(#raft-arr-${arrow.color.slice(1)})`} />
-                  <text x={midX} y={arrowY - 5} textAnchor="middle" fill={arrow.color} fontSize="9.5" fontWeight="600">{arrow.label}</text>
+                    stroke={arrow.color} strokeWidth="1.8" markerEnd={`url(#raft-arr-${arrow.color.slice(1)})`}  className="interactive-diagram-flowing-path"/>
+                  <text x={midX} y={arrowY - 5} textAnchor="middle" fill={arrow.color} fontSize="10.5" fontWeight="600">{arrow.label}</text>
                 </g>
               );
             })}
@@ -145,7 +143,7 @@ export default function KafkaRaftConsensusDiagram(): React.JSX.Element {
                     fill={`${node.color}18`} stroke={node.color} strokeWidth="2"
                     style={{ transition: 'all 0.5s ease' }} />
                   <text x={pos.cx} y={pos.cy - 5} textAnchor="middle" fill={node.color} fontSize="12" fontWeight="700">{node.label}</text>
-                  <text x={pos.cx} y={pos.cy + 12} textAnchor="middle" fill={node.color} fontSize="9.5" opacity="0.8">{node.state}</text>
+                  <text x={pos.cx} y={pos.cy + 12} textAnchor="middle" fill={node.color} fontSize="10.5" opacity="0.8">{node.state}</text>
                 </g>
               );
             })}

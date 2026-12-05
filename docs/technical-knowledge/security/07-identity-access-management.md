@@ -5,6 +5,8 @@ sidebar_label: IAM
 description: SSO, federated identity, directory services, service accounts, PAM, just-in-time access, and cloud IAM best practices for AWS and Kubernetes — for Java/Spring engineers.
 tags: [iam, sso, saml, oidc, ldap, service-accounts, pam, just-in-time, cloud-iam, aws-iam, kubernetes-rbac, vault]
 ---
+import InteractiveFlowDiagram from '@site/src/components/InteractiveFlowDiagram';
+
 
 # Identity & Access Management (IAM)
 
@@ -84,11 +86,11 @@ public class CustomOidcUserService extends OidcUserService {
 
 ### The Problem with Static Credentials
 
-```
-Static API key → must be stored somewhere → secrets sprawl
-               → must be rotated manually → often not rotated
-               → if leaked → permanent access until revoked
-```
+<InteractiveFlowDiagram
+  title={"The Problem with Static Credentials"}
+  variant={"flow"}
+  nodes={[{"label":"Static API key","detail":"Static API key → must be stored somewhere → secrets sprawl"},{"label":"must be stored somewhere","detail":"Static API key → must be stored somewhere → secrets sprawl"},{"label":"secrets sprawl","detail":"Static API key → must be stored somewhere → secrets sprawl"},{"label":"→ must be rotated manually","sub":"often not rotated","detail":"→ must be rotated manually → often not rotated"},{"label":"→ if leaked","sub":"permanent access until revoked","detail":"→ if leaked → permanent access until revoked"}]}
+/>
 
 ### Kubernetes IRSA (IAM Roles for Service Accounts — AWS)
 
@@ -131,16 +133,11 @@ public DataSource dataSource(
 
 ## Just-In-Time (JIT) Access
 
-```
-Traditional: Admin always has production DB access (24/7 standing privilege)
-
-JIT Model:
-  Engineer requests access → Manager approves (Slack/PagerDuty)
-  → Access granted for 4 hours → All actions logged
-  → Access automatically revoked after 4 hours
-
-Tools: CyberArk, HashiCorp Boundary, AWS IAM Identity Center
-```
+<InteractiveFlowDiagram
+  title={"Just-In-Time (JIT) Access"}
+  variant={"flow"}
+  nodes={[{"label":"Traditional: Admin always has production DB access","sub":"24/7 standing privilege","detail":"Traditional: Admin always has production DB access (24/7 standing privilege)"},{"label":"JIT Model:"},{"label":"Engineer requests access","sub":"Manager approves (Slack/PagerDuty)","detail":"Engineer requests access → Manager approves (Slack/PagerDuty)"},{"label":"→ Access granted for 4 hours","sub":"All actions logged","detail":"→ Access granted for 4 hours → All actions logged"},{"label":"→ Access automatically revoked after 4 hours"},{"label":"Tools: CyberArk, HashiCorp Boundary, AWS IAM Identity Center"}]}
+/>
 
 ---
 

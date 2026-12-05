@@ -119,17 +119,7 @@ export default function MismatchDeadlockDiagram(): React.JSX.Element {
       <div className="interactive-diagram-svg-wrapper interactive-diagram-grid-bg">
         <svg viewBox="0 0 680 180" className="interactive-diagram-svg">
           <defs>
-            <marker
-              id="arrow-red"
-              viewBox="0 0 10 10"
-              refX="6"
-              refY="5"
-              markerWidth="6"
-              markerHeight="6"
-              orient="auto"
-            >
-              <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#f87171" />
-            </marker>
+            <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#f87171" /></marker>
           </defs>
 
           {/* Tomcat Thread Pool Box */}
@@ -176,7 +166,7 @@ export default function MismatchDeadlockDiagram(): React.JSX.Element {
           {step >= 6 && (
             <g>
               {/* Sub-request querying DB and blocking */}
-              <path id="dl-query" d="M 390 80 L 464 80" fill="none" stroke="#f87171" strokeWidth="2" markerEnd="url(#arrow-red)" />
+              <path id="dl-query" d="M 390 80 L 464 80" fill="none" stroke="#f87171" strokeWidth="2" markerEnd="url(#arrow-red)"  className="interactive-diagram-flowing-path"/>
               <text x="427" y="73" style={{ fontFamily: 'Inter', fontWeight: 700, fontSize: 7, fill: '#f87171', textAnchor: 'middle' }}>BLOCKED</text>
             </g>
           )}
@@ -184,7 +174,7 @@ export default function MismatchDeadlockDiagram(): React.JSX.Element {
           {step >= 8 && (
             <g>
               {/* Circular block line */}
-              <path d="M 485 82 Q 340 130 115 85" fill="none" stroke="#f87171" strokeWidth="2" strokeDasharray="3 3" markerEnd="url(#arrow-red)" />
+              <path d="M 485 82 Q 340 130 115 85" fill="none" stroke="#f87171" strokeWidth="2" strokeDasharray="3 3" markerEnd="url(#arrow-red)"  className="interactive-diagram-flowing-path"/>
               <text x="280" y="145" style={{ fontFamily: 'Inter', fontWeight: 800, fontSize: 9, fill: '#f87171', textAnchor: 'middle' }}>⚠️ CIRCULAR WAIT DEADLOCK</text>
             </g>
           )}

@@ -30,13 +30,11 @@ export default function GitBranchesInternalsDiagram(): React.JSX.Element {
           <div className="interactive-diagram-svg-wrapper interactive-diagram-grid-bg" style={{ borderRadius: '10px', overflow: 'hidden' }}>
             <svg viewBox="0 0 570 170" style={{ width: '100%', height: 'auto' }}>
               <defs>
-                <marker id="arr-r" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-                  <path d="M0,0 L0,6 L8,3 z" fill="#38bdf8" />
-                </marker>
+                <marker id="arr-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38bdf8" /></marker>
               </defs>
-              <line x1="180" y1="65" x2="212" y2="52" stroke="#f87171" strokeWidth="2" markerEnd="url(#arr-r)" />
-              <line x1="370" y1="57" x2="402" y2="57" stroke="#38bdf8" strokeWidth="2" markerEnd="url(#arr-r)" />
-              <line x1="370" y1="127" x2="402" y2="127" stroke="#34d399" strokeWidth="2" markerEnd="url(#arr-r)" />
+              <line x1="180" y1="65" x2="212" y2="52" stroke="#f87171" strokeWidth="2" markerEnd="url(#arr-r)"  className="interactive-diagram-flowing-path"/>
+              <line x1="370" y1="57" x2="402" y2="57" stroke="#38bdf8" strokeWidth="2" markerEnd="url(#arr-r)"  className="interactive-diagram-flowing-path"/>
+              <line x1="370" y1="127" x2="402" y2="127" stroke="#34d399" strokeWidth="2" markerEnd="url(#arr-r)"  className="interactive-diagram-flowing-path"/>
               <line x1="475" y1="85" x2="475" y2="100" stroke="#38bdf8" strokeWidth="1.5" strokeDasharray="3 3" />
 
               {REFS.map(n => {
@@ -45,7 +43,7 @@ export default function GitBranchesInternalsDiagram(): React.JSX.Element {
                   <g key={n.id} onClick={() => setSelected(selected === n.id ? null : n.id)} style={{ cursor: 'pointer' }}>
                     <rect x={n.x} y={n.y} width={n.w} height={n.h} rx="8" fill={isActive ? `${n.color}25` : `${n.color}10`} stroke={n.color} strokeWidth={isActive ? 2 : 1.5} />
                     <text x={n.x + n.w / 2} y={n.y + 24} textAnchor="middle" fill={n.color} fontSize="10.5" fontWeight="700">{n.label}</text>
-                    <text x={n.x + n.w / 2} y={n.y + 42} textAnchor="middle" fill={n.color} fontSize="8.5" opacity={0.7}>{n.subtitle}</text>
+                    <text x={n.x + n.w / 2} y={n.y + 42} textAnchor="middle" fill={n.color} fontSize="10.5" opacity={0.7}>{n.subtitle}</text>
                   </g>
                 );
               })}

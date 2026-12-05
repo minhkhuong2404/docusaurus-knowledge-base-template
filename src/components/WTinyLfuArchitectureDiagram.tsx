@@ -119,15 +119,9 @@ export default function WTinyLfuArchitectureDiagram(): React.JSX.Element {
             }}>
               <svg width="100%" height="230" viewBox="0 0 620 230">
                 <defs>
-                  <marker id="wtiny-arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
-                    <path d="M0,1 L7,4 L0,7" fill="#a78bfa" />
-                  </marker>
-                  <marker id="wtiny-pass" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
-                    <path d="M0,1 L7,4 L0,7" fill="#34d399" />
-                  </marker>
-                  <marker id="wtiny-reject" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
-                    <path d="M0,1 L7,4 L0,7" fill="#f87171" />
-                  </marker>
+                  <marker id="wtiny-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#a78bfa" /></marker>
+                  <marker id="wtiny-pass" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#34d399" /></marker>
+                  <marker id="wtiny-reject" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#f87171" /></marker>
                 </defs>
 
                 {/* 1. New Key Entrance */}
@@ -135,37 +129,37 @@ export default function WTinyLfuArchitectureDiagram(): React.JSX.Element {
                 <text x="55" y="52" fill="#38bdf8" fontSize="11" fontWeight="700" textAnchor="middle">New Key</text>
 
                 {/* Arrow to Window LRU */}
-                <line x1="100" y1="47" x2="135" y2="47" stroke="#38bdf8" strokeWidth="1.5" markerEnd="url(#wtiny-arrow)" />
+                <line x1="100" y1="47" x2="135" y2="47" stroke="#38bdf8" strokeWidth="1.5" markerEnd="url(#wtiny-arrow)"  className="interactive-diagram-flowing-path"/>
 
                 {/* 2. Window LRU Box */}
                 <rect x="140" y="20" width="130" height="54" rx="8" fill="#161b22" stroke="#38bdf8" strokeWidth="2" />
                 <text x="205" y="42" fill="#38bdf8" fontSize="11" fontWeight="700" textAnchor="middle">WINDOW LRU</text>
-                <text x="205" y="58" fill="var(--ifm-color-content-secondary)" fontSize="9" textAnchor="middle">~1% Capacity (Trial)</text>
+                <text x="205" y="58" fill="var(--ifm-color-content-secondary)" fontSize="10.5" textAnchor="middle">~1% Capacity (Trial)</text>
 
                 {/* Arrow from Window to Duel */}
-                <line x1="205" y1="74" x2="205" y2="108" stroke="#a78bfa" strokeWidth="1.5" markerEnd="url(#wtiny-arrow)" />
-                <text x="210" y="95" fill="var(--ifm-color-content-secondary)" fontSize="8">Window overflow</text>
+                <line x1="205" y1="74" x2="205" y2="108" stroke="#a78bfa" strokeWidth="1.5" markerEnd="url(#wtiny-arrow)"  className="interactive-diagram-flowing-path"/>
+                <text x="210" y="95" fill="var(--ifm-color-content-secondary)" fontSize="10.5">Window overflow</text>
 
                 {/* 3. Admission Duel Box */}
                 <rect x="110" y="115" width="190" height="48" rx="8" fill="#1f1a3a" stroke="#a78bfa" strokeWidth="2" />
                 <text x="205" y="135" fill="#a78bfa" fontSize="11" fontWeight="700" textAnchor="middle">ADMISSION DUEL</text>
-                <text x="205" y="150" fill="var(--ifm-color-content-secondary)" fontSize="9" textAnchor="middle">Candidate vs. SLRU Victim</text>
+                <text x="205" y="150" fill="var(--ifm-color-content-secondary)" fontSize="10.5" textAnchor="middle">Candidate vs. SLRU Victim</text>
 
                 {/* TinyLFU Count-Min Sketch Box */}
                 <rect x="330" y="115" width="130" height="48" rx="6" fill="#0d1117" stroke="#fbbf24" strokeWidth="1" strokeDasharray="3 3" />
-                <text x="395" y="134" fill="#fbbf24" fontSize="9.5" fontWeight="700" textAnchor="middle">Count-Min Sketch</text>
-                <text x="395" y="148" fill="var(--ifm-color-content-secondary)" fontSize="8.5" textAnchor="middle">4-bit frequency counters</text>
+                <text x="395" y="134" fill="#fbbf24" fontSize="10.5" fontWeight="700" textAnchor="middle">Count-Min Sketch</text>
+                <text x="395" y="148" fill="var(--ifm-color-content-secondary)" fontSize="10.5" textAnchor="middle">4-bit frequency counters</text>
                 <line x1="330" y1="139" x2="300" y2="139" stroke="#fbbf24" strokeWidth="1.2" strokeDasharray="2 2" />
 
                 {/* Branch Wins -> Main Cache */}
-                <path d="M 205 163 L 205 185 L 290 185" fill="none" stroke="#34d399" strokeWidth="2" markerEnd="url(#wtiny-pass)" />
-                <text x="220" y="180" fill="#34d399" fontSize="9" fontWeight="700">Wins</text>
+                <path d="M 205 163 L 205 185 L 290 185" fill="none" stroke="#34d399" strokeWidth="2" markerEnd="url(#wtiny-pass)"  className="interactive-diagram-flowing-path"/>
+                <text x="220" y="180" fill="#34d399" fontSize="10.5" fontWeight="700">Wins</text>
 
                 {/* Branch Loses -> Discard */}
-                <path d="M 110 139 L 60 139 L 60 185" fill="none" stroke="#f87171" strokeWidth="2" markerEnd="url(#wtiny-reject)" />
-                <text x="65" y="170" fill="#f87171" fontSize="9" fontWeight="700">Loses</text>
+                <path d="M 110 139 L 60 139 L 60 185" fill="none" stroke="#f87171" strokeWidth="2" markerEnd="url(#wtiny-reject)"  className="interactive-diagram-flowing-path"/>
+                <text x="65" y="170" fill="#f87171" fontSize="10.5" fontWeight="700">Loses</text>
                 <rect x="25" y="190" width="70" height="26" rx="4" fill="#2d1215" stroke="#f87171" strokeWidth="1" />
-                <text x="60" y="207" fill="#f87171" fontSize="9.5" fontWeight="700" textAnchor="middle">DISCARD</text>
+                <text x="60" y="207" fill="#f87171" fontSize="10.5" fontWeight="700" textAnchor="middle">DISCARD</text>
 
                 {/* 4. Main SLRU Cache */}
                 <rect x="295" y="170" width="310" height="52" rx="8" fill="#13231b" stroke="#34d399" strokeWidth="2" />
@@ -173,16 +167,16 @@ export default function WTinyLfuArchitectureDiagram(): React.JSX.Element {
 
                 {/* Probation vs Protected splits */}
                 <rect x="305" y="195" width="100" height="20" rx="4" fill="#161b22" stroke="#34d39980" strokeWidth="1" />
-                <text x="355" y="209" fill="#34d399" fontSize="8.5" textAnchor="middle">Probation (20%)</text>
+                <text x="355" y="209" fill="#34d399" fontSize="10.5" textAnchor="middle">Probation (20%)</text>
 
-                <line x1="410" y1="205" x2="425" y2="205" stroke="#34d399" strokeWidth="1" markerEnd="url(#wtiny-pass)" />
+                <line x1="410" y1="205" x2="425" y2="205" stroke="#34d399" strokeWidth="1" markerEnd="url(#wtiny-pass)"  className="interactive-diagram-flowing-path"/>
 
                 <rect x="430" y="195" width="165" height="20" rx="4" fill="#1e3a2b" stroke="#34d399" strokeWidth="1" />
-                <text x="512" y="209" fill="#34d399" fontSize="8.5" fontWeight="700" textAnchor="middle">Protected (80%)</text>
+                <text x="512" y="209" fill="#34d399" fontSize="10.5" fontWeight="700" textAnchor="middle">Protected (80%)</text>
 
                 {/* Hill Climbing feedback arrow */}
-                <path d="M 520 170 L 520 40 L 275 40" fill="none" stroke="#a78bfa" strokeWidth="1.2" strokeDasharray="3 3" markerEnd="url(#wtiny-arrow)" />
-                <text x="440" y="34" fill="#a78bfa" fontSize="8">Hill Climbing Window Resizing</text>
+                <path d="M 520 170 L 520 40 L 275 40" fill="none" stroke="#a78bfa" strokeWidth="1.2" strokeDasharray="3 3" markerEnd="url(#wtiny-arrow)"  className="interactive-diagram-flowing-path"/>
+                <text x="440" y="34" fill="#a78bfa" fontSize="10.5">Hill Climbing Window Resizing</text>
               </svg>
             </div>
 

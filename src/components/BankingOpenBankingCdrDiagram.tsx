@@ -271,15 +271,9 @@ export default function BankingOpenBankingCdrDiagram(): React.JSX.Element {
                     <pattern id="dot-grid-cdr" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse">
                       <circle cx="2" cy="2" r="1" fill="#334155" opacity="0.25" />
                     </pattern>
-                    <marker id="arrow-cdr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                      <path d="M 0 1 L 10 5 L 0 9 z" fill="#a78bfa" />
-                    </marker>
-                    <marker id="arrow-cdr-cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8" />
-                    </marker>
-                    <marker id="arrow-cdr-mint" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                      <path d="M 0 1 L 10 5 L 0 9 z" fill="#34d399" />
-                    </marker>
+                    <marker id="arrow-cdr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#a78bfa" /></marker>
+                    <marker id="arrow-cdr-cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38bdf8" /></marker>
+                    <marker id="arrow-cdr-mint" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#34d399" /></marker>
                   </defs>
 
                   <rect width="600" height="240" fill="url(#dot-grid-cdr)" rx="8" />
@@ -288,40 +282,40 @@ export default function BankingOpenBankingCdrDiagram(): React.JSX.Element {
                   <g transform="translate(20, 20)">
                     <rect width="120" height="60" rx="6" fill="#1e293b" stroke={activeStepId === 1 || activeStepId === 3 ? '#a78bfa' : '#475569'} strokeWidth="1.5" />
                     <text x="60" y="24" textAnchor="middle" fill="#ffffff" fontSize="11" fontWeight="700">Consumer</text>
-                    <text x="60" y="42" textAnchor="middle" fill="#94a3b8" fontSize="9">End User Client</text>
-                    <text x="60" y="52" textAnchor="middle" fill="#a78bfa" fontSize="8">Explicit Consent</text>
+                    <text x="60" y="42" textAnchor="middle" fill="#94a3b8" fontSize="10.5">End User Client</text>
+                    <text x="60" y="52" textAnchor="middle" fill="#a78bfa" fontSize="10.5">Explicit Consent</text>
                   </g>
 
                   {/* Node 2: ADR Fintech */}
                   <g transform="translate(240, 20)">
                     <rect width="120" height="60" rx="6" fill="#1e293b" stroke={activeStepId === 1 || activeStepId === 2 || activeStepId === 4 || activeStepId === 5 ? '#38bdf8' : '#475569'} strokeWidth="1.5" />
                     <text x="60" y="24" textAnchor="middle" fill="#ffffff" fontSize="11" fontWeight="700">ADR Fintech App</text>
-                    <text x="60" y="42" textAnchor="middle" fill="#94a3b8" fontSize="9">Data Recipient</text>
-                    <text x="60" y="52" textAnchor="middle" fill="#38bdf8" fontSize="8">mTLS Client</text>
+                    <text x="60" y="42" textAnchor="middle" fill="#94a3b8" fontSize="10.5">Data Recipient</text>
+                    <text x="60" y="52" textAnchor="middle" fill="#38bdf8" fontSize="10.5">mTLS Client</text>
                   </g>
 
                   {/* Node 3: ACCC Register */}
                   <g transform="translate(460, 20)">
                     <rect width="120" height="60" rx="6" fill="#1e293b" stroke={activeStepId === 2 ? '#fbbf24' : '#475569'} strokeWidth="1.5" />
                     <text x="60" y="24" textAnchor="middle" fill="#ffffff" fontSize="11" fontWeight="700">ACCC CDR Register</text>
-                    <text x="60" y="42" textAnchor="middle" fill="#94a3b8" fontSize="9">Regulatory PKI</text>
-                    <text x="60" y="52" textAnchor="middle" fill="#fbbf24" fontSize="8">Trust Anchor</text>
+                    <text x="60" y="42" textAnchor="middle" fill="#94a3b8" fontSize="10.5">Regulatory PKI</text>
+                    <text x="60" y="52" textAnchor="middle" fill="#fbbf24" fontSize="10.5">Trust Anchor</text>
                   </g>
 
                   {/* Node 4: Data Holder Bank Portal */}
                   <g transform="translate(130, 140)">
                     <rect width="140" height="60" rx="6" fill="#1e293b" stroke={activeStepId === 3 || activeStepId === 4 ? '#34d399' : '#475569'} strokeWidth="1.5" />
                     <text x="70" y="24" textAnchor="middle" fill="#ffffff" fontSize="11" fontWeight="700">Data Holder (Bank)</text>
-                    <text x="70" y="42" textAnchor="middle" fill="#94a3b8" fontSize="9">OAuth PKCE Portal</text>
-                    <text x="70" y="52" textAnchor="middle" fill="#34d399" fontSize="8">Direct Bank AuthN</text>
+                    <text x="70" y="42" textAnchor="middle" fill="#94a3b8" fontSize="10.5">OAuth PKCE Portal</text>
+                    <text x="70" y="52" textAnchor="middle" fill="#34d399" fontSize="10.5">Direct Bank AuthN</text>
                   </g>
 
                   {/* Node 5: CDR Banking Resource API */}
                   <g transform="translate(370, 140)">
                     <rect width="140" height="60" rx="6" fill="#1e293b" stroke={activeStepId === 5 ? '#38bdf8' : '#475569'} strokeWidth="1.5" />
                     <text x="70" y="24" textAnchor="middle" fill="#ffffff" fontSize="11" fontWeight="700">CDR Resource API</text>
-                    <text x="70" y="42" textAnchor="middle" fill="#94a3b8" fontSize="9">GET /banking/accounts</text>
-                    <text x="70" y="52" textAnchor="middle" fill="#38bdf8" fontSize="8">Bound Tokens Only</text>
+                    <text x="70" y="42" textAnchor="middle" fill="#94a3b8" fontSize="10.5">GET /banking/accounts</text>
+                    <text x="70" y="52" textAnchor="middle" fill="#38bdf8" fontSize="10.5">Bound Tokens Only</text>
                   </g>
 
                   {/* Connecting Paths */}

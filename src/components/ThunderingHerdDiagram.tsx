@@ -68,9 +68,9 @@ export default function ThunderingHerdDiagram() {
           <svg viewBox="0 0 500 260" className="interactive-diagram">
             {/* Timeline Axis */}
             <line x1="40" y1="210" x2="460" y2="210" stroke="rgba(255,255,255,0.2)" strokeWidth="1.5" />
-            <text x="40" y="230" fill="#64748b" fontSize="10">t = 0s (Fail)</text>
-            <text x="250" y="230" fill="#64748b" fontSize="10" textAnchor="middle">t = 1.0s (First Retry Wave)</text>
-            <text x="460" y="230" fill="#64748b" fontSize="10" textAnchor="end">t = 2.0s</text>
+            <text x="40" y="230" fill="#94a3b8" fontSize="10">t = 0s (Fail)</text>
+            <text x="250" y="230" fill="#94a3b8" fontSize="10" textAnchor="middle">t = 1.0s (First Retry Wave)</text>
+            <text x="460" y="230" fill="#94a3b8" fontSize="10" textAnchor="end">t = 2.0s</text>
 
             {!withJitter ? (
               // SYNCHRONIZED PULSE WAVE

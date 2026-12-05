@@ -11,6 +11,8 @@ tags:
 - part2-distributed-data
 - chapter-08
 ---
+import InteractiveFlowDiagram from '@site/src/components/InteractiveFlowDiagram';
+
 # Chapter 8: The Trouble with Distributed Systems
 
 ## The Big Idea
@@ -99,12 +101,11 @@ Always increasing. Never set backwards. Used to measure elapsed time (e.g., `Sys
 
 **Example — Last Write Wins with timestamps:**
 
-```
-Node 1 clock: 10:00:00.002 → writes value "A" to key X
-Node 2 clock: 10:00:00.000 → writes value "B" to key X (0.002 seconds "earlier")
-→ LWW says "A" wins (later timestamp), but "B" was actually written later
-→ Data silently lost!
-```
+<InteractiveFlowDiagram
+  title={"Dangerous Assumption: Clock Synchronization"}
+  variant={"flow"}
+  nodes={[{"label":"Node 1 clock: 10:00:00.002","sub":"writes value \"A\" to key X","detail":"Node 1 clock: 10:00:00.002 → writes value \"A\" to key X"},{"label":"Node 2 clock: 10:00:00.000","sub":"writes value \"B\" to key X (0.002 seconds \"earlier\")","detail":"Node 2 clock: 10:00:00.000 → writes value \"B\" to key X (0.002 seconds \"earlier\")"},{"label":"→ LWW says \"A\" wins (later timestamp), but \"B\" was actually written later"},{"label":"→ Data silently lost!"}]}
+/>
 
 **Example — Distributed lock with lease:**
 

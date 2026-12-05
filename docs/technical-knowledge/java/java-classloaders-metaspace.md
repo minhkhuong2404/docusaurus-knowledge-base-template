@@ -6,6 +6,8 @@ sidebar_position: 7
 description: Comprehensive principal engineering guide to Java ClassLoader delegation hierarchies, child-first class loading in web servers, Metaspace off-heap native memory chunk architecture, and class unloading leak diagnostics.
 tags: [java, jvm, classloader, metaspace, delegation, child-first, memory-leaks, off-heap]
 ---
+import InteractiveFlowDiagram from '@site/src/components/InteractiveFlowDiagram';
+
 
 # 🧬 Java ClassLoaders Delegation & Metaspace Internals
 
@@ -17,32 +19,11 @@ Understanding the delegation model and Metaspace memory layout is vital for arch
 
 ## 1. The ClassLoader Delegation Hierarchy
 
-```
-                  ┌─────────────────────────────────────────┐
-                  │ 1. Bootstrap ClassLoader (Native C++)   │
-                  │    • Loads core JDK classes: java.base  │
-                  │    • Represented as 'null' in Java API  │
-                  └────────────────────▲────────────────────┘
-                                       │ (Delegates Parent First)
-                  ┌────────────────────┴────────────────────┐
-                  │ 2. Platform ClassLoader (JDK 9+ Modules)│
-                  │    • Loads java.sql, java.xml, etc.     │
-                  │    • Formerly Extension ClassLoader     │
-                  └────────────────────▲────────────────────┘
-                                       │ (Delegates Parent First)
-                  ┌────────────────────┴────────────────────┐
-                  │ 3. System / App ClassLoader (Classpath) │
-                  │    • Loads application classes from     │
-                  │      -classpath, -jar, and Main class   │
-                  └────────────────────▲────────────────────┘
-                                       │ (Custom Delegation)
-         ┌─────────────────────────────┴─────────────────────────────┐
-         │                                                           │
-┌────────┴───────────────────────────┐     ┌─────────────────────────┴─────────┐
-│ 4a. Tomcat WebAppClassLoader       │     │ 4b. OSGi Bundle ClassLoader       │
-│     (Child-First Delegation)       │     │     (Peer-to-Peer Modular Graph)  │
-└────────────────────────────────────┘     └───────────────────────────────────┘
-```
+<InteractiveFlowDiagram
+  title={"The ClassLoader Delegation Hierarchy"}
+  variant={"hierarchy"}
+  nodes={[{"label":"1. Bootstrap ClassLoader","sub":"Native C++","detail":"1. Bootstrap ClassLoader (Native C++)","level":3},{"label":"Loads core JDK classes: java.base","level":3},{"label":"Represented as 'null' in Java API","level":3},{"label":"(Delegates Parent First)","level":3},{"label":"2. Platform ClassLoader","sub":"JDK 9+ Modules","detail":"2. Platform ClassLoader (JDK 9+ Modules)","level":3},{"label":"Loads java.sql, java.xml, etc.","level":3},{"label":"Formerly Extension ClassLoader","level":3},{"label":"(Delegates Parent First)","level":3},{"label":"3. System / App ClassLoader","sub":"Classpath","detail":"3. System / App ClassLoader (Classpath) · Additional stages: Loads application classes from · -classpath, -jar, and Main class · (Custom Delegation) · 4a. Tomcat WebAppClassLoader 4b. OSGi Bundle ClassLoader · (Child-First Delegation) (Peer-to-Peer Modular Graph)","level":3}]}
+/>
 
 ### The Parent-First Delegation Principle
 Under standard parent-first delegation (`ClassLoader.loadClass()`):
@@ -64,21 +45,11 @@ In web servers (such as Apache Tomcat) and OSGi runtimes:
 
 In Java 8, the legacy **PermGen** (Permanent Generation) was replaced by **Metaspace**, which allocates class metadata in **off-heap native memory**:
 
-```
-┌─────────────────────────────────────────────────────────────────────────────┐
-│ METASPACE NATIVE MEMORY ARCHITECTURE                                        │
-│                                                                             │
-│ ┌─────────────────────────────────────────────────────────────────────────┐ │
-│ │ Compressed Class Space (-XX:CompressedClassSpaceSize=1G)                │ │
-│ │ • Stores native Klass structures for 32-bit compressed klass pointers   │ │
-│ └─────────────────────────────────────────────────────────────────────────┘ │
-│ ┌─────────────────────────────────────────────────────────────────────────┐ │
-│ │ Non-Class Metaspace (Chunk Allocator)                                   │ │
-│ │ • Method bytecode, Constant Pools, Annotations, Symbol Tables           │ │
-│ │ • Allocated in arena chunks: 4KB (Small), 64KB (Medium), Specialized    │ │
-│ └─────────────────────────────────────────────────────────────────────────┘ │
-└─────────────────────────────────────────────────────────────────────────────┘
-```
+<InteractiveFlowDiagram
+  title={"Metaspace Architecture & Memory Allocation"}
+  variant={"hierarchy"}
+  nodes={[{"label":"METASPACE NATIVE MEMORY ARCHITECTURE"},{"label":"Compressed Class Space","sub":"-XX:CompressedClassSpaceSize=1G","detail":"Compressed Class Space (-XX:CompressedClassSpaceSize=1G)","level":1},{"label":"Stores native Klass structures for 32-bit compressed klass pointers","level":1},{"label":"Non-Class Metaspace","sub":"Chunk Allocator","detail":"Non-Class Metaspace (Chunk Allocator)","level":1},{"label":"Method bytecode, Constant Pools, Annotations, Symbol Tables","level":1},{"label":"Allocated in arena chunks: 4KB (Small), 64KB (Medium), Specialized","level":1}]}
+/>
 
 ### When Can a Class Be Unloaded?
 Unlike heap objects that are reclaimed as soon as they become unreachable from GC roots, a class in Metaspace can **only be unloaded if all three conditions are simultaneously met**:
@@ -92,18 +63,11 @@ Unlike heap objects that are reclaimed as soon as they become unreachable from G
 
 The most prevalent Metaspace leak in enterprise Java stems from worker thread pools:
 
-```
-[Tomcat Worker Thread (Pooled, Never Dies)]
-               │
-               ▼ (ThreadLocal Map)
-       [ThreadLocal Key] ──► [MyContext Object]
-                                     │
-                                     ▼
-                           [WebAppClassLoader]
-                                     │
-                                     ▼
-                    [Pinned Metaspace Native Memory!]
-```
+<InteractiveFlowDiagram
+  title={"The ThreadLocal Thread-Pool Metaspace Leak"}
+  variant={"hierarchy"}
+  nodes={[{"label":"[Tomcat Worker Thread (Pooled, Never Dies)]"},{"label":"(ThreadLocal Map)","level":3},{"label":"[ThreadLocal Key] [MyContext Object]","level":2},{"label":"[WebAppClassLoader]","level":3},{"label":"[Pinned Metaspace Native Memory!]","level":3}]}
+/>
 
 * **The Hazard**: A web request handler sets a `ThreadLocal<MyContext>` inside a worker thread. When the web application is redeployed, the application ClassLoader should be garbage collected.
 * **The Root Cause**: Because worker threads are pooled and **never terminate**, the `ThreadLocal` value on the worker thread retains a reference to `MyContext`, which points to its `ClassLoader`.

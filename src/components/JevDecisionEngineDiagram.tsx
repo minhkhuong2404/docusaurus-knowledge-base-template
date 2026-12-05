@@ -197,15 +197,9 @@ export default function JevDecisionEngineDiagram(): React.JSX.Element {
             <div style={{ background: '#0d0f1e', borderRadius: '10px', border: '1px solid rgba(255,255,255,0.08)', padding: '12px', marginBottom: '14px' }}>
               <svg viewBox="0 0 780 250" style={{ width: '100%', height: 'auto', display: 'block' }}>
                 <defs>
-                  <marker id="jev-arrow-purple" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#a78bfa" />
-                  </marker>
-                  <marker id="jev-arrow-emerald" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#34d399" />
-                  </marker>
-                  <marker id="jev-arrow-red" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#f87171" />
-                  </marker>
+                  <marker id="jev-arrow-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#a78bfa" /></marker>
+                  <marker id="jev-arrow-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#34d399" /></marker>
+                  <marker id="jev-arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#f87171" /></marker>
                 </defs>
 
                 {/* Top Lane: Jev Single-Pass Parallel Prefill */}
@@ -215,22 +209,22 @@ export default function JevDecisionEngineDiagram(): React.JSX.Element {
 
                 <rect x="16" y="36" width="185" height="68" rx="8" fill="#0c0e17" stroke="#a78bfa" strokeWidth="1.5" />
                 <text x="108" y="56" textAnchor="middle" fill="#ffffff" fontSize="11" fontWeight="700">Program State + Questions</text>
-                <text x="108" y="74" textAnchor="middle" fill="#94a3b8" fontSize="9.5">JSON / Ticket / Logs + Schema</text>
-                <text x="108" y="90" textAnchor="middle" fill="#a78bfa" fontSize="9.5" fontFamily="monospace">choice | score | noul</text>
+                <text x="108" y="74" textAnchor="middle" fill="#94a3b8" fontSize="10.5">JSON / Ticket / Logs + Schema</text>
+                <text x="108" y="90" textAnchor="middle" fill="#a78bfa" fontSize="10.5" fontFamily="monospace">choice | score | noul</text>
 
                 <path d="M 207 70 L 268 70" stroke="#a78bfa" strokeWidth="2" className="interactive-diagram-flowing-path" markerEnd="url(#jev-arrow-purple)" />
 
                 <rect x="280" y="36" width="210" height="68" rx="8" fill="rgba(167, 139, 250, 0.12)" stroke="#a78bfa" strokeWidth="1.5" />
                 <text x="385" y="56" textAnchor="middle" fill="#a78bfa" fontSize="11" fontWeight="700">1 Parallel GPU Forward Pass</text>
-                <text x="385" y="73" textAnchor="middle" fill="#e2e8f0" fontSize="9.5">Weights loaded from HBM ONCE</text>
-                <text x="385" y="90" textAnchor="middle" fill="#34d399" fontSize="9.5">RLCD Brier-Calibrated Heads</text>
+                <text x="385" y="73" textAnchor="middle" fill="#e2e8f0" fontSize="10.5">Weights loaded from HBM ONCE</text>
+                <text x="385" y="90" textAnchor="middle" fill="#34d399" fontSize="10.5">RLCD Brier-Calibrated Heads</text>
 
                 <path d="M 496 70 L 558 70" stroke="#34d399" strokeWidth="2" className="interactive-diagram-flowing-path" markerEnd="url(#jev-arrow-emerald)" />
 
                 <rect x="570" y="36" width="194" height="68" rx="8" fill="rgba(52, 211, 153, 0.12)" stroke="#34d399" strokeWidth="1.5" />
                 <text x="667" y="55" textAnchor="middle" fill="#34d399" fontSize="11" fontWeight="700">Typed Calibrated Output</text>
-                <text x="667" y="72" textAnchor="middle" fill="#ffffff" fontSize="9.5" fontFamily="monospace">P(ELIGIBLE) = 0.988</text>
-                <text x="667" y="89" textAnchor="middle" fill="#34d399" fontSize="9.5">0 Output Tokens • Zero Syntax Risk</text>
+                <text x="667" y="72" textAnchor="middle" fill="#ffffff" fontSize="10.5" fontFamily="monospace">P(ELIGIBLE) = 0.988</text>
+                <text x="667" y="89" textAnchor="middle" fill="#34d399" fontSize="10.5">0 Output Tokens • Zero Syntax Risk</text>
 
                 {/* Divider */}
                 <line x1="16" y1="124" x2="764" y2="124" stroke="rgba(255,255,255,0.08)" strokeDasharray="4 4" />
@@ -242,22 +236,22 @@ export default function JevDecisionEngineDiagram(): React.JSX.Element {
 
                 <rect x="16" y="158" width="185" height="72" rx="8" fill="#0c0e17" stroke="#64748b" strokeWidth="1.5" />
                 <text x="108" y="178" textAnchor="middle" fill="#ffffff" fontSize="11" fontWeight="700">Prompt + &quot;Return JSON&quot;</text>
-                <text x="108" y="196" textAnchor="middle" fill="#94a3b8" fontSize="9.5">Unconstrained 128k Vocab</text>
-                <text x="108" y="213" textAnchor="middle" fill="#fbbf24" fontSize="9.5">Prefill Pass #1</text>
+                <text x="108" y="196" textAnchor="middle" fill="#94a3b8" fontSize="10.5">Unconstrained 128k Vocab</text>
+                <text x="108" y="213" textAnchor="middle" fill="#fbbf24" fontSize="10.5">Prefill Pass #1</text>
 
                 <path d="M 207 194 L 268 194" stroke="#f87171" strokeWidth="2" className="interactive-diagram-flowing-path" markerEnd="url(#jev-arrow-red)" />
 
                 <rect x="280" y="158" width="210" height="72" rx="8" fill="rgba(248, 113, 113, 0.1)" stroke="#f87171" strokeWidth="1.5" />
                 <text x="385" y="178" textAnchor="middle" fill="#f87171" fontSize="11" fontWeight="700">Sequential Decode Loop (×N)</text>
-                <text x="385" y="195" textAnchor="middle" fill="#e2e8f0" fontSize="9.5">Reloads 140GB Weights + KV-Cache</text>
-                <text x="385" y="212" textAnchor="middle" fill="#fca5a5" fontSize="9.5">from HBM for EVERY single token!</text>
+                <text x="385" y="195" textAnchor="middle" fill="#e2e8f0" fontSize="10.5">Reloads 140GB Weights + KV-Cache</text>
+                <text x="385" y="212" textAnchor="middle" fill="#fca5a5" fontSize="10.5">from HBM for EVERY single token!</text>
 
                 <path d="M 496 194 L 558 194" stroke="#f87171" strokeWidth="2" className="interactive-diagram-flowing-path" markerEnd="url(#jev-arrow-red)" />
 
                 <rect x="570" y="158" width="194" height="72" rx="8" fill="#0c0e17" stroke="#f87171" strokeWidth="1.5" />
                 <text x="667" y="178" textAnchor="middle" fill="#f87171" fontSize="11" fontWeight="700">Prose / Fragile JSON String</text>
-                <text x="667" y="195" textAnchor="middle" fill="#cbd5e1" fontSize="9.5" fontFamily="monospace">&quot;&#123; \&quot;intent\&quot;: ...&quot; (185 tok)</text>
-                <text x="667" y="212" textAnchor="middle" fill="#fbbf24" fontSize="9.5">Uncalibrated Softmax • High Cost</text>
+                <text x="667" y="195" textAnchor="middle" fill="#cbd5e1" fontSize="10.5" fontFamily="monospace">&quot;&#123; \&quot;intent\&quot;: ...&quot; (185 tok)</text>
+                <text x="667" y="212" textAnchor="middle" fill="#fbbf24" fontSize="10.5">Uncalibrated Softmax • High Cost</text>
               </svg>
             </div>
 

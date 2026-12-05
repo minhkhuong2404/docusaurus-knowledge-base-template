@@ -1,4 +1,4 @@
-    ---
+---
 id: hibernate-transactions-performance
 title: "Hibernate Transactions & Performance in Spring Apps"
 sidebar_label: Hibernate Transactions & Performance

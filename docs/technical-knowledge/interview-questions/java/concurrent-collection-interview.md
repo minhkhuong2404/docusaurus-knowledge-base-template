@@ -5,6 +5,8 @@ sidebar_label: ConcurrentHashMap
 description: "Concurrent collection fundamentals and ConcurrentHashMap internals for interview preparation."
 tags: [java, interview, concurrency, collections]
 ---
+import InteractiveFlowDiagram from '@site/src/components/InteractiveFlowDiagram';
+
 
 # Concurrent Collections Interview Questions & Answers
 
@@ -60,13 +62,11 @@ The implementation evolved dramatically from Java 7 to Java 8:
 
 ### Java 7: Segment Locking Architecture
 
-```
-ConcurrentHashMap
-├── Segment[0]  (ReentrantLock + HashEntry[])
-├── Segment[1]  (ReentrantLock + HashEntry[])
-├── ...
-└── Segment[15] (ReentrantLock + HashEntry[])
-```
+<InteractiveFlowDiagram
+  title={"Java 7: Segment Locking Architecture"}
+  variant={"hierarchy"}
+  nodes={[{"label":"ConcurrentHashMap"},{"label":"Segment[0]","sub":"ReentrantLock + HashEntry[]","detail":"Segment[0] (ReentrantLock + HashEntry[])","level":1},{"label":"Segment[1]","sub":"ReentrantLock + HashEntry[]","detail":"Segment[1] (ReentrantLock + HashEntry[])","level":1},{"label":"Segment[15]","sub":"ReentrantLock + HashEntry[]","detail":"Segment[15] (ReentrantLock + HashEntry[])","level":1}]}
+/>
 
 - The map was divided into **16 segments** (default), each being a mini-HashMap with its own `ReentrantLock`.
 - A thread writing to Segment[3] only locks Segment[3]; another thread can simultaneously write to Segment[7].
@@ -76,14 +76,11 @@ ConcurrentHashMap
 
 Segments were **completely removed**. The new architecture:
 
-```
-ConcurrentHashMap
-└── Node[] table (single flat array, like HashMap)
-    ├── bucket[0] → null                   (empty — CAS insert)
-    ├── bucket[1] → Node → Node → Node    (linked list — synchronized on head node)
-    ├── bucket[2] → TreeBin → TreeNode...  (red-black tree — synchronized on TreeBin)
-    └── ...
-```
+<InteractiveFlowDiagram
+  title={"Java 8+: Node-Level CAS + Synchronized (Current)"}
+  variant={"hierarchy"}
+  nodes={[{"label":"ConcurrentHashMap"},{"label":"Node[] table","sub":"single flat array, like HashMap","detail":"Node[] table (single flat array, like HashMap)","level":1},{"label":"bucket[0]","sub":"null (empty — CAS insert)","detail":"bucket[0] → null (empty — CAS insert)","level":2},{"label":"bucket[1]","sub":"Node → Node → Node (linked list — synchronized on head node)","detail":"bucket[1] → Node → Node → Node (linked list — synchronized on head node)","level":2},{"label":"bucket[2]","sub":"TreeBin → TreeNode... (red-black tree — synchronized on TreeBin)","detail":"bucket[2] → TreeBin → TreeNode... (red-black tree — synchronized on TreeBin)","level":2}]}
+/>
 
 **Three locking strategies based on bucket state:**
 

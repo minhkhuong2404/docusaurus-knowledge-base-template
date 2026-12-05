@@ -162,15 +162,9 @@ export default function TwoTierAiArchitectureDiagram(): React.JSX.Element {
             >
               <svg width="100%" height="180" viewBox="0 0 760 180" style={{ display: 'block', overflow: 'visible' }}>
                 <defs>
-                  <marker id="tier-arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-                    <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38bdf8" />
-                  </marker>
-                  <marker id="tier-arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-                    <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#34d399" />
-                  </marker>
-                  <marker id="tier-arrow-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-                    <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#a78bfa" />
-                  </marker>
+                  <marker id="tier-arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38bdf8" /></marker>
+                  <marker id="tier-arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#34d399" /></marker>
+                  <marker id="tier-arrow-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#a78bfa" /></marker>
                 </defs>
 
                 {/* Client Inbound Node */}
@@ -193,7 +187,7 @@ export default function TwoTierAiArchitectureDiagram(): React.JSX.Element {
                 <rect x="255" y="55" width="200" height="70" rx="10" fill="rgba(167, 139, 250, 0.15)" stroke="#a78bfa" strokeWidth="2.5" />
                 <text x="355" y="80" textAnchor="middle" fill="#a78bfa" fontSize="13" fontWeight="800">JEV DECISION ENGINE</text>
                 <text x="355" y="98" textAnchor="middle" fill="#e2e8f0" fontSize="10.5">System 1 • Latency: 75ms</text>
-                <text x="355" y="114" textAnchor="middle" fill="#34d399" fontSize="9.5" fontWeight="700">
+                <text x="355" y="114" textAnchor="middle" fill="#34d399" fontSize="10.5" fontWeight="700">
                   Calibrated Conf: {Math.round(activeCase.jevScore * 100)}%
                 </text>
 

@@ -182,7 +182,7 @@ export default function KafkaRetryTopicsDiagram(): React.JSX.Element {
 
         {activeMode === 'hol-blocking' ? (
           <div style={{ background: '#fee2e2', border: '1px solid #fca5a5', borderRadius: '8px', padding: '14px', marginBottom: '16px' }}>
-            <div style={{ fontSize: '13px', fontWeight: 700, color: '#991b1b', marginBottom: '6px' }}>
+            <div style={{ fontSize: '13px', fontWeight: 700, color: '#f87171', marginBottom: '6px' }}>
               Why Naive `Thread.sleep()` In-Place Crashes Production:
             </div>
             <p style={{ fontSize: '12px', color: '#7f1d1d', margin: 0, lineHeight: 1.5 }}>
@@ -192,8 +192,8 @@ export default function KafkaRetryTopicsDiagram(): React.JSX.Element {
             </p>
           </div>
         ) : (
-          <div style={{ background: '#F7FDF9', border: '1px solid #86efac', borderRadius: '8px', padding: '12px', marginBottom: '16px' }}>
-            <div style={{ fontSize: '12.5px', fontWeight: 700, color: '#166534', marginBottom: '4px' }}>
+          <div style={{ background: '#0c0e17', border: '1px solid #86efac', borderRadius: '8px', padding: '12px', marginBottom: '16px' }}>
+            <div style={{ fontSize: '12.5px', fontWeight: 700, color: '#34d399', marginBottom: '4px' }}>
               Enterprise Decoupling Rule:
             </div>
             <p style={{ fontSize: '11.5px', color: '#14532d', margin: 0, lineHeight: 1.5 }}>
@@ -203,31 +203,21 @@ export default function KafkaRetryTopicsDiagram(): React.JSX.Element {
         )}
 
         {/* Visual SVG Flow Diagram */}
-        <div className="retry-topics-svg-wrap" style={{ background: '#F2F4F7', border: '1px solid #98A2B3', borderRadius: '10px', padding: '12px', marginBottom: '16px' }}>
+        <div className="retry-topics-svg-wrap" style={{ background: '#0d0f1e', border: '1px solid rgba(148, 163, 184, 0.28)', borderRadius: '10px', padding: '12px', marginBottom: '16px' }}>
           <svg viewBox="0 0 780 230" style={{ width: '100%', height: 'auto', display: 'block' }}>
             <defs>
-              <marker id="arrow-green" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                <path d="M 0 1 L 10 5 L 0 9 z" fill="#10b981" />
-              </marker>
-              <marker id="arrow-amber" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                <path d="M 0 1 L 10 5 L 0 9 z" fill="#f59e0b" />
-              </marker>
-              <marker id="arrow-orange" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                <path d="M 0 1 L 10 5 L 0 9 z" fill="#f97316" />
-              </marker>
-              <marker id="arrow-red" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                <path d="M 0 1 L 10 5 L 0 9 z" fill="#ef4444" />
-              </marker>
-              <marker id="arrow-blue" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                <path d="M 0 1 L 10 5 L 0 9 z" fill="#0284c7" />
-              </marker>
+              <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#10b981" /></marker>
+              <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#f59e0b" /></marker>
+              <marker id="arrow-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#f97316" /></marker>
+              <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#ef4444" /></marker>
+              <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0284c7" /></marker>
             </defs>
 
             {/* Node 1: Main Topic */}
             <rect x="20" y="30" width="130" height="75" rx="8" fill="#ffffff" stroke={activeStep === 1 || activeStep === 2 ? '#34d399' : '#98A2B3'} strokeWidth={activeStep === 1 || activeStep === 2 ? '2.5' : '1.5'} />
             <text x="85" y="55" textAnchor="middle" fill="#0f172a" fontSize="12" fontWeight="700">Topic: orders</text>
-            <text x="85" y="73" textAnchor="middle" fill="#475569" fontSize="10">Offset: #42 Fail</text>
-            <text x="85" y="89" textAnchor="middle" fill="#15803d" fontSize="9.5" fontWeight="600">Commit #42 ✓</text>
+            <text x="85" y="73" textAnchor="middle" fill="#cbd5e1" fontSize="10">Offset: #42 Fail</text>
+            <text x="85" y="89" textAnchor="middle" fill="#15803d" fontSize="10.5" fontWeight="600">Commit #42 ✓</text>
 
             {/* Arrow: Main Topic to Consumer */}
             <line x1="150" y1="67" x2="200" y2="67" stroke="#10b981" strokeWidth="2" markerEnd="url(#arrow-green)" />
@@ -236,17 +226,17 @@ export default function KafkaRetryTopicsDiagram(): React.JSX.Element {
             <rect x="206" y="30" width="140" height="75" rx="8" fill="#ffffff" stroke={activeStep === 1 ? '#ef4444' : '#98A2B3'} strokeWidth={activeStep === 1 ? '2.5' : '1.5'} />
             <text x="276" y="55" textAnchor="middle" fill="#0f172a" fontSize="12" fontWeight="700">Main Consumer</text>
             <text x="276" y="73" textAnchor="middle" fill="#dc2626" fontSize="10">503 Payment Timeout</text>
-            <text x="276" y="89" textAnchor="middle" fill="#0284c7" fontSize="9.5">Proceed to #43 ➔</text>
+            <text x="276" y="89" textAnchor="middle" fill="#0284c7" fontSize="10.5">Proceed to #43 ➔</text>
 
             {/* Arrow: Main Consumer down to Retry-1 */}
             <path d="M 276 105 L 276 145 L 340 145" fill="none" stroke="#f59e0b" strokeWidth="2" className={activeStep === 2 ? "retry-flowing-arrow" : ""} markerEnd="url(#arrow-amber)" />
-            <text x="282" y="135" fill="#b45309" fontSize="9.5" fontWeight="700">+10s Delay</text>
+            <text x="282" y="135" fill="#b45309" fontSize="10.5" fontWeight="700">+10s Delay</text>
 
             {/* Node 3: Retry Topic 1 */}
             <rect x="346" y="115" width="145" height="75" rx="8" fill="#ffffff" stroke={activeStep === 2 || activeStep === 3 ? '#f59e0b' : '#98A2B3'} strokeWidth={activeStep === 2 || activeStep === 3 ? '2.5' : '1.5'} />
             <text x="418" y="140" textAnchor="middle" fill="#0f172a" fontSize="11" fontWeight="700">orders-retry-10s</text>
-            <text x="418" y="157" textAnchor="middle" fill="#475569" fontSize="9.5">x-retry-count: 1</text>
-            <text x="418" y="173" textAnchor="middle" fill="#b45309" fontSize="9">Backoff: 10s Window</text>
+            <text x="418" y="157" textAnchor="middle" fill="#cbd5e1" fontSize="10.5">x-retry-count: 1</text>
+            <text x="418" y="173" textAnchor="middle" fill="#b45309" fontSize="10.5">Backoff: 10s Window</text>
 
             {/* Arrow: Retry 1 to Retry 2 */}
             <line x1="491" y1="152" x2="525" y2="152" stroke="#f97316" strokeWidth="2" className={activeStep === 4 ? "retry-flowing-arrow" : ""} markerEnd="url(#arrow-orange)" />
@@ -254,22 +244,22 @@ export default function KafkaRetryTopicsDiagram(): React.JSX.Element {
             {/* Node 4: Retry Topic 2 */}
             <rect x="531" y="115" width="140" height="75" rx="8" fill="#ffffff" stroke={activeStep === 4 ? '#f97316' : '#98A2B3'} strokeWidth={activeStep === 4 ? '2.5' : '1.5'} />
             <text x="601" y="140" textAnchor="middle" fill="#0f172a" fontSize="11" fontWeight="700">orders-retry-1m</text>
-            <text x="601" y="157" textAnchor="middle" fill="#475569" fontSize="9.5">x-retry-count: 2</text>
-            <text x="601" y="173" textAnchor="middle" fill="#c2410c" fontSize="9">Backoff: 60s Window</text>
+            <text x="601" y="157" textAnchor="middle" fill="#cbd5e1" fontSize="10.5">x-retry-count: 2</text>
+            <text x="601" y="173" textAnchor="middle" fill="#c2410c" fontSize="10.5">Backoff: 60s Window</text>
 
             {/* Arrow: Retry 2 to DLQ */}
             <path d="M 601 115 L 601 75 L 640 75" fill="none" stroke="#ef4444" strokeWidth="2" className={activeStep === 5 ? "retry-flowing-arrow" : ""} markerEnd="url(#arrow-red)" />
-            <text x="606" y="95" fill="#dc2626" fontSize="9" fontWeight="700">Max Retries</text>
+            <text x="606" y="95" fill="#dc2626" fontSize="10.5" fontWeight="700">Max Retries</text>
 
             {/* Node 5: Dead Letter Topic (DLQ) */}
             <rect x="646" y="30" width="120" height="75" rx="8" fill="#ffffff" stroke={activeStep === 5 || activeStep === 6 ? '#ef4444' : '#98A2B3'} strokeWidth={activeStep === 5 || activeStep === 6 ? '2.5' : '1.5'} />
             <text x="706" y="55" textAnchor="middle" fill="#0f172a" fontSize="11.5" fontWeight="700">orders-dlq</text>
-            <text x="706" y="73" textAnchor="middle" fill="#dc2626" fontSize="9.5" fontWeight="600">Poison Records</text>
-            <text x="706" y="89" textAnchor="middle" fill="#475569" fontSize="9">Alert &amp; Triage</text>
+            <text x="706" y="73" textAnchor="middle" fill="#dc2626" fontSize="10.5" fontWeight="600">Poison Records</text>
+            <text x="706" y="89" textAnchor="middle" fill="#cbd5e1" fontSize="10.5">Alert &amp; Triage</text>
 
             {/* Redrive Loop from DLQ back to Main Topic */}
             <path d="M 706 30 L 706 12 L 85 12 L 85 24" fill="none" stroke="#0284c7" strokeWidth="1.8" strokeDasharray="5 3" markerEnd="url(#arrow-blue)" />
-            <text x="390" y="22" textAnchor="middle" fill="#0369a1" fontSize="9.5" fontWeight="700">SRE Redrive to Main Topic (After Code/Data Fix)</text>
+            <text x="390" y="22" textAnchor="middle" fill="#0369a1" fontSize="10.5" fontWeight="700">SRE Redrive to Main Topic (After Code/Data Fix)</text>
           </svg>
         </div>
 
@@ -303,7 +293,7 @@ export default function KafkaRetryTopicsDiagram(): React.JSX.Element {
         {/* Selected Step Detail Panel */}
         <div className="retry-grid-layout" style={{ display: 'grid', gridTemplateColumns: '50% 50%', gap: '14px', alignItems: 'start' }}>
           {/* Explanation */}
-          <div style={{ background: '#F7FDF9', border: '1px solid #98A2B3', borderRadius: '8px', padding: '14px' }}>
+          <div style={{ background: '#0c0e17', border: '1px solid rgba(148, 163, 184, 0.28)', borderRadius: '8px', padding: '14px' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '8px' }}>
               <span
                 style={{
@@ -317,14 +307,14 @@ export default function KafkaRetryTopicsDiagram(): React.JSX.Element {
               >
                 Step {step.id}
               </span>
-              <span style={{ fontSize: '13px', fontWeight: 700, color: '#0f172a' }}>
+              <span style={{ fontSize: '13px', fontWeight: 700, color: '#f8fafc' }}>
                 {step.title}
               </span>
             </div>
-            <div style={{ fontSize: '11.5px', color: '#475569', marginBottom: '6px' }}>
+            <div style={{ fontSize: '11.5px', color: '#94a3b8', marginBottom: '6px' }}>
               <strong>From:</strong> <code>{step.source}</code> ➔ <strong>To:</strong> <code>{step.target}</code>
             </div>
-            <p style={{ fontSize: '12px', color: '#1e293b', lineHeight: 1.6, margin: 0 }}>
+            <p style={{ fontSize: '12px', color: '#e2e8f0', lineHeight: 1.6, margin: 0 }}>
               {step.description}
             </p>
           </div>

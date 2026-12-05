@@ -18,6 +18,8 @@ tags:
   - dva-c02
   - domain-3
 ---
+import InteractiveFlowDiagram from '@site/src/components/InteractiveFlowDiagram';
+
 
 # AWS CI/CD Pipeline
 
@@ -27,17 +29,11 @@ tags:
 
 ## The AWS CI/CD Stack
 
-```
-Developer pushes code
-        ↓
-  [CodeCommit]        ← Source control (Git)
-        ↓
-  [CodeBuild]         ← Build, test, package (like Jenkins/GitHub Actions)
-        ↓
-  [CodeDeploy]        ← Deploy to EC2/ECS/Lambda
-        ↓
-  [CodePipeline]      ← Orchestrates the whole flow
-```
+<InteractiveFlowDiagram
+  title={"The AWS CI/CD Stack"}
+  variant={"flow"}
+  nodes={[{"label":"Developer pushes code"},{"label":"[CodeCommit]","sub":"Source control (Git)","detail":"[CodeCommit] ← Source control (Git)"},{"label":"[CodeBuild]","sub":"Build, test, package (like Jenkins/GitHub Actions)","detail":"[CodeBuild] ← Build, test, package (like Jenkins/GitHub Actions)"},{"label":"[CodeDeploy]","sub":"Deploy to EC2/ECS/Lambda","detail":"[CodeDeploy] ← Deploy to EC2/ECS/Lambda"},{"label":"[CodePipeline]","sub":"Orchestrates the whole flow","detail":"[CodePipeline] ← Orchestrates the whole flow"}]}
+/>
 
 ---
 
@@ -169,30 +165,19 @@ hooks:
 
 #### Blue/Green (EC2, ECS, Lambda)
 
-```
-Current (Blue): v1.0 — receiving 100% traffic
-                    ↓
-New (Green): v2.0 — deployed, health checked
-                    ↓
-Traffic shifted to Green
-                    ↓
-Blue kept for rollback window (configurable)
-```
+<InteractiveFlowDiagram
+  title={"Blue/Green (EC2, ECS, Lambda)"}
+  variant={"flow"}
+  nodes={[{"label":"Current (Blue): v1.0","sub":"receiving 100% traffic","detail":"Current (Blue): v1.0 — receiving 100% traffic"},{"label":"New (Green): v2.0","sub":"deployed, health checked","detail":"New (Green): v2.0 — deployed, health checked"},{"label":"Traffic shifted to Green"},{"label":"Blue kept for rollback window","sub":"configurable","detail":"Blue kept for rollback window (configurable)"}]}
+/>
 
 #### Lambda & ECS Deployment Configurations
 
-```
-Canary:
-  LambdaCanary10Percent5Minutes   → 10% for 5 min, then 100%
-  LambdaCanary10Percent30Minutes  → 10% for 30 min, then 100%
-
-Linear:
-  LambdaLinear10PercentEvery1Minute   → +10% every 1 min
-  LambdaLinear10PercentEvery10Minutes → +10% every 10 min
-
-All-at-Once:
-  LambdaAllAtOnce  → instant 100% (fastest, no safety net)
-```
+<InteractiveFlowDiagram
+  title={"Lambda & ECS Deployment Configurations"}
+  variant={"flow"}
+  nodes={[{"label":"Canary:"},{"label":"LambdaCanary10Percent5Minutes","sub":"10% for 5 min, then 100%","detail":"LambdaCanary10Percent5Minutes → 10% for 5 min, then 100%"},{"label":"LambdaCanary10Percent30Minutes","sub":"10% for 30 min, then 100%","detail":"LambdaCanary10Percent30Minutes → 10% for 30 min, then 100%"},{"label":"Linear:"},{"label":"LambdaLinear10PercentEvery1Minute","sub":"+10% every 1 min","detail":"LambdaLinear10PercentEvery1Minute → +10% every 1 min"},{"label":"LambdaLinear10PercentEvery10Minutes","sub":"+10% every 10 min","detail":"LambdaLinear10PercentEvery10Minutes → +10% every 10 min"},{"label":"All-at-Once:"},{"label":"LambdaAllAtOnce","sub":"instant 100% (fastest, no safety net)","detail":"LambdaAllAtOnce → instant 100% (fastest, no safety net)"}]}
+/>
 
 ### appspec.yml (Lambda)
 
@@ -218,14 +203,11 @@ Hooks:
 
 Orchestrates the full pipeline:
 
-```
-Source           Build           Test            Deploy
-─────────────────────────────────────────────────────
-CodeCommit  →  CodeBuild  →  CodeBuild  →  CodeDeploy
-  (or                          (tests)      (or ECS,
- GitHub,                                    Beanstalk,
- S3)                                        CloudFormation)
-```
+<InteractiveFlowDiagram
+  title={"CodePipeline"}
+  variant={"flow"}
+  nodes={[{"label":"Source Build Test Deploy"},{"label":"CodeCommit","sub":"CodeBuild → CodeBuild → CodeDeploy","detail":"CodeCommit → CodeBuild → CodeBuild → CodeDeploy"},{"label":"(or (tests) (or ECS,"},{"label":"GitHub, Beanstalk,"},{"label":"S3) CloudFormation)"}]}
+/>
 
 ### Key Features
 

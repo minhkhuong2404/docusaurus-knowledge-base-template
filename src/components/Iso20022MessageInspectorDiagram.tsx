@@ -201,21 +201,15 @@ export default function Iso20022MessageInspectorDiagram({ initialMsg = 'pacs008'
         <div className="interactive-diagram-svg-wrapper interactive-diagram-grid-bg" style={{ borderRadius: '10px', marginBottom: '14px', overflow: 'hidden' }}>
           <svg viewBox="0 0 680 140" style={{ width: '100%', height: 'auto', display: 'block' }}>
             <defs>
-              <marker id="iso-arr-amber" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-                <path d="M0,0 L0,6 L8,3 z" fill="#fbbf24" />
-              </marker>
-              <marker id="iso-arr-green" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-                <path d="M0,0 L0,6 L8,3 z" fill="#34d399" />
-              </marker>
-              <marker id="iso-arr-blue" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-                <path d="M0,0 L0,6 L8,3 z" fill="#38bdf8" />
-              </marker>
+              <marker id="iso-arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#fbbf24" /></marker>
+              <marker id="iso-arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#34d399" /></marker>
+              <marker id="iso-arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38bdf8" /></marker>
             </defs>
 
             {/* Left Box: Sender Node */}
             <rect x="25" y="40" width="160" height="60" rx="8" fill="rgba(56,189,248,0.12)" stroke="#38bdf8" strokeWidth="1.5" />
             <text x="105" y="65" textAnchor="middle" fill="#38bdf8" fontSize="11" fontWeight="700">Originator / Sender</text>
-            <text x="105" y="82" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="9">
+            <text x="105" y="82" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">
               {selectedMsg === 'pain001' ? 'Corporate ERP' : selectedMsg === 'pacs008' ? 'Debtor Bank (Bank A)' : selectedMsg === 'pacs002' ? 'Clearing / Creditor' : 'Creditor Bank (Bank B)'}
             </text>
 
@@ -226,8 +220,8 @@ export default function Iso20022MessageInspectorDiagram({ initialMsg = 'pacs008'
             {/* Center Box: ISO Message Package */}
             <rect x="270" y="30" width="140" height="80" rx="10" fill="rgba(251,191,36,0.12)" stroke="#fbbf24" strokeWidth="2" />
             <text x="340" y="55" textAnchor="middle" fill="#fbbf24" fontSize="12" fontWeight="800">{curr.name}</text>
-            <text x="340" y="73" textAnchor="middle" fill="#34d399" fontSize="9.5" fontWeight="700">ISO 20022 XML</text>
-            <text x="340" y="91" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="8.5">Rich Remittance & LEI</text>
+            <text x="340" y="73" textAnchor="middle" fill="#34d399" fontSize="10.5" fontWeight="700">ISO 20022 XML</text>
+            <text x="340" y="91" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">Rich Remittance & LEI</text>
 
             {/* Moving Arrow Conduit 2 */}
             <line x1="410" y1="70" x2="490" y2="70" stroke="rgba(52,211,153,0.3)" strokeWidth="2" />
@@ -236,7 +230,7 @@ export default function Iso20022MessageInspectorDiagram({ initialMsg = 'pacs008'
             {/* Right Box: Receiver Node */}
             <rect x="495" y="40" width="160" height="60" rx="8" fill="rgba(52,211,153,0.12)" stroke="#34d399" strokeWidth="1.5" />
             <text x="575" y="65" textAnchor="middle" fill="#34d399" fontSize="11" fontWeight="700">Recipient / Clearing</text>
-            <text x="575" y="82" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="9">
+            <text x="575" y="82" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">
               {selectedMsg === 'pain001' ? 'Originating Bank' : selectedMsg === 'pacs008' ? 'Creditor Bank (Bank B)' : selectedMsg === 'pacs002' ? 'Debtor Bank (ACK/NACK)' : 'Corporate Beneficiary'}
             </text>
           </svg>

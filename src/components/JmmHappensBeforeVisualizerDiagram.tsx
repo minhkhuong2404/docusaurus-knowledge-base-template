@@ -133,27 +133,23 @@ export default function JmmHappensBeforeVisualizerDiagram({
               <div className="interactive-diagram-svg-wrapper interactive-diagram-grid-bg" style={{ borderRadius: '10px', overflow: 'hidden', border: '1px solid rgba(255,255,255,0.08)' }}>
                 <svg viewBox="0 0 540 230" style={{ width: '100%', height: 'auto', display: 'block' }}>
                   <defs>
-                    <marker id="jit-arr-g" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-                      <path d="M0,0 L0,6 L7,3 z" fill="#34d399" />
-                    </marker>
-                    <marker id="jit-arr-r" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-                      <path d="M0,0 L0,6 L7,3 z" fill="#f87171" />
-                    </marker>
+                    <marker id="jit-arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#34d399" /></marker>
+                    <marker id="jit-arr-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#f87171" /></marker>
                   </defs>
 
                   {/* Main Thread */}
                   <rect x="20" y="30" width="145" height="65" rx="8" fill="rgba(15,23,42,0.9)" stroke="#34d399" strokeWidth="1.5" />
                   <text x="92" y="52" fill="#ffffff" fontSize="10.5" fontWeight="700" textAnchor="middle">Core 0: Main Thread</text>
-                  <text x="92" y="70" fill="#34d399" fontSize="9.5" textAnchor="middle">stop = true (t = 1s)</text>
-                  <text x="92" y="85" fill="#94a3b8" fontSize="8.5" textAnchor="middle">Flushes via MESI Protocol</text>
+                  <text x="92" y="70" fill="#34d399" fontSize="10.5" textAnchor="middle">stop = true (t = 1s)</text>
+                  <text x="92" y="85" fill="#94a3b8" fontSize="10.5" textAnchor="middle">Flushes via MESI Protocol</text>
 
                   <path d="M 171 62 L 210 62" fill="none" stroke="#34d399" strokeWidth="2" className="interactive-diagram-flowing-path" markerEnd="url(#jit-arr-g)" />
 
                   {/* Coherent L1/L2 Cache */}
                   <rect x="218" y="30" width="130" height="65" rx="8" fill="rgba(15,23,42,0.9)" stroke="#38bdf8" strokeWidth="1.5" />
                   <text x="283" y="52" fill="#ffffff" fontSize="10.5" fontWeight="700" textAnchor="middle">L1/L2 Cache (MESI)</text>
-                  <text x="283" y="70" fill="#38bdf8" fontSize="9.5" textAnchor="middle">stop == true</text>
-                  <text x="283" y="85" fill="#94a3b8" fontSize="8.5" textAnchor="middle">Hardware Cache IS Coherent!</text>
+                  <text x="283" y="70" fill="#38bdf8" fontSize="10.5" textAnchor="middle">stop == true</text>
+                  <text x="283" y="85" fill="#94a3b8" fontSize="10.5" textAnchor="middle">Hardware Cache IS Coherent!</text>
 
                   <path
                     d="M 354 62 L 388 62"
@@ -167,10 +163,10 @@ export default function JmmHappensBeforeVisualizerDiagram({
                   {/* Worker Thread */}
                   <rect x="396" y="30" width="125" height="65" rx="8" fill="rgba(15,23,42,0.9)" stroke={curJit.color} strokeWidth="1.5" />
                   <text x="458" y="52" fill="#ffffff" fontSize="10.5" fontWeight="700" textAnchor="middle">Core 1: Worker</text>
-                  <text x="458" y="70" fill={curJit.color} fontSize="9.5" fontWeight="700" textAnchor="middle">
+                  <text x="458" y="70" fill={curJit.color} fontSize="10.5" fontWeight="700" textAnchor="middle">
                     {jitVariant === 'plain' ? 'NEVER READS CACHE!' : 'Reloads Each Loop'}
                   </text>
-                  <text x="458" y="85" fill="#94a3b8" fontSize="8.5" textAnchor="middle">
+                  <text x="458" y="85" fill="#94a3b8" fontSize="10.5" textAnchor="middle">
                     {jitVariant === 'plain' ? 'Loops on Register' : 'Sees stop == true'}
                   </text>
 
@@ -234,12 +230,8 @@ export default function JmmHappensBeforeVisualizerDiagram({
             <div className="interactive-diagram-svg-wrapper interactive-diagram-grid-bg" style={{ borderRadius: '10px', overflow: 'hidden', border: '1px solid rgba(255,255,255,0.08)' }}>
               <svg viewBox="0 0 660 210" style={{ width: '100%', height: 'auto', display: 'block' }}>
                 <defs>
-                  <marker id="sb-arr-b" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-                    <path d="M0,0 L0,6 L7,3 z" fill="#38bdf8" />
-                  </marker>
-                  <marker id="sb-arr-r" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-                    <path d="M0,0 L0,6 L7,3 z" fill="#f87171" />
-                  </marker>
+                  <marker id="sb-arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38bdf8" /></marker>
+                  <marker id="sb-arr-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#f87171" /></marker>
                 </defs>
 
                 {/* Core 0 */}
@@ -253,7 +245,7 @@ export default function JmmHappensBeforeVisualizerDiagram({
                 <text x="310" y="52" fill="#fbbf24" fontSize="10" fontWeight="700" textAnchor="middle">
                   {archMode === 'volatile_fence' ? 'StoreLoad Barrier (lock addl)' : 'Core 0 Store Buffer'}
                 </text>
-                <text x="310" y="70" fill="#e2e8f0" fontSize="9.5" textAnchor="middle">
+                <text x="310" y="70" fill="#e2e8f0" fontSize="10.5" textAnchor="middle">
                   {archMode === 'volatile_fence' ? 'Flushed before r1 = y!' : 'Holds [x = 1] queue'}
                 </text>
 
@@ -270,12 +262,12 @@ export default function JmmHappensBeforeVisualizerDiagram({
                     ? 'Result (0, 0): FORBIDDEN (0%)'
                     : 'Result (r1=0, r2=0): ~6.29% in jcstress!'}
                 </text>
-                <text x="532" y="130" fill="#94a3b8" fontSize="9" textAnchor="middle">
+                <text x="532" y="130" fill="#94a3b8" fontSize="10.5" textAnchor="middle">
                   {archMode === 'arm_plain'
                     ? 'ARMv8 also reorders Store-Store (breaks DCL!)'
                     : 'x86 TSO only reorders Store-Load via Store Buffer'}
                 </text>
-                <text x="532" y="152" fill="#38bdf8" fontSize="9" textAnchor="middle">
+                <text x="532" y="152" fill="#38bdf8" fontSize="10.5" textAnchor="middle">
                   Verify with OpenJDK jcstress harness
                 </text>
 
@@ -290,7 +282,7 @@ export default function JmmHappensBeforeVisualizerDiagram({
                 <text x="310" y="147" fill="#fbbf24" fontSize="10" fontWeight="700" textAnchor="middle">
                   {archMode === 'volatile_fence' ? 'StoreLoad Barrier (lock addl)' : 'Core 1 Store Buffer'}
                 </text>
-                <text x="310" y="165" fill="#e2e8f0" fontSize="9.5" textAnchor="middle">
+                <text x="310" y="165" fill="#e2e8f0" fontSize="10.5" textAnchor="middle">
                   {archMode === 'volatile_fence' ? 'Flushed before r2 = x!' : 'Holds [y = 1] queue'}
                 </text>
 
@@ -307,42 +299,38 @@ export default function JmmHappensBeforeVisualizerDiagram({
           <div className="interactive-diagram-svg-wrapper interactive-diagram-grid-bg" style={{ borderRadius: '10px', overflow: 'hidden', border: '1px solid rgba(255,255,255,0.08)' }}>
             <svg viewBox="0 0 660 190" style={{ width: '100%', height: 'auto', display: 'block' }}>
               <defs>
-                <marker id="pb-arr-g" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-                  <path d="M0,0 L0,6 L7,3 z" fill="#34d399" />
-                </marker>
-                <marker id="pb-arr-c" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-                  <path d="M0,0 L0,6 L7,3 z" fill="#38bdf8" />
-                </marker>
+                <marker id="pb-arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#34d399" /></marker>
+                <marker id="pb-arr-c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38bdf8" /></marker>
               </defs>
 
               <rect x="20" y="25" width="135" height="65" rx="8" fill="rgba(15,23,42,0.9)" stroke="#38bdf8" strokeWidth="1.5" />
               <text x="87" y="48" fill="#ffffff" fontSize="10" fontWeight="700" textAnchor="middle">(1) Thread A: Plain Write</text>
               <text x="87" y="66" fill="#38bdf8" fontSize="10" fontFamily="monospace" textAnchor="middle">data = 42;</text>
-              <text x="87" y="81" fill="#94a3b8" fontSize="8.5" textAnchor="middle">Non-volatile field</text>
+              <text x="87" y="81" fill="#94a3b8" fontSize="10.5" textAnchor="middle">Non-volatile field</text>
 
               <path d="M 161 57 L 192 57" fill="none" stroke="#38bdf8" strokeWidth="2" className="interactive-diagram-flowing-path" markerEnd="url(#pb-arr-c)" />
-              <text x="176" y="48" fill="#94a3b8" fontSize="8" textAnchor="middle">PO</text>
+              <text x="176" y="48" fill="#94a3b8" fontSize="10.5" textAnchor="middle">PO</text>
 
               <rect x="200" y="25" width="135" height="65" rx="8" fill="rgba(15,23,42,0.9)" stroke="#34d399" strokeWidth="2" />
               <text x="267" y="48" fill="#ffffff" fontSize="10" fontWeight="700" textAnchor="middle">(2) Thread A: Release</text>
               <text x="267" y="66" fill="#34d399" fontSize="10" fontFamily="monospace" textAnchor="middle">ready = true;</text>
-              <text x="267" y="81" fill="#94a3b8" fontSize="8.5" textAnchor="middle">volatile write / unlock()</text>
+              <text x="267" y="81" fill="#94a3b8" fontSize="10.5" textAnchor="middle">volatile write / unlock()</text>
 
               <path d="M 341 57 L 378 57" fill="none" stroke="#34d399" strokeWidth="2.5" className="interactive-diagram-flowing-path" markerEnd="url(#pb-arr-g)" />
-              <text x="359" y="48" fill="#34d399" fontSize="8.5" fontWeight="700" textAnchor="middle">SW</text>
+              <text x="359" y="48" fill="#34d399" fontSize="10.5" fontWeight="700" textAnchor="middle">SW</text>
 
               <rect x="386" y="25" width="125" height="65" rx="8" fill="rgba(15,23,42,0.9)" stroke="#34d399" strokeWidth="2" />
               <text x="448" y="48" fill="#ffffff" fontSize="10" fontWeight="700" textAnchor="middle">(3) Thread B: Acquire</text>
               <text x="448" y="66" fill="#34d399" fontSize="10" fontFamily="monospace" textAnchor="middle">if (ready)</text>
-              <text x="448" y="81" fill="#94a3b8" fontSize="8.5" textAnchor="middle">volatile read == true</text>
+              <text x="448" y="81" fill="#94a3b8" fontSize="10.5" textAnchor="middle">volatile read == true</text>
 
               <path d="M 517 57 L 542 57" fill="none" stroke="#38bdf8" strokeWidth="2" className="interactive-diagram-flowing-path" markerEnd="url(#pb-arr-c)" />
-              <text x="529" y="48" fill="#94a3b8" fontSize="8" textAnchor="middle">PO</text>
+              <text x="529" y="48" fill="#94a3b8" fontSize="10.5" textAnchor="middle">PO</text>
 
               <rect x="550" y="25" width="95" height="65" rx="8" fill="rgba(15,23,42,0.9)" stroke="#38bdf8" strokeWidth="1.5" />
               <text x="597" y="48" fill="#ffffff" fontSize="10" fontWeight="700" textAnchor="middle">(4) Thread B</text>
               <text x="597" y="66" fill="#34d399" fontSize="10" fontFamily="monospace" textAnchor="middle">read(data)</text>
-              <text x="597" y="81" fill="#94a3b8" fontSize="8.5" textAnchor="middle">Guaranteed 42!</text>
+              <text x="597" y="81" fill="#94a3b8" fontSize="10.5" textAnchor="middle">Guaranteed 42!</text>
 
               {/* Transitivity Arc */}
               <path d="M 87 98 Q 340 165 597 98" fill="none" stroke="#a78bfa" strokeWidth="2" className="interactive-diagram-flowing-path" markerEnd="url(#pb-arr-c)" />

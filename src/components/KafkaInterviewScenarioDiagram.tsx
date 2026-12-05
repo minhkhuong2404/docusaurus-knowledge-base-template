@@ -80,21 +80,17 @@ export default function KafkaInterviewScenarioDiagram(): React.JSX.Element {
             <div className="interactive-diagram-svg-wrapper interactive-diagram-grid-bg" style={{ borderRadius: '10px', overflow: 'hidden', marginBottom: '14px' }}>
               <svg viewBox="0 0 820 180" style={{ width: '100%', height: 'auto', display: 'block' }}>
                 <defs>
-                  <marker id="k-arrow-blue" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
-                    <path d="M 0 0 L 8 4 L 0 8 Z" fill="#38bdf8" />
-                  </marker>
-                  <marker id="k-arrow-green" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
-                    <path d="M 0 0 L 8 4 L 0 8 Z" fill="#34d399" />
-                  </marker>
+                  <marker id="k-arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38bdf8" /></marker>
+                  <marker id="k-arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#34d399" /></marker>
                 </defs>
 
                 {/* 1. Checkout Producer */}
                 <g transform="translate(15, 25)">
                   <rect x="0" y="20" width="150" height="85" rx="6" fill="rgba(56, 189, 248, 0.15)" stroke="#38bdf8" strokeWidth="1.5" />
                   <text x="12" y="45" fill="#38bdf8" fontSize="11" fontWeight="700">1. Checkout Service</text>
-                  <text x="12" y="65" fill="#e2e8f0" fontSize="9">Key: "cust_8821"</text>
-                  <text x="12" y="82" fill="#86efac" fontSize="9">Event: OrderPlaced</text>
-                  <text x="12" y="96" fill="#94a3b8" fontSize="8">Returns 200 in 3ms</text>
+                  <text x="12" y="65" fill="#e2e8f0" fontSize="10.5">Key: "cust_8821"</text>
+                  <text x="12" y="82" fill="#86efac" fontSize="10.5">Event: OrderPlaced</text>
+                  <text x="12" y="96" fill="#94a3b8" fontSize="10.5">Returns 200 in 3ms</text>
                 </g>
 
                 <path d="M 170 65 L 235 65" fill="none" stroke="#38bdf8" strokeWidth="2" markerEnd="url(#k-arrow-blue)" className="interactive-diagram-flowing-path" />
@@ -103,7 +99,7 @@ export default function KafkaInterviewScenarioDiagram(): React.JSX.Element {
                 <g transform="translate(240, 15)">
                   <rect x="0" y="0" width="280" height="125" rx="8" fill="rgba(15, 23, 42, 0.85)" stroke="#38bdf8" strokeWidth="1.5" />
                   <text x="15" y="25" fill="#38bdf8" fontSize="11" fontWeight="700">📜 Topic: `orders.placed`</text>
-                  <text x="15" y="42" fill="#94a3b8" fontSize="9">Append-only sequential log (Zero-copy DMA)</text>
+                  <text x="15" y="42" fill="#94a3b8" fontSize="10.5">Append-only sequential log (Zero-copy DMA)</text>
 
                   {/* Partition slots */}
                   <g transform="translate(15, 55)">
@@ -114,7 +110,7 @@ export default function KafkaInterviewScenarioDiagram(): React.JSX.Element {
                       </g>
                     ))}
                   </g>
-                  <text x="15" y="112" fill="#34d399" fontSize="8" fontWeight="700">▲ High Watermark: Offset #4 (Committed to all ISRs)</text>
+                  <text x="15" y="112" fill="#34d399" fontSize="10.5" fontWeight="700">▲ High Watermark: Offset #4 (Committed to all ISRs)</text>
                 </g>
 
                 <path d="M 525 65 L 585 65" fill="none" stroke="#34d399" strokeWidth="2" markerEnd="url(#k-arrow-green)" className="interactive-diagram-flowing-path" />
@@ -122,13 +118,13 @@ export default function KafkaInterviewScenarioDiagram(): React.JSX.Element {
                 {/* 3. Fan-out Consumer Groups */}
                 <g transform="translate(590, 15)">
                   <rect x="0" y="0" width="190" height="35" rx="4" fill="rgba(52, 211, 153, 0.15)" stroke="#34d399" />
-                  <text x="10" y="22" fill="#34d399" fontSize="9" fontWeight="700">💳 Payment Group (Offset 4)</text>
+                  <text x="10" y="22" fill="#34d399" fontSize="10.5" fontWeight="700">💳 Payment Group (Offset 4)</text>
 
                   <rect x="0" y="45" width="190" height="35" rx="4" fill="rgba(251, 191, 36, 0.15)" stroke="#fbbf24" />
-                  <text x="10" y="67" fill="#fbbf24" fontSize="9" fontWeight="700">🏭 Inventory Group (Offset 4)</text>
+                  <text x="10" y="67" fill="#fbbf24" fontSize="10.5" fontWeight="700">🏭 Inventory Group (Offset 4)</text>
 
                   <rect x="0" y="90" width="190" height="35" rx="4" fill="rgba(167, 139, 250, 0.15)" stroke="#a78bfa" />
-                  <text x="10" y="112" fill="#a78bfa" fontSize="9" fontWeight="700">🤖 AI Fraud Group (Offset 2 - Replay)</text>
+                  <text x="10" y="112" fill="#a78bfa" fontSize="10.5" fontWeight="700">🤖 AI Fraud Group (Offset 2 - Replay)</text>
                 </g>
               </svg>
             </div>

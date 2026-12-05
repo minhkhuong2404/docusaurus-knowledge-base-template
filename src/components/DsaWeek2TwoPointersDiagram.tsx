@@ -93,9 +93,7 @@ export default function DsaWeek2TwoPointersDiagram(): React.JSX.Element {
       <div style={{ background: '#090b14', border: '1px solid rgba(255,255,255,0.08)', borderRadius: '10px', padding: '16px', marginBottom: '12px', overflowX: 'auto' }}>
         <svg viewBox="0 0 650 150" style={{ width: '100%', minWidth: '500px', height: 'auto' }}>
           <defs>
-            <marker id="arrow-down-w2" viewBox="0 0 10 10" refX="5" refY="6" markerWidth="6" markerHeight="6" orient="auto">
-              <path d="M 1 0 L 5 10 L 9 0 z" fill="#38bdf8" />
-            </marker>
+            <marker id="arrow-down-w2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38bdf8" /></marker>
           </defs>
 
           {mode === 'twoptr' ? (
@@ -109,18 +107,18 @@ export default function DsaWeek2TwoPointersDiagram(): React.JSX.Element {
                   <g key={`num-${i}`} transform={`translate(${100 + i * 80}, 50)`}>
                     <rect width="64" height="42" rx="8" fill={isTarget ? 'rgba(52,211,153,0.3)' : isLeft || isRight ? 'rgba(56,189,248,0.2)' : 'rgba(255,255,255,0.03)'} stroke={isTarget ? '#34d399' : isLeft || isRight ? '#38bdf8' : 'rgba(255,255,255,0.12)'} strokeWidth={isTarget || isLeft || isRight ? 2 : 1} />
                     <text x="32" y="26" textAnchor="middle" fill={isTarget ? '#34d399' : isLeft || isRight ? '#38bdf8' : '#e2e8f0'} fontSize="15" fontWeight="700">{val}</text>
-                    <text x="32" y="58" textAnchor="middle" fill="#64748b" fontSize="10">i={i}</text>
+                    <text x="32" y="58" textAnchor="middle" fill="#94a3b8" fontSize="10">i={i}</text>
 
                     {isLeft && (
                       <g transform="translate(32, -15)">
                         <text x="0" y="-12" textAnchor="middle" fill="#38bdf8" fontSize="11" fontWeight="700">LEFT</text>
-                        <path d="M 0 -8 L 0 5" stroke="#38bdf8" strokeWidth="2" markerEnd="url(#arrow-down-w2)" />
+                        <path d="M 0 -8 L 0 5" stroke="#38bdf8" strokeWidth="2" markerEnd="url(#arrow-down-w2)"  className="interactive-diagram-flowing-path"/>
                       </g>
                     )}
                     {isRight && (
                       <g transform="translate(32, -15)">
                         <text x="0" y="-12" textAnchor="middle" fill="#f87171" fontSize="11" fontWeight="700">RIGHT</text>
-                        <path d="M 0 -8 L 0 5" stroke="#f87171" strokeWidth="2" markerEnd="url(#arrow-down-w2)" />
+                        <path d="M 0 -8 L 0 5" stroke="#f87171" strokeWidth="2" markerEnd="url(#arrow-down-w2)"  className="interactive-diagram-flowing-path"/>
                       </g>
                     )}
                   </g>
@@ -136,7 +134,7 @@ export default function DsaWeek2TwoPointersDiagram(): React.JSX.Element {
                   <g key={`win-${i}`} transform={`translate(${100 + i * 75}, 50)`}>
                     <rect width="60" height="42" rx="8" fill={inWin ? 'rgba(251,191,36,0.25)' : 'rgba(255,255,255,0.03)'} stroke={inWin ? '#fbbf24' : 'rgba(255,255,255,0.12)'} strokeWidth={inWin ? 2 : 1} />
                     <text x="30" y="26" textAnchor="middle" fill={inWin ? '#fbbf24' : '#e2e8f0'} fontSize="15" fontWeight="700">{val}</text>
-                    <text x="30" y="58" textAnchor="middle" fill="#64748b" fontSize="10">i={i}</text>
+                    <text x="30" y="58" textAnchor="middle" fill="#94a3b8" fontSize="10">i={i}</text>
                     {i === s.L && (
                       <text x="30" y="-10" textAnchor="middle" fill="#34d399" fontSize="10" fontWeight="700">L ↓</text>
                     )}

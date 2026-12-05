@@ -87,9 +87,7 @@ export default function WriteBottleneckDiagram(): React.JSX.Element {
           <defs>
             {/* Dynamic arrow markers based on colors to prevent grey mismatch */}
             {BOTTLENECKS.map(b => (
-              <marker key={`arr-${b.id}`} id={`arr-${b.id}`} viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-                <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill={b.color} />
-              </marker>
+              <marker key={`arr-${b.id}`} id={`arr-${b.id}`} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill={b.color} /></marker>
             ))}
           </defs>
 

@@ -42,9 +42,7 @@ export default function KafkaHashKeyPartitioningDiagram(): React.JSX.Element {
             <svg viewBox="0 0 620 390" style={{ width: '100%', height: 'auto' }}>
               <defs>
                 {KEYS.map(k => (
-                  <marker key={`${k.key}-${k.y}`} id={`hash-arr-${k.color.slice(1)}-${k.y}`} markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto">
-                    <path d="M0,0 L0,6 L7,3 z" fill={k.color} />
-                  </marker>
+                  <marker key={`${k.key}-${k.y}`} id={`hash-arr-${k.color.slice(1)}-${k.y}`} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill={k.color} /></marker>
                 ))}
               </defs>
 
@@ -68,7 +66,7 @@ export default function KafkaHashKeyPartitioningDiagram(): React.JSX.Element {
                       {k.key}
                     </text>
                     {k.repeat && (
-                      <text x="75" y={k.y + 27} textAnchor="middle" fill={k.color} fontSize="9" opacity={selectedKey !== null && !isSelected ? 0.2 : 0.65}>
+                      <text x="75" y={k.y + 27} textAnchor="middle" fill={k.color} fontSize="10.5" opacity={selectedKey !== null && !isSelected ? 0.2 : 0.65}>
                         (same key as #1)
                       </text>
                     )}
@@ -80,7 +78,7 @@ export default function KafkaHashKeyPartitioningDiagram(): React.JSX.Element {
               {KEYS.map((k, i) => {
                 const isSelected = selectedKey === i;
                 return (
-                  <text key={i} x="240" y={k.y + 17} textAnchor="middle" fill={k.color} fontSize="9.5" fontFamily="monospace"
+                  <text key={i} x="240" y={k.y + 17} textAnchor="middle" fill={k.color} fontSize="10.5" fontFamily="monospace"
                     opacity={selectedKey !== null && !isSelected ? 0.15 : 0.8}
                     style={{ transition: 'opacity 0.25s ease' }}>
                     {k.hex} % 5 = {k.result}
@@ -98,7 +96,7 @@ export default function KafkaHashKeyPartitioningDiagram(): React.JSX.Element {
                     opacity={selectedKey !== null ? (isSelected ? 1 : 0.08) : 0.45}
                     strokeDasharray={k.repeat ? '5 3' : undefined}
                     markerEnd={`url(#hash-arr-${k.color.slice(1)}-${k.y})`}
-                    style={{ transition: 'opacity 0.25s ease' }} />
+                    style={{ transition: 'opacity 0.25s ease' }}  className="interactive-diagram-flowing-path"/>
                 );
               })}
 

@@ -26,18 +26,10 @@ export default function MultiRegionDiagram() {
         <div className="interactive-diagram-svg-wrapper interactive-diagram-grid-bg">
           <svg viewBox="0 0 500 320" className="interactive-diagram">
             <defs>
-              <marker id="arr-blue" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto">
-                <path d="M0,0 L0,6 L6,3 z" fill="#38bdf8" />
-              </marker>
-              <marker id="arr-green" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto">
-                <path d="M0,0 L0,6 L6,3 z" fill="#34d399" />
-              </marker>
-              <marker id="arr-amber" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto">
-                <path d="M0,0 L0,6 L6,3 z" fill="#fbbf24" />
-              </marker>
-              <marker id="arr-red" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto">
-                <path d="M0,0 L0,6 L6,3 z" fill="#f87171" />
-              </marker>
+              <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38bdf8" /></marker>
+              <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#34d399" /></marker>
+              <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#fbbf24" /></marker>
+              <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#f87171" /></marker>
             </defs>
 
             {/* Region A Container */}
@@ -144,7 +136,7 @@ export default function MultiRegionDiagram() {
             ) : (
               <g>
                 <path d="M 170 245 L 330 245" fill="none" stroke="#f87171" strokeWidth="1.5" strokeDasharray="3 3" />
-                <text x="250" y="238" textAnchor="middle" fill="#f87171" fontSize="9" fontWeight="bold">Replication Down</text>
+                <text x="250" y="238" textAnchor="middle" fill="#f87171" fontSize="10.5" fontWeight="bold">Replication Down</text>
                 <line x1="230" y1="240" x2="270" y2="250" stroke="#f87171" strokeWidth="2" />
               </g>
             )}

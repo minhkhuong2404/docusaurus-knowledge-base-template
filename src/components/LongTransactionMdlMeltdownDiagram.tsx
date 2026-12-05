@@ -173,7 +173,7 @@ export default function LongTransactionMdlMeltdownDiagram({
                       <text x="10" y="18" fill="#f87171" fontSize="10" fontWeight="800">
                         {mdlStep === 3 ? "BLOCKED QUEUE: 98 FastAPI / Spring Boot Worker Connections!" : "Blocked: SELECT * FROM orders WHERE id = 123 (Waiting for metadata lock)"}
                       </text>
-                      <text x="10" y="34" fill="#e2e8f0" fontSize="9">
+                      <text x="10" y="34" fill="#e2e8f0" fontSize="10.5">
                         MySQL blocks all readers behind pending exclusive DDL to prevent writer starvation!
                       </text>
                     </g>

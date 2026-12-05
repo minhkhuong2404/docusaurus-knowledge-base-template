@@ -3,6 +3,8 @@ title: pacs.002 Status Report
 description: Overview of ISO 20022 pacs.002 payment status reports.
 tags: [banking, iso20022, pacs002]
 ---
+import InteractiveFlowDiagram from '@site/src/components/InteractiveFlowDiagram';
+
 
 # pacs.002
 
@@ -39,17 +41,11 @@ Status usage varies by scheme. Some rails only emit subsets.
 
 ## Message Structure (High Level)
 
-```text
-pacs.002
-├── GrpHdr (message metadata)
-└── OrgnlGrpInfAndSts
-    ├── OrgnlMsgId / OrgnlMsgNmId
-    ├── OrgnlNbOfTxs / OrgnlCtrlSum (optional)
-    └── TxInfAndSts (per transaction status)
-        ├── OrgnlInstrId / OrgnlEndToEndId / OrgnlTxId
-        ├── TxSts
-        └── StsRsnInf (reason code + narrative)
-```
+<InteractiveFlowDiagram
+  title={"Message Structure (High Level)"}
+  variant={"hierarchy"}
+  nodes={[{"label":"pacs.002"},{"label":"GrpHdr","sub":"message metadata","detail":"GrpHdr (message metadata)","level":1},{"label":"OrgnlGrpInfAndSts","level":1},{"label":"OrgnlMsgId / OrgnlMsgNmId","level":2},{"label":"OrgnlNbOfTxs / OrgnlCtrlSum","sub":"optional","detail":"OrgnlNbOfTxs / OrgnlCtrlSum (optional)","level":2},{"label":"TxInfAndSts","sub":"per transaction status","detail":"TxInfAndSts (per transaction status)","level":2},{"label":"OrgnlInstrId / OrgnlEndToEndId / OrgnlTxId","level":3},{"label":"TxSts","level":3},{"label":"StsRsnInf","sub":"reason code + narrative","detail":"StsRsnInf (reason code + narrative)","level":3}]}
+/>
 
 ## Common Reason Codes
 

@@ -59,13 +59,13 @@ export default function BloomFilterChallengeDiagram(): React.JSX.Element {
           <svg viewBox="0 0 360 150" className="interactive-diagram-svg">
             {/* Client request */}
             <rect x="20" y="50" width="70" height="40" rx="4" fill="rgba(255,255,255,0.02)" stroke="rgba(255,255,255,0.15)" strokeWidth="1" />
-            <text x="55" y="74" textAnchor="middle" fill="var(--ifm-color-content)" fontSize="9" fontWeight="bold">Client Pod</text>
+            <text x="55" y="74" textAnchor="middle" fill="var(--ifm-color-content)" fontSize="10.5" fontWeight="bold">Client Pod</text>
 
             {mode === 'hashset' && (
               <g>
                 <rect x="180" y="30" width="130" height="80" rx="6" fill="rgba(248,113,113,0.08)" stroke="#f87171" strokeWidth="1.5" />
                 <text x="245" y="52" textAnchor="middle" fill="#f87171" fontSize="10.5" fontWeight="800">In-Memory Hash Set</text>
-                <text x="245" y="70" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="8.5">RAM Size: 5.6 GB</text>
+                <text x="245" y="70" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">RAM Size: 5.6 GB</text>
                 <text x="245" y="85" textAnchor="middle" fill="#f87171" fontSize="7.5" fontWeight="bold">💥 MEMORY OVERFLOW (OOM)</text>
                 <path d="M 90 70 L 172 70" fill="none" stroke="#f87171" strokeWidth="1.5" />
               </g>
@@ -75,7 +75,7 @@ export default function BloomFilterChallengeDiagram(): React.JSX.Element {
               <g>
                 <rect x="180" y="30" width="130" height="80" rx="6" fill="rgba(251,191,36,0.08)" stroke="#fbbf24" strokeWidth="1.5" />
                 <text x="245" y="52" textAnchor="middle" fill="#fbbf24" fontSize="10.5" fontWeight="800">Database Server</text>
-                <text x="245" y="70" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="8.5">Disk I/O Latency: ~20ms</text>
+                <text x="245" y="70" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">Disk I/O Latency: ~20ms</text>
                 <text x="245" y="85" textAnchor="middle" fill="#fbbf24" fontSize="7.5" fontWeight="bold">⚠️ DB IOPS EXHAUSTED</text>
                 <path d="M 90 70 L 172 70" fill="none" stroke="#fbbf24" strokeWidth="1.5" />
               </g>
@@ -85,13 +85,13 @@ export default function BloomFilterChallengeDiagram(): React.JSX.Element {
               <g>
                 {/* Bloom Filter shield */}
                 <rect x="130" y="35" width="90" height="70" rx="5" fill="rgba(52,211,153,0.08)" stroke="#34d399" strokeWidth="1.5" />
-                <text x="175" y="58" textAnchor="middle" fill="#34d399" fontSize="9" fontWeight="800">Bloom Filter</text>
+                <text x="175" y="58" textAnchor="middle" fill="#34d399" fontSize="10.5" fontWeight="800">Bloom Filter</text>
                 <text x="175" y="72" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="7">12 MB RAM (0.1ms)</text>
                 <text x="175" y="88" textAnchor="middle" fill="#34d399" fontSize="6.5" fontWeight="bold">Shields 99% of Misses</text>
 
                 {/* DB */}
                 <rect x="260" y="50" width="80" height="40" rx="4" fill="rgba(0,0,0,0.15)" stroke="rgba(255,255,255,0.12)" strokeWidth="1" />
-                <text x="300" y="74" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="9">Database</text>
+                <text x="300" y="74" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">Database</text>
 
                 <path d="M 90 70 L 122 70" fill="none" stroke="#34d399" strokeWidth="1.5" />
                 <path d="M 220 70 L 252 70" fill="none" stroke="rgba(255,255,255,0.1)" strokeWidth="1.2" strokeDasharray="3,3" />

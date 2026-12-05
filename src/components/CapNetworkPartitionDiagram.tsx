@@ -55,12 +55,8 @@ export default function CapNetworkPartitionDiagram(): React.JSX.Element {
         <div className="interactive-diagram-svg-wrapper interactive-diagram-grid-bg">
           <svg viewBox="0 0 350 210" className="interactive-diagram-svg">
             <defs>
-              <marker id="part-arr" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
-                <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="rgba(148,163,184,0.3)" />
-              </marker>
-              <marker id="part-arr-color" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
-                <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#ef4444" />
-              </marker>
+              <marker id="part-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="rgba(148,163,184,0.3)" /></marker>
+              <marker id="part-arr-color" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#ef4444" /></marker>
             </defs>
 
             {/* Replication Link between Node A and Node B */}
@@ -76,15 +72,15 @@ export default function CapNetworkPartitionDiagram(): React.JSX.Element {
                 {/* Bolt / Partition line */}
                 <path d="M 165 75 L 185 115" stroke="#ef4444" strokeWidth="3" strokeLinecap="round" />
                 <path d="M 185 75 L 165 115" stroke="#ef4444" strokeWidth="3" strokeLinecap="round" />
-                <text x="175" y="65" textAnchor="middle" fill="#ef4444" fontSize="8" fontWeight="bold">⚡ PARTITIONED</text>
+                <text x="175" y="65" textAnchor="middle" fill="#ef4444" fontSize="10.5" fontWeight="bold">⚡ PARTITIONED</text>
               </g>
             )}
 
             {/* Node A (Payment DB Region 1) */}
             <g>
               <rect x="25" y="70" width="70" height="50" rx="6" fill="rgba(56,189,248,0.1)" stroke="#38bdf8" strokeWidth="1.5" />
-              <text x="60" y="88" textAnchor="middle" fill="#38bdf8" fontSize="9.5" fontWeight="bold">Node A</text>
-              <text x="60" y="105" textAnchor="middle" fill="#cbd5e1" fontSize="8" fontFamily="monospace">
+              <text x="60" y="88" textAnchor="middle" fill="#38bdf8" fontSize="10.5" fontWeight="bold">Node A</text>
+              <text x="60" y="105" textAnchor="middle" fill="#cbd5e1" fontSize="10.5" fontFamily="monospace">
                 {state === 'NORMAL' ? 'Val: v1' : 'Val: v2 (Write)'}
               </text>
             </g>
@@ -92,8 +88,8 @@ export default function CapNetworkPartitionDiagram(): React.JSX.Element {
             {/* Node B (Payment DB Region 2) */}
             <g>
               <rect x="255" y="70" width="70" height="50" rx="6" fill="rgba(167,135,250,0.1)" stroke="#a78bfa" strokeWidth="1.5" />
-              <text x="290" y="88" textAnchor="middle" fill="#a78bfa" fontSize="9.5" fontWeight="bold">Node B</text>
-              <text x="290" y="105" textAnchor="middle" fill="#cbd5e1" fontSize="8" fontFamily="monospace">
+              <text x="290" y="88" textAnchor="middle" fill="#a78bfa" fontSize="10.5" fontWeight="bold">Node B</text>
+              <text x="290" y="105" textAnchor="middle" fill="#cbd5e1" fontSize="10.5" fontFamily="monospace">
                 {state === 'NORMAL' ? 'Val: v1' : state === 'PARTITION_CP' ? 'Val: v1' : 'Val: v1 (Stale)'}
               </text>
             </g>
@@ -101,7 +97,7 @@ export default function CapNetworkPartitionDiagram(): React.JSX.Element {
             {/* Client (reads from nodes) */}
             <g>
               <rect x="135" y="155" width="80" height="30" rx="4" fill="rgba(255,255,255,0.02)" stroke="rgba(255,255,255,0.2)" strokeWidth="1" />
-              <text x="175" y="174" textAnchor="middle" fill="#cbd5e1" fontSize="8.5" fontWeight="bold">Client API</text>
+              <text x="175" y="174" textAnchor="middle" fill="#cbd5e1" fontSize="10.5" fontWeight="bold">Client API</text>
             </g>
 
             {/* Arrows from Client to nodes */}

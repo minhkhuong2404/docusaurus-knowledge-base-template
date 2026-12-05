@@ -81,28 +81,8 @@ export default function ShardedCountersLeaderboardDiagram(): React.JSX.Element {
           aria-label="Sharded counters ingestion and aggregation pipeline"
         >
           <defs>
-            <marker
-              id="arrow-amber-sharded"
-              viewBox="0 0 10 10"
-              refX="7"
-              refY="5"
-              markerWidth="6"
-              markerHeight="6"
-              orient="auto-start-reverse"
-            >
-              <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#fbbf24" />
-            </marker>
-            <marker
-              id="arrow-green-sharded"
-              viewBox="0 0 10 10"
-              refX="7"
-              refY="5"
-              markerWidth="6"
-              markerHeight="6"
-              orient="auto-start-reverse"
-            >
-              <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#34d399" />
-            </marker>
+            <marker id="arrow-amber-sharded" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#fbbf24" /></marker>
+            <marker id="arrow-green-sharded" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#34d399" /></marker>
           </defs>
 
           {/* Producer Ingestion Node */}
@@ -112,7 +92,7 @@ export default function ShardedCountersLeaderboardDiagram(): React.JSX.Element {
             <text x="55" y="77" textAnchor="middle" fill="#fbbf24" fontSize="12" fontWeight="800">⚡</text>
             <text x="115" y="70" textAnchor="middle" fill="var(--ifm-color-content)" fontSize="12" fontWeight="700">Write Ingestion</text>
             <text x="115" y="88" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10">100,000 req/sec</text>
-            <text x="115" y="112" textAnchor="middle" fill="#fbbf24" fontSize="9.5" fontWeight="600">rand(0, N-1) Sharding</text>
+            <text x="115" y="112" textAnchor="middle" fill="#fbbf24" fontSize="10.5" fontWeight="600">rand(0, N-1) Sharding</text>
           </g>
 
           {/* Animated Paths to 4 Shards */}
@@ -159,7 +139,7 @@ export default function ShardedCountersLeaderboardDiagram(): React.JSX.Element {
             <text x="715" y="80" textAnchor="middle" fill="#34d399" fontSize="12" fontWeight="800">Σ</text>
             <text x="800" y="70" textAnchor="middle" fill="var(--ifm-color-content)" fontSize="13" fontWeight="700">Parallel Sum Aggregator</text>
             <text x="800" y="90" textAnchor="middle" fill="#34d399" fontSize="12" fontWeight="700">Total: {simulatedLikes.toLocaleString()}</text>
-            <text x="800" y="112" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="9.5">O(N) Read / O(1) Scatter-Gather</text>
+            <text x="800" y="112" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">O(N) Read / O(1) Scatter-Gather</text>
           </g>
         </svg>
       </div>

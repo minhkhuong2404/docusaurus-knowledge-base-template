@@ -86,15 +86,9 @@ export default function KafkaVsRabbitMqVsSqsDiagram(): React.JSX.Element {
         <div className="interactive-diagram-svg-wrapper interactive-diagram-grid-bg" style={{ borderRadius: '10px', overflow: 'hidden', marginBottom: '14px' }}>
           <svg viewBox="0 0 820 220" style={{ width: '100%', height: 'auto', display: 'block' }}>
             <defs>
-              <marker id="arrow-k-blue" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
-                <path d="M 0 0 L 8 4 L 0 8 Z" fill="#38bdf8" />
-              </marker>
-              <marker id="arrow-k-amber" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
-                <path d="M 0 0 L 8 4 L 0 8 Z" fill="#fbbf24" />
-              </marker>
-              <marker id="arrow-k-orange" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
-                <path d="M 0 0 L 8 4 L 0 8 Z" fill="#f97316" />
-              </marker>
+              <marker id="arrow-k-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38bdf8" /></marker>
+              <marker id="arrow-k-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#fbbf24" /></marker>
+              <marker id="arrow-k-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#f97316" /></marker>
             </defs>
 
             {selectedTech === 'kafka' && (
@@ -102,7 +96,7 @@ export default function KafkaVsRabbitMqVsSqsDiagram(): React.JSX.Element {
                 {/* Producers */}
                 <rect x="0" y="30" width="100" height="70" rx="6" fill="rgba(56, 189, 248, 0.15)" stroke="#38bdf8" />
                 <text x="12" y="60" fill="#38bdf8" fontSize="11" fontWeight="700">Producers</text>
-                <text x="12" y="80" fill="#e0f2fe" fontSize="9">Writes by Key</text>
+                <text x="12" y="80" fill="#e0f2fe" fontSize="10.5">Writes by Key</text>
 
                 <path d="M 105 65 L 155 65" fill="none" stroke="#38bdf8" strokeWidth="2" markerEnd="url(#arrow-k-blue)" className="interactive-diagram-flowing-path" />
 
@@ -121,8 +115,8 @@ export default function KafkaVsRabbitMqVsSqsDiagram(): React.JSX.Element {
                   ))}
                   {/* Offset pointer */}
                   <path d="M 175 40 L 175 32" fill="none" stroke="#34d399" strokeWidth="2" markerEnd="url(#arrow-k-blue)" />
-                  <text x="125" y="55" fill="#34d399" fontSize="9" fontWeight="700">▲ Consumer Group A (Offset 2)</text>
-                  <text x="260" y="55" fill="#fbbf24" fontSize="9" fontWeight="700">▲ Analytics Group B (Offset 5)</text>
+                  <text x="125" y="55" fill="#34d399" fontSize="10.5" fontWeight="700">▲ Consumer Group A (Offset 2)</text>
+                  <text x="260" y="55" fill="#fbbf24" fontSize="10.5" fontWeight="700">▲ Analytics Group B (Offset 5)</text>
                 </g>
 
                 {/* Partition 1 Log Slots */}
@@ -142,11 +136,11 @@ export default function KafkaVsRabbitMqVsSqsDiagram(): React.JSX.Element {
                 <g transform="translate(590, 15)">
                   <rect x="0" y="0" width="180" height="60" rx="6" fill="rgba(52, 211, 153, 0.15)" stroke="#34d399" />
                   <text x="10" y="24" fill="#34d399" fontSize="10" fontWeight="700">Consumer Group 1 (Orders)</text>
-                  <text x="10" y="45" fill="#e2e8f0" fontSize="9">Pull loop, commits offset</text>
+                  <text x="10" y="45" fill="#e2e8f0" fontSize="10.5">Pull loop, commits offset</text>
 
                   <rect x="0" y="70" width="180" height="60" rx="6" fill="rgba(251, 191, 36, 0.15)" stroke="#fbbf24" />
                   <text x="10" y="94" fill="#fbbf24" fontSize="10" fontWeight="700">Consumer Group 2 (Fraud AI)</text>
-                  <text x="10" y="115" fill="#e2e8f0" fontSize="9">Replays stream at own pace</text>
+                  <text x="10" y="115" fill="#e2e8f0" fontSize="10.5">Replays stream at own pace</text>
                 </g>
               </g>
             )}
@@ -156,16 +150,16 @@ export default function KafkaVsRabbitMqVsSqsDiagram(): React.JSX.Element {
                 {/* Producer */}
                 <rect x="0" y="40" width="100" height="60" rx="6" fill="rgba(251, 191, 36, 0.15)" stroke="#fbbf24" />
                 <text x="15" y="65" fill="#fbbf24" fontSize="11" fontWeight="700">Publisher</text>
-                <text x="15" y="82" fill="#e2e8f0" fontSize="9">Routing Key</text>
+                <text x="15" y="82" fill="#e2e8f0" fontSize="10.5">Routing Key</text>
 
                 <path d="M 105 70 L 155 70" fill="none" stroke="#fbbf24" strokeWidth="2" markerEnd="url(#arrow-k-amber)" className="interactive-diagram-flowing-path" />
 
                 {/* Exchange */}
                 <rect x="160" y="20" width="120" height="100" rx="8" fill="rgba(251, 191, 36, 0.2)" stroke="#fbbf24" strokeWidth="1.5" />
                 <text x="175" y="45" fill="#fbbf24" fontSize="11" fontWeight="700">Smart Exchange</text>
-                <text x="175" y="65" fill="#ffffff" fontSize="9">Direct / Topic</text>
-                <text x="175" y="85" fill="#ffffff" fontSize="9">Fanout / Headers</text>
-                <text x="175" y="105" fill="#fef08a" fontSize="8">Binding Rules</text>
+                <text x="175" y="65" fill="#ffffff" fontSize="10.5">Direct / Topic</text>
+                <text x="175" y="85" fill="#ffffff" fontSize="10.5">Fanout / Headers</text>
+                <text x="175" y="105" fill="#fef08a" fontSize="10.5">Binding Rules</text>
 
                 {/* Flow to Queues */}
                 <path d="M 285 50 L 335 30" fill="none" stroke="#fbbf24" strokeWidth="1.5" markerEnd="url(#arrow-k-amber)" className="interactive-diagram-flowing-path" />
@@ -174,11 +168,11 @@ export default function KafkaVsRabbitMqVsSqsDiagram(): React.JSX.Element {
                 {/* Queues */}
                 <rect x="340" y="10" width="180" height="50" rx="6" fill="rgba(15, 23, 42, 0.85)" stroke="#38bdf8" />
                 <text x="350" y="30" fill="#38bdf8" fontSize="10" fontWeight="700">Queue: emails.*</text>
-                <text x="350" y="48" fill="#e2e8f0" fontSize="8">Transient: Deleted on ACK</text>
+                <text x="350" y="48" fill="#e2e8f0" fontSize="10.5">Transient: Deleted on ACK</text>
 
                 <rect x="340" y="80" width="180" height="50" rx="6" fill="rgba(15, 23, 42, 0.85)" stroke="#f472b6" />
                 <text x="350" y="100" fill="#f472b6" fontSize="10" fontWeight="700">Queue: audit.critical</text>
-                <text x="350" y="118" fill="#e2e8f0" fontSize="8">DLX on reject (Dead Letter)</text>
+                <text x="350" y="118" fill="#e2e8f0" fontSize="10.5">DLX on reject (Dead Letter)</text>
 
                 {/* Push to Workers */}
                 <path d="M 525 35 L 575 35" fill="none" stroke="#34d399" strokeWidth="2" markerEnd="url(#arrow-k-amber)" />
@@ -187,11 +181,11 @@ export default function KafkaVsRabbitMqVsSqsDiagram(): React.JSX.Element {
                 {/* Workers */}
                 <rect x="580" y="10" width="170" height="50" rx="6" fill="rgba(52, 211, 153, 0.15)" stroke="#34d399" />
                 <text x="590" y="30" fill="#34d399" fontSize="10" fontWeight="700">Worker A (Push)</text>
-                <text x="590" y="48" fill="#e2e8f0" fontSize="9">Sends ack / nack</text>
+                <text x="590" y="48" fill="#e2e8f0" fontSize="10.5">Sends ack / nack</text>
 
                 <rect x="580" y="80" width="170" height="50" rx="6" fill="rgba(52, 211, 153, 0.15)" stroke="#34d399" />
                 <text x="590" y="100" fill="#34d399" fontSize="10" fontWeight="700">Worker B (Push)</text>
-                <text x="590" y="118" fill="#e2e8f0" fontSize="9">Prefetch limit = 50</text>
+                <text x="590" y="118" fill="#e2e8f0" fontSize="10.5">Prefetch limit = 50</text>
               </g>
             )}
 
@@ -200,7 +194,7 @@ export default function KafkaVsRabbitMqVsSqsDiagram(): React.JSX.Element {
                 {/* AWS S3 / App Producer */}
                 <rect x="0" y="40" width="110" height="60" rx="6" fill="rgba(249, 115, 22, 0.15)" stroke="#f97316" />
                 <text x="10" y="65" fill="#f97316" fontSize="11" fontWeight="700">AWS Services / App</text>
-                <text x="10" y="82" fill="#e2e8f0" fontSize="9">SendMessage API</text>
+                <text x="10" y="82" fill="#e2e8f0" fontSize="10.5">SendMessage API</text>
 
                 <path d="M 115 70 L 165 70" fill="none" stroke="#f97316" strokeWidth="2" markerEnd="url(#arrow-k-orange)" className="interactive-diagram-flowing-path" />
 
@@ -212,7 +206,7 @@ export default function KafkaVsRabbitMqVsSqsDiagram(): React.JSX.Element {
                 {/* Visibility Timeout Box */}
                 <rect x="185" y="75" width="310" height="45" rx="4" fill="rgba(249, 115, 22, 0.2)" stroke="#f97316" />
                 <text x="195" y="94" fill="#ffffff" fontSize="10" fontWeight="700">⏱️ Visibility Timeout (e.g. 30s)</text>
-                <text x="195" y="110" fill="#fed7aa" fontSize="9">Hides message while worker processes. Auto-reappears on crash.</text>
+                <text x="195" y="110" fill="#fed7aa" fontSize="10.5">Hides message while worker processes. Auto-reappears on crash.</text>
 
                 <path d="M 515 70 L 565 70" fill="none" stroke="#f97316" strokeWidth="2" markerEnd="url(#arrow-k-orange)" className="interactive-diagram-flowing-path" />
 
@@ -220,11 +214,11 @@ export default function KafkaVsRabbitMqVsSqsDiagram(): React.JSX.Element {
                 <g transform="translate(570, 20)">
                   <rect x="0" y="0" width="190" height="50" rx="6" fill="rgba(249, 115, 22, 0.15)" stroke="#f97316" />
                   <text x="10" y="24" fill="#f97316" fontSize="10" fontWeight="700">AWS Lambda Function</text>
-                  <text x="10" y="42" fill="#e2e8f0" fontSize="9">Event source trigger (auto scale)</text>
+                  <text x="10" y="42" fill="#e2e8f0" fontSize="10.5">Event source trigger (auto scale)</text>
 
                   <rect x="0" y="60" width="190" height="50" rx="6" fill="rgba(52, 211, 153, 0.15)" stroke="#34d399" />
                   <text x="10" y="84" fill="#34d399" fontSize="10" fontWeight="700">EC2 Worker Pull Loop</text>
-                  <text x="10" y="102" fill="#e2e8f0" fontSize="9">DeleteMessage on success</text>
+                  <text x="10" y="102" fill="#e2e8f0" fontSize="10.5">DeleteMessage on success</text>
                 </g>
               </g>
             )}

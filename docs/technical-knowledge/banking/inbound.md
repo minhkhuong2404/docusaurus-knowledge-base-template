@@ -6,6 +6,8 @@ sidebar_position: 3
 description: Complete guide to inbound payment processing — STP vs exception routing, credit hold rules, beneficiary validation, camt.054 notification, and engineering patterns.
 tags: [banking, inbound, payments, stp, credit, camt054, beneficiary]
 ---
+import InteractiveFlowDiagram from '@site/src/components/InteractiveFlowDiagram';
+
 
 # 📥 Inbound Payments
 
@@ -28,53 +30,11 @@ An **inbound payment** is a credit transfer received by a bank on behalf of one 
 
 ## Inbound Payment Processing — End to End
 
-```
-Inbound pacs.008 / DE credit arrives at bank
-        │
-        ▼
-1. SCHEMA VALIDATION
-   - Message format correct?
-   - All mandatory fields present?
-   - Character encoding valid?
-        │
-        ▼
-2. DUPLICATE DETECTION
-   - Check MsgId, InstrId, EndToEndId, UETR
-   - If duplicate: reject with AM05 or log and skip
-        │
-        ▼
-3. BENEFICIARY LOOKUP
-   - Resolve BSB/account or PayID to customer record
-   - Account exists? Active? Type compatible?
-   - If not found: REJECT (AC01/AC04) or exception queue
-        │
-        ▼
-4. COMPLIANCE CHECKS (parallel)
-   ├── Sanctions screening (debtor, creditor, remittance info)
-   ├── AML / Transaction Monitoring
-   └── Fraud rules
-        │
-        ├── PASS → proceed
-        └── FAIL → HOLD for manual review (compliance queue)
-        │
-        ▼
-5. CREDIT HOLD ASSESSMENT
-   - Large amount triggers temporary hold?
-   - Structuring indicators?
-   - High-risk jurisdiction?
-        │
-        ▼
-6. CREDIT POSTING
-   - Debit settlement/nostro account
-   - Credit customer account
-   - Record with full reference chain
-        │
-        ▼
-7. CUSTOMER NOTIFICATION
-   - Send camt.054 (debit/credit notification)
-   - Push notification (mobile banking)
-   - Send pacs.002 acknowledgement back to sender
-```
+<InteractiveFlowDiagram
+  title={"Inbound Payment Processing — End to End"}
+  variant={"hierarchy"}
+  nodes={[{"label":"Inbound pacs.008 / DE credit arrives at bank"},{"label":"1. SCHEMA VALIDATION"},{"label":"Message format correct?","level":1},{"label":"All mandatory fields present?","level":1},{"label":"Character encoding valid?","level":1},{"label":"2. DUPLICATE DETECTION"},{"label":"Check MsgId, InstrId, EndToEndId, UETR","level":1},{"label":"If duplicate: reject with AM05 or log and skip","level":1},{"label":"3. BENEFICIARY LOOKUP","detail":"3. BENEFICIARY LOOKUP · Additional stages: Resolve BSB/account or PayID to customer record · Account exists? Active? Type compatible? · If not found: REJECT (AC01/AC04) or exception queue · 4. COMPLIANCE CHECKS (parallel) · Sanctions screening (debtor, creditor, remittance info) · AML / Transaction Monitoring · Fraud rules · PASS → proceed · FAIL → HOLD for manual review (compliance queue) · 5. CREDIT HOLD ASSESSMENT · Large amount triggers temporary hold? · Structuring indicators? · High-risk jurisdiction? · 6. CREDIT POSTING · Debit settlement/nostro account · Credit customer account · Record with full reference chain · 7. CUSTOMER NOTIFICATION · Send camt.054 (debit/credit notification) · Push notification (mobile banking) · Send pacs.002 acknowledgement back to sender"}]}
+/>
 
 ---
 

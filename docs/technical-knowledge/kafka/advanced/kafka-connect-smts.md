@@ -10,6 +10,8 @@ tags:
 - kafka-connect
 - smt
 ---
+import InteractiveFlowDiagram from '@site/src/components/InteractiveFlowDiagram';
+
 
 # Kafka Connect: Single Message Transforms (SMTs)
 
@@ -38,10 +40,11 @@ SMTs are ideal for **simple, stateless per-record transformations**. They are NO
 For **source connectors**: SMTs run after data is read from the source, before writing to Kafka.  
 For **sink connectors**: SMTs run after reading from Kafka, before writing to the destination.
 
-```
-Source System → [Read] → [SMT Chain] → Kafka Topic      (source connector)
-Kafka Topic → [Read] → [SMT Chain] → Destination System  (sink connector)
-```
+<InteractiveFlowDiagram
+  title={"How SMTs Work"}
+  variant={"flow"}
+  nodes={[{"label":"Source System","detail":"Source System → [Read] → [SMT Chain] → Kafka Topic (source connector)"},{"label":"[Read]","detail":"Source System → [Read] → [SMT Chain] → Kafka Topic (source connector)"},{"label":"[SMT Chain]","detail":"Source System → [Read] → [SMT Chain] → Kafka Topic (source connector)"},{"label":"Kafka Topic (source connector)","detail":"Source System → [Read] → [SMT Chain] → Kafka Topic (source connector)"},{"label":"Kafka Topic","detail":"Kafka Topic → [Read] → [SMT Chain] → Destination System (sink connector)"},{"label":"[Read]","detail":"Kafka Topic → [Read] → [SMT Chain] → Destination System (sink connector)"},{"label":"[SMT Chain]","detail":"Kafka Topic → [Read] → [SMT Chain] → Destination System (sink connector)"},{"label":"Destination System (sink connector)","detail":"Kafka Topic → [Read] → [SMT Chain] → Destination System (sink connector)"}]}
+/>
 
 Each SMT receives a record, applies its transformation, and passes the modified record to the next SMT.
 

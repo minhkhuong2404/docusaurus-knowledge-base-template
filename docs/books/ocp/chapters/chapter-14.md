@@ -13,6 +13,8 @@ tags:
   - file-attributes
   - java-se-21
 ---
+import InteractiveFlowDiagram from '@site/src/components/InteractiveFlowDiagram';
+
 
 # Chapter 14 — I/O
 
@@ -117,20 +119,11 @@ I/O streams represent a flow of data. They can be divided into several axes:
 
 ### Common Stream Hierarchy
 
-```
-Byte Streams (Binary Data)            Character Streams (Text Data)
-----------------------------------    --------------------------------------
-InputStream                           Reader
-  ├── FileInputStream (Low)             ├── FileReader (Low)
-  ├── BufferedInputStream (High)        ├── BufferedReader (High)
-  └── ObjectInputStream (High)          └── InputStreamReader (Bridge/High)
-
-OutputStream                          Writer
-  ├── FileOutputStream (Low)            ├── FileWriter (Low)
-  ├── BufferedOutputStream (High)       ├── BufferedWriter (High)
-  ├── ObjectOutputStream (High)         ├── OutputStreamWriter (Bridge/High)
-  └── PrintStream (High)                └── PrintWriter (High)
-```
+<InteractiveFlowDiagram
+  title={"Common Stream Hierarchy"}
+  variant={"hierarchy"}
+  nodes={[{"label":"Byte Streams (Binary Data) Character Streams","sub":"Text Data","detail":"Byte Streams (Binary Data) Character Streams (Text Data)"},{"label":"InputStream Reader"},{"label":"FileInputStream (Low) FileReader (Low)","level":2},{"label":"BufferedInputStream (High) BufferedReader","sub":"High","detail":"BufferedInputStream (High) BufferedReader (High)","level":2},{"label":"ObjectInputStream (High) InputStreamReader","sub":"Bridge/High","detail":"ObjectInputStream (High) InputStreamReader (Bridge/High)","level":2},{"label":"OutputStream Writer"},{"label":"FileOutputStream (Low) FileWriter (Low)","level":2},{"label":"BufferedOutputStream (High) BufferedWriter","sub":"High","detail":"BufferedOutputStream (High) BufferedWriter (High)","level":2},{"label":"ObjectOutputStream (High) OutputStreamWriter","sub":"Bridge/High","detail":"ObjectOutputStream (High) OutputStreamWriter (Bridge/High) · Additional stages: PrintStream (High) PrintWriter (High)","level":2}]}
+/>
 
 > [!NOTE]
 > The **Bridge Streams** `InputStreamReader` and `OutputStreamWriter` convert a byte stream into a character stream (and vice versa), handling character encodings.

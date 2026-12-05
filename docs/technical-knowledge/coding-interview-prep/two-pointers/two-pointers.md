@@ -4,6 +4,8 @@ title: Two Pointers
 sidebar_position: 2
 description: Master the two-pointer pattern for array and string problems
 ---
+import InteractiveFlowDiagram from '@site/src/components/InteractiveFlowDiagram';
+
 
 # 👉👈 Two Pointers
 
@@ -128,23 +130,11 @@ public List<List<Integer>> threeSum(int[] nums) {
 ```
 
 **Trace** for `[-1, 0, 1, 2, -1, -4]`:
-```
-After sort: [-4, -1, -1, 0, 1, 2]
-
-i=0 (−4): left=1, right=5 → sum=−4+(−1)+2=−3 < 0 → left++
-           left=2, right=5 → sum=−4+(−1)+2=−3 < 0 → left++
-           left=3, right=5 → sum=−4+0+2=−2 < 0 → left++
-           left=4, right=5 → sum=−4+1+2=−1 < 0 → left++
-           left=5 ≥ right → stop
-
-i=1 (−1): left=2, right=5 → sum=−1+(−1)+2=0 ✓ → add [−1,−1,2]
-           skip dup for left, right → left=3, right=4
-           sum=−1+0+1=0 ✓ → add [−1,0,1]
-
-i=2 (−1): skip (dup of i=1)
-...
-Result: [[-1,-1,2], [-1,0,1]]
-```
+<InteractiveFlowDiagram
+  title={"Worked Example 1: 3Sum"}
+  variant={"flow"}
+  nodes={[{"label":"After sort: [-4, -1, -1, 0, 1, 2]"},{"label":"i=0 (−4): left=1, right=5","sub":"sum=−4+(−1)+2=−3 < 0 → left++","detail":"i=0 (−4): left=1, right=5 → sum=−4+(−1)+2=−3 < 0 → left++"},{"label":"left=2, right=5","sub":"sum=−4+(−1)+2=−3 < 0 → left++","detail":"left=2, right=5 → sum=−4+(−1)+2=−3 < 0 → left++"},{"label":"left=3, right=5","sub":"sum=−4+0+2=−2 < 0 → left++","detail":"left=3, right=5 → sum=−4+0+2=−2 < 0 → left++"},{"label":"left=4, right=5","sub":"sum=−4+1+2=−1 < 0 → left++","detail":"left=4, right=5 → sum=−4+1+2=−1 < 0 → left++"},{"label":"left=5 ≥ right","sub":"stop","detail":"left=5 ≥ right → stop"},{"label":"i=1 (−1): left=2, right=5","sub":"sum=−1+(−1)+2=0 ✓ → add [−1,−1,2]","detail":"i=1 (−1): left=2, right=5 → sum=−1+(−1)+2=0 ✓ → add [−1,−1,2]"},{"label":"skip dup for left, right","sub":"left=3, right=4","detail":"skip dup for left, right → left=3, right=4"},{"label":"sum=−1+0+1=0 ✓","sub":"add [−1,0,1]","detail":"sum=−1+0+1=0 ✓ → add [−1,0,1] · Additional stages: i=2 (−1): skip (dup of i=1) · Result: [[-1,-1,2], [-1,0,1]]"}]}
+/>
 
 **Time**: O(n²) | **Space**: O(1) (ignoring output)
 

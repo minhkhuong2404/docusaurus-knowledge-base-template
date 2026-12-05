@@ -11,6 +11,8 @@ tags:
 - part2-distributed-data
 - chapter-05
 ---
+import InteractiveFlowDiagram from '@site/src/components/InteractiveFlowDiagram';
+
 # Chapter 5: Replication
 
 ## The Big Idea
@@ -29,11 +31,11 @@ The hard part is not copying data — it's **handling changes** to replicated da
 
 The most common replication approach: **leader-based replication** (also called master-slave or active-passive).
 
-```
-Client writes → Leader → replication log → Follower 1
-                                         → Follower 2
-Client reads  → Follower (any)
-```
+<InteractiveFlowDiagram
+  title={"Leaders and Followers"}
+  variant={"flow"}
+  nodes={[{"label":"Client writes","detail":"Client writes → Leader → replication log → Follower 1"},{"label":"Leader","detail":"Client writes → Leader → replication log → Follower 1"},{"label":"replication log","detail":"Client writes → Leader → replication log → Follower 1"},{"label":"Follower 1","detail":"Client writes → Leader → replication log → Follower 1"},{"label":"→ Follower 2"},{"label":"Client reads","sub":"Follower (any)","detail":"Client reads → Follower (any)"}]}
+/>
 
 1. One replica is the **leader**. All writes go through the leader.
 2. The leader writes data to its local storage and sends a **replication log** to all followers.

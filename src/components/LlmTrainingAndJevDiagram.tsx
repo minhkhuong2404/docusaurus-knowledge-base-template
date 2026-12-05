@@ -218,9 +218,7 @@ export default function LlmTrainingAndJevDiagram(): React.ReactElement {
             <div style={{ margin: '14px 0', padding: '12px', backgroundColor: 'var(--ifm-background-color, #f2f4f7)', borderRadius: '8px', border: '1px solid rgba(152, 162, 179, 0.3)' }}>
               <svg width="100%" height="90" viewBox="0 0 760 90" style={{ display: 'block', overflow: 'visible' }}>
                 <defs>
-                  <marker id="arrow-pipe" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#0ea5e9" />
-                  </marker>
+                  <marker id="arrow-pipe" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0ea5e9" /></marker>
                 </defs>
 
                 {/* Nodes */}
@@ -228,13 +226,13 @@ export default function LlmTrainingAndJevDiagram(): React.ReactElement {
                 <text x="100" y="42" textAnchor="middle" fill="#0369a1" fontSize="12" fontWeight="700">Pre-Training</text>
                 <text x="100" y="58" textAnchor="middle" fill="#0f172a" fontSize="10">Web Data &rarr; Base Model</text>
 
-                <path d="M 190 45 L 245 45" stroke="#0ea5e9" strokeWidth="2" strokeDasharray="4 3" markerEnd="url(#arrow-pipe)" />
+                <path d="M 190 45 L 245 45" stroke="#0ea5e9" strokeWidth="2" strokeDasharray="4 3" markerEnd="url(#arrow-pipe)"  className="interactive-diagram-flowing-path"/>
 
                 <rect x="255" y="20" width="180" height="50" rx="8" fill="#dcfce7" stroke="#15803d" strokeWidth={selectedStage === 1 ? '3' : '1'} />
                 <text x="345" y="42" textAnchor="middle" fill="#166534" fontSize="12" fontWeight="700">Supervised Tuning (SFT)</text>
                 <text x="345" y="58" textAnchor="middle" fill="#0f172a" fontSize="10">Demonstrations &rarr; Chat Model</text>
 
-                <path d="M 435 45 L 490 45" stroke="#0ea5e9" strokeWidth="2" strokeDasharray="4 3" markerEnd="url(#arrow-pipe)" />
+                <path d="M 435 45 L 490 45" stroke="#0ea5e9" strokeWidth="2" strokeDasharray="4 3" markerEnd="url(#arrow-pipe)"  className="interactive-diagram-flowing-path"/>
 
                 <rect x="500" y="20" width="230" height="50" rx="8" fill="#fef3c7" stroke="#d97706" strokeWidth={selectedStage === 2 ? '3' : '1'} />
                 <text x="615" y="42" textAnchor="middle" fill="#92400e" fontSize="12" fontWeight="700">RL Post-Training</text>

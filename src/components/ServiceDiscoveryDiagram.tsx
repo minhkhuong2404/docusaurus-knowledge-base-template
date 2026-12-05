@@ -46,15 +46,9 @@ export default function ServiceDiscoveryDiagram(): React.JSX.Element {
         <div className="interactive-diagram-svg-wrapper interactive-diagram-grid-bg" style={{ borderRadius: '10px', overflow: 'hidden', marginBottom: '14px' }}>
           <svg viewBox="0 0 800 230" style={{ width: '100%', height: 'auto', display: 'block' }}>
             <defs>
-              <marker id="sd-arr-blue" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
-                <path d="M 0 0 L 8 4 L 0 8 Z" fill="#38bdf8" />
-              </marker>
-              <marker id="sd-arr-green" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
-                <path d="M 0 0 L 8 4 L 0 8 Z" fill="#34d399" />
-              </marker>
-              <marker id="sd-arr-purple" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
-                <path d="M 0 0 L 8 4 L 0 8 Z" fill="#a78bfa" />
-              </marker>
+              <marker id="sd-arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38bdf8" /></marker>
+              <marker id="sd-arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#34d399" /></marker>
+              <marker id="sd-arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#a78bfa" /></marker>
             </defs>
 
             {/* Top Node: Service Registry */}
@@ -63,7 +57,7 @@ export default function ServiceDiscoveryDiagram(): React.JSX.Element {
               <text x="110" y="26" textAnchor="middle" fill="#c4b5fd" fontSize="12" fontWeight="700">
                 {activeMode === 'client_side' ? '📦 Eureka / Consul Registry' : '☸️ CoreDNS & K8s Registry'}
               </text>
-              <text x="110" y="44" textAnchor="middle" fill="#94a3b8" fontSize="9.5">
+              <text x="110" y="44" textAnchor="middle" fill="#94a3b8" fontSize="10.5">
                 {activeMode === 'client_side' ? 'Stores Ephemeral Pod IPs & Heartbeats' : 'Stores ClusterIP & Pod Endpoints'}
               </text>
             </g>
@@ -72,8 +66,8 @@ export default function ServiceDiscoveryDiagram(): React.JSX.Element {
             <g transform="translate(40, 130)">
               <rect x="0" y="0" width="200" height="75" rx="8" fill="rgba(56, 189, 248, 0.12)" stroke="#38bdf8" strokeWidth="1.5" />
               <text x="14" y="24" fill="#38bdf8" fontSize="12" fontWeight="700">API Gateway / Client</text>
-              <text x="14" y="44" fill="#cbd5e1" fontSize="9.5">Wants: lb://order-service</text>
-              <text x="14" y="60" fill="#94a3b8" fontSize="8.5">
+              <text x="14" y="44" fill="#cbd5e1" fontSize="10.5">Wants: lb://order-service</text>
+              <text x="14" y="60" fill="#94a3b8" fontSize="10.5">
                 {activeMode === 'client_side' ? 'Client LoadBalancer (Round Robin)' : 'Sends plain HTTP to DNS name'}
               </text>
             </g>
@@ -82,21 +76,21 @@ export default function ServiceDiscoveryDiagram(): React.JSX.Element {
             <g transform="translate(560, 130)">
               <rect x="0" y="0" width="200" height="75" rx="8" fill="rgba(52, 211, 153, 0.12)" stroke="#34d399" strokeWidth="1.5" />
               <text x="14" y="24" fill="#34d399" fontSize="12" fontWeight="700">order-service (Instance 1)</text>
-              <text x="14" y="44" fill="#cbd5e1" fontSize="9.5">IP: 10.0.1.5:8080</text>
-              <text x="14" y="60" fill="#86efac" fontSize="8.5">Status: UP (30s Heartbeat OK)</text>
+              <text x="14" y="44" fill="#cbd5e1" fontSize="10.5">IP: 10.0.1.5:8080</text>
+              <text x="14" y="60" fill="#86efac" fontSize="10.5">Status: UP (30s Heartbeat OK)</text>
             </g>
 
             {/* Path 1: Target -> Registry (Registration / Heartbeat) */}
             <path d="M 640 128 L 520 70" fill="none" stroke="#a78bfa" strokeWidth="1.5" strokeDasharray="3 3" markerEnd="url(#sd-arr-purple)" className="interactive-diagram-flowing-path" />
-            <text x="610" y="90" fill="#a78bfa" fontSize="8.5" fontWeight="700">1. Heartbeat / Register (IP: 10.0.1.5)</text>
+            <text x="610" y="90" fill="#a78bfa" fontSize="10.5" fontWeight="700">1. Heartbeat / Register (IP: 10.0.1.5)</text>
 
             {/* Path 2: Client <-> Registry (Lookup) */}
             <path d="M 160 128 L 298 68" fill="none" stroke="#38bdf8" strokeWidth="2" markerEnd="url(#sd-arr-blue)" className="interactive-diagram-flowing-path" />
-            <text x="120" y="90" fill="#38bdf8" fontSize="8.5" fontWeight="700">2. Query 'order-service'</text>
+            <text x="120" y="90" fill="#38bdf8" fontSize="10.5" fontWeight="700">2. Query 'order-service'</text>
 
             {/* Path 3: Direct Route Call (Client -> Target) */}
             <path d="M 245 168 L 552 168" fill="none" stroke="#34d399" strokeWidth="2.5" markerEnd="url(#sd-arr-green)" className="interactive-diagram-flowing-path" />
-            <text x="320" y="160" fill="#34d399" fontSize="9.5" fontWeight="700">3. Direct Routed HTTP Call (10.0.1.5:8080)</text>
+            <text x="320" y="160" fill="#34d399" fontSize="10.5" fontWeight="700">3. Direct Routed HTTP Call (10.0.1.5:8080)</text>
           </svg>
         </div>
 

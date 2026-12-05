@@ -12,6 +12,8 @@ tags:
   - history
   - architecture
 ---
+import InteractiveFlowDiagram from '@site/src/components/InteractiveFlowDiagram';
+
 
 # Chapter 12: Components
 
@@ -68,17 +70,11 @@ Martin's point: component architecture is not a new idea — it's the natural ev
 
 In a Spring application, components map naturally to Maven modules:
 
-```
-my-ecommerce-app/
-├── pom.xml                      (parent POM)
-├── domain/                      (JAR: pure domain — no Spring)
-│   └── src/main/java/
-│       └── com/example/domain/
-├── application/                 (JAR: use cases — depends on domain)
-├── infrastructure/              (JAR: JPA, Kafka, etc. — depends on domain)
-├── web-adapter/                 (JAR: Spring MVC — depends on application)
-└── app/                         (JAR: Spring Boot main — depends on all)
-```
+<InteractiveFlowDiagram
+  title={"Maven Multi-Module Architecture"}
+  variant={"hierarchy"}
+  nodes={[{"label":"my-ecommerce-app/"},{"label":"pom.xml","sub":"parent POM","detail":"pom.xml (parent POM)","level":1},{"label":"domain/ (JAR: pure domain","sub":"no Spring)","detail":"domain/ (JAR: pure domain — no Spring)","level":1},{"label":"src/main/java/","level":2},{"label":"com/example/domain/","level":3},{"label":"application/ (JAR: use cases","sub":"depends on domain)","detail":"application/ (JAR: use cases — depends on domain)","level":1},{"label":"infrastructure/ (JAR: JPA, Kafka, etc.","sub":"depends on domain)","detail":"infrastructure/ (JAR: JPA, Kafka, etc. — depends on domain)","level":1},{"label":"web-adapter/ (JAR: Spring MVC","sub":"depends on application)","detail":"web-adapter/ (JAR: Spring MVC — depends on application)","level":1},{"label":"app/ (JAR: Spring Boot main","sub":"depends on all)","detail":"app/ (JAR: Spring Boot main — depends on all)","level":1}]}
+/>
 
 Each `pom.xml` declares only the components it needs. The `domain` module has **no framework dependencies**. The `infrastructure` module has JPA. The `web-adapter` has Spring MVC. This matches the Clean Architecture rings as Maven artifacts.
 

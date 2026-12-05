@@ -47,7 +47,7 @@ export default function DsaWeek11IntervalsDiagram(): React.JSX.Element {
           {[0, 3, 6, 9, 12, 15, 18].map((t) => (
             <g key={`time-${t}`} transform={`translate(${40 + t * 24}, 40)`}>
               <line y1="-4" y2="4" stroke="rgba(255,255,255,0.3)" />
-              <text y="16" textAnchor="middle" fill="#64748b" fontSize="9">{t}</text>
+              <text y="16" textAnchor="middle" fill="#94a3b8" fontSize="10.5">{t}</text>
             </g>
           ))}
 

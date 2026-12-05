@@ -4,6 +4,8 @@ title: Backtracking
 sidebar_position: 14
 description: Exhaustive search with pruning — permutations, combinations, and constraint satisfaction
 ---
+import InteractiveFlowDiagram from '@site/src/components/InteractiveFlowDiagram';
+
 
 # 🔙 Backtracking
 
@@ -79,16 +81,11 @@ private void backtrack(List<List<Integer>> result, List<Integer> curr, int[] num
 ```
 
 **Decision tree** for `[1,2,3]`:
-```
-[]
-├── [1]
-│   ├── [1,2]
-│   │   └── [1,2,3]
-│   └── [1,3]
-├── [2]
-│   └── [2,3]
-└── [3]
-```
+<InteractiveFlowDiagram
+  title={"Pattern 1: Subsets"}
+  variant={"hierarchy"}
+  nodes={[{"label":"[]"},{"label":"[1]","level":1},{"label":"[1,2]","level":2},{"label":"[1,2,3]","level":3},{"label":"[1,3]","level":2},{"label":"[2]","level":1},{"label":"[2,3]","level":2},{"label":"[3]","level":1}]}
+/>
 
 ---
 

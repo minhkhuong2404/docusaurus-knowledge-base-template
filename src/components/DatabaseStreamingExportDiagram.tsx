@@ -248,9 +248,7 @@ ResultSet rs = stmt.executeQuery("SELECT * FROM 5m_table");`}
               </div>
               <svg viewBox="0 0 620 140" style={{ width: '100%', height: 'auto' }}>
                 <defs>
-                  <marker id="arrow-flow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8" />
-                  </marker>
+                  <marker id="arrow-flow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38bdf8" /></marker>
                 </defs>
 
                 {/* MySQL Server Node */}
@@ -265,8 +263,8 @@ ResultSet rs = stmt.executeQuery("SELECT * FROM 5m_table");`}
                 <rect x="210" y="25" width="160" height="80" rx="6" fill="rgba(244, 114, 182, 0.15)" stroke="#f472b6" strokeWidth="1.5" />
                 <text x="290" y="50" fill="#f472b6" fontSize="11" fontWeight="700" textAnchor="middle">OS TCP Send Buffer</text>
                 <rect x="230" y="65" width="120" height="15" rx="3" fill="#f472b6" />
-                <text x="290" y="77" fill="#0f172a" fontSize="9" fontWeight="800" textAnchor="middle">BUFFER 100% FULL</text>
-                <text x="290" y="95" fill="#fca5a5" fontSize="9" textAnchor="middle">TCP Window: 0 bytes</text>
+                <text x="290" y="77" fill="#0f172a" fontSize="10.5" fontWeight="800" textAnchor="middle">BUFFER 100% FULL</text>
+                <text x="290" y="95" fill="#fca5a5" fontSize="10.5" textAnchor="middle">TCP Window: 0 bytes</text>
 
                 {/* Pipe 2 */}
                 <path d="M 370 65 L 425 65" stroke="#f87171" strokeWidth="2" markerEnd="url(#arrow-flow)" />
@@ -275,7 +273,7 @@ ResultSet rs = stmt.executeQuery("SELECT * FROM 5m_table");`}
                 <rect x="430" y="30" width="170" height="70" rx="6" fill="#1e293b" stroke="#fbbf24" strokeWidth="1.5" />
                 <text x="515" y="55" fill="#fbbf24" fontSize="11" fontWeight="700" textAnchor="middle">Export Worker / Pod</text>
                 <text x="515" y="73" fill="#fca5a5" fontSize="10" textAnchor="middle">Slow Consumer</text>
-                <text x="515" y="88" fill="#e2e8f0" fontSize="9" textAnchor="middle">(Heavy CSV formatting/GZIP)</text>
+                <text x="515" y="88" fill="#e2e8f0" fontSize="10.5" textAnchor="middle">(Heavy CSV formatting/GZIP)</text>
               </svg>
             </div>
 

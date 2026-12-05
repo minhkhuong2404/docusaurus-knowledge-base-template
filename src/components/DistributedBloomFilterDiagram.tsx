@@ -60,13 +60,13 @@ export default function DistributedBloomFilterDiagram(): React.JSX.Element {
             {/* App servers */}
             <g>
               <rect x="30" y="25" width="80" height="40" rx="4" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.15)" strokeWidth="1.2" />
-              <text x="70" y="44" textAnchor="middle" fill="var(--ifm-color-content)" fontSize="9" fontWeight="bold">App Pod 1</text>
+              <text x="70" y="44" textAnchor="middle" fill="var(--ifm-color-content)" fontSize="10.5" fontWeight="bold">App Pod 1</text>
               {mode === 'localized' && <text x="70" y="56" textAnchor="middle" fill="#a78bfa" fontSize="7">Local Bloom Filter</text>}
             </g>
 
             <g>
               <rect x="30" y="105" width="80" height="40" rx="4" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.15)" strokeWidth="1.2" />
-              <text x="70" y="124" textAnchor="middle" fill="var(--ifm-color-content)" fontSize="9" fontWeight="bold">App Pod 2</text>
+              <text x="70" y="124" textAnchor="middle" fill="var(--ifm-color-content)" fontSize="10.5" fontWeight="bold">App Pod 2</text>
               {mode === 'localized' && <text x="70" y="136" textAnchor="middle" fill="#a78bfa" fontSize="7">Local Bloom Filter</text>}
             </g>
 
@@ -75,7 +75,7 @@ export default function DistributedBloomFilterDiagram(): React.JSX.Element {
                 {/* Central Redis */}
                 <rect x="200" y="55" width="120" height="60" rx="6" fill="rgba(56,189,248,0.08)" stroke="#38bdf8" strokeWidth="1.5" />
                 <text x="260" y="82" textAnchor="middle" fill="#38bdf8" fontSize="10.5" fontWeight="800">Central Redis Bloom</text>
-                <text x="260" y="96" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="8">Synchronous queries</text>
+                <text x="260" y="96" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">Synchronous queries</text>
 
                 {/* Connection lines */}
                 <path d="M 110 45 L 200 70" fill="none" stroke="#38bdf8" strokeWidth="1.5" strokeDasharray="3,2" />
@@ -86,7 +86,7 @@ export default function DistributedBloomFilterDiagram(): React.JSX.Element {
                 {/* Message Broker (Kafka / Redis PubSub) */}
                 <rect x="200" y="55" width="120" height="60" rx="6" fill="rgba(167,139,250,0.08)" stroke="#a78bfa" strokeWidth="1.5" />
                 <text x="260" y="82" textAnchor="middle" fill="#a78bfa" fontSize="10.5" fontWeight="800">Sync Bus (Pub/Sub)</text>
-                <text x="260" y="96" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="8">Async Bit Propagation</text>
+                <text x="260" y="96" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">Async Bit Propagation</text>
 
                 {/* Connection paths */}
                 <path d="M 110 45 L 200 70" fill="none" stroke="#a78bfa" strokeWidth="1.5" />

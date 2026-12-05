@@ -6,6 +6,8 @@ sidebar_position: 18
 description: Guide to FIS (Fidelity Information Services) banking platforms used in Australian banks — Profile, Systematics, WorldPay, integration patterns (API vs MQ), batch file handling, and engineering notes.
 tags: [banking, fis, core-banking, systematics, profile, integration, mq, api]
 ---
+import InteractiveFlowDiagram from '@site/src/components/InteractiveFlowDiagram';
+
 
 # 🖥️ FIS — Banking Platform Integration
 
@@ -39,24 +41,11 @@ tags: [banking, fis, core-banking, systematics, profile, integration, mq, api]
 
 ### Profile Architecture (Simplified)
 
-```
-External Systems
-    │ MQ/API
-    ▼
-FIS Profile Message Gateway
-    │
-    ├── CIF Module (Customer Records)
-    ├── Account Module (Account Management)
-    ├── Transaction Module (Debit/Credit Posting)
-    ├── Batch Processing Module
-    └── Reporting Module
-         │
-         ▼
-    Oracle DB (Profile data)
-    │
-    ▼
-Downstream consumers (reporting, analytics, risk)
-```
+<InteractiveFlowDiagram
+  title={"Profile Architecture (Simplified)"}
+  variant={"hierarchy"}
+  nodes={[{"label":"External Systems"},{"label":"MQ/API","level":2},{"label":"FIS Profile Message Gateway"},{"label":"CIF Module","sub":"Customer Records","detail":"CIF Module (Customer Records)","level":2},{"label":"Account Module","sub":"Account Management","detail":"Account Module (Account Management)","level":2},{"label":"Transaction Module","sub":"Debit/Credit Posting","detail":"Transaction Module (Debit/Credit Posting)","level":2},{"label":"Batch Processing Module","level":2},{"label":"Reporting Module","level":2},{"label":"Oracle DB","sub":"Profile data","detail":"Oracle DB (Profile data) · Additional stages: Downstream consumers (reporting, analytics, risk)","level":1}]}
+/>
 
 ---
 

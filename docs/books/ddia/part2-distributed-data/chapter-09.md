@@ -11,6 +11,8 @@ tags:
 - part2-distributed-data
 - chapter-09
 ---
+import InteractiveFlowDiagram from '@site/src/components/InteractiveFlowDiagram';
+
 # Chapter 9: Consistency and Consensus
 
 ## The Big Idea
@@ -106,29 +108,28 @@ Total order broadcast + replay from the beginning = state machine replication. E
 The standard protocol for **atomic commit across multiple nodes**:
 
 **Phase 1 (Prepare):**
-```
-Coordinator → "Prepare to commit transaction T"
-Node 1 → "Yes, I'm prepared" (writes to WAL, locks data)
-Node 2 → "Yes, I'm prepared"
-```
+<InteractiveFlowDiagram
+  title={"Two-Phase Commit (2PC)"}
+  variant={"flow"}
+  nodes={[{"label":"Coordinator","sub":"\"Prepare to commit transaction T\"","detail":"Coordinator → \"Prepare to commit transaction T\""},{"label":"Node 1","sub":"\"Yes, I'm prepared\" (writes to WAL, locks data)","detail":"Node 1 → \"Yes, I'm prepared\" (writes to WAL, locks data)"},{"label":"Node 2","sub":"\"Yes, I'm prepared\"","detail":"Node 2 → \"Yes, I'm prepared\""}]}
+/>
 
 **Phase 2 (Commit):**
-```
-Coordinator → "Commit transaction T"
-Node 1 → "Committed"
-Node 2 → "Committed"
-```
+<InteractiveFlowDiagram
+  title={"Two-Phase Commit (2PC)"}
+  variant={"flow"}
+  nodes={[{"label":"Coordinator","sub":"\"Commit transaction T\"","detail":"Coordinator → \"Commit transaction T\""},{"label":"Node 1","sub":"\"Committed\"","detail":"Node 1 → \"Committed\""},{"label":"Node 2","sub":"\"Committed\"","detail":"Node 2 → \"Committed\""}]}
+/>
 
 If any node votes "No" (or times out), the coordinator sends **Abort** instead.
 
 **The fatal flaw:** The coordinator is a single point of failure. If the coordinator crashes **after** the prepare phase but **before** the commit phase:
 
-```
-Nodes 1 & 2 are prepared (in-doubt state — cannot commit or abort alone)
-Coordinator is dead
-→ Nodes are stuck until coordinator recovers
-→ They hold locks, blocking other transactions
-```
+<InteractiveFlowDiagram
+  title={"Two-Phase Commit (2PC)"}
+  variant={"flow"}
+  nodes={[{"label":"Nodes 1 & 2 are prepared (in-doubt state","sub":"cannot commit or abort alone)","detail":"Nodes 1 & 2 are prepared (in-doubt state — cannot commit or abort alone)"},{"label":"Coordinator is dead"},{"label":"→ Nodes are stuck until coordinator recovers"},{"label":"→ They hold locks, blocking other transactions"}]}
+/>
 
 This is why **2PC is sometimes called a "blocking" protocol** — it can block indefinitely on coordinator failure.
 

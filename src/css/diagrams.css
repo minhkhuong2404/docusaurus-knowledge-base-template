@@ -46,10 +46,18 @@
 }
 
 /* SVG Element */
-.interactive-diagram-svg {
+.interactive-diagram-svg,
+.interactive-diagram-container svg {
   display: block;
-  width: 100%;
+  max-width: 100%;
   height: auto;
+}
+
+/* Crisp SVG typography on dark telemetry canvases */
+.interactive-diagram-container svg text,
+.interactive-diagram-container svg tspan {
+  text-rendering: geometricPrecision;
+  -webkit-font-smoothing: antialiased;
 }
 
 /* Canvas Dot Matrix Grid */
@@ -272,8 +280,8 @@
 .node-active-gray {
   filter: drop-shadow(0 0 12px rgba(148, 163, 184, 0.45));
 }
-[data-theme="light"] .details-gray h3 { color: #475569 !important; }
-[data-theme="light"] .card-indicator-gray { color: #475569; }
+[data-theme="light"] .details-gray h3 { color: #cbd5e1 !important; }
+[data-theme="light"] .card-indicator-gray { color: #cbd5e1 !important; }
 
 /* Interactive Flowing Connection Paths */
 @keyframes interactivePathFlow {
@@ -287,7 +295,18 @@
 
 .interactive-diagram-flowing-path {
   stroke-dasharray: 8 4 !important;
+  stroke-linecap: round;
+  stroke-linejoin: round;
   animation: interactivePathFlow 1.2s linear infinite !important;
+}
+
+/* Unified arrow stroke rendering across all interactive SVG diagrams */
+.interactive-diagram-container svg path[marker-end],
+.interactive-diagram-container svg line[marker-end],
+.interactive-diagram-container svg path[marker-start],
+.interactive-diagram-container svg line[marker-start] {
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .active-path-red {

@@ -6,6 +6,8 @@ sidebar_position: 5
 description: Comprehensive principal engineering guide to card security architectures — EMVCo Network Tokenization (VTS, MDES, Apple Pay DPAN), Account Updater, dynamic cryptograms (TAVV/DSRP), EMV 3-D Secure 2.2/2.3 protocol, liability shifts, and PCI-DSS scope reduction.
 tags: [banking, cards, tokenization, emvco, vts, mdes, apple-pay, 3ds, 3d-secure, pci-dss, liability-shift]
 ---
+import InteractiveFlowDiagram from '@site/src/components/InteractiveFlowDiagram';
+
 
 # 🛡️ Network Tokenization & EMV 3-D Secure Architecture
 
@@ -20,21 +22,11 @@ Card-Not-Present (CNP) e-commerce transactions represent the primary frontier fo
 
 Historically, merchants and payment gateways stored raw card numbers in internal tokenization vaults, issuing proprietary surrogate tokens:
 
-```
-┌─────────────────────────────────────────────────────────────────────────────┐
-│ 1. Proprietary Merchant Vault Tokenization                                   │
-│    - Gateway encrypts FPAN into an internal database vault.                 │
-│    - Token is meaningful ONLY to that specific gateway.                     │
-│    - ❌ When physical card expires, recurring payments fail.               │
-│    - ❌ If vault is breached, cardholder data environment is exposed.       │
-├─────────────────────────────────────────────────────────────────────────────┤
-│ 2. EMVCo Network Tokenization (VTS / MDES)                                  │
-│    - Global schemes (Visa, Mastercard) manage the authoritative vault.       │
-│    - Issues a 16-digit DPAN (Device PAN) with channel domain restrictions.  │
-│    - ✅ Automatic card lifecycle sync (re-issued cards update instantly).    │
-│    - ✅ Every transaction requires a dynamic one-time cryptographic proof.  │
-└─────────────────────────────────────────────────────────────────────────────┘
-```
+<InteractiveFlowDiagram
+  title={"Vault Tokenization vs. EMVCo Network Tokenization"}
+  variant={"hierarchy"}
+  nodes={[{"label":"1. Proprietary Merchant Vault Tokenization"},{"label":"Gateway encrypts FPAN into an internal database vault.","level":1},{"label":"Token is meaningful ONLY to that specific gateway.","level":1},{"label":"❌ When physical card expires, recurring payments fail.","level":1},{"label":"❌ If vault is breached, cardholder data environment is exposed.","level":1},{"label":"2. EMVCo Network Tokenization","sub":"VTS / MDES","detail":"2. EMVCo Network Tokenization (VTS / MDES)"},{"label":"Global schemes (Visa, Mastercard) manage the authoritative vault.","level":1},{"label":"Issues a 16-digit DPAN (Device PAN) with channel domain restrictions.","level":1},{"label":"✅ Automatic card lifecycle sync (re-issued cards update instantly).","detail":"✅ Automatic card lifecycle sync (re-issued cards update instantly). · Additional stages: ✅ Every transaction requires a dynamic one-time cryptographic proof.","level":1}]}
+/>
 
 ---
 
@@ -42,23 +34,11 @@ Historically, merchants and payment gateways stored raw card numbers in internal
 
 Network tokenization replaces the raw Funding PAN (**FPAN**) with a Device PAN (**DPAN**):
 
-```
-[Merchant / App / Apple Pay]                    [Scheme Token Service (VTS/MDES)]           [Issuing Bank]
-             │                                                  │                                  │
-             ├────── 1. Token Provisioning Request (FPAN) ─────►│                                  │
-             │                                                  ├────── 2. Authorize Token ───────►│
-             │                                                  │◄───── 3. Token Approved ─────────┤
-             │◄───── 4. Issues DPAN + Initial Cryptogram ───────┤                                  │
-             │                                                  │                                  │
-   [Customer Taps / Pays Online]                                │                                  │
-             │                                                  │                                  │
-             ├────── 5. 0100 Auth (DPAN + Dynamic Cryptogram) ─►│                                  │
-             │          (TAVV for Visa / DSRP for Mastercard)   │                                  │
-             │                                                  │ [De-tokenizes DPAN to FPAN]      │
-             │                                                  ├────── 6. 0100 Auth with FPAN ───►│
-             │                                                  │◄───── 7. 0110 Auth Approved ─────┤
-             │◄───── 8. 0110 Auth Response Forwarded ───────────┤                                  │
-```
+<InteractiveFlowDiagram
+  title={"EMVCo Network Tokenization Lifecycle"}
+  variant={"hierarchy"}
+  nodes={[{"label":"[Merchant / App / Apple Pay] [Scheme Token Service (VTS/MDES)] [Issuing Bank]"},{"label":"1. Token Provisioning Request","sub":"FPAN","detail":"1. Token Provisioning Request (FPAN)","level":3},{"label":"2. Authorize Token","level":3},{"label":"3. Token Approved","level":3},{"label":"4. Issues DPAN + Initial Cryptogram","level":3},{"label":"[Customer Taps / Pays Online]","level":1},{"label":"5. 0100 Auth","sub":"DPAN + Dynamic Cryptogram","detail":"5. 0100 Auth (DPAN + Dynamic Cryptogram)","level":3},{"label":"(TAVV for Visa / DSRP for Mastercard)","level":3},{"label":"[De-tokenizes DPAN to FPAN]","detail":"[De-tokenizes DPAN to FPAN] · Additional stages: 6. 0100 Auth with FPAN · 7. 0110 Auth Approved · 8. 0110 Auth Response Forwarded","level":3}]}
+/>
 
 ### Key Tokenization Components
 
@@ -85,20 +65,11 @@ When a customer loses their physical card or it expires, the issuing bank issues
 
 Modern mobile wallets leverage network tokenization combined with on-device hardware security:
 
-```
-┌────────────────────────────────────────────────────────┐
-│                   SMARTPHONE DEVICE                    │
-│                                                        │
-│  [Mobile App / Apple Wallet UI]                        │
-│          │                                             │
-│  [Biometric Sensor: Face ID / Touch ID (CDCVM)]        │
-│          │                                             │
-│  [Hardware Secure Element (eSE / Titan M)]             │
-│    ├── Stores DPAN                                     │
-│    ├── Stores Applet Private Keys                      │
-│    └── Computes dynamic cryptogram during NFC tap      │
-└────────────────────────────────────────────────────────┘
-```
+<InteractiveFlowDiagram
+  title={"Digital Wallets: Apple Pay & Google Wallet Architecture"}
+  variant={"hierarchy"}
+  nodes={[{"label":"SMARTPHONE DEVICE","level":3},{"label":"[Mobile App / Apple Wallet UI]","level":1},{"label":"[Biometric Sensor: Face ID / Touch ID (CDCVM)]","level":1},{"label":"[Hardware Secure Element (eSE / Titan M)]","level":1},{"label":"Stores DPAN","level":3},{"label":"Stores Applet Private Keys","level":3},{"label":"Computes dynamic cryptogram during NFC tap","level":3}]}
+/>
 
 1. **Secure Element (eSE)**: Tamper-resistant hardware chip isolated from the main smartphone operating system (iOS/Android). Private keys cannot be extracted even with root/jailbreak access.
 2. **Host Card Emulation (HCE)**: Used by some Android implementations where credentials reside in an encrypted cloud service and short-lived limited-use keys (LUK) are synced to the phone.
@@ -110,17 +81,11 @@ Modern mobile wallets leverage network tokenization combined with on-device hard
 
 EMV 3-D Secure (**3DS**) introduces an authenticated three-domain messaging architecture between the **Acquirer Domain**, **Interoperability Domain**, and **Issuer Domain**:
 
-```
-[Acquirer Domain: Browser / App / 3DSS]      [Interoperability: Directory Server]     [Issuer Domain: ACS]
-                   │                                          │                                │
-                   ├────── 1. AReq (Auth Request with 150+ data signals) ─────────────────────►│
-                   │                                          │                                │
-                   │       [ACS Risk Engine: Geolocation, Device Fingerprint, History]         │
-                   │                                          │                                │
-                   │◄───── 2. ARes (Frictionless: Approved with CAVV/AAV Cryptogram) ──────────┤
-                   │                                - OR -                                     │
-                   │◄───── 3. CReq / CRes (Challenge Flow: In-App Push / SMS OTP) ─────────────┤
-```
+<InteractiveFlowDiagram
+  title={"EMV 3-D Secure 2.2 / 2.3 Protocol"}
+  variant={"hierarchy"}
+  nodes={[{"label":"[Acquirer Domain: Browser / App / 3DSS] [Interoperability: Directory Server] [Issuer Domain: ACS]"},{"label":"1. AReq","sub":"Auth Request with 150+ data signals","detail":"1. AReq (Auth Request with 150+ data signals)","level":3},{"label":"[ACS Risk Engine: Geolocation, Device Fingerprint, History]","level":3},{"label":"2. ARes","sub":"Frictionless: Approved with CAVV/AAV Cryptogram","detail":"2. ARes (Frictionless: Approved with CAVV/AAV Cryptogram)","level":3},{"label":"OR -","level":3},{"label":"3. CReq / CRes","sub":"Challenge Flow: In-App Push / SMS OTP","detail":"3. CReq / CRes (Challenge Flow: In-App Push / SMS OTP)","level":3}]}
+/>
 
 ### Protocol Participants
 
@@ -171,23 +136,11 @@ Merchants can request exemptions in the `AReq` message to skip challenges:
 
 The Payment Card Industry Data Security Standard (**PCI-DSS v4.0**) imposes strict controls on systems that store, process, or transmit cardholder data.
 
-```
-┌─────────────────────────────────────────────────────────────────────────────┐
-│ PCI-DSS COMPLIANCE MATRIX                                                   │
-│                                                                             │
-│ SAQ A (Lowest Burden - ~30 Controls):                                       │
-│   - Merchant uses iframe or Hosted Fields provided by certified gateway.     │
-│   - Card data never touches merchant web server memory or logs.             │
-│                                                                             │
-│ SAQ A-EP (Moderate Burden - ~160 Controls):                                 │
-│   - Merchant controls JavaScript form that posts directly to gateway.       │
-│   - Vulnerable to client-side script injection (Magecart attacks).          │
-│                                                                             │
-│ SAQ D (Maximum Burden - 300+ Controls):                                     │
-│   - Merchant receives, decrypts, or stores raw PANs on internal servers.     │
-│   - Requires full network segregation, file integrity monitoring, and HSMs. │
-└─────────────────────────────────────────────────────────────────────────────┘
-```
+<InteractiveFlowDiagram
+  title={"PCI-DSS Scope Reduction Architecture"}
+  variant={"hierarchy"}
+  nodes={[{"label":"PCI-DSS COMPLIANCE MATRIX"},{"label":"SAQ A (Lowest Burden","sub":"~30 Controls):","detail":"SAQ A (Lowest Burden - ~30 Controls):"},{"label":"Merchant uses iframe or Hosted Fields provided by certified gateway.","level":1},{"label":"Card data never touches merchant web server memory or logs.","level":1},{"label":"SAQ A-EP (Moderate Burden","sub":"~160 Controls):","detail":"SAQ A-EP (Moderate Burden - ~160 Controls):"},{"label":"Merchant controls JavaScript form that posts directly to gateway.","level":1},{"label":"Vulnerable to client-side script injection (Magecart attacks).","level":1},{"label":"SAQ D (Maximum Burden","sub":"300+ Controls):","detail":"SAQ D (Maximum Burden - 300+ Controls):"},{"label":"Merchant receives, decrypts, or stores raw PANs on internal servers.","detail":"Merchant receives, decrypts, or stores raw PANs on internal servers. · Additional stages: Requires full network segregation, file integrity monitoring, and HSMs.","level":1}]}
+/>
 
 By leveraging **Hosted Fields + EMVCo Network Tokenization**, modern fintech architectures achieve full **SAQ A** eligibility, eliminating card data compromise risk from application infrastructure.
 

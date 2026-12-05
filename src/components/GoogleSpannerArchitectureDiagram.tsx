@@ -89,7 +89,7 @@ export default function GoogleSpannerArchitectureDiagram(): React.JSX.Element {
               <text x="65" y="58" textAnchor="middle" fill="#94a3b8" fontSize="7" fontWeight="bold">Zone A</text>
               <rect x="35" y="70" width="60" height="35" rx="3" fill="rgba(15,23,42,0.8)" stroke="#cbd5e1" strokeWidth="1" />
               <text x="65" y="82" textAnchor="middle" fill="#e2e8f0" fontSize="6.5">Spans (A)</text>
-              <text x="65" y="93" textAnchor="middle" fill="#64748b" fontSize="5.5">Paxos Replica</text>
+              <text x="65" y="93" textAnchor="middle" fill="#94a3b8" fontSize="5.5">Paxos Replica</text>
             </g>
 
             {/* Zone B */}
@@ -107,7 +107,7 @@ export default function GoogleSpannerArchitectureDiagram(): React.JSX.Element {
               <text x="285" y="58" textAnchor="middle" fill="#94a3b8" fontSize="7" fontWeight="bold">Zone C</text>
               <rect x="255" y="70" width="60" height="35" rx="3" fill="rgba(15,23,42,0.8)" stroke="#cbd5e1" strokeWidth="1" />
               <text x="285" y="82" textAnchor="middle" fill="#e2e8f0" fontSize="6.5">Spans (C)</text>
-              <text x="285" y="93" textAnchor="middle" fill="#64748b" fontSize="5.5">Paxos Replica</text>
+              <text x="285" y="93" textAnchor="middle" fill="#94a3b8" fontSize="5.5">Paxos Replica</text>
             </g>
 
             {/* Paxos replication group connections */}
@@ -117,7 +117,7 @@ export default function GoogleSpannerArchitectureDiagram(): React.JSX.Element {
             {/* TrueTime API Engine block */}
             <g onClick={() => setActiveId('TRUETIME')} style={{ cursor: 'pointer' }}>
               <rect x="15" y="145" width="320" height="35" rx="5" fill="rgba(251,191,36,0.08)" stroke="#fbbf24" strokeWidth="1.2" />
-              <text x="175" y="160" textAnchor="middle" fill="#fbbf24" fontSize="8" fontWeight="bold">TrueTime API: Atomic Clocks + GPS Synced Time</text>
+              <text x="175" y="160" textAnchor="middle" fill="#fbbf24" fontSize="10.5" fontWeight="bold">TrueTime API: Atomic Clocks + GPS Synced Time</text>
               <text x="175" y="172" textAnchor="middle" fill="#94a3b8" fontSize="6.5" fontStyle="italic">Provides global linearizable timestamps [t.earliest, t.latest]</text>
             </g>
           </svg>

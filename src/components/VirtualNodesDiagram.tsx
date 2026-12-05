@@ -83,19 +83,19 @@ export default function VirtualNodesDiagram(): React.JSX.Element {
               <g>
                 {/* S1 */}
                 <circle cx={posS1.x} cy={posS1.y} r="10" fill="#38bdf8" stroke="#090b14" strokeWidth="1.5" />
-                <text x={posS1.x + 14} y={posS1.y + 3} textAnchor="start" fill="#38bdf8" fontSize="9.5" fontWeight="800">Server S1</text>
+                <text x={posS1.x + 14} y={posS1.y + 3} textAnchor="start" fill="#38bdf8" fontSize="10.5" fontWeight="800">Server S1</text>
                 {/* Arc text */}
                 <path d={`M ${posS3.x} ${posS3.y} A ${r} ${r} 0 0 1 ${posS1.x} ${posS1.y}`} fill="none" stroke="#38bdf8" strokeWidth="1.5" strokeDasharray="3,3" />
-                <text x={cx + 10} y={cy - 20} fill="#38bdf8" fontSize="8" fontWeight="bold">S1 owns ~47% of ring</text>
+                <text x={cx + 10} y={cy - 20} fill="#38bdf8" fontSize="10.5" fontWeight="bold">S1 owns ~47% of ring</text>
 
                 {/* S2 */}
                 <circle cx={posS2.x} cy={posS2.y} r="10" fill="#f472b6" stroke="#090b14" strokeWidth="1.5" />
-                <text x={posS2.x} y={posS2.y + 15} textAnchor="middle" fill="#f472b6" fontSize="9.5" fontWeight="800">Server S2</text>
+                <text x={posS2.x} y={posS2.y + 15} textAnchor="middle" fill="#f472b6" fontSize="10.5" fontWeight="800">Server S2</text>
 
                 {/* S3 */}
                 <circle cx={posS3.x} cy={posS3.y} r="10" fill="#a78bfa" stroke="#090b14" strokeWidth="1.5" />
-                <text x={posS3.x - 14} y={posS3.y + 3} textAnchor="end" fill="#a78bfa" fontSize="9.5" fontWeight="800">Server S3</text>
-                <text x={cx - 50} y={cy + 40} fill="#a78bfa" fontSize="8" fontWeight="bold">S3 owns ~14%</text>
+                <text x={posS3.x - 14} y={posS3.y + 3} textAnchor="end" fill="#a78bfa" fontSize="10.5" fontWeight="800">Server S3</text>
+                <text x={cx - 50} y={cy + 40} fill="#a78bfa" fontSize="10.5" fontWeight="bold">S3 owns ~14%</text>
               </g>
             ) : (
               // Vnodes on ring

@@ -6,6 +6,8 @@ sidebar_position: 7
 description: Comprehensive principal engineering guide to lock-free vs wait-free data structures, hardware CMPXCHG instructions, ABA problem resolution with AtomicStampedReference, and Java 9 VarHandle memory ordering modes.
 tags: [java, concurrency, lock-free, wait-free, cas, cmpxchg, aba-problem, atomicstampedreference, varhandle, memory-fences]
 ---
+import InteractiveFlowDiagram from '@site/src/components/InteractiveFlowDiagram';
+
 
 # 🚀 Lock-Free Concurrency, CMPXCHG & VarHandle Memory Fences
 
@@ -17,24 +19,11 @@ In multi-threaded Java applications, traditional mutual exclusion primitives lik
 
 ## 1. Concurrency Progress Guarantees
 
-```
-┌─────────────────────────────────────────────────────────────────────────────┐
-│ CONCURRENCY PROGRESS GUARANTEES                                             │
-│                                                                             │
-│ 1. BLOCKING (Pessimistic Locking - synchronized, ReentrantLock)             │
-│    • Threads wait on OS mutexes.                                            │
-│    • If holding thread is suspended or preempted, all threads stall.        │
-├─────────────────────────────────────────────────────────────────────────────┤
-│ 2. LOCK-FREE (Optimistic CAS Loops - AtomicInteger, ConcurrentLinkedQueue)  │
-│    • System-wide progress is guaranteed.                                    │
-│    • At least one thread is guaranteed to make progress in any finite step. │
-│    • Individual threads may experience starvation under high contention.    │
-├─────────────────────────────────────────────────────────────────────────────┤
-│ 3. WAIT-FREE (Deterministic Bound - LMAX RingBuffer single producer)       │
-│    • Strongest guarantee: EVERY thread makes progress in bounded steps.     │
-│    • Zero thread suspension; zero starvation loops.                         │
-└─────────────────────────────────────────────────────────────────────────────┘
-```
+<InteractiveFlowDiagram
+  title={"Concurrency Progress Guarantees"}
+  variant={"hierarchy"}
+  nodes={[{"label":"CONCURRENCY PROGRESS GUARANTEES"},{"label":"1. BLOCKING (Pessimistic Locking","sub":"synchronized, ReentrantLock)","detail":"1. BLOCKING (Pessimistic Locking - synchronized, ReentrantLock)"},{"label":"Threads wait on OS mutexes.","level":1},{"label":"If holding thread is suspended or preempted, all threads stall.","level":1},{"label":"2. LOCK-FREE (Optimistic CAS Loops","sub":"AtomicInteger, ConcurrentLinkedQueue)","detail":"2. LOCK-FREE (Optimistic CAS Loops - AtomicInteger, ConcurrentLinkedQueue)"},{"label":"System-wide progress is guaranteed.","level":1},{"label":"At least one thread is guaranteed to make progress in any finite step.","level":1},{"label":"Individual threads may experience starvation under high contention.","level":1},{"label":"3. WAIT-FREE (Deterministic Bound","sub":"LMAX RingBuffer single producer)","detail":"3. WAIT-FREE (Deterministic Bound - LMAX RingBuffer single producer) · Additional stages: Strongest guarantee: EVERY thread makes progress in bounded steps. · Zero thread suspension; zero starvation loops."}]}
+/>
 
 ---
 
@@ -42,15 +31,11 @@ In multi-threaded Java applications, traditional mutual exclusion primitives lik
 
 Lock-free algorithms rely on the CPU's native atomic instruction **`CMPXCHG`** (Compare-and-Exchange). On x86 multi-core processors, this instruction asserts the `LOCK` signal on the memory bus or locks the specific cache line:
 
-```
-[Thread Reads Memory: Value = A]
-               │
-               ▼
-[Thread Prepares New Value: Value = B]
-               │
-               ▼
-[CPU CMPXCHG: If Memory == A, then Memory = B, else Retry]
-```
+<InteractiveFlowDiagram
+  title={"Hardware Compare-And-Swap (CAS) & The ABA Problem"}
+  variant={"hierarchy"}
+  nodes={[{"label":"[Thread Reads Memory: Value = A]"},{"label":"[Thread Prepares New Value: Value = B]"},{"label":"[CPU CMPXCHG: If Memory == A, then Memory = B, else Retry]"}]}
+/>
 
 ### The ABA Problem in Lock-Free Stacks
 In a lock-free Treiber stack:

@@ -10,19 +10,19 @@ tags:
 - advanced
 - order-messages
 ---
+import InteractiveFlowDiagram from '@site/src/components/InteractiveFlowDiagram';
+
 # Message Ordering with Partition Keys
 
 ## Kafka's Ordering Guarantee
 
 Kafka guarantees **total ordering within a partition**. Messages written to the same partition are always consumed in the exact order they were produced.
 
-```
-Partition 3 (orderId="ORD-100"):
-  offset=0 → OrderCreated
-  offset=1 → PaymentConfirmed
-  offset=2 → OrderShipped
-  offset=3 → OrderDelivered
-```
+<InteractiveFlowDiagram
+  title={"Kafka's Ordering Guarantee"}
+  variant={"flow"}
+  nodes={[{"label":"Partition 3 (orderId=\"ORD-100\"):"},{"label":"offset=0","sub":"OrderCreated","detail":"offset=0 → OrderCreated"},{"label":"offset=1","sub":"PaymentConfirmed","detail":"offset=1 → PaymentConfirmed"},{"label":"offset=2","sub":"OrderShipped","detail":"offset=2 → OrderShipped"},{"label":"offset=3","sub":"OrderDelivered","detail":"offset=3 → OrderDelivered"}]}
+/>
 
 A consumer reading partition 3 will always see these events in this order.
 
@@ -39,11 +39,11 @@ kafkaTemplate.send("order-events", orderId, orderEvent);
 
 Kafka's default partitioner uses `murmur2(key) % numPartitions`:
 
-```
-"ORD-100" → hash → partition 3
-"ORD-101" → hash → partition 0
-"ORD-102" → hash → partition 5
-```
+<InteractiveFlowDiagram
+  title={"The Partition Key Pattern"}
+  variant={"flow"}
+  nodes={[{"label":"\"ORD-100\"","detail":"\"ORD-100\" → hash → partition 3"},{"label":"hash","detail":"\"ORD-100\" → hash → partition 3"},{"label":"partition 3","detail":"\"ORD-100\" → hash → partition 3"},{"label":"\"ORD-101\"","detail":"\"ORD-101\" → hash → partition 0"},{"label":"hash","detail":"\"ORD-101\" → hash → partition 0"},{"label":"partition 0","detail":"\"ORD-101\" → hash → partition 0"},{"label":"\"ORD-102\"","detail":"\"ORD-102\" → hash → partition 5"},{"label":"hash","detail":"\"ORD-102\" → hash → partition 5"},{"label":"partition 5","detail":"\"ORD-102\" → hash → partition 5"}]}
+/>
 
 All events for `ORD-100` always go to partition 3, regardless of which producer instance sends them.
 
@@ -94,10 +94,11 @@ public class OrderEventPublisher {
 ### Problem
 If some keys receive disproportionately more messages than others:
 
-```
-"ORD-BIG-CLIENT" → 80% of all messages → partition 2 overwhelmed
-"ORD-others"     → 20% spread across other partitions
-```
+<InteractiveFlowDiagram
+  title={"Problem"}
+  variant={"flow"}
+  nodes={[{"label":"\"ORD-BIG-CLIENT\"","detail":"\"ORD-BIG-CLIENT\" → 80% of all messages → partition 2 overwhelmed"},{"label":"80% of all messages","detail":"\"ORD-BIG-CLIENT\" → 80% of all messages → partition 2 overwhelmed"},{"label":"partition 2 overwhelmed","detail":"\"ORD-BIG-CLIENT\" → 80% of all messages → partition 2 overwhelmed"},{"label":"\"ORD-others\"","sub":"20% spread across other partitions","detail":"\"ORD-others\" → 20% spread across other partitions"}]}
+/>
 
 ### Solutions
 
@@ -184,11 +185,11 @@ public void consume(ConsumerRecord<String, OrderEvent> record) {
 
 A common pitfall: retrying a failed message can break ordering!
 
-```
-P0: [event-A] → fail, retry later
-P0: [event-B] → success
-P0: [event-A retry] → now processed AFTER event-B → ordering violated!
-```
+<InteractiveFlowDiagram
+  title={"Ordering with Retries & DLT"}
+  variant={"flow"}
+  nodes={[{"label":"P0: [event-A]","sub":"fail, retry later","detail":"P0: [event-A] → fail, retry later"},{"label":"P0: [event-B]","sub":"success","detail":"P0: [event-B] → success"},{"label":"P0: [event-A retry]","detail":"P0: [event-A retry] → now processed AFTER event-B → ordering violated!"},{"label":"now processed AFTER event-B","detail":"P0: [event-A retry] → now processed AFTER event-B → ordering violated!"},{"label":"ordering violated!","detail":"P0: [event-A retry] → now processed AFTER event-B → ordering violated!"}]}
+/>
 
 ### Solutions:
 1. **Block partition on failure** (slow but safe):

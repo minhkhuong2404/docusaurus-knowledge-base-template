@@ -78,7 +78,7 @@ export default function KafkaBrokerStorageDiagram(): React.JSX.Element {
                       stroke={part.color} strokeWidth={isActive ? 2 : 1.2}
                       opacity={selected && !isActive ? 0.3 : 1}
                       style={{ transition: 'all 0.25s ease' }} />
-                    <text x={part.x + part.w / 2} y={part.y + 16} textAnchor="middle" fill={part.color} fontSize="9.5" fontWeight="700">{part.label}</text>
+                    <text x={part.x + part.w / 2} y={part.y + 16} textAnchor="middle" fill={part.color} fontSize="10.5" fontWeight="700">{part.label}</text>
 
                     {/* Segment files */}
                     {['00000000.log', '00000000.index', '00000000.timeindex', '00001048.log (active)'].map((seg, si) => {
@@ -87,7 +87,7 @@ export default function KafkaBrokerStorageDiagram(): React.JSX.Element {
                         <g key={si}>
                           <rect x={part.x + 8} y={part.y + 24 + si * 25} width={part.w - 16} height="20" rx="3"
                             fill={`${segColor}10`} stroke={`${segColor}30`} strokeWidth="1" />
-                          <text x={part.x + 12} y={part.y + 38 + si * 25} fill={segColor} fontSize="8.5">{seg}</text>
+                          <text x={part.x + 12} y={part.y + 38 + si * 25} fill={segColor} fontSize="10.5">{seg}</text>
                         </g>
                       );
                     })}
@@ -111,16 +111,16 @@ export default function KafkaBrokerStorageDiagram(): React.JSX.Element {
                       opacity={selected && !isActive ? 0.25 : 1}
                       style={{ transition: 'all 0.25s ease' }} />
                     <text x={node.x + node.w / 2} y={node.y + 23} textAnchor="middle" fill={node.color} fontSize="11" fontWeight="700">{node.label}</text>
-                    <text x={node.x + node.w / 2} y={node.y + 39} textAnchor="middle" fill={node.color} fontSize="9" opacity="0.75">{node.sub}</text>
+                    <text x={node.x + node.w / 2} y={node.y + 39} textAnchor="middle" fill={node.color} fontSize="10.5" opacity="0.75">{node.sub}</text>
                   </g>
                 );
               })}
 
               {/* Arrows from sender/fetcher to partitions */}
               <line x1="132" y1="285" x2="132" y2="195" stroke="#f97316" strokeWidth="1.5" strokeDasharray="4 2" opacity="0.5" />
-              <text x="145" y="248" fill="#f97316" fontSize="8.5" opacity="0.7">produce write</text>
+              <text x="145" y="248" fill="#f97316" fontSize="10.5" opacity="0.7">produce write</text>
               <line x1="332" y1="285" x2="332" y2="195" stroke="#f472b6" strokeWidth="1.5" strokeDasharray="4 2" opacity="0.5" />
-              <text x="345" y="248" fill="#f472b6" fontSize="8.5" opacity="0.7">replica fetch</text>
+              <text x="345" y="248" fill="#f472b6" fontSize="10.5" opacity="0.7">replica fetch</text>
             </svg>
           </div>
 

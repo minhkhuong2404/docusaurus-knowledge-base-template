@@ -5,6 +5,8 @@ sidebar_label: Advanced Consensus & BFT
 description: Deep mathematical and architectural guide to distributed consensus, proving the 2f+1 vs 3f+1 quorum thresholds, PBFT three-phase commit, HotStuff linear pipelining, and Byzantine attack defenses.
 tags: [consensus, bft, raft, paxos, pbft, hotstuff, distributed-systems, blockchain]
 ---
+import InteractiveFlowDiagram from '@site/src/components/InteractiveFlowDiagram';
+
 
 # Advanced Consensus — Crash Fault Tolerance (CFT) vs. Byzantine Fault Tolerance (BFT)
 
@@ -20,21 +22,11 @@ Consensus protocols fall into two distinct mathematical and threat model classes
 
 Why do crash-fault algorithms require $2f + 1$ nodes while Byzantine-fault algorithms require $3f + 1$ nodes to tolerate $f$ failures?
 
-```
-┌────────────────────────────────────────────────────────────────────────────────────────┐
-│                        QUORUM THRESHOLDS: CFT VS. BFT                                  │
-│                                                                                        │
-│   CRASH FAULT TOLERANCE (CFT)                      BYZANTINE FAULT TOLERANCE (BFT)     │
-│   Nodes either tell the truth or stop talking.    Faulty nodes lie and equivocate.    │
-│                                                                                        │
-│   Cluster Size: N >= 2f + 1                        Cluster Size: N >= 3f + 1           │
-│   Quorum Size:  f + 1 (Simple Majority)            Quorum Size:  2f + 1 (Supermajority)│
-│                                                                                        │
-│   For f = 1 failure:                               For f = 1 Byzantine traitor:        │
-│   N = 2(1) + 1 = 3 nodes                           N = 3(1) + 1 = 4 nodes              │
-│   Quorum = 2 nodes                                 Quorum = 3 nodes                    │
-└────────────────────────────────────────────────────────────────────────────────────────┘
-```
+<InteractiveFlowDiagram
+  title={"The Mathematical Proof of Quorum Thresholds"}
+  variant={"hierarchy"}
+  nodes={[{"label":"QUORUM THRESHOLDS: CFT VS. BFT","level":3},{"label":"CRASH FAULT TOLERANCE (CFT) BYZANTINE FAULT TOLERANCE (BFT)","level":1},{"label":"Nodes either tell the truth or stop talking. Faulty nodes lie and equivocate.","level":1},{"label":"Cluster Size: N >= 2f + 1 Cluster Size: N >= 3f + 1","level":1},{"label":"Quorum Size: f + 1 (Simple Majority) Quorum Size: 2f + 1","sub":"Supermajority","detail":"Quorum Size: f + 1 (Simple Majority) Quorum Size: 2f + 1 (Supermajority)","level":1},{"label":"For f = 1 failure: For f = 1 Byzantine traitor:","level":1},{"label":"N = 2(1) + 1 = 3 nodes N = 3(1) + 1 = 4 nodes","level":1},{"label":"Quorum = 2 nodes Quorum = 3 nodes","level":1}]}
+/>
 
 ### 1.1 Proof for Crash Fault Tolerance ($N \ge 2f + 1$)
 In a crash-fault model:
@@ -68,32 +60,11 @@ In an asynchronous Byzantine environment:
 
 Introduced by Miguel Castro and Barbara Liskov (1999), **PBFT** proved that Byzantine agreement could operate in asynchronous networks with polynomial-time complexity.
 
-```
-┌────────────────────────────────────────────────────────────────────────────────────────┐
-│                        PBFT THREE-PHASE CONSENSUS PROTOCOL                             │
-│                                                                                        │
-│   Client         Primary (Leader)           Replica 1              Replica 2 (Traitor) │
-│     │                   │                       │                       │              │
-│     │ 1. Request(m)     │                       │                       │              │
-│     │──────────────────>│                       │                       │              │
-│     │                   │ 2. Pre-Prepare(v,n,d) │                       │              │
-│     │                   │──────────────────────>│                       │              │
-│     │                   │──────────────────────────────────────────────>│              │
-│     │                   │                       │                       │              │
-│     │                   │ 3. Prepare(v,n,d,i)   │ 3. Prepare(v,n,d,i)   │              │
-│     │                   │<──────────────────────│──────────────────────>│              │
-│     │                   │ (All-to-All Broadcast: Collect 2f Prepares)   │              │
-│     │                   │                       │                       │              │
-│     │                   │ 4. Commit(v,n,d,i)    │ 4. Commit(v,n,d,i)    │              │
-│     │                   │<──────────────────────│──────────────────────>│              │
-│     │                   │ (All-to-All Broadcast: Collect 2f+1 Commits)  │              │
-│     │                   │                       │                       │              │
-│     │                   │ 5. Execute & Reply    │ 5. Execute & Reply    │              │
-│     │<──────────────────│                       │                       │              │
-│     │<──────────────────────────────────────────│                       │              │
-│     │ (Client waits for f + 1 identical replies)│                       │              │
-└────────────────────────────────────────────────────────────────────────────────────────┘
-```
+<InteractiveFlowDiagram
+  title={"Practical Byzantine Fault Tolerance (PBFT)"}
+  variant={"hierarchy"}
+  nodes={[{"label":"PBFT THREE-PHASE CONSENSUS PROTOCOL","level":3},{"label":"Client Primary (Leader) Replica 1 Replica 2","sub":"Traitor","detail":"Client Primary (Leader) Replica 1 Replica 2 (Traitor)","level":1},{"label":"1. Request(m)","level":2},{"label":"2. Pre-Prepare(v,n,d)","level":3},{"label":"3. Prepare(v,n,d,i) 3. Prepare(v,n,d,i)","level":3},{"label":"< >","level":3},{"label":"(All-to-All Broadcast: Collect 2f Prepares)","level":3},{"label":"4. Commit(v,n,d,i) 4. Commit(v,n,d,i)","level":3},{"label":"< >","detail":"< > · Additional stages: (All-to-All Broadcast: Collect 2f+1 Commits) · 5. Execute & Reply 5. Execute & Reply · (Client waits for f + 1 identical replies)","level":3}]}
+/>
 
 ### The Three Phases of PBFT
 1. **Pre-Prepare**: The Primary assigns a monotonic sequence number $n$ and view $v$ to request $m$, computes cryptographic digest $d = \text{SHA256}(m)$, and broadcasts $\langle\text{PRE-PREPARE}, v, n, d\rangle$ to all replicas.
@@ -112,22 +83,11 @@ Introduced by Miguel Castro and Barbara Liskov (1999), **PBFT** proved that Byza
 
 To overcome PBFT's quadratic communication bottleneck, modern distributed systems deploy **HotStuff** (developed by VMware Research, powering the Diem/Aptos/Sui blockchains).
 
-```
-┌────────────────────────────────────────────────────────────────────────────────────────┐
-│                        HOTSTUFF LINEAR PIPELINED CONSENSUS                             │
-│                                                                                        │
-│   NODE 1 (Leader)                           VALIDATOR NODES (Star Topology)            │
-│   ┌───────────────────────────────┐         ┌────────────────────────────────┐         │
-│   │ 1. Collects partial signatures│ <────── │ Nodes sign votes using BLS     │         │
-│   │ 2. Aggregates into single     │         │ (Boneh-Lynn-Shacham)           │         │
-│   │    Threshold Signature QC     │         └────────────────────────────────┘         │
-│   │    (Quorum Certificate)       │                                                    │
-│   │ 3. Broadcasts QC back         │ ──────> Nodes verify 1 constant-sized proof        │
-│   └───────────────────────────────┘                                                    │
-│                                                                                        │
-│   MESSAGE COMPLEXITY: Strictly O(N) (Linear) for both Normal Path and View Change!     │
-└────────────────────────────────────────────────────────────────────────────────────────┘
-```
+<InteractiveFlowDiagram
+  title={"Modern Hyperscale BFT: HotStuff & Threshold Signatures"}
+  variant={"hierarchy"}
+  nodes={[{"label":"HOTSTUFF LINEAR PIPELINED CONSENSUS","level":3},{"label":"NODE 1 (Leader) VALIDATOR NODES","sub":"Star Topology","detail":"NODE 1 (Leader) VALIDATOR NODES (Star Topology)","level":1},{"label":"1. Collects partial signatures < Nodes sign votes using BLS","level":2},{"label":"2. Aggregates into single","sub":"Boneh-Lynn-Shacham","detail":"2. Aggregates into single (Boneh-Lynn-Shacham)","level":2},{"label":"Threshold Signature QC","level":3},{"label":"(Quorum Certificate)","level":3},{"label":"3. Broadcasts QC back > Nodes verify 1 constant-sized proof","level":2},{"label":"MESSAGE COMPLEXITY: Strictly O(N) (Linear) for both Normal Path and View Change!","level":1}]}
+/>
 
 ### HotStuff Architectural Breakthroughs
 1. **Linear View Change ($O(N)$)**:

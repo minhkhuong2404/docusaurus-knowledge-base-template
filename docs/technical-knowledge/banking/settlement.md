@@ -6,6 +6,8 @@ sidebar_position: 7
 description: How payment settlement works in Australia and globally — ESA accounts, RBA FSS, RTGS finality, DNS settlement risk, failed settlement handling, and Nostro/Vostro reconciliation.
 tags: [banking, settlement, rtgs, dns, esa, rba, finality, nostro, vostro]
 ---
+import InteractiveFlowDiagram from '@site/src/components/InteractiveFlowDiagram';
+
 
 # 💰 Settlement — Final Transfer of Central Bank Money
 
@@ -102,25 +104,11 @@ Note: settlement finality does **not** automatically mean the customer's account
 
 ## DNS Settlement Process (BECS)
 
-```
-All BECS payments submitted for a cycle
-        │
-        ▼
-AusPayNet Clearing House nets all obligations
-        │ (net position per ADI)
-        ▼
-Net settlement instructions sent to RBA RITS
-        │
-        ▼
-RBA debits net-payer ESAs
-RBA credits net-receiver ESAs
-        │
-        ▼
-Settlement confirmed — obligations discharged
-        │
-        ▼
-Receiving ADIs post credits to customer accounts
-```
+<InteractiveFlowDiagram
+  title={"DNS Settlement Process (BECS)"}
+  variant={"hierarchy"}
+  nodes={[{"label":"All BECS payments submitted for a cycle"},{"label":"AusPayNet Clearing House nets all obligations"},{"label":"(net position per ADI)","level":3},{"label":"Net settlement instructions sent to RBA RITS"},{"label":"RBA debits net-payer ESAs"},{"label":"RBA credits net-receiver ESAs"},{"label":"Settlement confirmed","sub":"obligations discharged","detail":"Settlement confirmed — obligations discharged"},{"label":"Receiving ADIs post credits to customer accounts"}]}
+/>
 
 ### BECS Settlement Windows (Indicative)
 
@@ -165,15 +153,11 @@ For international payments, settlement does not occur via a central bank. Instea
 
 ### How Cross-Border Settlement Works
 
-```
-AU Customer pays USD to US Beneficiary
-
-AU Bank holds Nostro (USD) at JP Morgan NY
-                │
-AU Bank sends MT103 to JP Morgan NY
-JP Morgan debits AU Bank's Nostro account    ← settlement
-JP Morgan credits Beneficiary's US Bank
-```
+<InteractiveFlowDiagram
+  title={"How Cross-Border Settlement Works"}
+  variant={"hierarchy"}
+  nodes={[{"label":"AU Customer pays USD to US Beneficiary"},{"label":"AU Bank holds Nostro (USD) at JP Morgan NY"},{"label":"AU Bank sends MT103 to JP Morgan NY"},{"label":"JP Morgan debits AU Bank's Nostro account","sub":"settlement","detail":"JP Morgan debits AU Bank's Nostro account ← settlement"},{"label":"JP Morgan credits Beneficiary's US Bank"}]}
+/>
 
 ### Nostro Reconciliation
 

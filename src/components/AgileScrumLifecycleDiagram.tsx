@@ -238,24 +238,12 @@ export default function AgileScrumLifecycleDiagram(): React.JSX.Element {
             <svg viewBox="0 0 680 440" style={{ width: '100%', height: 'auto', display: 'block' }}>
               <defs>
                 {/* Arrowhead markers */}
-                <marker id="scrum-arrow-cyan" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
-                  <polygon points="0 0, 8 4, 0 8" fill="#38bdf8" />
-                </marker>
-                <marker id="scrum-arrow-green" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
-                  <polygon points="0 0, 8 4, 0 8" fill="#34d399" />
-                </marker>
-                <marker id="scrum-arrow-purple" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
-                  <polygon points="0 0, 8 4, 0 8" fill="#a78bfa" />
-                </marker>
-                <marker id="scrum-arrow-yellow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
-                  <polygon points="0 0, 8 4, 0 8" fill="#fbbf24" />
-                </marker>
-                <marker id="scrum-arrow-orange" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
-                  <polygon points="0 0, 8 4, 0 8" fill="#f97316" />
-                </marker>
-                <marker id="scrum-arrow-pink" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
-                  <polygon points="0 0, 8 4, 0 8" fill="#f472b6" />
-                </marker>
+                <marker id="scrum-arrow-cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38bdf8" /></marker>
+                <marker id="scrum-arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#34d399" /></marker>
+                <marker id="scrum-arrow-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#a78bfa" /></marker>
+                <marker id="scrum-arrow-yellow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#fbbf24" /></marker>
+                <marker id="scrum-arrow-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#f97316" /></marker>
+                <marker id="scrum-arrow-pink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#f472b6" /></marker>
               </defs>
 
               {/* Central Sprint Cycle Oval Graphic */}
@@ -300,7 +288,7 @@ export default function AgileScrumLifecycleDiagram(): React.JSX.Element {
                 <circle cx="0" cy="10" r="48" fill="#0b0e17" stroke="#34d399" strokeWidth="1.5" />
                 <text y="-2" fill="#34d399" fontSize="13" fontWeight="700">SPRINT</text>
                 <text y="14" fill="#94a3b8" fontSize="10" fontWeight="500">1 - 4 WEEKS</text>
-                <text y="28" fill="#38bdf8" fontSize="9" fontWeight="600">INSPECT &amp; ADAPT</text>
+                <text y="28" fill="#38bdf8" fontSize="10.5" fontWeight="600">INSPECT &amp; ADAPT</text>
               </g>
 
               {/* Interactive Nodes Positioned along the Lifecycle */}
@@ -318,7 +306,7 @@ export default function AgileScrumLifecycleDiagram(): React.JSX.Element {
                   strokeWidth={activeStageId === 'product-backlog' ? 2 : 1}
                 />
                 <text x="12" y="22" fill="#38bdf8" fontSize="11" fontWeight="700">Product Backlog</text>
-                <text x="12" y="40" fill="#94a3b8" fontSize="9">Ordered by value &amp; risk</text>
+                <text x="12" y="40" fill="#94a3b8" fontSize="10.5">Ordered by value &amp; risk</text>
                 {activeStageId === 'product-backlog' && (
                   <circle cx="125" cy="14" r="4" fill="#38bdf8" className="interactive-diagram-pulse-dot" />
                 )}
@@ -346,7 +334,7 @@ export default function AgileScrumLifecycleDiagram(): React.JSX.Element {
                   strokeWidth={activeStageId === 'refinement' ? 2 : 1}
                 />
                 <text x="12" y="22" fill="#38bdf8" fontSize="11" fontWeight="700">Backlog Refinement</text>
-                <text x="12" y="40" fill="#94a3b8" fontSize="9">DEEP &amp; 3-Amigos Ready</text>
+                <text x="12" y="40" fill="#94a3b8" fontSize="10.5">DEEP &amp; 3-Amigos Ready</text>
                 {activeStageId === 'refinement' && (
                   <circle cx="125" cy="14" r="4" fill="#38bdf8" className="interactive-diagram-pulse-dot" />
                 )}
@@ -374,7 +362,7 @@ export default function AgileScrumLifecycleDiagram(): React.JSX.Element {
                   strokeWidth={activeStageId === 'sprint-planning' ? 2 : 1}
                 />
                 <text x="12" y="22" fill="#34d399" fontSize="11" fontWeight="700">Sprint Planning</text>
-                <text x="12" y="40" fill="#94a3b8" fontSize="9">Why, What &amp; How</text>
+                <text x="12" y="40" fill="#94a3b8" fontSize="10.5">Why, What &amp; How</text>
                 {activeStageId === 'sprint-planning' && (
                   <circle cx="130" cy="14" r="4" fill="#34d399" className="interactive-diagram-pulse-dot" />
                 )}
@@ -402,7 +390,7 @@ export default function AgileScrumLifecycleDiagram(): React.JSX.Element {
                   strokeWidth={activeStageId === 'sprint-backlog' ? 2 : 1}
                 />
                 <text x="12" y="22" fill="#a78bfa" fontSize="11" fontWeight="700">Sprint Backlog</text>
-                <text x="12" y="40" fill="#94a3b8" fontSize="9">Goal + Committed Scope</text>
+                <text x="12" y="40" fill="#94a3b8" fontSize="10.5">Goal + Committed Scope</text>
                 {activeStageId === 'sprint-backlog' && (
                   <circle cx="130" cy="14" r="4" fill="#a78bfa" className="interactive-diagram-pulse-dot" />
                 )}
@@ -421,7 +409,7 @@ export default function AgileScrumLifecycleDiagram(): React.JSX.Element {
                   strokeWidth={activeStageId === 'daily-scrum' ? 2 : 1}
                 />
                 <text x="12" y="22" fill="#fbbf24" fontSize="11" fontWeight="700">Daily Scrum (15m)</text>
-                <text x="12" y="40" fill="#94a3b8" fontSize="9">Inspect progress &amp; sync</text>
+                <text x="12" y="40" fill="#94a3b8" fontSize="10.5">Inspect progress &amp; sync</text>
                 {activeStageId === 'daily-scrum' && (
                   <circle cx="145" cy="14" r="4" fill="#fbbf24" className="interactive-diagram-pulse-dot" />
                 )}
@@ -440,7 +428,7 @@ export default function AgileScrumLifecycleDiagram(): React.JSX.Element {
                   strokeWidth={activeStageId === 'increment' ? 2 : 1}
                 />
                 <text x="12" y="22" fill="#2dd4bf" fontSize="11" fontWeight="700">Shippable Increment</text>
-                <text x="12" y="40" fill="#94a3b8" fontSize="9">Strict Definition of Done</text>
+                <text x="12" y="40" fill="#94a3b8" fontSize="10.5">Strict Definition of Done</text>
                 {activeStageId === 'increment' && (
                   <circle cx="155" cy="14" r="4" fill="#2dd4bf" className="interactive-diagram-pulse-dot" />
                 )}
@@ -459,7 +447,7 @@ export default function AgileScrumLifecycleDiagram(): React.JSX.Element {
                   strokeWidth={activeStageId === 'sprint-review' ? 2 : 1}
                 />
                 <text x="12" y="22" fill="#f97316" fontSize="11" fontWeight="700">Sprint Review (Demo)</text>
-                <text x="12" y="40" fill="#94a3b8" fontSize="9">Inspect with stakeholders</text>
+                <text x="12" y="40" fill="#94a3b8" fontSize="10.5">Inspect with stakeholders</text>
                 {activeStageId === 'sprint-review' && (
                   <circle cx="135" cy="14" r="4" fill="#f97316" className="interactive-diagram-pulse-dot" />
                 )}
@@ -478,7 +466,7 @@ export default function AgileScrumLifecycleDiagram(): React.JSX.Element {
                   strokeWidth={activeStageId === 'sprint-retro' ? 2 : 1}
                 />
                 <text x="12" y="22" fill="#f472b6" fontSize="11" fontWeight="700">Sprint Retrospective</text>
-                <text x="12" y="40" fill="#94a3b8" fontSize="9">People, Process, Tools</text>
+                <text x="12" y="40" fill="#94a3b8" fontSize="10.5">People, Process, Tools</text>
                 {activeStageId === 'sprint-retro' && (
                   <circle cx="140" cy="14" r="4" fill="#f472b6" className="interactive-diagram-pulse-dot" />
                 )}

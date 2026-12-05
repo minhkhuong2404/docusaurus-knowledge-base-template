@@ -5,6 +5,8 @@ sidebar_label: Runtime & Exceptions
 description: "Interview notes on JVM runtime architecture and exception propagation in Java applications."
 tags: [java, interview, jvm, exception-handling]
 ---
+import InteractiveFlowDiagram from '@site/src/components/InteractiveFlowDiagram';
+
 
 # Java Runtime Architecture and Exception Propagation
 
@@ -114,15 +116,11 @@ The Class Loader loads `.class` files into the JVM through three phases:
 ### Phase 1: Loading
 Finds and imports the binary class data. Uses a **delegation model**:
 
-```
-Bootstrap ClassLoader (rt.jar, java.base)
-    ↑ delegates to parent first
-Extension/Platform ClassLoader (jdk.* modules)
-    ↑ delegates to parent first
-Application ClassLoader (classpath, -cp)
-    ↑ delegates to parent first
-Custom ClassLoaders (web apps, plugins)
-```
+<InteractiveFlowDiagram
+  title={"Phase 1: Loading"}
+  variant={"flow"}
+  nodes={[{"label":"Bootstrap ClassLoader","sub":"rt.jar, java.base","detail":"Bootstrap ClassLoader (rt.jar, java.base)"},{"label":"↑ delegates to parent first"},{"label":"Extension/Platform ClassLoader","sub":"jdk.* modules","detail":"Extension/Platform ClassLoader (jdk.* modules)"},{"label":"↑ delegates to parent first"},{"label":"Application ClassLoader","sub":"classpath, -cp","detail":"Application ClassLoader (classpath, -cp)"},{"label":"↑ delegates to parent first"},{"label":"Custom ClassLoaders","sub":"web apps, plugins","detail":"Custom ClassLoaders (web apps, plugins)"}]}
+/>
 
 **Delegation model:** When asked to load a class, a classloader first asks its **parent**. Only if the parent fails does the child attempt to load. This ensures core Java classes (`java.lang.String`) are always loaded by the Bootstrap ClassLoader, preventing malicious replacements.
 

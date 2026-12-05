@@ -29,9 +29,7 @@ export default function DsaWeek20LruCacheDiagram(): React.JSX.Element {
       <div style={{ background: '#090b14', border: '1px solid rgba(255,255,255,0.08)', borderRadius: '10px', padding: '16px', marginBottom: '12px', overflowX: 'auto' }}>
         <svg viewBox="0 0 540 140" style={{ width: '100%', minWidth: '440px', height: 'auto' }}>
           <defs>
-            <marker id="lru-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
-              <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8" />
-            </marker>
+            <marker id="lru-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38bdf8" /></marker>
           </defs>
 
           {/* Dummy Head */}
@@ -49,7 +47,7 @@ export default function DsaWeek20LruCacheDiagram(): React.JSX.Element {
             <g key={`lru-${i}`} transform={`translate(${n.pos}, 45)`}>
               <rect width="80" height="35" rx="6" fill={i === 0 ? 'rgba(52,211,153,0.25)' : 'rgba(56,189,248,0.15)'} stroke={i === 0 ? '#34d399' : '#38bdf8'} strokeWidth="1.5" />
               <text x="40" y="22" textAnchor="middle" fill="#ffffff" fontSize="12" fontWeight="700">[{n.key}: {n.val}]</text>
-              <text x="40" y="50" textAnchor="middle" fill={i === 0 ? '#34d399' : '#64748b'} fontSize="9">{n.label}</text>
+              <text x="40" y="50" textAnchor="middle" fill={i === 0 ? '#34d399' : '#64748b'} fontSize="10.5">{n.label}</text>
             </g>
           ))}
 
@@ -60,10 +58,10 @@ export default function DsaWeek20LruCacheDiagram(): React.JSX.Element {
           </g>
 
           {/* Connectors */}
-          <line x1="90" y1="62" x2="120" y2="62" stroke="#38bdf8" strokeWidth="1.5" markerEnd="url(#lru-arrow)" />
-          <line x1="200" y1="62" x2="230" y2="62" stroke="#38bdf8" strokeWidth="1.5" markerEnd="url(#lru-arrow)" />
-          <line x1="310" y1="62" x2="340" y2="62" stroke="#38bdf8" strokeWidth="1.5" markerEnd="url(#lru-arrow)" />
-          <line x1="420" y1="62" x2="450" y2="62" stroke="#38bdf8" strokeWidth="1.5" markerEnd="url(#lru-arrow)" />
+          <line x1="90" y1="62" x2="120" y2="62" stroke="#38bdf8" strokeWidth="1.5" markerEnd="url(#lru-arrow)"  className="interactive-diagram-flowing-path"/>
+          <line x1="200" y1="62" x2="230" y2="62" stroke="#38bdf8" strokeWidth="1.5" markerEnd="url(#lru-arrow)"  className="interactive-diagram-flowing-path"/>
+          <line x1="310" y1="62" x2="340" y2="62" stroke="#38bdf8" strokeWidth="1.5" markerEnd="url(#lru-arrow)"  className="interactive-diagram-flowing-path"/>
+          <line x1="420" y1="62" x2="450" y2="62" stroke="#38bdf8" strokeWidth="1.5" markerEnd="url(#lru-arrow)"  className="interactive-diagram-flowing-path"/>
         </svg>
       </div>
 

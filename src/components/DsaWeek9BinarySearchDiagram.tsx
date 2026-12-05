@@ -45,7 +45,7 @@ export default function DsaWeek9BinarySearchDiagram(): React.JSX.Element {
               <g key={`bs-${i}`} transform={`translate(${40 + i * 58}, 40)`}>
                 <rect width="48" height="36" rx="6" fill={isMid ? 'rgba(52,211,153,0.3)' : inRange ? 'rgba(56,189,248,0.15)' : 'rgba(255,255,255,0.02)'} stroke={isMid ? '#34d399' : inRange ? '#38bdf8' : 'rgba(255,255,255,0.08)'} strokeWidth={isMid ? 2 : 1} />
                 <text x="24" y="23" textAnchor="middle" fill={isMid ? '#34d399' : inRange ? '#38bdf8' : '#475569'} fontSize="13" fontWeight="700">{val}</text>
-                <text x="24" y="48" textAnchor="middle" fill="#64748b" fontSize="9">i={i}</text>
+                <text x="24" y="48" textAnchor="middle" fill="#94a3b8" fontSize="10.5">i={i}</text>
                 {i === active.L && <text x="24" y="-8" textAnchor="middle" fill="#38bdf8" fontSize="10" fontWeight="700">L ↓</text>}
                 {i === active.R && <text x="24" y="-8" textAnchor="middle" fill="#f87171" fontSize="10" fontWeight="700">R ↓</text>}
                 {isMid && <text x="24" y="65" textAnchor="middle" fill="#34d399" fontSize="10" fontWeight="700">MID ↑</text>}

@@ -168,12 +168,8 @@ export default function KafkaListenerIdVsGroupIdDiagram(): React.JSX.Element {
             <div style={{ background: '#0d0f1e', borderRadius: '8px', border: '1px solid #1e293b', padding: '16px', marginBottom: '16px' }}>
               <svg viewBox="0 0 760 230" style={{ width: '100%', height: 'auto', display: 'block' }}>
                 <defs>
-                  <marker id="kig-arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-                    <path d="M 0 1 L 9 5 L 0 9 z" fill="#38bdf8" />
-                  </marker>
-                  <marker id="kig-arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-                    <path d="M 0 1 L 9 5 L 0 9 z" fill="#34d399" />
-                  </marker>
+                  <marker id="kig-arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38bdf8" /></marker>
+                  <marker id="kig-arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#34d399" /></marker>
                 </defs>
 
                 {/* Left Side: Spring Context Realm */}
@@ -185,15 +181,15 @@ export default function KafkaListenerIdVsGroupIdDiagram(): React.JSX.Element {
 
                 <rect x="35" y="65" width="305" height="42" rx="6" fill="#0f172a" stroke="#334155" />
                 <text x="187" y="83" fill="#ffffff" fontSize="11" fontWeight="700" textAnchor="middle">KafkaListenerEndpointRegistry</text>
-                <text x="187" y="97" fill="#94a3b8" fontSize="9.5" textAnchor="middle">registry.getListenerContainer("orderContainer")</text>
+                <text x="187" y="97" fill="#94a3b8" fontSize="10.5" textAnchor="middle">registry.getListenerContainer("orderContainer")</text>
 
                 <rect x="35" y="115" width="305" height="40" rx="6" fill="#0f172a" stroke="#334155" />
                 <text x="187" y="132" fill="#ffffff" fontSize="11" fontWeight="700" textAnchor="middle">MessageListenerContainer Bean</text>
-                <text x="187" y="146" fill="#94a3b8" fontSize="9.5" textAnchor="middle">Thread naming: orderContainer-0-C-1</text>
+                <text x="187" y="146" fill="#94a3b8" fontSize="10.5" textAnchor="middle">Thread naming: orderContainer-0-C-1</text>
 
                 <rect x="35" y="163" width="305" height="42" rx="6" fill="#1e1b4b" stroke="#6366f1" />
                 <text x="187" y="180" fill="#c7d2fe" fontSize="10.5" fontWeight="700" textAnchor="middle">Lifecycle &amp; Operations</text>
-                <text x="187" y="195" fill="#a5b4fc" fontSize="9" textAnchor="middle">pause(), resume(), stop(), start(), Actuator health metrics</text>
+                <text x="187" y="195" fill="#a5b4fc" fontSize="10.5" textAnchor="middle">pause(), resume(), stop(), start(), Actuator health metrics</text>
 
                 {/* Right Side: Kafka Broker Realm */}
                 <rect x="400" y="15" width="345" height="200" rx="10" fill="#090b14" stroke="#34d399" strokeWidth="1.5" />
@@ -204,19 +200,19 @@ export default function KafkaListenerIdVsGroupIdDiagram(): React.JSX.Element {
 
                 <rect x="420" y="65" width="305" height="42" rx="6" fill="#0f172a" stroke="#334155" />
                 <text x="572" y="83" fill="#ffffff" fontSize="11" fontWeight="700" textAnchor="middle">Broker Group Coordinator</text>
-                <text x="572" y="97" fill="#94a3b8" fontSize="9.5" textAnchor="middle">Elected broker managing group membership</text>
+                <text x="572" y="97" fill="#94a3b8" fontSize="10.5" textAnchor="middle">Elected broker managing group membership</text>
 
                 <rect x="420" y="115" width="305" height="40" rx="6" fill="#0f172a" stroke="#334155" />
                 <text x="572" y="132" fill="#ffffff" fontSize="11" fontWeight="700" textAnchor="middle">Partition Assignment &amp; Rebalance</text>
-                <text x="572" y="146" fill="#94a3b8" fontSize="9.5" textAnchor="middle">CooperativeStickyAssignor balance among members</text>
+                <text x="572" y="146" fill="#94a3b8" fontSize="10.5" textAnchor="middle">CooperativeStickyAssignor balance among members</text>
 
                 <rect x="420" y="163" width="305" height="42" rx="6" fill="#064e3b" stroke="#059669" />
                 <text x="572" y="180" fill="#a7f3d0" fontSize="10.5" fontWeight="700" textAnchor="middle">Offset Tracking &amp; Lag</text>
-                <text x="572" y="195" fill="#6ee7b7" fontSize="9" textAnchor="middle">Offsets stored in __consumer_offsets topic per group</text>
+                <text x="572" y="195" fill="#6ee7b7" fontSize="10.5" textAnchor="middle">Offsets stored in __consumer_offsets topic per group</text>
 
                 {/* Linking Bridge */}
                 <path d="M 360 85 L 400 85" fill="none" stroke="#fbbf24" strokeWidth="2" strokeDasharray="3 3" />
-                <text x="380" y="78" fill="#fbbf24" fontSize="9" fontWeight="800" textAnchor="middle">idIsGroup</text>
+                <text x="380" y="78" fill="#fbbf24" fontSize="10.5" fontWeight="800" textAnchor="middle">idIsGroup</text>
               </svg>
             </div>
 

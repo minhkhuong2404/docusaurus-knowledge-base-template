@@ -277,17 +277,7 @@ export default function CodingInterviewRubricFlowDiagram(): React.JSX.Element {
             <svg viewBox="0 0 920 175" style={{ width: '100%', minWidth: '740px', height: 'auto', display: 'block' }}>
               <defs>
                 {LIFECYCLE_NODES.map((node) => (
-                  <marker
-                    key={node.id}
-                    id={`cir-arr-${node.id}`}
-                    markerWidth="8"
-                    markerHeight="8"
-                    refX="6"
-                    refY="3"
-                    orient="auto"
-                  >
-                    <path d="M0,0 L0,6 L8,3 z" fill={node.color} />
-                  </marker>
+                  <marker key={node.id} id={`cir-arr-${node.id}`} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill={node.color} /></marker>
                 ))}
               </defs>
 
@@ -426,17 +416,7 @@ export default function CodingInterviewRubricFlowDiagram(): React.JSX.Element {
             <svg viewBox="0 0 920 210" style={{ width: '100%', minWidth: '740px', height: 'auto', display: 'block' }}>
               <defs>
                 {RUBRIC_PILLARS.map((p) => (
-                  <marker
-                    key={p.id}
-                    id={`rub-arr-${p.id}`}
-                    markerWidth="8"
-                    markerHeight="8"
-                    refX="6"
-                    refY="3"
-                    orient="auto"
-                  >
-                    <path d="M0,0 L0,6 L8,3 z" fill={p.color} />
-                  </marker>
+                  <marker key={p.id} id={`rub-arr-${p.id}`} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill={p.color} /></marker>
                 ))}
               </defs>
 

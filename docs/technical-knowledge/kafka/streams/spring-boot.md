@@ -15,6 +15,8 @@ tags:
   - spring-cloud-stream
   - interactive-queries
 ---
+import InteractiveFlowDiagram from '@site/src/components/InteractiveFlowDiagram';
+
 
 # Kafka Streams — Spring Boot Integration Deep Dive
 
@@ -41,27 +43,11 @@ Both frameworks wrap the exact same Apache Kafka client library (`kafka-streams.
 | **Interactive Queries** | Direct access via `factoryBean.getKafkaStreams()` | Complex; requires internal state store extractors |
 | **Best Fit** | High-performance stateful topologies, complex joins, PAPI | Multi-cloud event meshes, multi-binder microservices |
 
-```
-                     ┌──────────────────────────────────────┐
-                     │          Spring Application          │
-                     └──────────────────┬───────────────────┘
-                                        │
-           ┌────────────────────────────┴───────────────────────────┐
-           ▼                                                         ▼
-┌───────────────────────────────┐         ┌───────────────────────────────────────┐
-│         spring-kafka          │         │          Spring Cloud Stream          │
-│   @EnableKafkaStreams         │         │   Functional Binder (v4.0+)           │
-│   StreamsBuilderFactoryBean   │         │   Function<KStream, KStream>          │
-└──────────────┬────────────────┘         └───────────────────┬───────────────────┘
-               │                                              │
-               │ (Injects StreamsBuilder)                     │ (Wires Bindings)
-               ▼                                              ▼
-┌─────────────────────────────────────────────────────────────────────────────────┐
-│                       Apache Kafka Streams Engine (JVM)                         │
-│   • StreamThreads Pool            • RocksDB Local State Stores                  │
-│   • Task & Partition Assignment   • Transactional Producer (EOS V2)             │
-└─────────────────────────────────────────────────────────────────────────────────┘
-```
+<InteractiveFlowDiagram
+  title={"Two Libraries, One Engine"}
+  variant={"hierarchy"}
+  nodes={[{"label":"Spring Application","level":3},{"label":"spring-kafka Spring Cloud Stream","level":3},{"label":"@EnableKafkaStreams Functional Binder","sub":"v4.0+","detail":"@EnableKafkaStreams Functional Binder (v4.0+)","level":1},{"label":"StreamsBuilderFactoryBean Function<KStream, KStream>","level":1},{"label":"(Injects StreamsBuilder)","sub":"Wires Bindings","detail":"(Injects StreamsBuilder) (Wires Bindings)","level":3},{"label":"Apache Kafka Streams Engine (JVM)","level":3},{"label":"StreamThreads Pool • RocksDB Local State Stores","level":1},{"label":"Task & Partition Assignment • Transactional Producer","sub":"EOS V2","detail":"Task & Partition Assignment • Transactional Producer (EOS V2)","level":1}]}
+/>
 
 ---
 

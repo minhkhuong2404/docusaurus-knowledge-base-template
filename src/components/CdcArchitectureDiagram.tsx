@@ -93,71 +93,71 @@ export default function CdcArchitectureDiagram({ initialTab = 'pipeline' }: { in
             <div className="interactive-diagram-svg-wrapper interactive-diagram-grid-bg" style={{ borderRadius: '10px', overflow: 'hidden', marginBottom: '14px' }}>
               <svg viewBox="0 0 800 230" className="interactive-diagram-svg">
                 <defs>
-                  <marker id="cdc-blue" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto"><path d="M 0 0 L 6 3 L 0 6 Z" fill="#38bdf8" /></marker>
-                  <marker id="cdc-amber" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto"><path d="M 0 0 L 6 3 L 0 6 Z" fill="#fbbf24" /></marker>
-                  <marker id="cdc-teal" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto"><path d="M 0 0 L 6 3 L 0 6 Z" fill="#2dd4bf" /></marker>
-                  <marker id="cdc-purple" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto"><path d="M 0 0 L 6 3 L 0 6 Z" fill="#a78bfa" /></marker>
-                  <marker id="cdc-green" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto"><path d="M 0 0 L 6 3 L 0 6 Z" fill="#34d399" /></marker>
+                  <marker id="cdc-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38bdf8" /></marker>
+                  <marker id="cdc-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#fbbf24" /></marker>
+                  <marker id="cdc-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2dd4bf" /></marker>
+                  <marker id="cdc-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#a78bfa" /></marker>
+                  <marker id="cdc-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#34d399" /></marker>
                 </defs>
 
                 {/* 1. App Node */}
                 <g transform="translate(25, 60)" onClick={() => setActiveNode('app')} style={{ cursor: 'pointer' }}>
                   <rect width="115" height="100" rx="8" fill={activeNode === 'app' ? 'rgba(56, 189, 248, 0.22)' : 'rgba(255, 255, 255, 0.04)'} stroke="#38bdf8" strokeWidth={activeNode === 'app' ? 2 : 1} />
                   <text x="57" y="32" textAnchor="middle" fill="#38bdf8" fontSize="11" fontWeight="700">Application</text>
-                  <text x="57" y="52" textAnchor="middle" fill="var(--ifm-color-content)" fontSize="9.5">REST API</text>
-                  <text x="57" y="70" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="8.5">Standard SQL</text>
-                  <text x="57" y="85" textAnchor="middle" fill="#38bdf8" fontSize="8" fontWeight="600">Zero SDKs</text>
+                  <text x="57" y="52" textAnchor="middle" fill="var(--ifm-color-content)" fontSize="10.5">REST API</text>
+                  <text x="57" y="70" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">Standard SQL</text>
+                  <text x="57" y="85" textAnchor="middle" fill="#38bdf8" fontSize="10.5" fontWeight="600">Zero SDKs</text>
                 </g>
 
                 {/* Arrow App -> DB */}
                 <path d="M 140 110 L 175 110" stroke="#38bdf8" strokeWidth="2" markerEnd="url(#cdc-blue)" className="interactive-diagram-flowing-path" />
-                <text x="157" y="100" textAnchor="middle" fill="#38bdf8" fontSize="8" fontWeight="700">SQL Commit</text>
+                <text x="157" y="100" textAnchor="middle" fill="#38bdf8" fontSize="10.5" fontWeight="700">SQL Commit</text>
 
                 {/* 2. Primary Database & WAL Box */}
                 <g transform="translate(180, 40)" onClick={() => setActiveNode('wal')} style={{ cursor: 'pointer' }}>
                   <rect width="145" height="140" rx="10" fill={activeNode === 'wal' ? 'rgba(251, 191, 36, 0.2)' : 'rgba(255, 255, 255, 0.03)'} stroke="#fbbf24" strokeWidth={activeNode === 'wal' ? 2 : 1} />
                   <text x="72" y="24" textAnchor="middle" fill="#fbbf24" fontSize="11.5" fontWeight="800">PRIMARY DB</text>
-                  <text x="72" y="40" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="9">PostgreSQL / MySQL</text>
+                  <text x="72" y="40" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">PostgreSQL / MySQL</text>
                   <line x1="15" y1="48" x2="130" y2="48" stroke="rgba(255,255,255,0.1)" />
 
                   {/* WAL Log Sub-Block */}
                   <rect x="12" y="58" width="121" height="68" rx="6" fill="rgba(251, 191, 36, 0.12)" stroke="#fbbf24" strokeWidth="1" />
                   <text x="72" y="76" textAnchor="middle" fill="#fbbf24" fontSize="10" fontWeight="700">WAL / Binlog</text>
-                  <text x="72" y="93" textAnchor="middle" fill="#fde68a" fontSize="8">Append-Only Disk</text>
+                  <text x="72" y="93" textAnchor="middle" fill="#fde68a" fontSize="10.5">Append-Only Disk</text>
                   <text x="72" y="110" textAnchor="middle" fill="#94a3b8" fontSize="7.5">LSN: 0/16B38D0</text>
                 </g>
 
                 {/* Arrow WAL -> Debezium */}
                 <path d="M 325 125 L 360 125" stroke="#fbbf24" strokeWidth="2" markerEnd="url(#cdc-amber)" className="interactive-diagram-flowing-path" />
-                <text x="342" y="115" textAnchor="middle" fill="#fbbf24" fontSize="8" fontWeight="700">Replication</text>
+                <text x="342" y="115" textAnchor="middle" fill="#fbbf24" fontSize="10.5" fontWeight="700">Replication</text>
 
                 {/* 3. Debezium CDC Connector */}
                 <g transform="translate(365, 55)" onClick={() => setActiveNode('debezium')} style={{ cursor: 'pointer' }}>
                   <rect width="135" height="110" rx="8" fill={activeNode === 'debezium' ? 'rgba(45, 212, 191, 0.22)' : 'rgba(255, 255, 255, 0.04)'} stroke="#2dd4bf" strokeWidth={activeNode === 'debezium' ? 2 : 1} />
                   <text x="67" y="26" textAnchor="middle" fill="#2dd4bf" fontSize="11" fontWeight="800">DEBEZIUM CDC</text>
-                  <text x="67" y="44" textAnchor="middle" fill="var(--ifm-color-content)" fontSize="9">Kafka Connect Task</text>
+                  <text x="67" y="44" textAnchor="middle" fill="var(--ifm-color-content)" fontSize="10.5">Kafka Connect Task</text>
                   <line x1="12" y1="52" x2="123" y2="52" stroke="rgba(255,255,255,0.1)" />
-                  <text x="67" y="68" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="8.5">Logical Decoding</text>
-                  <text x="67" y="84" textAnchor="middle" fill="#2dd4bf" fontSize="8.5" fontWeight="600">Row State Diff</text>
+                  <text x="67" y="68" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">Logical Decoding</text>
+                  <text x="67" y="84" textAnchor="middle" fill="#2dd4bf" fontSize="10.5" fontWeight="600">Row State Diff</text>
                   <text x="67" y="98" textAnchor="middle" fill="#86efac" fontSize="7.5">Zero Table Locking</text>
                 </g>
 
                 {/* Arrow Debezium -> Kafka */}
                 <path d="M 500 110 L 535 110" stroke="#2dd4bf" strokeWidth="2" markerEnd="url(#cdc-teal)" className="interactive-diagram-flowing-path" />
-                <text x="517" y="100" textAnchor="middle" fill="#2dd4bf" fontSize="8" fontWeight="700">JSON/Avro</text>
+                <text x="517" y="100" textAnchor="middle" fill="#2dd4bf" fontSize="10.5" fontWeight="700">JSON/Avro</text>
 
                 {/* 4. Kafka Broker */}
                 <g transform="translate(540, 50)" onClick={() => setActiveNode('kafka')} style={{ cursor: 'pointer' }}>
                   <rect width="115" height="120" rx="8" fill={activeNode === 'kafka' ? 'rgba(167, 139, 250, 0.22)' : 'rgba(255, 255, 255, 0.04)'} stroke="#a78bfa" strokeWidth={activeNode === 'kafka' ? 2 : 1} />
                   <text x="57" y="26" textAnchor="middle" fill="#a78bfa" fontSize="11" fontWeight="800">KAFKA TOPIC</text>
-                  <text x="57" y="44" textAnchor="middle" fill="var(--ifm-color-content)" fontSize="9">db.orders</text>
+                  <text x="57" y="44" textAnchor="middle" fill="var(--ifm-color-content)" fontSize="10.5">db.orders</text>
                   <line x1="10" y1="52" x2="105" y2="52" stroke="rgba(255,255,255,0.1)" />
 
                   <rect x="12" y="60" width="91" height="14" rx="2" fill="rgba(167,139,250,0.15)" />
                   <text x="57" y="71" textAnchor="middle" fill="#c4b5fd" fontSize="7.5">Partition 0: PKey=42</text>
                   <rect x="12" y="78" width="91" height="14" rx="2" fill="rgba(167,139,250,0.15)" />
                   <text x="57" y="89" textAnchor="middle" fill="#c4b5fd" fontSize="7.5">Partition 1: PKey=101</text>
-                  <text x="57" y="107" textAnchor="middle" fill="#86efac" fontSize="8" fontWeight="600">Ordered by PK</text>
+                  <text x="57" y="107" textAnchor="middle" fill="#86efac" fontSize="10.5" fontWeight="600">Ordered by PK</text>
                 </g>
 
                 {/* Arrow Kafka -> Consumers */}
@@ -170,13 +170,13 @@ export default function CdcArchitectureDiagram({ initialTab = 'pipeline' }: { in
                   <line x1="10" y1="30" x2="80" y2="30" stroke="rgba(255,255,255,0.1)" />
 
                   <rect x="8" y="38" width="74" height="24" rx="4" fill="rgba(56,189,248,0.12)" />
-                  <text x="45" y="53" textAnchor="middle" fill="#38bdf8" fontSize="8">Elasticsearch</text>
+                  <text x="45" y="53" textAnchor="middle" fill="#38bdf8" fontSize="10.5">Elasticsearch</text>
 
                   <rect x="8" y="68" width="74" height="24" rx="4" fill="rgba(251,191,36,0.12)" />
-                  <text x="45" y="83" textAnchor="middle" fill="#fbbf24" fontSize="8">Redis Cache</text>
+                  <text x="45" y="83" textAnchor="middle" fill="#fbbf24" fontSize="10.5">Redis Cache</text>
 
                   <rect x="8" y="98" width="74" height="24" rx="4" fill="rgba(52,211,153,0.12)" />
-                  <text x="45" y="113" textAnchor="middle" fill="#34d399" fontSize="8">Data Lake</text>
+                  <text x="45" y="113" textAnchor="middle" fill="#34d399" fontSize="10.5">Data Lake</text>
                 </g>
               </svg>
             </div>

@@ -4,6 +4,8 @@ title: Monotonic Stack
 sidebar_position: 20
 description: Next greater/smaller element and span problems using monotonic stacks
 ---
+import InteractiveFlowDiagram from '@site/src/components/InteractiveFlowDiagram';
+
 
 # 📈 Monotonic Stack
 
@@ -27,10 +29,11 @@ Every element is pushed and popped **at most once**, so the total time complexit
 
 ## Four Variants
 
-```
-Increasing Stack  → top is SMALLEST → finds NEXT GREATER to the right
-Decreasing Stack  → top is LARGEST  → finds NEXT SMALLER to the right
-```
+<InteractiveFlowDiagram
+  title={"Four Variants"}
+  variant={"flow"}
+  nodes={[{"label":"Increasing Stack","detail":"Increasing Stack → top is SMALLEST → finds NEXT GREATER to the right"},{"label":"top is SMALLEST","detail":"Increasing Stack → top is SMALLEST → finds NEXT GREATER to the right"},{"label":"finds NEXT GREATER to the right","detail":"Increasing Stack → top is SMALLEST → finds NEXT GREATER to the right"},{"label":"Decreasing Stack","detail":"Decreasing Stack → top is LARGEST → finds NEXT SMALLER to the right"},{"label":"top is LARGEST","detail":"Decreasing Stack → top is LARGEST → finds NEXT SMALLER to the right"},{"label":"finds NEXT SMALLER to the right","detail":"Decreasing Stack → top is LARGEST → finds NEXT SMALLER to the right"}]}
+/>
 
 To find "previous" instead of "next": iterate right to left.
 

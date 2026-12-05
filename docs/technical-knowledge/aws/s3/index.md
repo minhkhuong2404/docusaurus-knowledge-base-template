@@ -18,6 +18,8 @@ tags:
   - dva-c02
   - domain-1
 ---
+import InteractiveFlowDiagram from '@site/src/components/InteractiveFlowDiagram';
+
 
 # Amazon S3
 
@@ -82,15 +84,11 @@ Amazon S3 (Simple Storage Service) is an **object storage service** offering vir
 
 ### Versioning Behavior
 
-```
-PUT object.txt (v1) → { VersionId: "abc", Content: "Hello" }
-PUT object.txt (v2) → { VersionId: "def", Content: "World" }
-DELETE object.txt   → { VersionId: "ghi", DeleteMarker: true }
-
-GET object.txt      → 404 (latest is delete marker)
-GET object.txt?versionId=abc → "Hello" (still exists!)
-DELETE object.txt?versionId=ghi → Removes delete marker, v2 is latest again
-```
+<InteractiveFlowDiagram
+  title={"Versioning Behavior"}
+  variant={"flow"}
+  nodes={[{"label":"PUT object.txt (v1)","sub":"{ VersionId: \"abc\", Content: \"Hello\" }","detail":"PUT object.txt (v1) → { VersionId: \"abc\", Content: \"Hello\" }"},{"label":"PUT object.txt (v2)","sub":"{ VersionId: \"def\", Content: \"World\" }","detail":"PUT object.txt (v2) → { VersionId: \"def\", Content: \"World\" }"},{"label":"DELETE object.txt","sub":"{ VersionId: \"ghi\", DeleteMarker: true }","detail":"DELETE object.txt → { VersionId: \"ghi\", DeleteMarker: true }"},{"label":"GET object.txt","sub":"404 (latest is delete marker)","detail":"GET object.txt → 404 (latest is delete marker)"},{"label":"GET object.txt?versionId=abc","sub":"\"Hello\" (still exists!)","detail":"GET object.txt?versionId=abc → \"Hello\" (still exists!)"},{"label":"DELETE object.txt?versionId=ghi","sub":"Removes delete marker, v2 is latest again","detail":"DELETE object.txt?versionId=ghi → Removes delete marker, v2 is latest again"}]}
+/>
 
 ---
 
@@ -105,14 +103,11 @@ DELETE object.txt?versionId=ghi → Removes delete marker, v2 is latest again
 
 ### SSE-KMS Considerations
 
-```
-PUT request → S3 → KMS:Encrypt → encrypted object stored
-GET request → S3 → KMS:Decrypt → decrypted object returned
-
-Each request counts toward KMS API quotas!
-- 5,500 requests/sec (us-east-1) or 10,000/sec (some regions)
-- High-throughput buckets with SSE-KMS may need to request quota increase
-```
+<InteractiveFlowDiagram
+  title={"SSE-KMS Considerations"}
+  variant={"flow"}
+  nodes={[{"label":"PUT request","sub":"S3 → KMS:Encrypt → encrypted object stored","detail":"PUT request → S3 → KMS:Encrypt → encrypted object stored"},{"label":"GET request","sub":"S3 → KMS:Decrypt → decrypted object returned","detail":"GET request → S3 → KMS:Decrypt → decrypted object returned"},{"label":"Each request counts toward KMS API quotas!"},{"label":"5,500 requests/sec (us-east-1) or 10,000/sec","sub":"some regions","detail":"5,500 requests/sec (us-east-1) or 10,000/sec (some regions)"},{"label":"High-throughput buckets with SSE-KMS may need to request quota increase"}]}
+/>
 
 :::tip[Encryption Exam Rules]
 - **SSE-KMS** → audit trail in CloudTrail + KMS quota limit
@@ -276,12 +271,11 @@ Always create a **lifecycle rule to abort incomplete multipart uploads** after N
 
 Simplify bucket policies for large teams:
 
-```
-Bucket "data-lake"
-  ├── Access Point "finance-ap" → /finance/* (finance team only)
-  ├── Access Point "analytics-ap" → /analytics/* (data scientists)
-  └── Access Point "public-ap" → /public/* (read-only, anyone)
-```
+<InteractiveFlowDiagram
+  title={"S3 Access Points"}
+  variant={"hierarchy"}
+  nodes={[{"label":"Bucket \"data-lake\""},{"label":"Access Point \"finance-ap\"","sub":"/finance/* (finance team only)","detail":"Access Point \"finance-ap\" → /finance/* (finance team only)","level":2},{"label":"Access Point \"analytics-ap\"","sub":"/analytics/* (data scientists)","detail":"Access Point \"analytics-ap\" → /analytics/* (data scientists)","level":2},{"label":"Access Point \"public-ap\"","sub":"/public/* (read-only, anyone)","detail":"Access Point \"public-ap\" → /public/* (read-only, anyone)","level":2}]}
+/>
 
 - Each access point has its own **DNS name** and **IAM policy**
 - Can restrict to a specific **VPC** (VPC-only access point)

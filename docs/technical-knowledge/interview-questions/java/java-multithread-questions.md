@@ -5,6 +5,8 @@ sidebar_label: Multithreading
 description: Senior-level Java multithreading interview questions covering threading models, OS context switching, thread lifecycle, and HotSpot JVM native integration.
 tags: [java, interview, multithreading, concurrency]
 ---
+import InteractiveFlowDiagram from '@site/src/components/InteractiveFlowDiagram';
+
 
 # Java Multithreading Interview Questions & Answers
 
@@ -66,13 +68,11 @@ tags: [java, interview, multithreading, concurrency]
 
 ## Native HotSpot JVM Execution Flow
 
-```
-Thread.start()
-  └─► JVM_StartThread() (Native C++ Call)
-        └─► os::create_thread()
-              └─► pthread_create() (Linux/macOS Kernel API)
-                    └─► Thread.run() (Executed in new OS Thread Context)
-```
+<InteractiveFlowDiagram
+  title={"Native HotSpot JVM Execution Flow"}
+  variant={"hierarchy"}
+  nodes={[{"label":"Thread.start()"},{"label":"JVM_StartThread()","sub":"Native C++ Call","detail":"JVM_StartThread() (Native C++ Call)","level":1},{"label":"os::create_thread()","level":3},{"label":"pthread_create()","sub":"Linux/macOS Kernel API","detail":"pthread_create() (Linux/macOS Kernel API)","level":3},{"label":"Thread.run()","sub":"Executed in new OS Thread Context","detail":"Thread.run() (Executed in new OS Thread Context)","level":3}]}
+/>
 
 ---
 

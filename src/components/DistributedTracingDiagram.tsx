@@ -67,67 +67,61 @@ export default function DistributedTracingDiagram({ initialTab }: { initialTab?:
             <div className="interactive-diagram-svg-wrapper interactive-diagram-grid-bg" style={{ borderRadius: '10px', overflow: 'hidden', marginBottom: '14px' }}>
               <svg viewBox="0 0 800 220" style={{ width: '100%', height: 'auto', display: 'block' }}>
                 <defs>
-                  <marker id="pipe-arrow-blue" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
-                    <path d="M 0 0 L 8 4 L 0 8 Z" fill="#38bdf8" />
-                  </marker>
-                  <marker id="pipe-arrow-green" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
-                    <path d="M 0 0 L 8 4 L 0 8 Z" fill="#34d399" />
-                  </marker>
-                  <marker id="pipe-arrow-amber" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
-                    <path d="M 0 0 L 8 4 L 0 8 Z" fill="#fbbf24" />
-                  </marker>
+                  <marker id="pipe-arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38bdf8" /></marker>
+                  <marker id="pipe-arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#34d399" /></marker>
+                  <marker id="pipe-arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#fbbf24" /></marker>
                 </defs>
 
                 {/* Node 1: Spring Boot */}
                 <g transform="translate(20, 50)">
                   <rect x="0" y="0" width="180" height="110" rx="8" fill="rgba(56, 189, 248, 0.1)" stroke="#38bdf8" strokeWidth="1.5" />
                   <text x="15" y="26" fill="#38bdf8" fontSize="12" fontWeight="700">Spring Boot Services</text>
-                  <text x="15" y="46" fill="#cbd5e1" fontSize="9.5">Micrometer Tracing</text>
+                  <text x="15" y="46" fill="#cbd5e1" fontSize="10.5">Micrometer Tracing</text>
                   <rect x="12" y="56" width="156" height="42" rx="4" fill="rgba(15, 23, 42, 0.7)" stroke="rgba(56, 189, 248, 0.2)" />
-                  <text x="18" y="72" fill="#94a3b8" fontSize="8.5">W3C Context Injection</text>
-                  <text x="18" y="88" fill="#38bdf8" fontSize="8">traceparent: 00-4bf92f...-01</text>
+                  <text x="18" y="72" fill="#94a3b8" fontSize="10.5">W3C Context Injection</text>
+                  <text x="18" y="88" fill="#38bdf8" fontSize="10.5">traceparent: 00-4bf92f...-01</text>
                 </g>
 
                 {/* Arrow 1 -> 2 */}
                 <path d="M 205 105 L 305 105" fill="none" stroke="#38bdf8" strokeWidth="2" markerEnd="url(#pipe-arrow-blue)" className="interactive-diagram-flowing-path" />
-                <text x="212" y="95" fill="#38bdf8" fontSize="9" fontWeight="700">OTLP / gRPC (Port 4317)</text>
+                <text x="212" y="95" fill="#38bdf8" fontSize="10.5" fontWeight="700">OTLP / gRPC (Port 4317)</text>
 
                 {/* Node 2: OTel Collector */}
                 <g transform="translate(315, 30)">
                   <rect x="0" y="0" width="220" height="150" rx="8" fill="rgba(52, 211, 153, 0.1)" stroke="#34d399" strokeWidth="2" />
                   <text x="15" y="26" fill="#34d399" fontSize="13" fontWeight="800">OpenTelemetry Collector</text>
-                  <text x="15" y="44" fill="#cbd5e1" fontSize="9.5">Decoupling &amp; Sampling Layer</text>
+                  <text x="15" y="44" fill="#cbd5e1" fontSize="10.5">Decoupling &amp; Sampling Layer</text>
 
                   <rect x="12" y="54" width="196" height="26" rx="4" fill="rgba(15, 23, 42, 0.8)" stroke="rgba(52, 211, 153, 0.3)" />
-                  <text x="18" y="71" fill="#86efac" fontSize="9">📥 Receivers: OTLP / Zipkin</text>
+                  <text x="18" y="71" fill="#86efac" fontSize="10.5">📥 Receivers: OTLP / Zipkin</text>
 
                   <rect x="12" y="85" width="196" height="26" rx="4" fill="rgba(15, 23, 42, 0.8)" stroke="rgba(52, 211, 153, 0.3)" />
-                  <text x="18" y="102" fill="#86efac" fontSize="9">⚙️ Processors: Batch • Redact PII</text>
+                  <text x="18" y="102" fill="#86efac" fontSize="10.5">⚙️ Processors: Batch • Redact PII</text>
 
                   <rect x="12" y="116" width="196" height="26" rx="4" fill="rgba(15, 23, 42, 0.8)" stroke="rgba(52, 211, 153, 0.3)" />
-                  <text x="18" y="133" fill="#86efac" fontSize="9">📤 Exporters: Fanout to Backends</text>
+                  <text x="18" y="133" fill="#86efac" fontSize="10.5">📤 Exporters: Fanout to Backends</text>
                 </g>
 
                 {/* Arrow 2 -> 3A (Jaeger) */}
                 <path d="M 540 85 L 615 65" fill="none" stroke="#34d399" strokeWidth="2" markerEnd="url(#pipe-arrow-green)" className="interactive-diagram-flowing-path" />
-                <text x="548" y="68" fill="#34d399" fontSize="8.5" fontWeight="700">OTLP</text>
+                <text x="548" y="68" fill="#34d399" fontSize="10.5" fontWeight="700">OTLP</text>
 
                 {/* Node 3A: Jaeger / Tempo */}
                 <g transform="translate(625, 35)">
                   <rect x="0" y="0" width="150" height="60" rx="6" fill="rgba(52, 211, 153, 0.12)" stroke="#34d399" />
                   <text x="12" y="24" fill="#34d399" fontSize="11" fontWeight="700">Jaeger / Grafana Tempo</text>
-                  <text x="12" y="42" fill="#94a3b8" fontSize="8.5">Trace Storage &amp; Search</text>
+                  <text x="12" y="42" fill="#94a3b8" fontSize="10.5">Trace Storage &amp; Search</text>
                 </g>
 
                 {/* Arrow 2 -> 3B (Metrics Connector) */}
                 <path d="M 540 125 L 615 145" fill="none" stroke="#fbbf24" strokeWidth="2" markerEnd="url(#pipe-arrow-amber)" className="interactive-diagram-flowing-path" />
-                <text x="548" y="148" fill="#fbbf24" fontSize="8.5" fontWeight="700">Metrics</text>
+                <text x="548" y="148" fill="#fbbf24" fontSize="10.5" fontWeight="700">Metrics</text>
 
                 {/* Node 3B: Prometheus / RED Metrics */}
                 <g transform="translate(625, 115)">
                   <rect x="0" y="0" width="150" height="60" rx="6" fill="rgba(251, 191, 36, 0.12)" stroke="#fbbf24" />
                   <text x="12" y="24" fill="#fbbf24" fontSize="11" fontWeight="700">Prometheus (RED)</text>
-                  <text x="12" y="42" fill="#94a3b8" fontSize="8.5">Derived Span Metrics</text>
+                  <text x="12" y="42" fill="#94a3b8" fontSize="10.5">Derived Span Metrics</text>
                 </g>
               </svg>
             </div>

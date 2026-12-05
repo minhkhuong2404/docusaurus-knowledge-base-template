@@ -57,7 +57,7 @@ export default function DsaWeek7GraphFoundationsDiagram(): React.JSX.Element {
                 <circle r="22" fill={traversal === 'bfs' ? 'rgba(56,189,248,0.25)' : 'rgba(244,114,182,0.25)'} stroke={traversal === 'bfs' ? '#38bdf8' : '#f472b6'} strokeWidth="2" />
                 <text textAnchor="middle" dy="4" fill="#ffffff" fontSize="12" fontWeight="700">{n.id}</text>
                 <circle cx="16" cy="-16" r="10" fill="#fbbf24" />
-                <text x="16" y="-13" textAnchor="middle" fill="#090b14" fontSize="9" fontWeight="800">#{visitRank}</text>
+                <text x="16" y="-13" textAnchor="middle" fill="#090b14" fontSize="10.5" fontWeight="800">#{visitRank}</text>
               </g>
             );
           })}

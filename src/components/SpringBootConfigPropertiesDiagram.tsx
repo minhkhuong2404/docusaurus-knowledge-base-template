@@ -440,23 +440,13 @@ export default function SpringBootConfigPropertiesDiagram(): React.JSX.Element {
               aria-label="Profile property resolution cascade flow"
             >
               <defs>
-                <marker
-                  id="arrow-cascade"
-                  viewBox="0 0 10 10"
-                  refX="7"
-                  refY="5"
-                  markerWidth="6"
-                  markerHeight="6"
-                  orient="auto-start-reverse"
-                >
-                  <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#38bdf8" />
-                </marker>
+                <marker id="arrow-cascade" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38bdf8" /></marker>
               </defs>
 
               {/* Connecting Conduits */}
               <line x1="200" y1="90" x2="250" y2="90" stroke="#38bdf8" strokeWidth="2" strokeDasharray="4 2" />
               <line x1="430" y1="90" x2="480" y2="90" stroke="#38bdf8" strokeWidth="2" strokeDasharray="4 2" />
-              <line x1="660" y1="90" x2="710" y2="90" stroke="#38bdf8" strokeWidth="2" markerEnd="url(#arrow-cascade)" />
+              <line x1="660" y1="90" x2="710" y2="90" stroke="#38bdf8" strokeWidth="2" markerEnd="url(#arrow-cascade)"  className="interactive-diagram-flowing-path"/>
 
               {/* Box 1: Base application.yml */}
               <g>
@@ -487,7 +477,7 @@ export default function SpringBootConfigPropertiesDiagram(): React.JSX.Element {
                 <text x="340" y="110" textAnchor="middle" fill="#34d399" fontSize="11" fontFamily="monospace">
                   timeout: 10000ms ⬆
                 </text>
-                <text x="340" y="125" textAnchor="middle" fill="#64748b" fontSize="11" fontFamily="monospace">
+                <text x="340" y="125" textAnchor="middle" fill="#94a3b8" fontSize="11" fontFamily="monospace">
                   (port inherited: 8080)
                 </text>
               </g>
@@ -504,7 +494,7 @@ export default function SpringBootConfigPropertiesDiagram(): React.JSX.Element {
                 <text x="570" y="110" textAnchor="middle" fill="#f87171" fontSize="11" fontFamily="monospace">
                   SERVER_PORT=9000 ⬆
                 </text>
-                <text x="570" y="125" textAnchor="middle" fill="#64748b" fontSize="11" fontFamily="monospace">
+                <text x="570" y="125" textAnchor="middle" fill="#94a3b8" fontSize="11" fontFamily="monospace">
                   (timeout stays: 10000)
                 </text>
               </g>

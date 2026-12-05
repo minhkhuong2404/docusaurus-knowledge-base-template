@@ -89,15 +89,9 @@ export default function SpringTestAnnotationsDiagram({ initialTab = 'layers' }: 
         <div className="interactive-diagram-svg-wrapper interactive-diagram-grid-bg" style={{ borderRadius: '10px', overflow: 'hidden', marginBottom: '16px' }}>
           <svg viewBox="0 0 820 180" style={{ width: '100%', height: 'auto', display: 'block' }}>
             <defs>
-              <marker id="test-arrow-green" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
-                <path d="M 0 0 L 8 4 L 0 8 Z" fill="#34d399" />
-              </marker>
-              <marker id="test-arrow-blue" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
-                <path d="M 0 0 L 8 4 L 0 8 Z" fill="#38bdf8" />
-              </marker>
-              <marker id="test-arrow-purple" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
-                <path d="M 0 0 L 8 4 L 0 8 Z" fill="#a78bfa" />
-              </marker>
+              <marker id="test-arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#34d399" /></marker>
+              <marker id="test-arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38bdf8" /></marker>
+              <marker id="test-arrow-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#a78bfa" /></marker>
             </defs>
 
             {activeTab === 'layers' && (
@@ -105,28 +99,28 @@ export default function SpringTestAnnotationsDiagram({ initialTab = 'layers' }: 
                 {/* Layer 1: JUnit 5 */}
                 <rect x="0" y="30" width="220" height="90" rx="8" fill="rgba(52, 211, 153, 0.12)" stroke="#34d399" strokeWidth="1.5" />
                 <text x="15" y="55" fill="#34d399" fontSize="12" fontWeight="700">Layer 1: JUnit 5 Engine</text>
-                <text x="15" y="75" fill="#e2e8f0" fontSize="9">@Test, @BeforeEach, @AfterEach</text>
-                <text x="15" y="95" fill="#86efac" fontSize="8">• Lifecycle Execution Harness</text>
-                <text x="15" y="108" fill="#86efac" fontSize="8">• 0ms Spring Context Overhead</text>
+                <text x="15" y="75" fill="#e2e8f0" fontSize="10.5">@Test, @BeforeEach, @AfterEach</text>
+                <text x="15" y="95" fill="#86efac" fontSize="10.5">• Lifecycle Execution Harness</text>
+                <text x="15" y="108" fill="#86efac" fontSize="10.5">• 0ms Spring Context Overhead</text>
 
                 <path d="M 225 75 L 285 75" fill="none" stroke="#34d399" strokeWidth="2" markerEnd="url(#test-arrow-green)" className="interactive-diagram-flowing-path" />
 
                 {/* Layer 2: Mockito */}
                 <rect x="290" y="30" width="220" height="90" rx="8" fill="rgba(56, 189, 248, 0.12)" stroke="#38bdf8" strokeWidth="1.5" />
                 <text x="305" y="55" fill="#38bdf8" fontSize="12" fontWeight="700">Layer 2: Mockito Doubles</text>
-                <text x="305" y="75" fill="#e2e8f0" fontSize="9">@Mock, @Spy, @InjectMocks</text>
-                <text x="305" y="95" fill="#93c5fd" fontSize="8">• Dynamic Bytecode Proxying</text>
-                <text x="305" y="108" fill="#93c5fd" fontSize="8">• when().thenReturn() & verify()</text>
+                <text x="305" y="75" fill="#e2e8f0" fontSize="10.5">@Mock, @Spy, @InjectMocks</text>
+                <text x="305" y="95" fill="#93c5fd" fontSize="10.5">• Dynamic Bytecode Proxying</text>
+                <text x="305" y="108" fill="#93c5fd" fontSize="10.5">• when().thenReturn() & verify()</text>
 
                 <path d="M 515 75 L 575 75" fill="none" stroke="#38bdf8" strokeWidth="2" markerEnd="url(#test-arrow-blue)" className="interactive-diagram-flowing-path" />
 
                 {/* Layer 3: Spring Boot Test */}
                 <rect x="580" y="20" width="215" height="110" rx="8" fill="rgba(167, 139, 250, 0.15)" stroke="#a78bfa" strokeWidth="1.5" />
                 <text x="595" y="45" fill="#a78bfa" fontSize="12" fontWeight="700">Layer 3: Spring IoC Test</text>
-                <text x="595" y="65" fill="#e2e8f0" fontSize="9">@SpringBootTest / Slices</text>
-                <text x="595" y="85" fill="#c4b5fd" fontSize="8">• TestContextManager IoC Slices</text>
-                <text x="595" y="100" fill="#c4b5fd" fontSize="8">• @MockitoBean (Spring Boot 3.4+)</text>
-                <text x="595" y="115" fill="#ffffff" fontSize="8">🐢 Slower (~1-5s context startup)</text>
+                <text x="595" y="65" fill="#e2e8f0" fontSize="10.5">@SpringBootTest / Slices</text>
+                <text x="595" y="85" fill="#c4b5fd" fontSize="10.5">• TestContextManager IoC Slices</text>
+                <text x="595" y="100" fill="#c4b5fd" fontSize="10.5">• @MockitoBean (Spring Boot 3.4+)</text>
+                <text x="595" y="115" fill="#ffffff" fontSize="10.5">🐢 Slower (~1-5s context startup)</text>
               </g>
             )}
 
@@ -138,20 +132,20 @@ export default function SpringTestAnnotationsDiagram({ initialTab = 'layers' }: 
                 {/* WebMvcTest Slice */}
                 <rect x="20" y="50" width="235" height="80" rx="6" fill="rgba(56, 189, 248, 0.15)" stroke="#38bdf8" />
                 <text x="30" y="70" fill="#38bdf8" fontSize="11" fontWeight="700">🍕 @WebMvcTest</text>
-                <text x="30" y="88" fill="#e2e8f0" fontSize="8.5">• Controllers + MockMvc</text>
-                <text x="30" y="104" fill="#94a3b8" fontSize="8">• Services & DB MOCKED (Fast ⚡)</text>
+                <text x="30" y="88" fill="#e2e8f0" fontSize="10.5">• Controllers + MockMvc</text>
+                <text x="30" y="104" fill="#94a3b8" fontSize="10.5">• Services & DB MOCKED (Fast ⚡)</text>
 
                 {/* DataJpaTest Slice */}
                 <rect x="275" y="50" width="235" height="80" rx="6" fill="rgba(52, 211, 153, 0.15)" stroke="#34d399" />
                 <text x="285" y="70" fill="#34d399" fontSize="11" fontWeight="700">🗄️ @DataJpaTest</text>
-                <text x="285" y="88" fill="#e2e8f0" fontSize="8.5">• Repositories + TestEntityManager</text>
-                <text x="285" y="104" fill="#86efac" fontSize="8">• Auto-rollback per test (Fast ⚡)</text>
+                <text x="285" y="88" fill="#e2e8f0" fontSize="10.5">• Repositories + TestEntityManager</text>
+                <text x="285" y="104" fill="#86efac" fontSize="10.5">• Auto-rollback per test (Fast ⚡)</text>
 
                 {/* Full SpringBootTest */}
                 <rect x="530" y="50" width="235" height="80" rx="6" fill="rgba(251, 191, 36, 0.15)" stroke="#fbbf24" />
                 <text x="540" y="70" fill="#fbbf24" fontSize="11" fontWeight="700">📦 @SpringBootTest</text>
-                <text x="540" y="88" fill="#e2e8f0" fontSize="8.5">• Full Application Context</text>
-                <text x="540" y="104" fill="#fde047" fontSize="8">• Real Wiring & Security (🐢 Slow)</text>
+                <text x="540" y="88" fill="#e2e8f0" fontSize="10.5">• Full Application Context</text>
+                <text x="540" y="104" fill="#fde047" fontSize="10.5">• Real Wiring & Security (🐢 Slow)</text>
               </g>
             )}
 
@@ -160,15 +154,15 @@ export default function SpringTestAnnotationsDiagram({ initialTab = 'layers' }: 
                 <rect x="0" y="25" width="340" height="95" rx="8" fill="rgba(248, 113, 113, 0.12)" stroke="#f87171" strokeWidth="1.5" />
                 <text x="15" y="50" fill="#f87171" fontSize="12" fontWeight="700">❌ Deprecated in Spring Boot 3.4+</text>
                 <text x="15" y="72" fill="#fca5a5" fontSize="10">@MockBean & @SpyBean</text>
-                <text x="15" y="92" fill="#e2e8f0" fontSize="8.5">• Tied to Spring Boot Test specific packages</text>
+                <text x="15" y="92" fill="#e2e8f0" fontSize="10.5">• Tied to Spring Boot Test specific packages</text>
 
                 <path d="M 350 75 L 430 75" fill="none" stroke="#34d399" strokeWidth="2" markerEnd="url(#test-arrow-green)" className="interactive-diagram-flowing-path" />
-                <text x="360" y="65" fill="#34d399" fontSize="9" fontWeight="700">Upgrade</text>
+                <text x="360" y="65" fill="#34d399" fontSize="10.5" fontWeight="700">Upgrade</text>
 
                 <rect x="440" y="25" width="350" height="95" rx="8" fill="rgba(52, 211, 153, 0.15)" stroke="#34d399" strokeWidth="1.5" />
                 <text x="455" y="50" fill="#34d399" fontSize="12" fontWeight="700">✅ New Standard (Spring Framework 6.2+)</text>
                 <text x="455" y="72" fill="#86efac" fontSize="10">@MockitoBean & @MockitoSpyBean</text>
-                <text x="455" y="92" fill="#e2e8f0" fontSize="8.5">• First-class core Spring Framework support</text>
+                <text x="455" y="92" fill="#e2e8f0" fontSize="10.5">• First-class core Spring Framework support</text>
               </g>
             )}
           </svg>

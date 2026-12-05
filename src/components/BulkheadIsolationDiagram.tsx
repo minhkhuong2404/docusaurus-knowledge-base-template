@@ -98,7 +98,7 @@ export default function BulkheadIsolationDiagram() {
                       fill={paymentSlow ? '#f8717112' : '#0f172a'} 
                       stroke={paymentSlow ? '#f87171' : '#64748b'} strokeWidth="1.5" />
                 <text x="95" y="55" textAnchor="middle" fill={paymentSlow ? '#f87171' : '#e2e8f0'} fontSize="11" fontWeight="bold">Payment Pool</text>
-                <text x="95" y="72" textAnchor="middle" fill="#64748b" fontSize="9">(Max 10 threads)</text>
+                <text x="95" y="72" textAnchor="middle" fill="#94a3b8" fontSize="10.5">(Max 10 threads)</text>
                 <rect x="42" y="90" width="106" height="130" rx="4" fill={paymentSlow ? '#f8717120' : '#34d39915'} />
                 <text x="95" y="160" textAnchor="middle" fill={paymentSlow ? '#f87171' : '#34d399'} fontSize="10" fontWeight="bold">
                   {paymentSlow ? '10/10 Blocked' : 'Healthy'}
@@ -107,7 +107,7 @@ export default function BulkheadIsolationDiagram() {
                 {/* Catalog Bulkhead Pool */}
                 <rect x="185" y="30" width="130" height="210" rx="8" fill="#0f172a" stroke="#34d399" strokeWidth="1.5" />
                 <text x="250" y="55" textAnchor="middle" fill="#34d399" fontSize="11" fontWeight="bold">Catalog Pool</text>
-                <text x="250" y="72" textAnchor="middle" fill="#64748b" fontSize="9">(Max 20 threads)</text>
+                <text x="250" y="72" textAnchor="middle" fill="#94a3b8" fontSize="10.5">(Max 20 threads)</text>
                 <rect x="197" y="90" width="106" height="130" rx="4" fill="#34d39915" />
                 <text x="250" y="160" textAnchor="middle" fill="#34d399" fontSize="10" fontWeight="bold">
                   Healthy (50ms)
@@ -116,7 +116,7 @@ export default function BulkheadIsolationDiagram() {
                 {/* User Bulkhead Pool */}
                 <rect x="340" y="30" width="130" height="210" rx="8" fill="#0f172a" stroke="#34d399" strokeWidth="1.5" />
                 <text x="405" y="55" textAnchor="middle" fill="#34d399" fontSize="11" fontWeight="bold">User Pool</text>
-                <text x="405" y="72" textAnchor="middle" fill="#64748b" fontSize="9">(Max 15 threads)</text>
+                <text x="405" y="72" textAnchor="middle" fill="#94a3b8" fontSize="10.5">(Max 15 threads)</text>
                 <rect x="352" y="90" width="106" height="130" rx="4" fill="#34d39915" />
                 <text x="405" y="160" textAnchor="middle" fill="#34d399" fontSize="10" fontWeight="bold">
                   Healthy (30ms)

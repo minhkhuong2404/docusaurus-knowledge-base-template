@@ -4,6 +4,8 @@ title: Greedy
 sidebar_position: 15
 description: Make the locally optimal choice at each step for globally optimal results
 ---
+import InteractiveFlowDiagram from '@site/src/components/InteractiveFlowDiagram';
+
 
 # 🤑 Greedy
 
@@ -105,15 +107,11 @@ public int minMeetingRooms(int[][] intervals) {
 ```
 
 **Trace** for `[[0,30],[5,10],[15,20]]`:
-```
-Sort by start: [[0,30],[5,10],[15,20]]
-
-[0,30]:  heap empty → add 30    → heap=[30], rooms=1
-[5,10]:  peek=30 > 5 → new room, add 10  → heap=[10,30], rooms=2
-[15,20]: peek=10 ≤ 15 → reuse! remove 10, add 20 → heap=[20,30], rooms=2
-
-Answer: 2
-```
+<InteractiveFlowDiagram
+  title={"Worked Example: Meeting Rooms II (Minimum Meeting Rooms)"}
+  variant={"flow"}
+  nodes={[{"label":"Sort by start: [[0,30],[5,10],[15,20]]"},{"label":"[0,30]: heap empty","sub":"add 30 → heap=[30], rooms=1","detail":"[0,30]: heap empty → add 30 → heap=[30], rooms=1"},{"label":"[5,10]: peek=30 > 5","sub":"new room, add 10 → heap=[10,30], rooms=2","detail":"[5,10]: peek=30 > 5 → new room, add 10 → heap=[10,30], rooms=2"},{"label":"[15,20]: peek=10 ≤ 15","sub":"reuse! remove 10, add 20 → heap=[20,30], rooms=2","detail":"[15,20]: peek=10 ≤ 15 → reuse! remove 10, add 20 → heap=[20,30], rooms=2"},{"label":"Answer: 2"}]}
+/>
 
 ---
 

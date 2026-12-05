@@ -90,16 +90,14 @@ export default function SeniorDesignCourseDiagram({ initialTab = 'framework' }: 
           <svg viewBox="0 0 700 120" width="100%" role="img" aria-label="Five step design framework">
             <defs>
               {FRAMEWORK.map((n) => (
-                <marker key={n.id} id={`fw-arrow-${n.id}`} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-                  <path d="M0 0L10 5L0 10z" fill={n.color} />
-                </marker>
+                <marker key={n.id} id={`fw-arrow-${n.id}`} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill={n.color} /></marker>
               ))}
             </defs>
             {FRAMEWORK.map((n, i) => (
               <g key={n.id} onClick={() => setStep(i)} style={{ cursor: 'pointer' }}>
                 <rect x={4 + i * 140} y={20} width={118} height={60} rx={8} fill="#0d0f1e" stroke={n.color} strokeWidth={step === i ? 3 : 1.2} />
                 <text x={63 + i * 140} y={46} textAnchor="middle" fontSize="11" fontWeight="700" fill="#ffffff">{n.label}</text>
-                <text x={63 + i * 140} y={64} textAnchor="middle" fontSize="8" fill="#94a3b8">step {n.id}</text>
+                <text x={63 + i * 140} y={64} textAnchor="middle" fontSize="10.5" fill="#94a3b8">step {n.id}</text>
                 {i < FRAMEWORK.length - 1 && (
                   <path className="interactive-diagram-flowing-path" d={`M${128 + i * 140} 50H${140 + i * 140}`} stroke={n.color} strokeWidth="2" strokeDasharray="4 3" fill="none" markerEnd={`url(#fw-arrow-${n.id})`} />
                 )}
@@ -133,14 +131,12 @@ export default function SeniorDesignCourseDiagram({ initialTab = 'framework' }: 
           <div>
             <svg viewBox="0 0 700 90" width="100%" role="img" aria-label="Reservation state lifecycle">
               <defs>
-                <marker id="lc-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-                  <path d="M0 0L10 5L0 10z" fill="#34d399" />
-                </marker>
+                <marker id="lc-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#34d399" /></marker>
               </defs>
               {LIFECYCLE.map((s, i) => (
                 <g key={s} onClick={() => setStep(i)} style={{ cursor: 'pointer' }}>
                   <rect x={4 + i * 140} y={20} width={118} height={46} rx={8} fill="#0d0f1e" stroke={i === 4 ? '#f87171' : '#34d399'} strokeWidth={step === i ? 3 : 1.2} />
-                  <text x={63 + i * 140} y={47} textAnchor="middle" fontSize="9.5" fontWeight="700" fill="#ffffff">{s}</text>
+                  <text x={63 + i * 140} y={47} textAnchor="middle" fontSize="10.5" fontWeight="700" fill="#ffffff">{s}</text>
                   {i < LIFECYCLE.length - 1 && (
                     <path className="interactive-diagram-flowing-path" d={`M${128 + i * 140} 43H${140 + i * 140}`} stroke="#34d399" strokeWidth="2" strokeDasharray="4 3" fill="none" markerEnd="url(#lc-arrow)" />
                   )}

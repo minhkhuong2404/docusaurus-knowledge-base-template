@@ -203,18 +203,10 @@ export default function JwtOAuthOidcArchitectureDiagram({
           <div className="interactive-diagram-svg-wrapper interactive-diagram-grid-bg" style={{ padding: '12px' }}>
             <svg viewBox="0 0 780 285" className="interactive-diagram-svg" style={{ width: '100%', minWidth: '640px' }}>
               <defs>
-                <marker id="oa-arrow-cyan" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-                  <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="context-fill" stroke="context-stroke" style={{ fill: '#38bdf8' }} />
-                </marker>
-                <marker id="oa-arrow-amber" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-                  <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="context-fill" stroke="context-stroke" style={{ fill: '#fbbf24' }} />
-                </marker>
-                <marker id="oa-arrow-emerald" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-                  <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="context-fill" stroke="context-stroke" style={{ fill: '#34d399' }} />
-                </marker>
-                <marker id="oa-arrow-purple" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-                  <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="context-fill" stroke="context-stroke" style={{ fill: '#a78bfa' }} />
-                </marker>
+                <marker id="oa-arrow-cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="context-fill" /></marker>
+                <marker id="oa-arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="context-fill" /></marker>
+                <marker id="oa-arrow-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="context-fill" /></marker>
+                <marker id="oa-arrow-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="context-fill" /></marker>
               </defs>
 
               {/* Node 1: Client / BFF */}
@@ -222,7 +214,7 @@ export default function JwtOAuthOidcArchitectureDiagram({
               <text x="100" y="35" textAnchor="middle" fill="#38bdf8" fontSize="11" fontWeight="700">
                 SPA / Mobile / BFF
               </text>
-              <text x="100" y="50" textAnchor="middle" fill="#94a3b8" fontSize="8.5">
+              <text x="100" y="50" textAnchor="middle" fill="#94a3b8" fontSize="10.5">
                 PKCE Verifier + State + Nonce
               </text>
               <line x1="100" y1="60" x2="100" y2="270" stroke="rgba(56, 189, 248, 0.25)" strokeDasharray="4,4" />
@@ -232,7 +224,7 @@ export default function JwtOAuthOidcArchitectureDiagram({
               <text x="390" y="35" textAnchor="middle" fill="#fbbf24" fontSize="11" fontWeight="700">
                 OIDC Auth Server (IdP)
               </text>
-              <text x="390" y="50" textAnchor="middle" fill="#94a3b8" fontSize="8.5">
+              <text x="390" y="50" textAnchor="middle" fill="#94a3b8" fontSize="10.5">
                 /authorize • /token • /jwks.json
               </text>
               <line x1="390" y1="60" x2="390" y2="270" stroke="rgba(251, 191, 36, 0.25)" strokeDasharray="4,4" />
@@ -242,7 +234,7 @@ export default function JwtOAuthOidcArchitectureDiagram({
               <text x="677" y="35" textAnchor="middle" fill="#34d399" fontSize="11" fontWeight="700">
                 Resource Server (API)
               </text>
-              <text x="677" y="50" textAnchor="middle" fill="#94a3b8" fontSize="8.5">
+              <text x="677" y="50" textAnchor="middle" fill="#94a3b8" fontSize="10.5">
                 Verifies Access Token (at+jwt)
               </text>
               <line x1="677" y1="60" x2="677" y2="270" stroke="rgba(52, 211, 153, 0.25)" strokeDasharray="4,4" />
@@ -354,15 +346,9 @@ export default function JwtOAuthOidcArchitectureDiagram({
           <div className="interactive-diagram-svg-wrapper interactive-diagram-grid-bg" style={{ padding: '12px' }}>
             <svg viewBox="0 0 780 230" className="interactive-diagram-svg" style={{ width: '100%', minWidth: '640px' }}>
               <defs>
-                <marker id="pt-arrow-amber" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-                  <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="context-fill" stroke="context-stroke" style={{ fill: '#fbbf24' }} />
-                </marker>
-                <marker id="pt-arrow-emerald" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-                  <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="context-fill" stroke="context-stroke" style={{ fill: '#34d399' }} />
-                </marker>
-                <marker id="pt-arrow-cyan" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-                  <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="context-fill" stroke="context-stroke" style={{ fill: '#38bdf8' }} />
-                </marker>
+                <marker id="pt-arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="context-fill" /></marker>
+                <marker id="pt-arrow-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="context-fill" /></marker>
+                <marker id="pt-arrow-cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="context-fill" /></marker>
               </defs>
 
               {/* Public Client */}
@@ -370,10 +356,10 @@ export default function JwtOAuthOidcArchitectureDiagram({
               <text x="92" y="102" textAnchor="middle" fill="#fbbf24" fontSize="11" fontWeight="700">
                 External Client
               </text>
-              <text x="92" y="119" textAnchor="middle" fill="#cbd5e1" fontSize="8.5">
+              <text x="92" y="119" textAnchor="middle" fill="#cbd5e1" fontSize="10.5">
                 Holds Opaque Token
               </text>
-              <text x="92" y="134" textAnchor="middle" fill="#94a3b8" fontSize="8">
+              <text x="92" y="134" textAnchor="middle" fill="#94a3b8" fontSize="10.5">
                 Zero PII / Claims Exposed
               </text>
 
@@ -382,22 +368,22 @@ export default function JwtOAuthOidcArchitectureDiagram({
               <text x="367" y="92" textAnchor="middle" fill="#38bdf8" fontSize="11" fontWeight="700">
                 API Gateway (Envoy / Kong)
               </text>
-              <text x="367" y="110" textAnchor="middle" fill="#cbd5e1" fontSize="8.5">
+              <text x="367" y="110" textAnchor="middle" fill="#cbd5e1" fontSize="10.5">
                 1. Introspects Opaque Token
               </text>
-              <text x="367" y="125" textAnchor="middle" fill="#cbd5e1" fontSize="8.5">
+              <text x="367" y="125" textAnchor="middle" fill="#cbd5e1" fontSize="10.5">
                 2. Caches JWS in Redis (TTL)
               </text>
-              <text x="367" y="140" textAnchor="middle" fill="#34d399" fontSize="8.5" fontWeight="600">
+              <text x="367" y="140" textAnchor="middle" fill="#34d399" fontSize="10.5" fontWeight="600">
                 3. Swaps Header to Bearer JWS
               </text>
 
               {/* Auth Server / Redis Introspection */}
               <rect x="285" y="180" width="165" height="40" rx="6" fill="#0d0f1e" stroke="#a78bfa" strokeWidth="1.4" />
-              <text x="367" y="198" textAnchor="middle" fill="#a78bfa" fontSize="9.5" fontWeight="700">
+              <text x="367" y="198" textAnchor="middle" fill="#a78bfa" fontSize="10.5" fontWeight="700">
                 IdP /introspect + Redis Cache
               </text>
-              <text x="367" y="212" textAnchor="middle" fill="#94a3b8" fontSize="8">
+              <text x="367" y="212" textAnchor="middle" fill="#94a3b8" fontSize="10.5">
                 Mints internal RS256/ES256 JWT
               </text>
 
@@ -406,10 +392,10 @@ export default function JwtOAuthOidcArchitectureDiagram({
               <text x="665" y="102" textAnchor="middle" fill="#34d399" fontSize="11" fontWeight="700">
                 Internal Microservices
               </text>
-              <text x="665" y="119" textAnchor="middle" fill="#cbd5e1" fontSize="8.5">
+              <text x="665" y="119" textAnchor="middle" fill="#cbd5e1" fontSize="10.5">
                 Stateless JWS Verification
               </text>
-              <text x="665" y="134" textAnchor="middle" fill="#94a3b8" fontSize="8">
+              <text x="665" y="134" textAnchor="middle" fill="#94a3b8" fontSize="10.5">
                 Rich Claims (sub, roles, tenant)
               </text>
 
@@ -423,7 +409,7 @@ export default function JwtOAuthOidcArchitectureDiagram({
                 fill="none"
                 markerEnd="url(#pt-arrow-amber)"
               />
-              <text x="218" y="98" textAnchor="middle" fill="#fbbf24" fontSize="8.5" fontWeight="700">
+              <text x="218" y="98" textAnchor="middle" fill="#fbbf24" fontSize="10.5" fontWeight="700">
                 Opaque Reference
               </text>
               <text x="218" y="128" textAnchor="middle" fill="#94a3b8" fontSize="7.8">
@@ -450,7 +436,7 @@ export default function JwtOAuthOidcArchitectureDiagram({
                 fill="none"
                 markerEnd="url(#pt-arrow-emerald)"
               />
-              <text x="515" y="98" textAnchor="middle" fill="#34d399" fontSize="8.5" fontWeight="700">
+              <text x="515" y="98" textAnchor="middle" fill="#34d399" fontSize="10.5" fontWeight="700">
                 Signed JWT (JWS)
               </text>
               <text x="515" y="128" textAnchor="middle" fill="#94a3b8" fontSize="7.8">
@@ -476,12 +462,8 @@ export default function JwtOAuthOidcArchitectureDiagram({
           <div className="interactive-diagram-svg-wrapper interactive-diagram-grid-bg" style={{ padding: '12px' }}>
             <svg viewBox="0 0 780 235" className="interactive-diagram-svg" style={{ width: '100%', minWidth: '640px' }}>
               <defs>
-                <marker id="dp-arrow-purple" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-                  <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="context-fill" stroke="context-stroke" style={{ fill: '#a78bfa' }} />
-                </marker>
-                <marker id="dp-arrow-emerald" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-                  <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="context-fill" stroke="context-stroke" style={{ fill: '#34d399' }} />
-                </marker>
+                <marker id="dp-arrow-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="context-fill" /></marker>
+                <marker id="dp-arrow-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="context-fill" /></marker>
               </defs>
 
               {/* Client Key Pair */}
@@ -489,16 +471,16 @@ export default function JwtOAuthOidcArchitectureDiagram({
               <text x="117" y="80" textAnchor="middle" fill="#a78bfa" fontSize="10.5" fontWeight="700">
                 Client (WebCrypto / Enclave)
               </text>
-              <text x="117" y="98" textAnchor="middle" fill="#e2e8f0" fontSize="8.5">
+              <text x="117" y="98" textAnchor="middle" fill="#e2e8f0" fontSize="10.5">
                 Non-Exportable Private Key (K_priv)
               </text>
-              <text x="117" y="114" textAnchor="middle" fill="#94a3b8" fontSize="8">
+              <text x="117" y="114" textAnchor="middle" fill="#94a3b8" fontSize="10.5">
                 Generates DPoP Proof per HTTP Call:
               </text>
-              <text x="117" y="129" textAnchor="middle" fill="#38bdf8" fontSize="8">
+              <text x="117" y="129" textAnchor="middle" fill="#38bdf8" fontSize="10.5">
                 htm: &quot;POST&quot;, htu: &quot;https://api/pay&quot;
               </text>
-              <text x="117" y="144" textAnchor="middle" fill="#38bdf8" fontSize="8">
+              <text x="117" y="144" textAnchor="middle" fill="#38bdf8" fontSize="10.5">
                 ath: SHA256(access_token), jti, iat
               </text>
 
@@ -507,13 +489,13 @@ export default function JwtOAuthOidcArchitectureDiagram({
               <text x="392" y="90" textAnchor="middle" fill="#38bdf8" fontSize="10.5" fontWeight="700">
                 Sender-Constrained Token
               </text>
-              <text x="392" y="108" textAnchor="middle" fill="#34d399" fontSize="8.5">
+              <text x="392" y="108" textAnchor="middle" fill="#34d399" fontSize="10.5">
                 &quot;cnf&quot;: &#123; &quot;jkt&quot;: &quot;SHA256(K_pub)&quot; &#125;
               </text>
-              <text x="392" y="125" textAnchor="middle" fill="#cbd5e1" fontSize="8">
+              <text x="392" y="125" textAnchor="middle" fill="#cbd5e1" fontSize="10.5">
                 or mTLS Cert Thumbprint:
               </text>
-              <text x="392" y="140" textAnchor="middle" fill="#fbbf24" fontSize="8">
+              <text x="392" y="140" textAnchor="middle" fill="#fbbf24" fontSize="10.5">
                 &quot;cnf&quot;: &#123; &quot;x5t#S256&quot;: &quot;CertHash&quot; &#125;
               </text>
 

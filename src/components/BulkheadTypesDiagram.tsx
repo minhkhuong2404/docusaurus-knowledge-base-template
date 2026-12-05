@@ -61,33 +61,31 @@ export default function BulkheadTypesDiagram() {
           <div className="interactive-diagram-svg-wrapper interactive-diagram-grid-bg">
             <svg viewBox="0 0 500 240" className="interactive-diagram">
               <defs>
-                <marker id="arr-blue" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto">
-                  <path d="M0,0 L0,6 L6,3 z" fill="#38bdf8" />
-                </marker>
+                <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38bdf8" /></marker>
               </defs>
 
               {/* Tomcat Thread */}
               <rect x="20" y="90" width="100" height="45" rx="6" fill="#38bdf818" stroke="#38bdf8" strokeWidth="1.5" />
               <text x="70" y="112" textAnchor="middle" fill="#38bdf8" fontSize="11" fontWeight="bold">Caller Thread</text>
-              <text x="70" y="126" textAnchor="middle" fill="#38bdf8" fontSize="8.5">(Tomcat Request)</text>
+              <text x="70" y="126" textAnchor="middle" fill="#38bdf8" fontSize="10.5">(Tomcat Request)</text>
 
               {/* Queue */}
               <rect x="180" y="90" width="80" height="45" rx="6" fill="#a78bfa18" stroke="#a78bfa" strokeWidth="1.5" />
               <text x="220" y="112" textAnchor="middle" fill="#a78bfa" fontSize="11" fontWeight="bold">Pool Queue</text>
-              <text x="220" y="126" textAnchor="middle" fill="#94a3b8" fontSize="8.5">(Cap: 20)</text>
+              <text x="220" y="126" textAnchor="middle" fill="#94a3b8" fontSize="10.5">(Cap: 20)</text>
 
               {/* Pool Thread */}
               <rect x="330" y="90" width="130" height="45" rx="6" fill="#34d39918" stroke="#34d399" strokeWidth="1.5" />
               <text x="395" y="112" textAnchor="middle" fill="#34d399" fontSize="11" fontWeight="bold">Dedicated Worker</text>
-              <text x="395" y="126" textAnchor="middle" fill="#34d399" fontSize="8.5">(Executes HTTP Call)</text>
+              <text x="395" y="126" textAnchor="middle" fill="#34d399" fontSize="10.5">(Executes HTTP Call)</text>
 
               {/* Paths */}
-              <path d="M 120 112 L 172 112" fill="none" stroke="#38bdf8" strokeWidth="1.5" markerEnd="url(#arr-blue)" />
-              <path d="M 260 112 L 322 112" fill="none" stroke="#a78bfa" strokeWidth="1.5" markerEnd="url(#arr-blue)" />
+              <path d="M 120 112 L 172 112" fill="none" stroke="#38bdf8" strokeWidth="1.5" markerEnd="url(#arr-blue)"  className="interactive-diagram-flowing-path"/>
+              <path d="M 260 112 L 322 112" fill="none" stroke="#a78bfa" strokeWidth="1.5" markerEnd="url(#arr-blue)"  className="interactive-diagram-flowing-path"/>
 
               {/* Return Future Arrow */}
               <path d="M 170 140 L 70 140" fill="none" stroke="#34d399" strokeWidth="1.5" strokeDasharray="3 3" />
-              <text x="120" y="156" textAnchor="middle" fill="#34d399" fontSize="9" fontWeight="bold">Returns CompletableFuture immediately</text>
+              <text x="120" y="156" textAnchor="middle" fill="#34d399" fontSize="10.5" fontWeight="bold">Returns CompletableFuture immediately</text>
             </svg>
           </div>
 
@@ -114,12 +112,12 @@ export default function BulkheadTypesDiagram() {
               {/* Caller Thread */}
               <rect x="40" y="90" width="130" height="50" rx="6" fill="#34d39918" stroke="#34d399" strokeWidth="1.5" />
               <text x="105" y="113" textAnchor="middle" fill="#34d399" fontSize="11" fontWeight="bold">Caller Thread</text>
-              <text x="105" y="128" textAnchor="middle" fill="#94a3b8" fontSize="8.5">(Acquires Permit & Executes)</text>
+              <text x="105" y="128" textAnchor="middle" fill="#94a3b8" fontSize="10.5">(Acquires Permit & Executes)</text>
 
               {/* Atomic Counter */}
               <rect x="250" y="90" width="200" height="50" rx="6" fill="#fbbf2418" stroke="#fbbf24" strokeWidth="1.5" />
               <text x="350" y="113" textAnchor="middle" fill="#fbbf24" fontSize="11" fontWeight="bold">Atomic Semaphore Permits</text>
-              <text x="350" y="128" textAnchor="middle" fill="#fbbf24" fontSize="9">Max Concurrent Calls: 20</text>
+              <text x="350" y="128" textAnchor="middle" fill="#fbbf24" fontSize="10.5">Max Concurrent Calls: 20</text>
 
               <line x1="170" y1="115" x2="240" y2="115" stroke="#34d399" strokeWidth="2" strokeDasharray="4 4" />
             </svg>

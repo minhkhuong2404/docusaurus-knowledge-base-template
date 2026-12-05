@@ -79,12 +79,8 @@ export default function NginxArchitectureDiagram(): React.JSX.Element {
             <div className="interactive-diagram-svg-wrapper interactive-diagram-grid-bg" style={{ borderRadius: '10px', overflow: 'hidden', marginBottom: '14px' }}>
               <svg viewBox="0 0 820 220" style={{ width: '100%', height: 'auto', display: 'block' }}>
                 <defs>
-                  <marker id="arrow-green" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
-                    <path d="M 0 0 L 8 4 L 0 8 Z" fill="#34d399" />
-                  </marker>
-                  <marker id="arrow-red" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
-                    <path d="M 0 0 L 8 4 L 0 8 Z" fill="#f87171" />
-                  </marker>
+                  <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#34d399" /></marker>
+                  <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#f87171" /></marker>
                 </defs>
 
                 {/* Left: Apache Model */}
@@ -107,7 +103,7 @@ export default function NginxArchitectureDiagram(): React.JSX.Element {
 
                     {/* Context switch storm */}
                     <path d="M 110 55 L 210 55" fill="none" stroke="#f87171" strokeWidth="2" strokeDasharray="3 3" markerEnd="url(#arrow-red)" />
-                    <text x="115" y="45" fill="#f87171" fontSize="9" fontWeight="700">⚡ CPU Thrashing</text>
+                    <text x="115" y="45" fill="#f87171" fontSize="10.5" fontWeight="700">⚡ CPU Thrashing</text>
 
                     <rect x="220" y="15" width="115" height="95" rx="6" fill="rgba(248, 113, 113, 0.25)" stroke="#f87171" />
                     <text x="230" y="40" fill="#ffffff" fontSize="11" fontWeight="700">Kernel CPU</text>
@@ -127,8 +123,8 @@ export default function NginxArchitectureDiagram(): React.JSX.Element {
                     {/* Sockets */}
                     <rect x="0" y="10" width="90" height="100" rx="6" fill="rgba(56, 189, 248, 0.15)" stroke="#38bdf8" />
                     <text x="10" y="32" fill="#38bdf8" fontSize="10" fontWeight="700">10K Sockets</text>
-                    <text x="10" y="55" fill="#e0f2fe" fontSize="9">Non-blocking</text>
-                    <text x="10" y="75" fill="#e0f2fe" fontSize="9">Zero wait</text>
+                    <text x="10" y="55" fill="#e0f2fe" fontSize="10.5">Non-blocking</text>
+                    <text x="10" y="75" fill="#e0f2fe" fontSize="10.5">Zero wait</text>
 
                     {/* epoll pipe */}
                     <path d="M 95 60 L 140 60" fill="none" stroke="#34d399" strokeWidth="2" markerEnd="url(#arrow-green)" className="interactive-diagram-flowing-path" />
@@ -136,8 +132,8 @@ export default function NginxArchitectureDiagram(): React.JSX.Element {
                     {/* Kernel epoll */}
                     <rect x="145" y="10" width="105" height="100" rx="6" fill="rgba(251, 191, 36, 0.15)" stroke="#fbbf24" />
                     <text x="155" y="32" fill="#fbbf24" fontSize="10" fontWeight="700">Linux epoll</text>
-                    <text x="155" y="55" fill="#fef3c7" fontSize="9">OS notifies</text>
-                    <text x="155" y="75" fill="#fef3c7" fontSize="9">Ready events</text>
+                    <text x="155" y="55" fill="#fef3c7" fontSize="10.5">OS notifies</text>
+                    <text x="155" y="75" fill="#fef3c7" fontSize="10.5">Ready events</text>
 
                     {/* epoll to worker */}
                     <path d="M 255 60 L 285 60" fill="none" stroke="#34d399" strokeWidth="2" markerEnd="url(#arrow-green)" className="interactive-diagram-flowing-path" />
@@ -145,8 +141,8 @@ export default function NginxArchitectureDiagram(): React.JSX.Element {
                     {/* Single Worker */}
                     <rect x="290" y="10" width="80" height="100" rx="6" fill="rgba(52, 211, 153, 0.25)" stroke="#34d399" />
                     <text x="298" y="32" fill="#34d399" fontSize="10" fontWeight="700">1 Worker</text>
-                    <text x="298" y="55" fill="#ffffff" fontSize="9">1 CPU Core</text>
-                    <text x="298" y="75" fill="#6ee7b7" fontSize="9">RAM: ~{nginxMemoryMb} MB</text>
+                    <text x="298" y="55" fill="#ffffff" fontSize="10.5">1 CPU Core</text>
+                    <text x="298" y="75" fill="#6ee7b7" fontSize="10.5">RAM: ~{nginxMemoryMb} MB</text>
                   </g>
                 </g>
               </svg>

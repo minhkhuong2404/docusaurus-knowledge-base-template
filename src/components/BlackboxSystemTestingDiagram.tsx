@@ -103,24 +103,12 @@ export default function BlackboxSystemTestingDiagram({
             aria-label="V-Model Testing Architecture and Verification Flow"
           >
             <defs>
-              <marker id="vm-arrow-teal" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#2dd4bf" />
-              </marker>
-              <marker id="vm-arrow-green" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#34d399" />
-              </marker>
-              <marker id="vm-arrow-amber" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#fbbf24" />
-              </marker>
-              <marker id="vm-arrow-sky" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#38bdf8" />
-              </marker>
-              <marker id="vm-arrow-down" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-                <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#94a3b8" />
-              </marker>
-              <marker id="vm-arrow-up" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-                <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#94a3b8" />
-              </marker>
+              <marker id="vm-arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2dd4bf" /></marker>
+              <marker id="vm-arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#34d399" /></marker>
+              <marker id="vm-arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#fbbf24" /></marker>
+              <marker id="vm-arrow-sky" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38bdf8" /></marker>
+              <marker id="vm-arrow-down" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#94a3b8" /></marker>
+              <marker id="vm-arrow-up" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#94a3b8" /></marker>
             </defs>
 
             {/* Left Column: Requirements & Design (Decomposition) */}
@@ -132,7 +120,7 @@ export default function BlackboxSystemTestingDiagram({
             <g onClick={() => setSelectedVModelLevel('uat')} style={{ cursor: 'pointer' }}>
               <rect x="30" y="35" width="220" height="42" rx="8" fill={selectedVModelLevel === 'uat' ? 'rgba(56, 189, 248, 0.2)' : 'rgba(15, 23, 42, 0.7)'} stroke="#38bdf8" strokeWidth={selectedVModelLevel === 'uat' ? 2 : 1} />
               <text x="140" y="55" textAnchor="middle" fill="var(--ifm-color-content)" fontSize="11.5" fontWeight="700">Business Requirements</text>
-              <text x="140" y="70" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="9.5">User Goals & Market Needs</text>
+              <text x="140" y="70" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">User Goals & Market Needs</text>
             </g>
 
             {/* Down arrow 1 */}
@@ -142,7 +130,7 @@ export default function BlackboxSystemTestingDiagram({
             <g onClick={() => setSelectedVModelLevel('system')} style={{ cursor: 'pointer' }}>
               <rect x="50" y="97" width="220" height="42" rx="8" fill={selectedVModelLevel === 'system' ? 'rgba(52, 211, 153, 0.25)' : 'rgba(15, 23, 42, 0.7)'} stroke="#34d399" strokeWidth={selectedVModelLevel === 'system' ? 2.5 : 1} />
               <text x="160" y="117" textAnchor="middle" fill="#34d399" fontSize="12" fontWeight="700">System Requirements (SRS)</text>
-              <text x="160" y="132" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="9.5">Functional & NFR Contracts</text>
+              <text x="160" y="132" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">Functional & NFR Contracts</text>
             </g>
 
             {/* Down arrow 2 */}
@@ -152,7 +140,7 @@ export default function BlackboxSystemTestingDiagram({
             <g onClick={() => setSelectedVModelLevel('integration')} style={{ cursor: 'pointer' }}>
               <rect x="70" y="159" width="220" height="42" rx="8" fill={selectedVModelLevel === 'integration' ? 'rgba(251, 191, 36, 0.2)' : 'rgba(15, 23, 42, 0.7)'} stroke="#fbbf24" strokeWidth={selectedVModelLevel === 'integration' ? 2 : 1} />
               <text x="180" y="179" textAnchor="middle" fill="var(--ifm-color-content)" fontSize="11.5" fontWeight="700">Architecture & Interfaces</text>
-              <text x="180" y="194" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="9.5">Microservices, DB, Kafka Contracts</text>
+              <text x="180" y="194" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">Microservices, DB, Kafka Contracts</text>
             </g>
 
             {/* Down arrow 3 */}
@@ -162,7 +150,7 @@ export default function BlackboxSystemTestingDiagram({
             <g onClick={() => setSelectedVModelLevel('unit')} style={{ cursor: 'pointer' }}>
               <rect x="90" y="221" width="220" height="42" rx="8" fill={selectedVModelLevel === 'unit' ? 'rgba(45, 212, 191, 0.2)' : 'rgba(15, 23, 42, 0.7)'} stroke="#2dd4bf" strokeWidth={selectedVModelLevel === 'unit' ? 2 : 1} />
               <text x="200" y="241" textAnchor="middle" fill="var(--ifm-color-content)" fontSize="11.5" fontWeight="700">Detailed Class Logic</text>
-              <text x="200" y="256" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="9.5">Methods, Branching & Algorithms</text>
+              <text x="200" y="256" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">Methods, Branching & Algorithms</text>
             </g>
 
             {/* Bottom Apex: Implementation */}
@@ -181,7 +169,7 @@ export default function BlackboxSystemTestingDiagram({
             <g onClick={() => setSelectedVModelLevel('unit')} style={{ cursor: 'pointer' }}>
               <rect x="630" y="221" width="220" height="42" rx="8" fill={selectedVModelLevel === 'unit' ? 'rgba(45, 212, 191, 0.2)' : 'rgba(15, 23, 42, 0.7)'} stroke="#2dd4bf" strokeWidth={selectedVModelLevel === 'unit' ? 2 : 1} />
               <text x="740" y="241" textAnchor="middle" fill="#2dd4bf" fontSize="12" fontWeight="700">Unit Testing</text>
-              <text x="740" y="256" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="9.5">JUnit / Mockito (~ms)</text>
+              <text x="740" y="256" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">JUnit / Mockito (~ms)</text>
             </g>
 
             {/* Up arrow 1 */}
@@ -191,7 +179,7 @@ export default function BlackboxSystemTestingDiagram({
             <g onClick={() => setSelectedVModelLevel('integration')} style={{ cursor: 'pointer' }}>
               <rect x="650" y="159" width="220" height="42" rx="8" fill={selectedVModelLevel === 'integration' ? 'rgba(251, 191, 36, 0.2)' : 'rgba(15, 23, 42, 0.7)'} stroke="#fbbf24" strokeWidth={selectedVModelLevel === 'integration' ? 2 : 1} />
               <text x="760" y="179" textAnchor="middle" fill="#fbbf24" fontSize="12" fontWeight="700">Integration Testing</text>
-              <text x="760" y="194" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="9.5">WireMock / Sliced Contexts</text>
+              <text x="760" y="194" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">WireMock / Sliced Contexts</text>
             </g>
 
             {/* Up arrow 2 */}
@@ -201,7 +189,7 @@ export default function BlackboxSystemTestingDiagram({
             <g onClick={() => setSelectedVModelLevel('system')} style={{ cursor: 'pointer' }}>
               <rect x="670" y="97" width="240" height="42" rx="8" fill={selectedVModelLevel === 'system' ? 'rgba(52, 211, 153, 0.25)' : 'rgba(15, 23, 42, 0.7)'} stroke="#34d399" strokeWidth={selectedVModelLevel === 'system' ? 2.5 : 1} />
               <text x="790" y="117" textAnchor="middle" fill="#34d399" fontSize="13" fontWeight="800">SYSTEM TESTING ⭐</text>
-              <text x="790" y="132" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="9.5">E2E + NFR (Testcontainers)</text>
+              <text x="790" y="132" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">E2E + NFR (Testcontainers)</text>
             </g>
 
             {/* Up arrow 3 */}
@@ -211,7 +199,7 @@ export default function BlackboxSystemTestingDiagram({
             <g onClick={() => setSelectedVModelLevel('uat')} style={{ cursor: 'pointer' }}>
               <rect x="690" y="35" width="220" height="42" rx="8" fill={selectedVModelLevel === 'uat' ? 'rgba(56, 189, 248, 0.2)' : 'rgba(15, 23, 42, 0.7)'} stroke="#38bdf8" strokeWidth={selectedVModelLevel === 'uat' ? 2 : 1} />
               <text x="800" y="55" textAnchor="middle" fill="#38bdf8" fontSize="12" fontWeight="700">Acceptance Testing (UAT)</text>
-              <text x="800" y="70" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="9.5">Business User Sign-Off</text>
+              <text x="800" y="70" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">Business User Sign-Off</text>
             </g>
 
             {/* HORIZONTAL VALIDATION CONDUITS */}
@@ -246,18 +234,10 @@ export default function BlackboxSystemTestingDiagram({
             aria-label="Black-box and system testing request-response flow diagram"
           >
             <defs>
-              <marker id="arrow-sky" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#38bdf8" />
-              </marker>
-              <marker id="arrow-green" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#34d399" />
-              </marker>
-              <marker id="arrow-amber" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#fbbf24" />
-              </marker>
-              <marker id="arrow-purple" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#a78bfa" />
-              </marker>
+              <marker id="arrow-sky" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38bdf8" /></marker>
+              <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#34d399" /></marker>
+              <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#fbbf24" /></marker>
+              <marker id="arrow-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#a78bfa" /></marker>
             </defs>
 
             {/* External Tester Area (Left) */}
@@ -280,7 +260,7 @@ export default function BlackboxSystemTestingDiagram({
               <text x="90" y="145" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">
                 Client / API Test
               </text>
-              <text x="90" y="162" textAnchor="middle" fill="#38bdf8" fontSize="9.5" fontWeight="600">
+              <text x="90" y="162" textAnchor="middle" fill="#38bdf8" fontSize="10.5" fontWeight="600">
                 Step 1: Input Payload
               </text>
             </g>
@@ -327,7 +307,7 @@ export default function BlackboxSystemTestingDiagram({
               <text x="310" y="118" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10">
                 Auth & Routing
               </text>
-              <text x="310" y="142" textAnchor="middle" fill="#34d399" fontSize="9" fontWeight="600">
+              <text x="310" y="142" textAnchor="middle" fill="#34d399" fontSize="10.5" fontWeight="600">
                 Step 2: Validation
               </text>
             </g>
@@ -354,7 +334,7 @@ export default function BlackboxSystemTestingDiagram({
               <text x="475" y="118" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10">
                 Business Logic
               </text>
-              <text x="475" y="142" textAnchor="middle" fill="#fbbf24" fontSize="9" fontWeight="600">
+              <text x="475" y="142" textAnchor="middle" fill="#fbbf24" fontSize="10.5" fontWeight="600">
                 Step 3: Workflow
               </text>
             </g>
@@ -381,7 +361,7 @@ export default function BlackboxSystemTestingDiagram({
               <text x="632" y="118" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10">
                 Postgres / Kafka
               </text>
-              <text x="632" y="142" textAnchor="middle" fill="#a78bfa" fontSize="9" fontWeight="600">
+              <text x="632" y="142" textAnchor="middle" fill="#a78bfa" fontSize="10.5" fontWeight="600">
                 Step 4: Persistence
               </text>
             </g>
@@ -413,7 +393,7 @@ export default function BlackboxSystemTestingDiagram({
               <text x="837" y="145" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">
                 Status, Headers & Data
               </text>
-              <text x="837" y="162" textAnchor="middle" fill="#38bdf8" fontSize="9.5" fontWeight="600">
+              <text x="837" y="162" textAnchor="middle" fill="#38bdf8" fontSize="10.5" fontWeight="600">
                 Step 5: Black-Box Verdict
               </text>
             </g>

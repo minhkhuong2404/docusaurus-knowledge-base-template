@@ -131,11 +131,11 @@ export default function ElasticsearchInvertedIndexDiagram(): React.JSX.Element {
         {/* Tab 1: Book Index Analogy */}
         {activeTab === 'analogy' && (
           <div>
-            <div style={{ background: '#F7FDF9', border: '1px solid #98A2B3', borderRadius: '8px', padding: '12px 14px', marginBottom: '14px' }}>
-              <div style={{ fontSize: '11px', fontWeight: 700, color: '#166534', textTransform: 'uppercase', marginBottom: '3px' }}>
+            <div style={{ background: '#0c0e17', border: '1px solid rgba(148, 163, 184, 0.28)', borderRadius: '8px', padding: '12px 14px', marginBottom: '14px' }}>
+              <div style={{ fontSize: '11px', fontWeight: 700, color: '#34d399', textTransform: 'uppercase', marginBottom: '3px' }}>
                 The "Back-of-the-Book" Search Analogy
               </div>
-              <p style={{ fontSize: '12.5px', color: '#1e293b', margin: 0, lineHeight: 1.55 }}>
+              <p style={{ fontSize: '12.5px', color: '#e2e8f0', margin: 0, lineHeight: 1.55 }}>
                 If you need to find the word <strong>"distributed"</strong> in a 500-page textbook, reading page-by-page from start to finish is a full scan (slow $O(N)$ relational SQL <code>LIKE %distributed%</code>).
                 Instead, you turn to the <strong>Index at the back of the book</strong>: find the word alphabetically in seconds, and see the exact page numbers listed. That is exactly what an <strong>Inverted Index</strong> does.
               </p>
@@ -143,7 +143,7 @@ export default function ElasticsearchInvertedIndexDiagram(): React.JSX.Element {
 
             {/* Interactive Selector */}
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '12px' }}>
-              <span style={{ fontSize: '12px', fontWeight: 700, color: '#0f172a' }}>Select Search Term:</span>
+              <span style={{ fontSize: '12px', fontWeight: 700, color: '#f8fafc' }}>Select Search Term:</span>
               {['distributed', 'database', 'search', 'cluster'].map((term) => (
                 <button
                   key={term}
@@ -166,8 +166,8 @@ export default function ElasticsearchInvertedIndexDiagram(): React.JSX.Element {
 
             <div className="es-split-grid" style={{ display: 'grid', gridTemplateColumns: '50% 50%', gap: '14px', alignItems: 'start' }}>
               {/* Left: Relational DB Forward Index */}
-              <div style={{ background: '#ffffff', border: '1px solid #D9D9D9', borderRadius: '8px', padding: '12px' }}>
-                <div style={{ fontSize: '12px', fontWeight: 700, color: '#991b1b', marginBottom: '4px' }}>
+              <div style={{ background: '#111827', border: '1px solid rgba(148, 163, 184, 0.22)', borderRadius: '8px', padding: '12px' }}>
+                <div style={{ fontSize: '12px', fontWeight: 700, color: '#f87171', marginBottom: '4px' }}>
                   Relational DB (Forward Table Scan)
                 </div>
                 <div style={{ fontSize: '11px', color: '#64748b', marginBottom: '8px' }}>
@@ -190,7 +190,7 @@ export default function ElasticsearchInvertedIndexDiagram(): React.JSX.Element {
                           border: matches ? '1.5px solid #fca5a5' : '1px solid #f1f5f9',
                           background: matches ? '#fee2e2' : '#f8fafc',
                           fontSize: '11px',
-                          color: '#0f172a',
+                          color: '#f8fafc',
                         }}
                       >
                         <strong>Doc #{doc.id}:</strong> {doc.text}
@@ -199,14 +199,14 @@ export default function ElasticsearchInvertedIndexDiagram(): React.JSX.Element {
                     );
                   })}
                 </div>
-                <div style={{ marginTop: '8px', fontSize: '10.5px', color: '#991b1b', fontStyle: 'italic' }}>
+                <div style={{ marginTop: '8px', fontSize: '10.5px', color: '#f87171', fontStyle: 'italic' }}>
                   ⚠️ Traverses all 4 rows sequentially. In a 50M row database, this causes disk saturation and multi-second query timeouts.
                 </div>
               </div>
 
               {/* Right: Inverted Index Postings List */}
-              <div style={{ background: '#F7FDF9', border: '1.5px solid #86efac', borderRadius: '8px', padding: '12px' }}>
-                <div style={{ fontSize: '12px', fontWeight: 700, color: '#166534', marginBottom: '4px' }}>
+              <div style={{ background: '#0c0e17', border: '1.5px solid #86efac', borderRadius: '8px', padding: '12px' }}>
+                <div style={{ fontSize: '12px', fontWeight: 700, color: '#34d399', marginBottom: '4px' }}>
                   Elasticsearch (Inverted Index Lookup)
                 </div>
                 <div style={{ fontSize: '11px', color: '#64748b', marginBottom: '8px' }}>
@@ -258,7 +258,7 @@ export default function ElasticsearchInvertedIndexDiagram(): React.JSX.Element {
                     );
                   })}
                 </div>
-                <div style={{ marginTop: '8px', fontSize: '10.5px', color: '#166534', fontStyle: 'italic' }}>
+                <div style={{ marginTop: '8px', fontSize: '10.5px', color: '#34d399', fontStyle: 'italic' }}>
                   ✓ Inverted index locates term in $O(1)$ memory time (FST) and instantly returns exact matching document IDs!
                 </div>
               </div>
@@ -269,11 +269,11 @@ export default function ElasticsearchInvertedIndexDiagram(): React.JSX.Element {
         {/* Tab 2: Text Analysis Pipeline */}
         {activeTab === 'pipeline' && (
           <div>
-            <div style={{ background: '#F7FDF9', border: '1px solid #98A2B3', borderRadius: '8px', padding: '12px 14px', marginBottom: '14px' }}>
-              <div style={{ fontSize: '11px', fontWeight: 700, color: '#0369a1', textTransform: 'uppercase', marginBottom: '3px' }}>
+            <div style={{ background: '#0c0e17', border: '1px solid rgba(148, 163, 184, 0.28)', borderRadius: '8px', padding: '12px 14px', marginBottom: '14px' }}>
+              <div style={{ fontSize: '11px', fontWeight: 700, color: '#38bdf8', textTransform: 'uppercase', marginBottom: '3px' }}>
                 How Text Is Processed Into Inverted Indexes
               </div>
-              <p style={{ fontSize: '12.5px', color: '#1e293b', margin: 0, lineHeight: 1.55 }}>
+              <p style={{ fontSize: '12.5px', color: '#e2e8f0', margin: 0, lineHeight: 1.55 }}>
                 Elasticsearch does not store raw strings in the inverted index. Documents pass through an <strong>Analyzer</strong> comprising three sequential stages: Character Filters, Tokenizer, and Token Filters.
               </p>
             </div>
@@ -283,14 +283,14 @@ export default function ElasticsearchInvertedIndexDiagram(): React.JSX.Element {
                 <div
                   key={idx}
                   style={{
-                    background: '#ffffff',
-                    border: '1px solid #D9D9D9',
+                    background: '#111827',
+                    border: '1px solid rgba(148, 163, 184, 0.22)',
                     borderRadius: '8px',
                     padding: '10px 14px',
                   }}
                 >
                   <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '4px' }}>
-                    <span style={{ fontSize: '12px', fontWeight: 700, color: '#0f172a' }}>
+                    <span style={{ fontSize: '12px', fontWeight: 700, color: '#f8fafc' }}>
                       {step.stage}
                     </span>
                     <span style={{ fontSize: '10.5px', color: '#64748b' }}>
@@ -299,12 +299,12 @@ export default function ElasticsearchInvertedIndexDiagram(): React.JSX.Element {
                   </div>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '11px', marginTop: '4px' }}>
                     <span style={{ color: '#64748b' }}>Input:</span>
-                    <code style={{ background: '#F2F2F2', padding: '1px 6px', borderRadius: '4px' }}>{step.input}</code>
+                    <code style={{ background: 'rgba(148, 163, 184, 0.14)', padding: '1px 6px', borderRadius: '4px' }}>{step.input}</code>
                     <span style={{ color: '#0284c7', fontWeight: 700 }}>➔</span>
                     <span style={{ color: '#64748b' }}>Result:</span>
                     <div style={{ display: 'flex', gap: '4px', flexWrap: 'wrap' }}>
                       {step.output.map((out, i) => (
-                        <span key={i} style={{ background: '#e0f2fe', color: '#0369a1', padding: '1px 6px', borderRadius: '4px', fontWeight: 600 }}>
+                        <span key={i} style={{ background: '#e0f2fe', color: '#38bdf8', padding: '1px 6px', borderRadius: '4px', fontWeight: 600 }}>
                           {out}
                         </span>
                       ))}
@@ -336,10 +336,10 @@ export default function ElasticsearchInvertedIndexDiagram(): React.JSX.Element {
                       transition: 'all 0.15s ease',
                     }}
                   >
-                    <div style={{ fontSize: '12px', fontWeight: 700, color: '#0f172a', marginBottom: '2px' }}>
+                    <div style={{ fontSize: '12px', fontWeight: 700, color: '#f8fafc', marginBottom: '2px' }}>
                       {feat.title}
                     </div>
-                    <div style={{ fontSize: '10.5px', color: '#475569' }}>
+                    <div style={{ fontSize: '10.5px', color: '#94a3b8' }}>
                       {feat.subtitle}
                     </div>
                   </div>
@@ -348,15 +348,15 @@ export default function ElasticsearchInvertedIndexDiagram(): React.JSX.Element {
             </div>
 
             {/* Feature Detail Panel */}
-            <div style={{ background: '#F7FDF9', border: '1px solid #98A2B3', borderRadius: '10px', padding: '14px' }}>
-              <div style={{ fontSize: '13px', fontWeight: 700, color: '#0f172a', marginBottom: '6px' }}>
+            <div style={{ background: '#0c0e17', border: '1px solid rgba(148, 163, 184, 0.28)', borderRadius: '10px', padding: '14px' }}>
+              <div style={{ fontSize: '13px', fontWeight: 700, color: '#f8fafc', marginBottom: '6px' }}>
                 {selectedFeature.title}
               </div>
-              <p style={{ fontSize: '12px', color: '#1e293b', lineHeight: 1.55, margin: '0 0 12px 0' }}>
+              <p style={{ fontSize: '12px', color: '#e2e8f0', lineHeight: 1.55, margin: '0 0 12px 0' }}>
                 {selectedFeature.detail}
               </p>
 
-              <div style={{ fontSize: '10.5px', fontWeight: 700, color: '#475569', textTransform: 'uppercase', marginBottom: '4px' }}>
+              <div style={{ fontSize: '10.5px', fontWeight: 700, color: '#94a3b8', textTransform: 'uppercase', marginBottom: '4px' }}>
                 Elasticsearch Query DSL Example
               </div>
               <div style={{ background: '#1e293b', borderRadius: '6px', padding: '10px', overflowX: 'auto' }}>

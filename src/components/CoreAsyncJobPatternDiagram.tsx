@@ -186,24 +186,12 @@ export default function CoreAsyncJobPatternDiagram(): React.JSX.Element {
         <div className="interactive-diagram-svg-wrapper interactive-diagram-grid-bg">
           <svg viewBox="0 0 380 290" className="interactive-diagram-svg">
             <defs>
-              <marker id="async-arr-default" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="rgba(148,163,184,0.25)" />
-              </marker>
-              <marker id="async-arr-cyan" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#38bdf8" />
-              </marker>
-              <marker id="async-arr-green" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#34d399" />
-              </marker>
-              <marker id="async-arr-yellow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#fbbf24" />
-              </marker>
-              <marker id="async-arr-purple" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#a78bfa" />
-              </marker>
-              <marker id="async-arr-grey" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#e2e8f0" />
-              </marker>
+              <marker id="async-arr-default" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="rgba(148,163,184,0.25)" /></marker>
+              <marker id="async-arr-cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38bdf8" /></marker>
+              <marker id="async-arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#34d399" /></marker>
+              <marker id="async-arr-yellow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#fbbf24" /></marker>
+              <marker id="async-arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#a78bfa" /></marker>
+              <marker id="async-arr-grey" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#e2e8f0" /></marker>
             </defs>
 
             {/* Vertical Lifelines */}
@@ -214,15 +202,15 @@ export default function CoreAsyncJobPatternDiagram(): React.JSX.Element {
             {/* Actor Boxes */}
             <g>
               <rect x="25" y="10" width="70" height="25" rx="4" fill="rgba(56,189,248,0.1)" stroke="#38bdf8" strokeWidth="1.2" />
-              <text x="60" y="26" textAnchor="middle" fill="#38bdf8" fontSize="8.5" fontWeight="bold">Client</text>
+              <text x="60" y="26" textAnchor="middle" fill="#38bdf8" fontSize="10.5" fontWeight="bold">Client</text>
             </g>
             <g>
               <rect x="155" y="10" width="70" height="25" rx="4" fill="rgba(52,211,153,0.1)" stroke="#34d399" strokeWidth="1.2" />
-              <text x="190" y="26" textAnchor="middle" fill="#34d399" fontSize="8.5" fontWeight="bold">API Gateway</text>
+              <text x="190" y="26" textAnchor="middle" fill="#34d399" fontSize="10.5" fontWeight="bold">API Gateway</text>
             </g>
             <g>
               <rect x="285" y="10" width="70" height="25" rx="4" fill="rgba(251,191,36,0.1)" stroke="#fbbf24" strokeWidth="1.2" />
-              <text x="320" y="26" textAnchor="middle" fill="#fbbf24" fontSize="8.5" fontWeight="bold">Worker</text>
+              <text x="320" y="26" textAnchor="middle" fill="#fbbf24" fontSize="10.5" fontWeight="bold">Worker</text>
             </g>
 
             {/* Steps Timeline Arrows */}

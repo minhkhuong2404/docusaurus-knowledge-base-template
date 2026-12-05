@@ -268,23 +268,17 @@ export default function SolidPrinciplesDiagram({ initialPrinciple = 'overview' }
             <div className="interactive-diagram-svg-wrapper interactive-diagram-grid-bg" style={{ borderRadius: '10px', overflow: 'hidden', marginBottom: '14px' }}>
               <svg viewBox="0 0 820 180" style={{ width: '100%', height: 'auto', display: 'block' }}>
                 <defs>
-                  <marker id="solid-arrow-blue" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
-                    <path d="M 0 0 L 8 4 L 0 8 Z" fill="#38bdf8" />
-                  </marker>
-                  <marker id="solid-arrow-pink" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
-                    <path d="M 0 0 L 8 4 L 0 8 Z" fill="#f472b6" />
-                  </marker>
-                  <marker id="solid-arrow-green" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
-                    <path d="M 0 0 L 8 4 L 0 8 Z" fill="#34d399" />
-                  </marker>
+                  <marker id="solid-arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38bdf8" /></marker>
+                  <marker id="solid-arrow-pink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#f472b6" /></marker>
+                  <marker id="solid-arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#34d399" /></marker>
                 </defs>
 
                 {/* High-Level Controller */}
                 <g transform="translate(20, 45)">
                   <rect x="0" y="0" width="160" height="90" rx="8" fill="rgba(56, 189, 248, 0.15)" stroke="#38bdf8" strokeWidth="1.5" />
                   <text x="15" y="26" fill="#38bdf8" fontSize="11" fontWeight="700">1. @RestController</text>
-                  <text x="15" y="46" fill="#e2e8f0" fontSize="9">Single Resp: HTTP routing</text>
-                  <text x="15" y="66" fill="#94a3b8" fontSize="8">Delegates to Service</text>
+                  <text x="15" y="46" fill="#e2e8f0" fontSize="10.5">Single Resp: HTTP routing</text>
+                  <text x="15" y="66" fill="#94a3b8" fontSize="10.5">Delegates to Service</text>
                 </g>
 
                 <path d="M 185 90 L 255 90" fill="none" stroke="#38bdf8" strokeWidth="2" markerEnd="url(#solid-arrow-blue)" className="interactive-diagram-flowing-path" />
@@ -295,10 +289,10 @@ export default function SolidPrinciplesDiagram({ initialPrinciple = 'overview' }
                   <text x="15" y="24" fill="#a78bfa" fontSize="11" fontWeight="700">2. Business Domain Seam</text>
 
                   <rect x="15" y="36" width="250" height="34" rx="4" fill="rgba(167, 139, 250, 0.15)" stroke="#a78bfa" />
-                  <text x="25" y="56" fill="#ffffff" fontSize="9" fontWeight="700">«interface» OrderService (ISP + DIP)</text>
+                  <text x="25" y="56" fill="#ffffff" fontSize="10.5" fontWeight="700">«interface» OrderService (ISP + DIP)</text>
 
                   <rect x="15" y="78" width="250" height="34" rx="4" fill="rgba(52, 211, 153, 0.15)" stroke="#34d399" />
-                  <text x="25" y="98" fill="#34d399" fontSize="9" fontWeight="700">OrderServiceImpl (SRP: Core logic only)</text>
+                  <text x="25" y="98" fill="#34d399" fontSize="10.5" fontWeight="700">OrderServiceImpl (SRP: Core logic only)</text>
                 </g>
 
                 <path d="M 545 90 L 615 90" fill="none" stroke="#f472b6" strokeWidth="2" markerEnd="url(#solid-arrow-pink)" className="interactive-diagram-flowing-path" />
@@ -307,8 +301,8 @@ export default function SolidPrinciplesDiagram({ initialPrinciple = 'overview' }
                 <g transform="translate(620, 45)">
                   <rect x="0" y="0" width="180" height="90" rx="8" fill="rgba(244, 114, 182, 0.15)" stroke="#f472b6" strokeWidth="1.5" />
                   <text x="15" y="26" fill="#f472b6" fontSize="11" fontWeight="700">3. «interface» OrderRepo</text>
-                  <text x="15" y="46" fill="#e2e8f0" fontSize="9">DIP: Inverted Dependency</text>
-                  <text x="15" y="66" fill="#94a3b8" fontSize="8">JpaRepository / PostgreSQL</text>
+                  <text x="15" y="46" fill="#e2e8f0" fontSize="10.5">DIP: Inverted Dependency</text>
+                  <text x="15" y="66" fill="#94a3b8" fontSize="10.5">JpaRepository / PostgreSQL</text>
                 </g>
               </svg>
             </div>

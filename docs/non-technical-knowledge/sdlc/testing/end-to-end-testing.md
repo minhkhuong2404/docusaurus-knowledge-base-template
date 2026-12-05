@@ -10,6 +10,8 @@ tags:
 - testing
 - end-to-end-testing
 ---
+import InteractiveFlowDiagram from '@site/src/components/InteractiveFlowDiagram';
+
 # End-to-End (E2E) Testing
 
 ## What is E2E Testing?
@@ -53,13 +55,11 @@ Do NOT use E2E tests to validate:
 
 E2E tests must run in an environment that closely mirrors production:
 
-```
-Environments:
-  DEV       → Unit + Integration tests only
-  SIT       → Integration + API contract tests
-  UAT       → Full E2E test suite
-  PRODUCTION → Smoke E2E (post-deployment inflight)
-```
+<InteractiveFlowDiagram
+  title={"E2E Testing Environments"}
+  variant={"flow"}
+  nodes={[{"label":"Environments:"},{"label":"DEV","sub":"Unit + Integration tests only","detail":"DEV → Unit + Integration tests only"},{"label":"SIT","sub":"Integration + API contract tests","detail":"SIT → Integration + API contract tests"},{"label":"UAT","sub":"Full E2E test suite","detail":"UAT → Full E2E test suite"},{"label":"PRODUCTION","sub":"Smoke E2E (post-deployment inflight)","detail":"PRODUCTION → Smoke E2E (post-deployment inflight)"}]}
+/>
 
 ---
 

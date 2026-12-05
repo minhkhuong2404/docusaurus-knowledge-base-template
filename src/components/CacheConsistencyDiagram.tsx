@@ -70,7 +70,7 @@ export default function CacheConsistencyDiagram(): React.JSX.Element {
             {/* Cache block */}
             <rect x="50" y="30" width="100" height="50" rx="6" fill="rgba(56,189,248,0.06)" stroke="#38bdf8" strokeWidth="1.5" />
             <text x="100" y="52" textAnchor="middle" fill="#38bdf8" fontSize="10.5" fontWeight="800">Cache (Redis)</text>
-            <text x="100" y="68" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="8.5" fontFamily="monospace">
+            <text x="100" y="68" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5" fontFamily="monospace">
               {mode === 'no_invalidation'
                 ? 'key1: "v1"'
                 : step === 0 ? 'key1: "v1"' : step === 1 ? '(key evicted 💨)' : 'key1: "v2"'
@@ -80,7 +80,7 @@ export default function CacheConsistencyDiagram(): React.JSX.Element {
             {/* DB block */}
             <rect x="210" y="30" width="100" height="50" rx="6" fill="rgba(251,191,36,0.06)" stroke="#fbbf24" strokeWidth="1.5" />
             <text x="260" y="52" textAnchor="middle" fill="#fbbf24" fontSize="10.5" fontWeight="800">Database</text>
-            <text x="260" y="68" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="8.5" fontFamily="monospace">
+            <text x="260" y="68" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5" fontFamily="monospace">
               {step === 0 ? 'key1: "v1"' : 'key1: "v2"'}
             </text>
 
@@ -95,7 +95,7 @@ export default function CacheConsistencyDiagram(): React.JSX.Element {
             {/* Client request */}
             <g>
               <rect x="135" y="125" width="90" height="30" rx="4" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.15)" strokeWidth="1.2" />
-              <text x="180" y="144" textAnchor="middle" fill="var(--ifm-color-content)" fontSize="9" fontWeight="bold">Client Session</text>
+              <text x="180" y="144" textAnchor="middle" fill="var(--ifm-color-content)" fontSize="10.5" fontWeight="bold">Client Session</text>
             </g>
 
             {/* Query path */}

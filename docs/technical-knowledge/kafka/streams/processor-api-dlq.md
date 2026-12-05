@@ -16,6 +16,8 @@ tags:
   - serdes
   - async-processing
 ---
+import InteractiveFlowDiagram from '@site/src/components/InteractiveFlowDiagram';
+
 
 # Kafka Streams — Processor API (PAPI), DLQ & Deduplication
 
@@ -31,32 +33,11 @@ Starting in Apache Kafka 3.0, the legacy `Processor<K, V>` interface (which reli
 - **`Record<K, V>`**: Explicit immutable record encapsulation carrying key, value, timestamp, and Kafka headers.
 - **`ContextualProcessor<KIn, VIn, KOut, VOut>`**: Abstract base class providing direct access to `context()` without manual field tracking.
 
-```
-┌─────────────────────────────────────────────────────────────────────────────┐
-│                       MODERN PROCESSOR API PIPELINE                         │
-│                                                                             │
-│   Record<KIn, VIn>                               Record<KOut, VOut>         │
-│   [Key, Val, TS, Headers]                       [Key, Val, TS, Headers]     │
-│             │                                              ▲                │
-│             ▼                                              │                │
-│   ┌────────────────────────────────────────────────────────┴────────────┐   │
-│   │  ContextualProcessor<KIn, VIn, KOut, VOut>                          │   │
-│   │                                                                     │   │
-│   │   init(ProcessorContext context)                                    │   │
-│   │     ├── stateStore = context.getStateStore("state-store")           │   │
-│   │     └── context.schedule(Duration, PunctuationType, Punctuator)     │   │
-│   │                                                                     │   │
-│   │   process(Record<KIn, VIn> record)                                  │   │
-│   │     ├── stateStore.get() / put()                                    │   │
-│   │     └── context().forward(record.withValue(newVal))                 │   │
-│   └──────────────────────────────────┬──────────────────────────────────┘   │
-│                                      │                                      │
-│                                      ▼                                      │
-│                       ┌─────────────────────────────┐                       │
-│                       │ Local RocksDB State Store   │                       │
-│                       └─────────────────────────────┘                       │
-└─────────────────────────────────────────────────────────────────────────────┘
-```
+<InteractiveFlowDiagram
+  title={"Modern Processor API (PAPI 3.x+)"}
+  variant={"hierarchy"}
+  nodes={[{"label":"MODERN PROCESSOR API PIPELINE","level":3},{"label":"Record<KIn, VIn> Record<KOut, VOut>","level":1},{"label":"[Key, Val, TS, Headers] [Key, Val, TS, Headers]","level":1},{"label":"ContextualProcessor<KIn, VIn, KOut, VOut>","level":2},{"label":"init(ProcessorContext context)","level":2},{"label":"stateStore = context.getStateStore(\"state-store\")","level":3},{"label":"context.schedule(Duration, PunctuationType, Punctuator)","level":3},{"label":"process(Record<KIn, VIn> record)","level":2},{"label":"stateStore.get() / put()","detail":"stateStore.get() / put() · Additional stages: context().forward(record.withValue(newVal)) · Local RocksDB State Store","level":3}]}
+/>
 
 ### Complete Implementation: Stateful Order Aggregator with Punctuator
 
@@ -141,15 +122,11 @@ The `ProcessorContext.schedule()` method registers a callback invoked periodical
 | **Deterministic Replay** | ❌ **Non-deterministic**: varies with runtime load and reprocessing speed | ✅ **Deterministic**: replay produces exact same ticks as live stream |
 | **Primary Use Cases** | State TTL eviction, session timeout alerts, flushing buffered batches | Window closures, watermarking, historical time-based analytics |
 
-```
-WALL_CLOCK_TIME Flow:
-Wall Clock: ───10:00───10:01───10:02───10:03───10:04───10:05───▶ [Ticks Fire Every Min]
-Record Flow:   (Silent / No records arrive for 15 mins)         ▶ [Still Executes!]
-
-STREAM_TIME Flow:
-Event TS:   ───10:00──────────10:02────────────────────────────▶ [Freezes at 10:02!]
-Stream Time:   10:00          10:02   (No records arriving)     ▶ [NO PUNCTUATION TICK]
-```
+<InteractiveFlowDiagram
+  title={"Punctuator Mechanics: WALLCLOCKTIME vs STREAMTIME"}
+  variant={"flow"}
+  nodes={[{"label":"WALL_CLOCK_TIME Flow:"},{"label":"Wall Clock: 10:00 10:01 10:02 10:03 10:04 10:05 ▶ [Ticks Fire Every Min]"},{"label":"Record Flow: (Silent / No records arrive for 15 mins) ▶ [Still Executes!]"},{"label":"STREAM_TIME Flow:"},{"label":"Event TS: 10:00 10:02 ▶ [Freezes at 10:02!]"},{"label":"Stream Time: 10:00 10:02 (No records arriving) ▶ [NO PUNCTUATION TICK]"}]}
+/>
 
 :::warning[The Idle Partition Trap with STREAM_TIME]
 If you rely on `STREAM_TIME` to purge stale customer sessions or close windows, and the upstream producer halts during off-peak hours, your Punctuator will **never fire**. Expired records will sit in RocksDB indefinitely until the first morning transaction arrives. Use `WALL_CLOCK_TIME` if your eviction depends on real-world elapsed time.
@@ -292,31 +269,11 @@ stream.process(
 
 When an upstream producer serializes invalid bytes or schema-violating JSON into an input topic, deserialization happens **before the record ever reaches any topology node**.
 
-```
-Input Broker Topic (Raw Bytes)
-          │
-          ▼
-┌─────────────────────────────────┐
-│ StreamThread Consumer Poll Loop │
-└─────────────────────────────────┘
-          │
-          ▼
-┌─────────────────────────────────┐
-│ Deserializer.deserialize()      │ ──[Malformed Bytes]──▶ SerializationException
-└─────────────────────────────────┘
-          │
-          ├── Default: LogAndFailExceptionHandler    ──▶ CRASHES STREAM THREAD!
-          ├── Naive:   LogAndContinueExceptionHandler ──▶ SILENT DATA LOSS!
-          │
-          ▼ (Production Standard)
-┌────────────────────────────────────────────────────────┐
-│ ProductionDlqDeserializationHandler                     │
-│   ├── Extracts raw bytes, offset, partition, headers   │
-│   ├── Stamps diagnostic error metadata                 │
-│   ├── Dispatches to Dead Letter Queue (DLQ) topic      │
-│   └── Returns DeserializationHandlerResponse.CONTINUE  │
-└────────────────────────────────────────────────────────┘
-```
+<InteractiveFlowDiagram
+  title={"Dead Letter Queue (DLQ) & Poison Pill Handling"}
+  variant={"hierarchy"}
+  nodes={[{"label":"Input Broker Topic","sub":"Raw Bytes","detail":"Input Broker Topic (Raw Bytes)"},{"label":"StreamThread Consumer Poll Loop"},{"label":"Deserializer.deserialize() [Malformed Bytes] ▶ SerializationException"},{"label":"Default: LogAndFailExceptionHandler ▶ CRASHES STREAM THREAD!","level":3},{"label":"Naive: LogAndContinueExceptionHandler ▶ SILENT DATA LOSS!","level":3},{"label":"(Production Standard)","level":3},{"label":"ProductionDlqDeserializationHandler"},{"label":"Extracts raw bytes, offset, partition, headers","level":2},{"label":"Stamps diagnostic error metadata","detail":"Stamps diagnostic error metadata · Additional stages: Dispatches to Dead Letter Queue (DLQ) topic · Returns DeserializationHandlerResponse.CONTINUE","level":2}]}
+/>
 
 ### Complete Implementation: `ProductionDlqDeserializationHandler`
 
@@ -438,24 +395,11 @@ stream.mapValues(order -> {
    A partition with 2,000 eps will build massive consumer lag within seconds.
 3. **Heartbeat Starvation & Infinite Rebalance Storms**: If the downstream service experiences a latency spike or DB lock contention, the stream thread blocks beyond `max.poll.interval.ms` (default: 300,000 ms / 5 minutes). The broker coordinator assumes the client is dead, evicts it from the group, and triggers an application-wide rebalance. When the thread unblocks, it attempts to commit and throws `CommitFailedException`, causing crash-loops.
 
-```
-┌─────────────────────────────────────────────────────────────────────────────┐
-│                   ASYNC NETWORK I/O ARCHITECTURAL REMEDIES                  │
-├─────────────────────────────────────────────────────────────────────────────┤
-│ 1. CONFLUENT PARALLEL CONSUMER (Best for high-concurrency external I/O)    │
-│    Partition ──▶ Parallel Consumer Fleet ──▶ Key-hash Worker Pool (100 thr) │
-│                  Each key processed strictly in-order; concurrent I/O safe. │
-├─────────────────────────────────────────────────────────────────────────────┤
-│ 2. TRANSACTIONAL OUTBOX / CDC (Best for database persistence)               │
-│    App Service ──▶ Writes DB Local TX ──▶ Debezium WAL ──▶ Kafka Stream In  │
-│    Zero HTTP/RPC calls inside the streaming topologies.                     │
-├─────────────────────────────────────────────────────────────────────────────┤
-│ 3. DECOUPLED ASYNC REQUEST/RESPONSE TOPICS (Best for external RPCs)         │
-│    Topology ──▶ Writes to `charge-requests` topic                           │
-│    Stateless Worker Pool ──▶ Calls REST Gateway ──▶ Writes `charge-results` │
-│    Topology ──▶ Joins `charge-results` stream via Co-partitioned Stream-Join│
-└─────────────────────────────────────────────────────────────────────────────┘
-```
+<InteractiveFlowDiagram
+  title={"Why Async Network I/O Breaks Kafka Streams Internals"}
+  variant={"hierarchy"}
+  nodes={[{"label":"ASYNC NETWORK I/O ARCHITECTURAL REMEDIES","level":3},{"label":"1. CONFLUENT PARALLEL CONSUMER","sub":"Best for high-concurrency external I/O","detail":"1. CONFLUENT PARALLEL CONSUMER (Best for high-concurrency external I/O)"},{"label":"Partition ▶ Parallel Consumer Fleet ▶ Key-hash Worker Pool","sub":"100 thr","detail":"Partition ▶ Parallel Consumer Fleet ▶ Key-hash Worker Pool (100 thr)","level":1},{"label":"Each key processed strictly in-order; concurrent I/O safe.","level":3},{"label":"2. TRANSACTIONAL OUTBOX / CDC","sub":"Best for database persistence","detail":"2. TRANSACTIONAL OUTBOX / CDC (Best for database persistence)"},{"label":"App Service ▶ Writes DB Local TX ▶ Debezium WAL ▶ Kafka Stream In","level":1},{"label":"Zero HTTP/RPC calls inside the streaming topologies.","level":1},{"label":"3. DECOUPLED ASYNC REQUEST/RESPONSE TOPICS","sub":"Best for external RPCs","detail":"3. DECOUPLED ASYNC REQUEST/RESPONSE TOPICS (Best for external RPCs)"},{"label":"Topology ▶ Writes to `charge-requests` topic","detail":"Topology ▶ Writes to `charge-requests` topic · Additional stages: Stateless Worker Pool ▶ Calls REST Gateway ▶ Writes `charge-results` · Topology ▶ Joins `charge-results` stream via Co-partitioned Stream-Join","level":1}]}
+/>
 
 ---
 

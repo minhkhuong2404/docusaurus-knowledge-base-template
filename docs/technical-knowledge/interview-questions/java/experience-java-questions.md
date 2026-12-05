@@ -5,6 +5,8 @@ sidebar_label: Experienced Backend Q&A
 description: "Senior-level Java, Spring Boot, and microservices interview questions for experienced backend engineers."
 tags: [java, interview, spring-boot, microservices]
 ---
+import InteractiveFlowDiagram from '@site/src/components/InteractiveFlowDiagram';
+
 
 # Java, Spring Boot & Microservices Interview Questions
 
@@ -272,13 +274,11 @@ When decomposing a monolith, follow the **Strangler Fig Pattern**:
 Resilience4j (replacement for deprecated Netflix Hystrix) provides fault tolerance patterns:
 
 ### Circuit Breaker (State Machine)
-```
-CLOSED ──(failure rate > threshold)──→ OPEN
-  ↑                                      │
-  │                                      │ (wait duration)
-  │                                      ↓
-  └──(success rate > threshold)──── HALF_OPEN
-```
+<InteractiveFlowDiagram
+  title={"Circuit Breaker (State Machine)"}
+  variant={"hierarchy"}
+  nodes={[{"label":"CLOSED (failure rate > threshold)","sub":"OPEN","detail":"CLOSED (failure rate > threshold) → OPEN"},{"label":"(wait duration)","level":3},{"label":"(success rate > threshold) HALF_OPEN","level":1}]}
+/>
 
 ```java
 @CircuitBreaker(name = "paymentService", fallbackMethod = "paymentFallback")

@@ -12,6 +12,8 @@ tags:
   - monolith
   - use-cases
 ---
+import InteractiveFlowDiagram from '@site/src/components/InteractiveFlowDiagram';
+
 
 # Chapter 16: Independence
 
@@ -31,19 +33,11 @@ A well-structured system enables three types of independence:
 
 Each use case should be a separate, isolatable slice through the system. A use case should touch only the layers it needs to:
 
-```
-Use Case: Place Order
-  → Controller (web adapter)
-  → PlaceOrderUseCase (application layer)
-  → Order (domain entity)
-  → OrderRepository (persistence)
-
-Use Case: Cancel Order
-  → Different controller
-  → CancelOrderUseCase (separate class)
-  → Same Order entity
-  → Same OrderRepository
-```
+<InteractiveFlowDiagram
+  title={"Use-Case Decoupling"}
+  variant={"flow"}
+  nodes={[{"label":"Use Case: Place Order"},{"label":"→ Controller","sub":"web adapter","detail":"→ Controller (web adapter)"},{"label":"→ PlaceOrderUseCase","sub":"application layer","detail":"→ PlaceOrderUseCase (application layer)"},{"label":"→ Order","sub":"domain entity","detail":"→ Order (domain entity)"},{"label":"→ OrderRepository","sub":"persistence","detail":"→ OrderRepository (persistence)"},{"label":"Use Case: Cancel Order"},{"label":"→ Different controller"},{"label":"→ CancelOrderUseCase","sub":"separate class","detail":"→ CancelOrderUseCase (separate class)"},{"label":"→ Same Order entity","detail":"→ Same Order entity · Additional stages: → Same OrderRepository"}]}
+/>
 
 These two use cases share the domain entity and repository interface but are otherwise independent. A bug in `CancelOrderUseCase` cannot affect `PlaceOrderUseCase`.
 

@@ -143,13 +143,9 @@ export default function ExceptionHierarchyDiagram(): React.JSX.Element {
         <svg viewBox="0 0 810 310" className="interactive-diagram-svg" style={{ minWidth: 600 }}>
           <defs>
             {Object.entries(CAT_COLOR).map(([cat, color]) => (
-              <marker key={cat} id={`eh-arr-${cat}`} viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto">
-                <path d="M 0 2 L 8 5 L 0 8 z" fill={color} />
-              </marker>
+              <marker key={cat} id={`eh-arr-${cat}`} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill={color} /></marker>
             ))}
-            <marker id="eh-arr-dim" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto">
-              <path d="M 0 2 L 8 5 L 0 8 z" fill="rgba(148,163,184,0.2)" />
-            </marker>
+            <marker id="eh-arr-dim" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="rgba(148,163,184,0.2)" /></marker>
           </defs>
 
           {/* Edges */}

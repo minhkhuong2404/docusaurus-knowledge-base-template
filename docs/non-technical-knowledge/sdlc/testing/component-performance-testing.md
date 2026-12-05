@@ -11,6 +11,8 @@ tags:
 - testing
 - component-performance-testing
 ---
+import InteractiveFlowDiagram from '@site/src/components/InteractiveFlowDiagram';
+
 # Component Performance Testing
 
 ## What is Component Performance Testing?
@@ -179,20 +181,19 @@ management:
 
 ### HikariCP Metrics (Watch During Tests)
 
-```
-hikaricp.connections.active      → should not stay at max
-hikaricp.connections.pending     → should be 0 or near 0  
-hikaricp.connections.timeout     → should always be 0
-hikaricp.connections.acquire     → p99 should be < 10ms
-```
+<InteractiveFlowDiagram
+  title={"HikariCP Metrics (Watch During Tests)"}
+  variant={"flow"}
+  nodes={[{"label":"hikaricp.connections.active","sub":"should not stay at max","detail":"hikaricp.connections.active → should not stay at max"},{"label":"hikaricp.connections.pending","sub":"should be 0 or near 0","detail":"hikaricp.connections.pending → should be 0 or near 0"},{"label":"hikaricp.connections.timeout","sub":"should always be 0","detail":"hikaricp.connections.timeout → should always be 0"},{"label":"hikaricp.connections.acquire","sub":"p99 should be < 10ms","detail":"hikaricp.connections.acquire → p99 should be < 10ms"}]}
+/>
 
 ### JVM Heap Analysis
 
-```
-jvm.memory.used{area="heap"}     → watch for linear growth (memory leak)
-jvm.gc.pause                     → frequent long GCs indicate heap pressure
-jvm.threads.live                 → should be stable, not growing
-```
+<InteractiveFlowDiagram
+  title={"JVM Heap Analysis"}
+  variant={"flow"}
+  nodes={[{"label":"jvm.memory.used{area=\"heap\"}","sub":"watch for linear growth (memory leak)","detail":"jvm.memory.used{area=\"heap\"} → watch for linear growth (memory leak)"},{"label":"jvm.gc.pause","sub":"frequent long GCs indicate heap pressure","detail":"jvm.gc.pause → frequent long GCs indicate heap pressure"},{"label":"jvm.threads.live","sub":"should be stable, not growing","detail":"jvm.threads.live → should be stable, not growing"}]}
+/>
 
 ---
 

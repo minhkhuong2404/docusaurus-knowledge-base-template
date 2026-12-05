@@ -12,6 +12,8 @@ tags:
   - dependency-rule
   - layers
 ---
+import InteractiveFlowDiagram from '@site/src/components/InteractiveFlowDiagram';
+
 
 # Chapters 21–25: Screaming, Clean & Testable Architecture
 
@@ -244,16 +246,11 @@ public class EcommerceApplication {
 
 Data flowing inward must be converted at each boundary:
 
-```
-HTTP Request (JSON)
-    ↓ [Controller: JSON → PlaceOrderCommand]
-PlaceOrderCommand (use case input DTO)
-    ↓ [Use Case: command → domain operations]
-Order (domain entity)
-    ↓ [Repository Adapter: domain entity → JPA entity]
-OrderJpaEntity (persistence model)
-    ↓ [Database]
-```
+<InteractiveFlowDiagram
+  title={"Crossing Boundaries: The Data Flow"}
+  variant={"flow"}
+  nodes={[{"label":"HTTP Request","sub":"JSON","detail":"HTTP Request (JSON)"},{"label":"↓ [Controller: JSON","sub":"PlaceOrderCommand]","detail":"↓ [Controller: JSON → PlaceOrderCommand]"},{"label":"PlaceOrderCommand","sub":"use case input DTO","detail":"PlaceOrderCommand (use case input DTO)"},{"label":"↓ [Use Case: command","sub":"domain operations]","detail":"↓ [Use Case: command → domain operations]"},{"label":"Order","sub":"domain entity","detail":"Order (domain entity)"},{"label":"↓ [Repository Adapter: domain entity","sub":"JPA entity]","detail":"↓ [Repository Adapter: domain entity → JPA entity]"},{"label":"OrderJpaEntity","sub":"persistence model","detail":"OrderJpaEntity (persistence model)"},{"label":"↓ [Database]"}]}
+/>
 
 Each conversion is explicit. No domain entity ever reaches the database. No JPA entity ever reaches the use case. No HTTP request body ever reaches the domain.
 

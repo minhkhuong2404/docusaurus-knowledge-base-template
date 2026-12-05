@@ -15,6 +15,8 @@ tags:
   - dva-c02
   - domain-1
 ---
+import InteractiveFlowDiagram from '@site/src/components/InteractiveFlowDiagram';
+
 
 # Amazon SNS (Simple Notification Service)
 
@@ -40,17 +42,11 @@ Think of SNS as a radio broadcast — one speaker, many listeners. The publisher
 
 ### When to Use Both Together (Fan-Out)
 
-```
-S3 Event / Application Event
-        │
-        ▼
-   [SNS Topic]  ← single publish
-   /    │    \
-  ▼     ▼     ▼
-[SQS] [SQS] [Lambda]  ← multiple independent consumers
-Queue  Queue  Function
-(ETL) (Audit) (Alert)
-```
+<InteractiveFlowDiagram
+  title={"When to Use Both Together (Fan-Out)"}
+  variant={"hierarchy"}
+  nodes={[{"label":"S3 Event / Application Event"},{"label":"[SNS Topic]","sub":"single publish","detail":"[SNS Topic] ← single publish","level":1},{"label":"[SQS] [SQS] [Lambda]","sub":"multiple independent consumers","detail":"[SQS] [SQS] [Lambda] ← multiple independent consumers"},{"label":"Queue Queue Function"},{"label":"(ETL) (Audit)","sub":"Alert","detail":"(ETL) (Audit) (Alert)"}]}
+/>
 
 **Why fan-out with SNS + SQS?**
 1. **Atomic delivery** — one publish, all subscribers receive

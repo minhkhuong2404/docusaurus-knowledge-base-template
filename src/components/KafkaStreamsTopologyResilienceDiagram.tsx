@@ -63,25 +63,17 @@ export default function KafkaStreamsTopologyResilienceDiagram(): React.JSX.Eleme
         <div className="interactive-diagram-svg-wrapper interactive-diagram-grid-bg" style={{ borderRadius: '10px', marginBottom: '14px', overflow: 'hidden' }}>
           <svg viewBox="0 0 680 150" style={{ width: '100%', height: 'auto', display: 'block' }}>
             <defs>
-              <marker id="res-arr-green" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-                <path d="M0,0 L0,6 L8,3 z" fill="#34d399" />
-              </marker>
-              <marker id="res-arr-red" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-                <path d="M0,0 L0,6 L8,3 z" fill="#f87171" />
-              </marker>
-              <marker id="res-arr-blue" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-                <path d="M0,0 L0,6 L8,3 z" fill="#38bdf8" />
-              </marker>
-              <marker id="res-arr-purple" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-                <path d="M0,0 L0,6 L8,3 z" fill="#a78bfa" />
-              </marker>
+              <marker id="res-arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#34d399" /></marker>
+              <marker id="res-arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#f87171" /></marker>
+              <marker id="res-arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38bdf8" /></marker>
+              <marker id="res-arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#a78bfa" /></marker>
             </defs>
 
             {activeTab === 'k8s_probes' && (
               <g>
                 <rect x="25" y="45" width="130" height="60" rx="8" fill="rgba(56,189,248,0.12)" stroke="#38bdf8" strokeWidth="1.5" />
                 <text x="90" y="70" textAnchor="middle" fill="#38bdf8" fontSize="11" fontWeight="700">Kubelet Controller</text>
-                <text x="90" y="88" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="9.5">Health Poller (10s)</text>
+                <text x="90" y="88" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">Health Poller (10s)</text>
 
                 {probeScenario === 'coupled' ? (
                   <>
@@ -90,14 +82,14 @@ export default function KafkaStreamsTopologyResilienceDiagram(): React.JSX.Eleme
 
                     <rect x="265" y="45" width="180" height="60" rx="8" fill="rgba(248,113,113,0.15)" stroke="#f87171" strokeWidth="1.5" />
                     <text x="355" y="70" textAnchor="middle" fill="#f87171" fontSize="11" fontWeight="700">Liveness = Streams State</text>
-                    <text x="355" y="88" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="9">State != RUNNING ➔ 503 FAIL</text>
+                    <text x="355" y="88" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">State != RUNNING ➔ 503 FAIL</text>
 
                     <line x1="445" y1="75" x2="525" y2="75" stroke="rgba(248,113,113,0.3)" strokeWidth="2" />
                     <line x1="445" y1="75" x2="525" y2="75" stroke="#f87171" strokeWidth="2" strokeDasharray="6 4" className="interactive-diagram-flowing-path" markerEnd="url(#res-arr-red)" />
 
                     <rect x="530" y="45" width="125" height="60" rx="8" fill="rgba(248,113,113,0.2)" stroke="#f87171" strokeWidth="1.5" />
                     <text x="592" y="70" textAnchor="middle" fill="#f87171" fontSize="10.5" fontWeight="800">💥 SIGKILL Pod</text>
-                    <text x="592" y="88" textAnchor="middle" fill="#fca5a5" fontSize="9">CrashLoopBackOff!</text>
+                    <text x="592" y="88" textAnchor="middle" fill="#fca5a5" fontSize="10.5">CrashLoopBackOff!</text>
                   </>
                 ) : (
                   <>
@@ -107,7 +99,7 @@ export default function KafkaStreamsTopologyResilienceDiagram(): React.JSX.Eleme
 
                     <rect x="270" y="10" width="180" height="50" rx="8" fill="rgba(52,211,153,0.12)" stroke="#34d399" strokeWidth="1.5" />
                     <text x="360" y="32" textAnchor="middle" fill="#34d399" fontSize="11" fontWeight="700">Liveness (/health/live)</text>
-                    <text x="360" y="48" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="9">JVM Alive ➔ 200 OK (Keep Alive)</text>
+                    <text x="360" y="48" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">JVM Alive ➔ 200 OK (Keep Alive)</text>
 
                     {/* Path to Readiness (Traffic) */}
                     <path d="M 155 85 L 265 115" stroke="rgba(251,191,36,0.3)" strokeWidth="2" fill="none" />
@@ -115,11 +107,11 @@ export default function KafkaStreamsTopologyResilienceDiagram(): React.JSX.Eleme
 
                     <rect x="270" y="90" width="180" height="50" rx="8" fill="rgba(251,191,36,0.12)" stroke="#fbbf24" strokeWidth="1.5" />
                     <text x="360" y="112" textAnchor="middle" fill="#fbbf24" fontSize="11" fontWeight="700">Readiness (/health/ready)</text>
-                    <text x="360" y="128" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="9">Streams != RUNNING ➔ 503 Drop Traffic</text>
+                    <text x="360" y="128" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">Streams != RUNNING ➔ 503 Drop Traffic</text>
 
                     <rect x="495" y="45" width="160" height="60" rx="8" fill="rgba(52,211,153,0.12)" stroke="#34d399" strokeWidth="1.5" />
                     <text x="575" y="70" textAnchor="middle" fill="#34d399" fontSize="11" fontWeight="700">Container Survives</text>
-                    <text x="575" y="88" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="9.5">Allows v2 rollout to heal</text>
+                    <text x="575" y="88" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">Allows v2 rollout to heal</text>
                   </>
                 )}
               </g>
@@ -129,14 +121,14 @@ export default function KafkaStreamsTopologyResilienceDiagram(): React.JSX.Eleme
               <g>
                 <rect x="20" y="45" width="125" height="60" rx="8" fill="rgba(248,113,113,0.12)" stroke="#f87171" strokeWidth="1.5" />
                 <text x="82" y="70" textAnchor="middle" fill="#f87171" fontSize="10.5" fontWeight="700">TaskAssignmentEx</text>
-                <text x="82" y="88" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="9">Thread Error Fired</text>
+                <text x="82" y="88" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">Thread Error Fired</text>
 
                 <line x1="145" y1="75" x2="220" y2="75" stroke="rgba(56,189,248,0.3)" strokeWidth="2" />
                 <line x1="145" y1="75" x2="220" y2="75" stroke="#38bdf8" strokeWidth="2" strokeDasharray="6 4" className="interactive-diagram-flowing-path" markerEnd="url(#res-arr-blue)" />
 
                 <rect x="225" y="45" width="170" height="60" rx="8" fill="rgba(56,189,248,0.12)" stroke="#38bdf8" strokeWidth="1.5" />
                 <text x="310" y="70" textAnchor="middle" fill="#38bdf8" fontSize="11" fontWeight="700">UncaughtExceptionHandler</text>
-                <text x="310" y="88" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="9">
+                <text x="310" y="88" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">
                   {exceptionAction === 'replace' ? 'REPLACE_THREAD' : exceptionAction === 'shutdown_client' ? 'SHUTDOWN_CLIENT' : 'SHUTDOWN_APPLICATION'}
                 </text>
 
@@ -147,7 +139,7 @@ export default function KafkaStreamsTopologyResilienceDiagram(): React.JSX.Eleme
                 <text x="565" y="70" textAnchor="middle" fill="#34d399" fontSize="11" fontWeight="700">
                   {exceptionAction === 'replace' ? 'Spawns Fresh Thread' : exceptionAction === 'shutdown_client' ? 'Streams Stop, Web Stays' : 'Full JVM Process Exit'}
                 </text>
-                <text x="565" y="88" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="9">
+                <text x="565" y="88" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">
                   {exceptionAction === 'replace' ? 'Retries clean assignment' : exceptionAction === 'shutdown_client' ? 'REST API stays 200 OK' : 'Triggers Pod Termination'}
                 </text>
               </g>
@@ -157,11 +149,11 @@ export default function KafkaStreamsTopologyResilienceDiagram(): React.JSX.Eleme
               <g>
                 <rect x="25" y="15" width="160" height="50" rx="8" fill="rgba(248,113,113,0.12)" stroke="#f87171" strokeWidth="1.5" />
                 <text x="105" y="37" textAnchor="middle" fill="#f87171" fontSize="10.5" fontWeight="700">Engine A: Orders (Broken)</text>
-                <text x="105" y="53" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="9">App ID: "order-stream-v2"</text>
+                <text x="105" y="53" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">App ID: "order-stream-v2"</text>
 
                 <rect x="25" y="85" width="160" height="50" rx="8" fill="rgba(52,211,153,0.12)" stroke="#34d399" strokeWidth="1.5" />
                 <text x="105" y="107" textAnchor="middle" fill="#34d399" fontSize="10.5" fontWeight="700">Engine B: Payments (Healthy)</text>
-                <text x="105" y="123" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="9">App ID: "pay-stream-v1"</text>
+                <text x="105" y="123" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">App ID: "pay-stream-v1"</text>
 
                 <path d="M 185 40 L 290 65" stroke="rgba(248,113,113,0.3)" strokeWidth="2" fill="none" />
                 <path d="M 185 110 L 290 85" stroke="rgba(52,211,153,0.3)" strokeWidth="2" fill="none" />
@@ -169,14 +161,14 @@ export default function KafkaStreamsTopologyResilienceDiagram(): React.JSX.Eleme
 
                 <rect x="295" y="45" width="180" height="60" rx="8" fill="rgba(167,139,250,0.12)" stroke="#a78bfa" strokeWidth="1.5" />
                 <text x="385" y="70" textAnchor="middle" fill="#a78bfa" fontSize="11" fontWeight="700">Shared Spring / JVM Container</text>
-                <text x="385" y="88" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="9">Isolated Failure Domains</text>
+                <text x="385" y="88" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">Isolated Failure Domains</text>
 
                 <line x1="475" y1="75" x2="535" y2="75" stroke="rgba(52,211,153,0.3)" strokeWidth="2" />
                 <line x1="475" y1="75" x2="535" y2="75" stroke="#34d399" strokeWidth="2" strokeDasharray="6 4" className="interactive-diagram-flowing-path" markerEnd="url(#res-arr-green)" />
 
                 <rect x="540" y="45" width="115" height="60" rx="8" fill="rgba(52,211,153,0.12)" stroke="#34d399" strokeWidth="1.5" />
                 <text x="597" y="70" textAnchor="middle" fill="#34d399" fontSize="11" fontWeight="700">REST API 200</text>
-                <text x="597" y="88" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="9.5">100% Online</text>
+                <text x="597" y="88" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">100% Online</text>
               </g>
             )}
           </svg>

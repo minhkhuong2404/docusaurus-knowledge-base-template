@@ -363,7 +363,7 @@ webClient.get().uri("/orders")
                 <rect x="312" y="42" width="65" height="26" rx="4" fill="#34d399" />
                 <text x="327" y="59" fill="#0f172a" fontSize="11" fontWeight="bold">Task B</text>
 
-                <text x="390" y="59" fill="#64748b" fontSize="11">Time ➔</text>
+                <text x="390" y="59" fill="#94a3b8" fontSize="11">Time ➔</text>
                 <text x="100" y="85" fill="#94a3b8" fontSize="10">Xử lý nhiều việc bằng cách hoán đổi (Time-slicing). Không chạy cùng tích tắc.</text>
 
                 {/* Divider */}

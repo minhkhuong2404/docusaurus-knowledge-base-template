@@ -94,39 +94,9 @@ export default function VirtualThreadLifecycleDiagram(): React.JSX.Element {
       <div className="interactive-diagram-svg-wrapper interactive-diagram-grid-bg">
         <svg viewBox="0 0 680 230" className="interactive-diagram-svg">
           <defs>
-            <marker
-              id="arrow-down-green"
-              viewBox="0 0 10 10"
-              refX="5"
-              refY="6"
-              markerWidth="5"
-              markerHeight="5"
-              orient="90"
-            >
-              <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#4ade80" />
-            </marker>
-            <marker
-              id="arrow-up-green"
-              viewBox="0 0 10 10"
-              refX="5"
-              refY="4"
-              markerWidth="5"
-              markerHeight="5"
-              orient="270"
-            >
-              <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#4ade80" />
-            </marker>
-            <marker
-              id="arrow-gray"
-              viewBox="0 0 10 10"
-              refX="5"
-              refY="5"
-              markerWidth="5"
-              markerHeight="5"
-              orient="auto"
-            >
-              <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#2e354f" />
-            </marker>
+            <marker id="arrow-down-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#4ade80" /></marker>
+            <marker id="arrow-up-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#4ade80" /></marker>
+            <marker id="arrow-gray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2e354f" /></marker>
           </defs>
 
           {/* Virtual Thread #42 Timeline */}

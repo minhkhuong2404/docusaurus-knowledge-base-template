@@ -6,6 +6,8 @@ sidebar_position: 16
 description: Guide to regulatory reporting obligations for Australian banks — AUSTRAC TTR/IFTI/SMR, APRA reporting, RBA reporting, ASIC obligations, and engineering automation patterns.
 tags: [banking, regulatory, austrac, apra, ttr, ifti, smr, compliance, reporting]
 ---
+import InteractiveFlowDiagram from '@site/src/components/InteractiveFlowDiagram';
+
 
 # 📊 Regulatory Reporting in Banking
 
@@ -194,27 +196,11 @@ Under the Notifiable Data Breaches (NDB) scheme:
 
 ## Automated Regulatory Reporting Architecture
 
-```
-Payment Events
-      │
-      ▼
-Event Stream (Kafka)
-      │
-      ├──► TTR Engine ──► AUSTRAC API
-      │     (cash ≥ $10K)
-      │
-      ├──► IFTI Engine ──► AUSTRAC API
-      │     (all cross-border)
-      │
-      ├──► Transaction Monitoring ──► SMR Queue ──► AML Analyst ──► AUSTRAC
-      │     (suspicious patterns)
-      │
-      ├──► Prudential Calculator ──► APRA Portal
-      │     (LCR, NSFR, Capital)
-      │
-      └──► Payment Statistics ──► RBA
-            (volume, value by channel)
-```
+<InteractiveFlowDiagram
+  title={"Automated Regulatory Reporting Architecture"}
+  variant={"hierarchy"}
+  nodes={[{"label":"Payment Events"},{"label":"Event Stream","sub":"Kafka","detail":"Event Stream (Kafka)"},{"label":"TTR Engine AUSTRAC API","level":3},{"label":"(cash ≥ $10K)","level":3},{"label":"IFTI Engine AUSTRAC API","level":3},{"label":"(all cross-border)","level":3},{"label":"Transaction Monitoring SMR Queue AML Analyst AUSTRAC","level":3},{"label":"(suspicious patterns)","level":3},{"label":"Prudential Calculator APRA Portal","detail":"Prudential Calculator APRA Portal · Additional stages: (LCR, NSFR, Capital) · Payment Statistics RBA · (volume, value by channel)","level":3}]}
+/>
 
 ### Reporting Data Store
 

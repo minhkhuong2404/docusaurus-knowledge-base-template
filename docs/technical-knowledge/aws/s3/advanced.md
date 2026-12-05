@@ -18,6 +18,8 @@ tags:
   - dva-c02
   - domain-1
 ---
+import InteractiveFlowDiagram from '@site/src/components/InteractiveFlowDiagram';
+
 
 # S3 Advanced
 
@@ -82,15 +84,11 @@ tags:
 
 ## S3 Transfer Acceleration
 
-```
-Without acceleration:
-  Client (Australia) ──── public internet ────→ S3 (us-east-1)
-  Latency: ~200ms
-
-With acceleration:
-  Client (Australia) → Edge (Sydney) ──── AWS backbone ────→ S3 (us-east-1)
-  Latency: ~80ms
-```
+<InteractiveFlowDiagram
+  title={"S3 Transfer Acceleration"}
+  variant={"flow"}
+  nodes={[{"label":"Without acceleration:"},{"label":"Client (Australia) public internet","sub":"S3 (us-east-1)","detail":"Client (Australia) public internet → S3 (us-east-1)"},{"label":"Latency: ~200ms"},{"label":"With acceleration:"},{"label":"Client (Australia)","sub":"Edge (Sydney) AWS backbone → S3 (us-east-1)","detail":"Client (Australia) → Edge (Sydney) AWS backbone → S3 (us-east-1)"},{"label":"Latency: ~80ms"}]}
+/>
 
 | Property | Details |
 |---|---|
@@ -149,11 +147,11 @@ SelectObjectContentRequest request = SelectObjectContentRequest.builder()
 
 Transform objects **on the fly** during GET requests:
 
-```
-Client GET → S3 Object Lambda Access Point → Lambda function → Transformed response
-                                               ↓
-                                       S3 Supporting Access Point (original object)
-```
+<InteractiveFlowDiagram
+  title={"S3 Object Lambda"}
+  variant={"flow"}
+  nodes={[{"label":"Client GET","detail":"Client GET → S3 Object Lambda Access Point → Lambda function → Transformed response"},{"label":"S3 Object Lambda Access Point","detail":"Client GET → S3 Object Lambda Access Point → Lambda function → Transformed response"},{"label":"Lambda function","detail":"Client GET → S3 Object Lambda Access Point → Lambda function → Transformed response"},{"label":"Transformed response","detail":"Client GET → S3 Object Lambda Access Point → Lambda function → Transformed response"},{"label":"S3 Supporting Access Point","sub":"original object","detail":"S3 Supporting Access Point (original object)"}]}
+/>
 
 ### Use Cases
 - **Redact PII** — remove SSN, email from CSV/JSON before returning
@@ -191,14 +189,11 @@ Resources:
 
 Run large-scale operations on billions of objects:
 
-```
-S3 Inventory Report (source list)
-    ↓
-S3 Batch Job
-    ↓
-Operations: Copy, Invoke Lambda, Restore from Glacier,
-            Replace tags, Replace ACLs, Object Lock
-```
+<InteractiveFlowDiagram
+  title={"S3 Batch Operations"}
+  variant={"flow"}
+  nodes={[{"label":"S3 Inventory Report","sub":"source list","detail":"S3 Inventory Report (source list)"},{"label":"S3 Batch Job"},{"label":"Operations: Copy, Invoke Lambda, Restore from Glacier,"},{"label":"Replace tags, Replace ACLs, Object Lock"}]}
+/>
 
 | Feature | Details |
 |---|---|
@@ -266,15 +261,11 @@ Adds an extra layer of protection for versioned buckets:
 
 ### Transition Constraints
 
-```
-Standard → Standard-IA (min 30 days)
-Standard → Glacier Instant (min 90 days)
-Standard-IA → Glacier (allowed)
-One Zone-IA → Glacier (allowed)
-Any → Deep Archive (allowed)
-
-❌ Cannot transition "backwards" (Deep Archive → Standard)
-```
+<InteractiveFlowDiagram
+  title={"Transition Constraints"}
+  variant={"flow"}
+  nodes={[{"label":"Standard","sub":"Standard-IA (min 30 days)","detail":"Standard → Standard-IA (min 30 days)"},{"label":"Standard","sub":"Glacier Instant (min 90 days)","detail":"Standard → Glacier Instant (min 90 days)"},{"label":"Standard-IA","sub":"Glacier (allowed)","detail":"Standard-IA → Glacier (allowed)"},{"label":"One Zone-IA","sub":"Glacier (allowed)","detail":"One Zone-IA → Glacier (allowed)"},{"label":"Any","sub":"Deep Archive (allowed)","detail":"Any → Deep Archive (allowed)"},{"label":"❌ Cannot transition \"backwards\" (Deep Archive","sub":"Standard)","detail":"❌ Cannot transition \"backwards\" (Deep Archive → Standard)"}]}
+/>
 
 ---
 
@@ -307,28 +298,27 @@ Any → Deep Archive (allowed)
 
 ### Pattern 1: Image Processing Pipeline
 
-```
-User uploads → S3 (PutObject) → Lambda (resize + generate thumbnails)
-                                    → S3 (thumbnails/)
-                                    → DynamoDB (metadata)
-```
+<InteractiveFlowDiagram
+  title={"Pattern 1: Image Processing Pipeline"}
+  variant={"flow"}
+  nodes={[{"label":"User uploads","detail":"User uploads → S3 (PutObject) → Lambda (resize + generate thumbnails)"},{"label":"S3 (PutObject)","detail":"User uploads → S3 (PutObject) → Lambda (resize + generate thumbnails)"},{"label":"Lambda (resize + generate thumbnails)","detail":"User uploads → S3 (PutObject) → Lambda (resize + generate thumbnails)"},{"label":"→ S3","sub":"thumbnails/","detail":"→ S3 (thumbnails/)"},{"label":"→ DynamoDB","sub":"metadata","detail":"→ DynamoDB (metadata)"}]}
+/>
 
 ### Pattern 2: Fan-Out with SNS
 
-```
-S3 (PutObject) → SNS Topic → SQS Queue 1 (process A)
-                            → SQS Queue 2 (process B)
-                            → Lambda (process C)
-```
+<InteractiveFlowDiagram
+  title={"Pattern 2: Fan-Out with SNS"}
+  variant={"flow"}
+  nodes={[{"label":"S3 (PutObject)","detail":"S3 (PutObject) → SNS Topic → SQS Queue 1 (process A)"},{"label":"SNS Topic","detail":"S3 (PutObject) → SNS Topic → SQS Queue 1 (process A)"},{"label":"SQS Queue 1 (process A)","detail":"S3 (PutObject) → SNS Topic → SQS Queue 1 (process A)"},{"label":"→ SQS Queue 2","sub":"process B","detail":"→ SQS Queue 2 (process B)"},{"label":"→ Lambda","sub":"process C","detail":"→ Lambda (process C)"}]}
+/>
 
 ### Pattern 3: EventBridge for Complex Routing
 
-```
-S3 (PutObject) → EventBridge → Rule 1: if prefix="orders/" → Lambda A
-                              → Rule 2: if suffix=".pdf" → Step Functions
-                              → Rule 3: if size > 100MB → SQS
-                              → Archive (replay up to 90 days)
-```
+<InteractiveFlowDiagram
+  title={"Pattern 3: EventBridge for Complex Routing"}
+  variant={"flow"}
+  nodes={[{"label":"S3 (PutObject)","sub":"EventBridge → Rule 1: if prefix=\"orders/\" → Lambda A","detail":"S3 (PutObject) → EventBridge → Rule 1: if prefix=\"orders/\" → Lambda A"},{"label":"→ Rule 2: if suffix=\".pdf\"","sub":"Step Functions","detail":"→ Rule 2: if suffix=\".pdf\" → Step Functions"},{"label":"→ Rule 3: if size > 100MB","sub":"SQS","detail":"→ Rule 3: if size > 100MB → SQS"},{"label":"→ Archive","sub":"replay up to 90 days","detail":"→ Archive (replay up to 90 days)"}]}
+/>
 
 ---
 

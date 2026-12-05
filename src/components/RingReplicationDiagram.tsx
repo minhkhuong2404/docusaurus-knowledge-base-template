@@ -70,24 +70,24 @@ export default function RingReplicationDiagram() {
 
             {/* Key Marker (hash 100) */}
             <circle cx={keyCoords.x} cy={keyCoords.y} r="7" fill="#38bdf8" stroke="#ffffff" strokeWidth="2" />
-            <text x={keyCoords.x - 28} y={keyCoords.y - 10} fill="#38bdf8" fontSize="9" fontWeight="bold">Key (100)</text>
+            <text x={keyCoords.x - 28} y={keyCoords.y - 10} fill="#38bdf8" fontSize="10.5" fontWeight="bold">Key (100)</text>
 
             {/* Primary Node A */}
             <circle cx={sA.x} cy={sA.y} r="13" fill="#1e293b" stroke="#34d399" strokeWidth="2.5" />
             <text x={sA.x} y={sA.y + 4} fill="#34d399" fontSize="10" textAnchor="middle" fontWeight="bold">A</text>
-            <text x={sA.x + 18} y={sA.y + 4} fill="#34d399" fontSize="8" fontWeight="bold">PRIMARY</text>
+            <text x={sA.x + 18} y={sA.y + 4} fill="#34d399" fontSize="10.5" fontWeight="bold">PRIMARY</text>
 
             {/* Replica 1 Node B (RF >= 2) */}
             {rf >= 2 ? (
               <>
                 <circle cx={sB.x} cy={sB.y} r="13" fill="#1e293b" stroke="#fbbf24" strokeWidth="2.5" />
                 <text x={sB.x} y={sB.y + 4} fill="#fbbf24" fontSize="10" textAnchor="middle" fontWeight="bold">B</text>
-                <text x={sB.x + 18} y={sB.y + 4} fill="#fbbf24" fontSize="8" fontWeight="bold">REPL 1</text>
+                <text x={sB.x + 18} y={sB.y + 4} fill="#fbbf24" fontSize="10.5" fontWeight="bold">REPL 1</text>
               </>
             ) : (
               <>
                 <circle cx={sB.x} cy={sB.y} r="10" fill="#1e293b" stroke="#64748b" strokeWidth="1" strokeDasharray="2 2" opacity="0.4" />
-                <text x={sB.x} y={sB.y + 3} fill="#64748b" fontSize="9" textAnchor="middle" opacity="0.5">B</text>
+                <text x={sB.x} y={sB.y + 3} fill="#94a3b8" fontSize="10.5" textAnchor="middle" opacity="0.5">B</text>
               </>
             )}
 
@@ -96,18 +96,18 @@ export default function RingReplicationDiagram() {
               <>
                 <circle cx={sC.x} cy={sC.y} r="13" fill="#1e293b" stroke="#f43f5e" strokeWidth="2.5" />
                 <text x={sC.x} y={sC.y + 4} fill="#f43f5e" fontSize="10" textAnchor="middle" fontWeight="bold">C</text>
-                <text x={sC.x - 28} y={sC.y + 16} fill="#f43f5e" fontSize="8" fontWeight="bold">REPL 2</text>
+                <text x={sC.x - 28} y={sC.y + 16} fill="#f43f5e" fontSize="10.5" fontWeight="bold">REPL 2</text>
               </>
             ) : (
               <>
                 <circle cx={sC.x} cy={sC.y} r="10" fill="#1e293b" stroke="#64748b" strokeWidth="1" strokeDasharray="2 2" opacity="0.4" />
-                <text x={sC.x} y={sC.y + 3} fill="#64748b" fontSize="9" textAnchor="middle" opacity="0.5">C</text>
+                <text x={sC.x} y={sC.y + 3} fill="#94a3b8" fontSize="10.5" textAnchor="middle" opacity="0.5">C</text>
               </>
             )}
 
             <circle cx="140" cy="140" r="24" fill="#0f172a" stroke="rgba(255,255,255,0.1)" strokeWidth="1" />
-            <text x="140" y="144" fill="#94a3b8" fontSize="8" textAnchor="middle">REPL</text>
-            <text x="140" y="154" fill={rf === 3 ? '#34d399' : '#fbbf24'} fontSize="9" textAnchor="middle" fontWeight="bold">RF={rf}</text>
+            <text x="140" y="144" fill="#94a3b8" fontSize="10.5" textAnchor="middle">REPL</text>
+            <text x="140" y="154" fill={rf === 3 ? '#34d399' : '#fbbf24'} fontSize="10.5" textAnchor="middle" fontWeight="bold">RF={rf}</text>
           </svg>
         </div>
 

@@ -182,12 +182,8 @@ export default function ProxiesNatFirewallsDiagram(): React.JSX.Element {
             <div style={{ backgroundColor: 'var(--ifm-card-background-color, #f7fdf9)', borderRadius: '10px', padding: '12px', border: '1px solid rgba(152, 162, 179, 0.3)', marginBottom: '16px' }}>
               <svg viewBox="0 0 820 180" width="100%" height="auto" style={{ overflow: 'visible' }}>
                 <defs>
-                  <marker id="arrow-proxy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-                    <path d="M 0 1 L 9 5 L 0 9 z" fill={selectedProxy.badgeColor} />
-                  </marker>
-                  <marker id="arrow-return" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-                    <path d="M 0 1 L 9 5 L 0 9 z" fill="#38bdf8" />
-                  </marker>
+                  <marker id="arrow-proxy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill={selectedProxy.badgeColor} /></marker>
+                  <marker id="arrow-return" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38bdf8" /></marker>
                   <style>{`
                     @keyframes flowDashes {
                       0% { stroke-dashoffset: 24; }
@@ -203,7 +199,7 @@ export default function ProxiesNatFirewallsDiagram(): React.JSX.Element {
                 <g transform="translate(40, 45)">
                   <rect width="180" height="90" rx="8" fill="var(--ifm-background-color, #ffffff)" stroke="#38bdf8" strokeWidth="2"/>
                   <text x="90" y="28" textAnchor="middle" fill="var(--ifm-color-content)" fontWeight="700" fontSize="13">Client Machine</text>
-                  <text x="90" y="48" textAnchor="middle" fill="#334155" fontSize="10">{proxyMode === 'forward' ? 'Internal Client: 192.168.1.50' : 'Public Client: 198.51.100.25'}</text>
+                  <text x="90" y="48" textAnchor="middle" fill="#cbd5e1" fontSize="10">{proxyMode === 'forward' ? 'Internal Client: 192.168.1.50' : 'Public Client: 198.51.100.25'}</text>
                   <rect x="25" y="60" width="130" height="20" rx="4" fill="rgba(56, 189, 248, 0.12)" stroke="#38bdf8" strokeWidth="1"/>
                   <text x="90" y="74" textAnchor="middle" fill="#0284c7" fontWeight="600" fontSize="10">{proxyMode === 'forward' ? 'Explicit Proxy Configured' : 'Connects to FQDN / VIP'}</text>
                 </g>
@@ -212,7 +208,7 @@ export default function ProxiesNatFirewallsDiagram(): React.JSX.Element {
                 <path d="M 226 75 L 344 75" fill="none" stroke={selectedProxy.badgeColor} strokeWidth="3" markerEnd="url(#arrow-proxy)" />
                 <path d="M 226 75 L 344 75" fill="none" stroke="#ffffff" strokeWidth="2" strokeDasharray="5, 7" className="flowing-conduit" />
                 <text x="285" y="65" textAnchor="middle" fill="var(--ifm-color-content)" fontSize="10" fontWeight="600">TCP Handshake 1</text>
-                <text x="285" y="94" textAnchor="middle" fill="#64748b" fontSize="9">Client Socket: FD #4</text>
+                <text x="285" y="94" textAnchor="middle" fill="#94a3b8" fontSize="10.5">Client Socket: FD #4</text>
 
                 {/* Middlebox Node */}
                 <g transform="translate(350, 30)">
@@ -220,22 +216,22 @@ export default function ProxiesNatFirewallsDiagram(): React.JSX.Element {
                   <text x="100" y="26" textAnchor="middle" fill="var(--ifm-color-content)" fontWeight="700" fontSize="13">{selectedProxy.title.split('(')[0]}</text>
                   <rect x="20" y="36" width="160" height="22" rx="4" fill={`${selectedProxy.badgeColor}22`} stroke={selectedProxy.badgeColor} strokeWidth="1"/>
                   <text x="100" y="51" textAnchor="middle" fill="var(--ifm-color-content)" fontWeight="600" fontSize="10">Connection Decoupling</text>
-                  <text x="100" y="78" textAnchor="middle" fill="#334155" fontSize="10">Terminates Inbound Socket</text>
-                  <text x="100" y="94" textAnchor="middle" fill="#334155" fontSize="10">Initiates Outbound Socket</text>
-                  <text x="100" y="110" textAnchor="middle" fill="#64748b" fontSize="9">Pool / Keepalive Reuse</text>
+                  <text x="100" y="78" textAnchor="middle" fill="#cbd5e1" fontSize="10">Terminates Inbound Socket</text>
+                  <text x="100" y="94" textAnchor="middle" fill="#cbd5e1" fontSize="10">Initiates Outbound Socket</text>
+                  <text x="100" y="110" textAnchor="middle" fill="#94a3b8" fontSize="10.5">Pool / Keepalive Reuse</text>
                 </g>
 
                 {/* Path 2: Middlebox to Destination */}
                 <path d="M 556 75 L 634 75" fill="none" stroke={selectedProxy.badgeColor} strokeWidth="3" markerEnd="url(#arrow-proxy)" />
                 <path d="M 556 75 L 634 75" fill="none" stroke="#ffffff" strokeWidth="2" strokeDasharray="5, 7" className="flowing-conduit" />
                 <text x="595" y="65" textAnchor="middle" fill="var(--ifm-color-content)" fontSize="10" fontWeight="600">TCP Handshake 2</text>
-                <text x="595" y="94" textAnchor="middle" fill="#64748b" fontSize="9">Backend Socket: FD #9</text>
+                <text x="595" y="94" textAnchor="middle" fill="#94a3b8" fontSize="10.5">Backend Socket: FD #9</text>
 
                 {/* Destination Server Node */}
                 <g transform="translate(640, 45)">
                   <rect width="160" height="90" rx="8" fill="var(--ifm-background-color, #ffffff)" stroke="#10b981" strokeWidth="2"/>
                   <text x="80" y="28" textAnchor="middle" fill="var(--ifm-color-content)" fontWeight="700" fontSize="13">{proxyMode === 'forward' ? 'Internet Origin' : 'Private Backend Pod'}</text>
-                  <text x="80" y="48" textAnchor="middle" fill="#334155" fontSize="10">{proxyMode === 'forward' ? 'e.g. api.stripe.com' : 'Cluster IP: 10.244.1.88'}</text>
+                  <text x="80" y="48" textAnchor="middle" fill="#cbd5e1" fontSize="10">{proxyMode === 'forward' ? 'e.g. api.stripe.com' : 'Cluster IP: 10.244.1.88'}</text>
                   <rect x="15" y="60" width="130" height="20" rx="4" fill="rgba(16, 185, 129, 0.12)" stroke="#10b981" strokeWidth="1"/>
                   <text x="80" y="74" textAnchor="middle" fill="#15803d" fontWeight="600" fontSize="10">Sees Proxy IP as Source</text>
                 </g>
@@ -350,26 +346,22 @@ export default function ProxiesNatFirewallsDiagram(): React.JSX.Element {
             <div style={{ backgroundColor: 'var(--ifm-card-background-color, #f7fdf9)', borderRadius: '10px', padding: '12px', border: '1px solid rgba(152, 162, 179, 0.3)', marginBottom: '16px' }}>
               <svg viewBox="0 0 860 220" width="100%" height="auto" style={{ overflow: 'visible' }}>
                 <defs>
-                  <marker id="nf-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-                    <path d="M 0 1 L 9 5 L 0 9 z" fill="#10b981" />
-                  </marker>
-                  <marker id="nf-arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-                    <path d="M 0 1 L 9 5 L 0 9 z" fill="#38bdf8" />
-                  </marker>
+                  <marker id="nf-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#10b981" /></marker>
+                  <marker id="nf-arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38bdf8" /></marker>
                 </defs>
 
                 {/* Wire Entry */}
                 <g transform="translate(10, 80)">
                   <rect width="80" height="50" rx="6" fill="var(--ifm-background-color, #ffffff)" stroke="#64748b" strokeWidth="1.5"/>
                   <text x="40" y="24" textAnchor="middle" fill="var(--ifm-color-content)" fontSize="11" fontWeight="700">NIC (eth0)</text>
-                  <text x="40" y="38" textAnchor="middle" fill="#64748b" fontSize="9">DMA Ingress</text>
+                  <text x="40" y="38" textAnchor="middle" fill="#94a3b8" fontSize="10.5">DMA Ingress</text>
                 </g>
 
                 {/* PREROUTING */}
                 <g transform="translate(120, 70)" onClick={() => setActiveHook('PREROUTING')} style={{ cursor: 'pointer' }}>
                   <rect width="120" height="70" rx="8" fill={activeHook === 'PREROUTING' ? 'rgba(56, 189, 248, 0.2)' : 'var(--ifm-background-color, #ffffff)'} stroke={activeHook === 'PREROUTING' ? '#0284c7' : '#98A2B3'} strokeWidth={activeHook === 'PREROUTING' ? 2.5 : 1.5}/>
                   <text x="60" y="25" textAnchor="middle" fill="var(--ifm-color-content)" fontSize="12" fontWeight="700">PREROUTING</text>
-                  <text x="60" y="42" textAnchor="middle" fill="#334155" fontSize="10">raw, conntrack</text>
+                  <text x="60" y="42" textAnchor="middle" fill="#cbd5e1" fontSize="10">raw, conntrack</text>
                   <text x="60" y="56" textAnchor="middle" fill="#0284c7" fontWeight="600" fontSize="10">DNAT / mangle</text>
                 </g>
                 <path d="M 90 105 L 118 105" fill="none" stroke="#10b981" strokeWidth="2.5" markerEnd="url(#nf-arrow)" />
@@ -377,18 +369,18 @@ export default function ProxiesNatFirewallsDiagram(): React.JSX.Element {
                 {/* Routing Decision 1 */}
                 <g transform="translate(270, 75)">
                   <polygon points="35,0 70,30 35,60 0,30" fill="var(--ifm-background-color, #ffffff)" stroke="#f59e0b" strokeWidth="2"/>
-                  <text x="35" y="34" textAnchor="middle" fill="var(--ifm-color-content)" fontSize="9" fontWeight="700">Route?</text>
+                  <text x="35" y="34" textAnchor="middle" fill="var(--ifm-color-content)" fontSize="10.5" fontWeight="700">Route?</text>
                 </g>
                 <path d="M 240 105 L 268 105" fill="none" stroke="#10b981" strokeWidth="2.5" markerEnd="url(#nf-arrow)" />
 
                 {/* Branch 1: INPUT -> Local Process */}
                 <path d="M 305 75 L 305 35 L 368 35" fill="none" stroke={packetScenario === 'inbound' ? '#38bdf8' : '#cbd5e1'} strokeWidth={packetScenario === 'inbound' ? 3 : 1.5} markerEnd="url(#nf-arrow-blue)" />
-                <text x="325" y="28" fill="#38bdf8" fontSize="9" fontWeight="600">Local IP</text>
+                <text x="325" y="28" fill="#38bdf8" fontSize="10.5" fontWeight="600">Local IP</text>
 
                 <g transform="translate(370, 10)" onClick={() => setActiveHook('INPUT')} style={{ cursor: 'pointer' }}>
                   <rect width="110" height="50" rx="6" fill={activeHook === 'INPUT' ? 'rgba(56, 189, 248, 0.2)' : 'var(--ifm-background-color, #ffffff)'} stroke={activeHook === 'INPUT' ? '#0284c7' : '#98A2B3'} strokeWidth={activeHook === 'INPUT' ? 2.5 : 1.5}/>
                   <text x="55" y="22" textAnchor="middle" fill="var(--ifm-color-content)" fontSize="11" fontWeight="700">INPUT Hook</text>
-                  <text x="55" y="38" textAnchor="middle" fill="#334155" fontSize="10">filter (Drop unauthorized)</text>
+                  <text x="55" y="38" textAnchor="middle" fill="#cbd5e1" fontSize="10">filter (Drop unauthorized)</text>
                 </g>
 
                 <path d="M 480 35 L 528 35" fill="none" stroke="#38bdf8" strokeWidth="2" markerEnd="url(#nf-arrow-blue)" />
@@ -429,7 +421,7 @@ export default function ProxiesNatFirewallsDiagram(): React.JSX.Element {
                 <g transform="translate(740, 80)">
                   <rect width="85" height="50" rx="6" fill="var(--ifm-background-color, #ffffff)" stroke="#64748b" strokeWidth="1.5"/>
                   <text x="42" y="24" textAnchor="middle" fill="var(--ifm-color-content)" fontSize="11" fontWeight="700">Egress NIC</text>
-                  <text x="42" y="38" textAnchor="middle" fill="#64748b" fontSize="9">eth1 / WAN</text>
+                  <text x="42" y="38" textAnchor="middle" fill="#94a3b8" fontSize="10.5">eth1 / WAN</text>
                 </g>
               </svg>
             </div>
@@ -481,17 +473,15 @@ export default function ProxiesNatFirewallsDiagram(): React.JSX.Element {
             <div style={{ backgroundColor: 'var(--ifm-card-background-color, #f7fdf9)', borderRadius: '10px', padding: '12px', border: '1px solid rgba(152, 162, 179, 0.3)', marginBottom: '16px' }}>
               <svg viewBox="0 0 840 210" width="100%" height="auto" style={{ overflow: 'visible' }}>
                 <defs>
-                  <marker id="vpn-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-                    <path d="M 0 1 L 9 5 L 0 9 z" fill="#8b5cf6" />
-                  </marker>
+                  <marker id="vpn-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#8b5cf6" /></marker>
                 </defs>
 
                 {/* Userspace Application */}
                 <g transform="translate(20, 20)">
                   <rect width="180" height="70" rx="8" fill="var(--ifm-background-color, #ffffff)" stroke="#0ea5e9" strokeWidth="2"/>
                   <text x="90" y="24" textAnchor="middle" fill="var(--ifm-color-content)" fontWeight="700" fontSize="12">Application (Userspace)</text>
-                  <text x="90" y="42" textAnchor="middle" fill="#334155" fontSize="10">Sends 1460 Byte TCP Data</text>
-                  <text x="90" y="58" textAnchor="middle" fill="#0284c7" fontSize="9">Target IP: 10.8.0.5</text>
+                  <text x="90" y="42" textAnchor="middle" fill="#cbd5e1" fontSize="10">Sends 1460 Byte TCP Data</text>
+                  <text x="90" y="58" textAnchor="middle" fill="#0284c7" fontSize="10.5">Target IP: 10.8.0.5</text>
                 </g>
 
                 {/* Kernel Socket & Virtual TUN Interface */}
@@ -500,7 +490,7 @@ export default function ProxiesNatFirewallsDiagram(): React.JSX.Element {
                   <rect width="180" height="65" rx="8" fill="var(--ifm-background-color, #ffffff)" stroke="#8b5cf6" strokeWidth="2"/>
                   <text x="90" y="22" textAnchor="middle" fill="var(--ifm-color-content)" fontWeight="700" fontSize="12">Virtual TUN (tun0)</text>
                   <text x="90" y="38" textAnchor="middle" fill="#6b21a8" fontSize="10">Layer 3 IP Packet Driver</text>
-                  <text x="90" y="54" textAnchor="middle" fill="#475569" fontSize="9">MTU: 1420 bytes</text>
+                  <text x="90" y="54" textAnchor="middle" fill="#cbd5e1" fontSize="10.5">MTU: 1420 bytes</text>
                 </g>
 
                 {/* WireGuard / IPsec Encapsulation Process */}
@@ -508,7 +498,7 @@ export default function ProxiesNatFirewallsDiagram(): React.JSX.Element {
                 <g transform="translate(270, 110)">
                   <rect width="250" height="85" rx="8" fill="rgba(139, 92, 246, 0.1)" stroke="#8b5cf6" strokeWidth="2"/>
                   <text x="125" y="24" textAnchor="middle" fill="var(--ifm-color-content)" fontWeight="700" fontSize="12">VPN Encapsulation Engine</text>
-                  <text x="125" y="42" textAnchor="middle" fill="#334155" fontSize="10">Encrypts Inner IP Packet (ChaCha20-Poly1305)</text>
+                  <text x="125" y="42" textAnchor="middle" fill="#cbd5e1" fontSize="10">Encrypts Inner IP Packet (ChaCha20-Poly1305)</text>
                   <text x="125" y="58" textAnchor="middle" fill="#6b21a8" fontSize="10">+ WireGuard Header (32B) + UDP (8B) + IPv4 (20B)</text>
                   <text x="125" y="74" textAnchor="middle" fill="#b91c1c" fontWeight="600" fontSize="10">Total Overhead: 60-80 Bytes!</text>
                 </g>
@@ -518,9 +508,9 @@ export default function ProxiesNatFirewallsDiagram(): React.JSX.Element {
                 <g transform="translate(590, 110)">
                   <rect width="220" height="85" rx="8" fill="var(--ifm-background-color, #ffffff)" stroke="#10b981" strokeWidth="2"/>
                   <text x="110" y="24" textAnchor="middle" fill="var(--ifm-color-content)" fontWeight="700" fontSize="12">Physical NIC (eth0)</text>
-                  <text x="110" y="42" textAnchor="middle" fill="#334155" fontSize="10">Outer Packet MTU: 1500 bytes</text>
+                  <text x="110" y="42" textAnchor="middle" fill="#cbd5e1" fontSize="10">Outer Packet MTU: 1500 bytes</text>
                   <text x="110" y="58" textAnchor="middle" fill="#15803d" fontSize="10">Transmits via Public Internet</text>
-                  <text x="110" y="74" textAnchor="middle" fill="#475569" fontSize="9">To Gateway: 198.51.100.1:51820</text>
+                  <text x="110" y="74" textAnchor="middle" fill="#cbd5e1" fontSize="10.5">To Gateway: 198.51.100.1:51820</text>
                 </g>
 
                 {/* Explanatory Packet Breakdown Box */}
@@ -529,13 +519,13 @@ export default function ProxiesNatFirewallsDiagram(): React.JSX.Element {
                   <text x="270" y="20" textAnchor="middle" fill="var(--ifm-color-content)" fontWeight="700" fontSize="11">Wire Packet Anatomy (Outer vs Inner)</text>
                   <g transform="translate(15, 30)">
                     <rect x="0" y="0" width="90" height="26" fill="#fed7aa" stroke="#f97316"/>
-                    <text x="45" y="17" textAnchor="middle" fill="#7c2d12" fontSize="9" fontWeight="600">Outer IPv4 (20B)</text>
+                    <text x="45" y="17" textAnchor="middle" fill="#7c2d12" fontSize="10.5" fontWeight="600">Outer IPv4 (20B)</text>
                     <rect x="90" y="0" width="70" height="26" fill="#fef08a" stroke="#ca8a04"/>
-                    <text x="125" y="17" textAnchor="middle" fill="#713f12" fontSize="9" fontWeight="600">UDP (8B)</text>
+                    <text x="125" y="17" textAnchor="middle" fill="#713f12" fontSize="10.5" fontWeight="600">UDP (8B)</text>
                     <rect x="160" y="0" width="90" height="26" fill="#ddd6fe" stroke="#7c3aed"/>
-                    <text x="205" y="17" textAnchor="middle" fill="#4c1d95" fontSize="9" fontWeight="600">WG Data (32B)</text>
+                    <text x="205" y="17" textAnchor="middle" fill="#4c1d95" fontSize="10.5" fontWeight="600">WG Data (32B)</text>
                     <rect x="250" y="0" width="250" height="26" fill="#bbf7d0" stroke="#16a34a"/>
-                    <text x="375" y="17" textAnchor="middle" fill="#14532d" fontSize="9" fontWeight="700">Encrypted Inner IP Packet (Payload &lt;= 1420B)</text>
+                    <text x="375" y="17" textAnchor="middle" fill="#14532d" fontSize="10.5" fontWeight="700">Encrypted Inner IP Packet (Payload &lt;= 1420B)</text>
                   </g>
                 </g>
               </svg>

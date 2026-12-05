@@ -133,39 +133,9 @@ export default function TimeAndUniqueIdDiagram(): React.JSX.Element {
           aria-label="Time synchronization and distributed ID generation timeline"
         >
           <defs>
-            <marker
-              id="arrow-cyan-time"
-              viewBox="0 0 10 10"
-              refX="7"
-              refY="5"
-              markerWidth="6"
-              markerHeight="6"
-              orient="auto-start-reverse"
-            >
-              <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#38bdf8" />
-            </marker>
-            <marker
-              id="arrow-green-time"
-              viewBox="0 0 10 10"
-              refX="7"
-              refY="5"
-              markerWidth="6"
-              markerHeight="6"
-              orient="auto-start-reverse"
-            >
-              <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#34d399" />
-            </marker>
-            <marker
-              id="arrow-amber-time"
-              viewBox="0 0 10 10"
-              refX="7"
-              refY="5"
-              markerWidth="6"
-              markerHeight="6"
-              orient="auto-start-reverse"
-            >
-              <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#fbbf24" />
-            </marker>
+            <marker id="arrow-cyan-time" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38bdf8" /></marker>
+            <marker id="arrow-green-time" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#34d399" /></marker>
+            <marker id="arrow-amber-time" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#fbbf24" /></marker>
           </defs>
 
           {/* Flow Line across nodes */}
@@ -212,7 +182,7 @@ export default function TimeAndUniqueIdDiagram(): React.JSX.Element {
             <text x="55" y="77" textAnchor="middle" fill="#38bdf8" fontSize="12" fontWeight="800">1</text>
             <text x="120" y="70" textAnchor="middle" fill="var(--ifm-color-content)" fontSize="12" fontWeight="700">Physical Epoch</text>
             <text x="120" y="88" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10">48-bit Unix ms</text>
-            <text x="120" y="112" textAnchor="middle" fill="#38bdf8" fontSize="9.5" fontWeight="600">NTP / TrueTime / HLC</text>
+            <text x="120" y="112" textAnchor="middle" fill="#38bdf8" fontSize="10.5" fontWeight="600">NTP / TrueTime / HLC</text>
           </g>
 
           {/* Node 2: Sequence & Machine ID */}
@@ -222,7 +192,7 @@ export default function TimeAndUniqueIdDiagram(): React.JSX.Element {
             <text x="335" y="77" textAnchor="middle" fill="#34d399" fontSize="12" fontWeight="800">2</text>
             <text x="400" y="70" textAnchor="middle" fill="var(--ifm-color-content)" fontSize="12" fontWeight="700">Logical Counter</text>
             <text x="400" y="88" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10">Sub-ms precision</text>
-            <text x="400" y="112" textAnchor="middle" fill="#34d399" fontSize="9.5" fontWeight="600">No cross-node locks</text>
+            <text x="400" y="112" textAnchor="middle" fill="#34d399" fontSize="10.5" fontWeight="600">No cross-node locks</text>
           </g>
 
           {/* Node 3: Time-Ordered Distributed ID */}
@@ -232,7 +202,7 @@ export default function TimeAndUniqueIdDiagram(): React.JSX.Element {
             <text x="595" y="77" textAnchor="middle" fill="#fbbf24" fontSize="12" fontWeight="800">3</text>
             <text x="655" y="70" textAnchor="middle" fill="var(--ifm-color-content)" fontSize="12" fontWeight="700">UUIDv7 / Snowflake</text>
             <text x="655" y="88" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10">K-sortable 128/64b</text>
-            <text x="655" y="112" textAnchor="middle" fill="#fbbf24" fontSize="9.5" fontWeight="600">RFC 9562 Standard</text>
+            <text x="655" y="112" textAnchor="middle" fill="#fbbf24" fontSize="10.5" fontWeight="600">RFC 9562 Standard</text>
           </g>
 
           {/* Node 4: Append-Only B-Tree Page Storage */}
@@ -242,7 +212,7 @@ export default function TimeAndUniqueIdDiagram(): React.JSX.Element {
             <text x="815" y="77" textAnchor="middle" fill="#a78bfa" fontSize="12" fontWeight="800">4</text>
             <text x="860" y="70" textAnchor="middle" fill="var(--ifm-color-content)" fontSize="12" fontWeight="700">B-Tree Ingestion</text>
             <text x="860" y="88" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10">Zero Page Splits</text>
-            <text x="860" y="112" textAnchor="middle" fill="#a78bfa" fontSize="9.5" fontWeight="600">Sequential Page Appends</text>
+            <text x="860" y="112" textAnchor="middle" fill="#a78bfa" fontSize="10.5" fontWeight="600">Sequential Page Appends</text>
           </g>
         </svg>
       </div>

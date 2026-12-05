@@ -235,33 +235,31 @@ export default function HttpMethodSemanticsDiagram(): React.JSX.Element {
           <div style={{ position: 'relative', width: '100%', minHeight: '120px' }}>
             <svg width="100%" height="110" viewBox="0 0 760 110" style={{ display: 'block', overflow: 'visible' }}>
               <defs>
-                <marker id={`marker-${selectedVerb}`} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-                  <path d="M 0 1 L 10 5 L 0 9 z" fill={details.color} />
-                </marker>
+                <marker id={`marker-${selectedVerb}`} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill={details.color} /></marker>
               </defs>
 
               {/* Node 1: Client */}
               <rect x="10" y="25" width="160" height="55" rx="8" fill="#13172b" stroke={details.color} strokeWidth="2" />
               <text x="90" y="48" textAnchor="middle" fill="#ffffff" fontSize="11" fontWeight="700">Client / Edge Client</text>
-              <text x="90" y="65" textAnchor="middle" fill="#94a3b8" fontSize="9">Origin &amp; Browser</text>
+              <text x="90" y="65" textAnchor="middle" fill="#94a3b8" fontSize="10.5">Origin &amp; Browser</text>
 
               {/* Conduit 1 -> 2 */}
               <line x1="170" y1="52" x2="280" y2="52" stroke="rgba(255,255,255,0.15)" strokeWidth="3" />
-              <line x1="170" y1="52" x2="280" y2="52" stroke={details.color} strokeWidth="2" strokeDasharray="6 4" markerEnd={`url(#marker-${selectedVerb})`} />
+              <line x1="170" y1="52" x2="280" y2="52" stroke={details.color} strokeWidth="2" strokeDasharray="6 4" markerEnd={`url(#marker-${selectedVerb})`}  className="interactive-diagram-flowing-path"/>
 
               {/* Node 2: Gateway */}
               <rect x="290" y="25" width="180" height="55" rx="8" fill="#13172b" stroke="#38bdf8" strokeWidth="1.5" />
               <text x="380" y="48" textAnchor="middle" fill="#38bdf8" fontSize="11" fontWeight="700">API Gateway / Proxy</text>
-              <text x="380" y="65" textAnchor="middle" fill="#94a3b8" fontSize="9">Envoy / NGINX / Cloudflare</text>
+              <text x="380" y="65" textAnchor="middle" fill="#94a3b8" fontSize="10.5">Envoy / NGINX / Cloudflare</text>
 
               {/* Conduit 2 -> 3 */}
               <line x1="470" y1="52" x2="570" y2="52" stroke="rgba(255,255,255,0.15)" strokeWidth="3" />
-              <line x1="470" y1="52" x2="570" y2="52" stroke={details.color} strokeWidth="2" strokeDasharray="6 4" markerEnd={`url(#marker-${selectedVerb})`} />
+              <line x1="470" y1="52" x2="570" y2="52" stroke={details.color} strokeWidth="2" strokeDasharray="6 4" markerEnd={`url(#marker-${selectedVerb})`}  className="interactive-diagram-flowing-path"/>
 
               {/* Node 3: Service */}
               <rect x="580" y="25" width="170" height="55" rx="8" fill="#13172b" stroke="#34d399" strokeWidth="1.5" />
               <text x="665" y="48" textAnchor="middle" fill="#34d399" fontSize="11" fontWeight="700">Microservice / Storage</text>
-              <text x="665" y="65" textAnchor="middle" fill="#94a3b8" fontSize="9">Database / Event Log</text>
+              <text x="665" y="65" textAnchor="middle" fill="#94a3b8" fontSize="10.5">Database / Event Log</text>
             </svg>
           </div>
 

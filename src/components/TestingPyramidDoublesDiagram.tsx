@@ -101,9 +101,7 @@ export default function TestingPyramidDoublesDiagram({ initialTab = 'pyramid' }:
             <div className="interactive-diagram-svg-wrapper interactive-diagram-grid-bg" style={{ borderRadius: '10px', overflow: 'hidden', marginBottom: '16px' }}>
               <svg viewBox="0 0 820 200" style={{ width: '100%', height: 'auto', display: 'block' }}>
                 <defs>
-                  <marker id="pyr-arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
-                    <path d="M 0 0 L 8 4 L 0 8 Z" fill="#38bdf8" />
-                  </marker>
+                  <marker id="pyr-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38bdf8" /></marker>
                 </defs>
 
                 {/* Left: Interactive SVG Pyramid */}
@@ -154,12 +152,12 @@ export default function TestingPyramidDoublesDiagram({ initialTab = 'pyramid' }:
                   <text x="15" y="25" fill="#ffffff" fontSize="11" fontWeight="700">Pyramid Trade-off Hierarchy</text>
 
                   <path d="M 20 50 L 340 50" fill="none" stroke="#fbbf24" strokeWidth="1.5" markerEnd="url(#pyr-arrow)" className="interactive-diagram-flowing-path" />
-                  <text x="25" y="44" fill="#fbbf24" fontSize="8.5" fontWeight="700">▲ Higher Cost, Slower Speed, Higher Flakiness (E2E)</text>
+                  <text x="25" y="44" fill="#fbbf24" fontSize="10.5" fontWeight="700">▲ Higher Cost, Slower Speed, Higher Flakiness (E2E)</text>
 
                   <path d="M 340 100 L 20 100" fill="none" stroke="#34d399" strokeWidth="1.5" markerEnd="url(#pyr-arrow)" className="interactive-diagram-flowing-path" />
-                  <text x="25" y="94" fill="#34d399" fontSize="8.5" fontWeight="700">▼ Maximum Speed (~ms), Low Cost, Pure Isolation (Unit)</text>
+                  <text x="25" y="94" fill="#34d399" fontSize="10.5" fontWeight="700">▼ Maximum Speed (~ms), Low Cost, Pure Isolation (Unit)</text>
 
-                  <text x="20" y="132" fill="#94a3b8" fontSize="9">
+                  <text x="20" y="132" fill="#94a3b8" fontSize="10.5">
                     💡 Click any pyramid tier on the left to inspect its scope and frameworks.
                   </text>
                 </g>

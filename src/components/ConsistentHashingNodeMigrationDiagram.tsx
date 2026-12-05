@@ -104,9 +104,7 @@ export default function ConsistentHashingNodeMigrationDiagram(): React.JSX.Eleme
         <div className="interactive-diagram-svg-wrapper interactive-diagram-grid-bg">
           <svg viewBox="0 0 360 230" className="interactive-diagram-svg">
             <defs>
-              <marker id="chm-arr" viewBox="0 0 10 10" refX="6" refY="3" orient="auto" markerWidth="6" markerHeight="6">
-                <path d="M0,0 L0,6 L8,3 z" fill="context-fill" />
-              </marker>
+              <marker id="chm-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="context-fill" /></marker>
             </defs>
 
             {/* Circular Ring */}
@@ -115,37 +113,37 @@ export default function ConsistentHashingNodeMigrationDiagram(): React.JSX.Eleme
             {/* Static Nodes */}
             {/* N1 */}
             <circle cx={posA.x} cy={posA.y} r="9" fill="#34d399" stroke="#090b14" strokeWidth="1.5" />
-            <text x={posA.x + 14} y={posA.y + 3} textAnchor="start" fill="#34d399" fontSize="9" fontWeight="800">N1 (25%)</text>
+            <text x={posA.x + 14} y={posA.y + 3} textAnchor="start" fill="#34d399" fontSize="10.5" fontWeight="800">N1 (25%)</text>
 
             {/* N2 */}
             <circle cx={posB.x} cy={posB.y} r="9" fill="#f472b6" stroke="#090b14" strokeWidth="1.5" />
-            <text x={posB.x} y={posB.y + 15} textAnchor="middle" fill="#f472b6" fontSize="9" fontWeight="800">N2 (50%)</text>
+            <text x={posB.x} y={posB.y + 15} textAnchor="middle" fill="#f472b6" fontSize="10.5" fontWeight="800">N2 (50%)</text>
 
             {/* N3 */}
             <circle cx={posC.x} cy={posC.y} r="9" fill="#a78bfa" stroke="#090b14" strokeWidth="1.5" />
-            <text x={posC.x - 14} y={posC.y + 3} textAnchor="end" fill="#a78bfa" fontSize="9" fontWeight="800">N3 (75%)</text>
+            <text x={posC.x - 14} y={posC.y + 3} textAnchor="end" fill="#a78bfa" fontSize="10.5" fontWeight="800">N3 (75%)</text>
 
             {/* Dynamic Node N4 */}
             <g style={{ opacity: nodeDActive ? 1 : 0, transition: 'opacity 0.4s ease' }}>
               <circle cx={posD.x} cy={posD.y} r="9" fill="#2dd4bf" stroke="#090b14" strokeWidth="1.5" />
-              <text x={posD.x - 14} y={posD.y - 6} textAnchor="end" fill="#2dd4bf" fontSize="9" fontWeight="800">N4 (60%)</text>
+              <text x={posD.x - 14} y={posD.y - 6} textAnchor="end" fill="#2dd4bf" fontSize="10.5" fontWeight="800">N4 (60%)</text>
             </g>
 
             {/* Keys */}
             {/* Key A */}
             <circle cx={coordA.x} cy={coordA.y} r="5" fill={keyA.color} />
             <text x={coordA.x + 8} y={coordA.y - 4} fill={keyA.color} fontSize="7.5" fontWeight="700">A (40%)</text>
-            <path d={`M ${lineA.startX} ${lineA.startY} L ${lineA.targetX} ${lineA.targetY}`} fill="none" stroke={keyA.color} strokeWidth="1.2" strokeDasharray="3,2" markerEnd="url(#chm-arr)" style={{ stroke: keyA.color }} />
+            <path d={`M ${lineA.startX} ${lineA.startY} L ${lineA.targetX} ${lineA.targetY}`} fill="none" stroke={keyA.color} strokeWidth="1.2" strokeDasharray="3,2" markerEnd="url(#chm-arr)" style={{ stroke: keyA.color }}  className="interactive-diagram-flowing-path"/>
 
             {/* Key B (Moves!) */}
             <circle cx={coordB.x} cy={coordB.y} r="5" fill={keyB.color} />
             <text x={coordB.x + 8} y={coordB.y + 10} fill={keyB.color} fontSize="7.5" fontWeight="700">B (55%)</text>
-            <path id="path-key-b" d={`M ${lineB.startX} ${lineB.startY} L ${lineB.targetX} ${lineB.targetY}`} fill="none" stroke={keyB.color} strokeWidth="1.5" markerEnd="url(#chm-arr)" style={{ stroke: keyB.color, transition: 'all 0.4s' }} />
+            <path id="path-key-b" d={`M ${lineB.startX} ${lineB.startY} L ${lineB.targetX} ${lineB.targetY}`} fill="none" stroke={keyB.color} strokeWidth="1.5" markerEnd="url(#chm-arr)" style={{ stroke: keyB.color, transition: 'all 0.4s' }}  className="interactive-diagram-flowing-path"/>
 
             {/* Key C */}
             <circle cx={coordC.x} cy={coordC.y} r="5" fill={keyC.color} />
             <text x={coordC.x + 8} y={coordC.y - 4} fill={keyC.color} fontSize="7.5" fontWeight="700">C (70%)</text>
-            <path d={`M ${lineC.startX} ${lineC.startY} L ${lineC.targetX} ${lineC.targetY}`} fill="none" stroke={keyC.color} strokeWidth="1.2" strokeDasharray="3,2" markerEnd="url(#chm-arr)" style={{ stroke: keyC.color }} />
+            <path d={`M ${lineC.startX} ${lineC.startY} L ${lineC.targetX} ${lineC.targetY}`} fill="none" stroke={keyC.color} strokeWidth="1.2" strokeDasharray="3,2" markerEnd="url(#chm-arr)" style={{ stroke: keyC.color }}  className="interactive-diagram-flowing-path"/>
           </svg>
         </div>
 

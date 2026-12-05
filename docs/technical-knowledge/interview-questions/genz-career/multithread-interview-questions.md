@@ -10,6 +10,8 @@ tags:
   - Backend Development
 description: A comprehensive, detailed list of tricky and real-world Java Multithreading interview questions for experienced developers (2–7 years).
 ---
+import InteractiveFlowDiagram from '@site/src/components/InteractiveFlowDiagram';
+
 
 # Java Multithreading & Concurrency Interview Questions
 
@@ -295,13 +297,11 @@ Result: counter is 6, not 7. For atomic compound operations, use `AtomicInteger.
 **Q: What are Atomic classes and how do they work internally?**
 **A:** Classes like `AtomicInteger`, `AtomicLong`, `AtomicReference<V>` provide **lock-free thread-safe operations** using hardware-level **CAS (Compare-And-Swap)** instructions:
 
-```
-CAS(expected, newValue):
-  1. Read current value from memory
-  2. If current == expected → swap to newValue, return true
-  3. If current != expected → return false (another thread modified it)
-  4. On failure → retry in a spin loop
-```
+<InteractiveFlowDiagram
+  title={"Advanced Locking and Volatile"}
+  variant={"flow"}
+  nodes={[{"label":"CAS(expected, newValue):"},{"label":"1. Read current value from memory"},{"label":"2. If current == expected","sub":"swap to newValue, return true","detail":"2. If current == expected → swap to newValue, return true"},{"label":"3. If current != expected","sub":"return false (another thread modified it)","detail":"3. If current != expected → return false (another thread modified it)"},{"label":"4. On failure","sub":"retry in a spin loop","detail":"4. On failure → retry in a spin loop"}]}
+/>
 
 Under the hood, `AtomicInteger.incrementAndGet()` compiles to a `lock cmpxchg` x86 instruction — a single atomic CPU instruction that locks the cache line (not the entire bus). This is ~10-100× faster than `synchronized` for simple operations because there's no OS-level thread parking/unparking.
 
@@ -507,11 +507,11 @@ In Java 21+, virtual threads eliminate this problem entirely: `Executors.newVirt
 **Q: What is a `ForkJoinPool` and give a real example?**
 **A:** `ForkJoinPool` is designed for **recursive divide-and-conquer** tasks. It uses a **work-stealing algorithm**: each thread has its own **deque** (double-ended queue). When a thread's deque is empty, it **steals** tasks from the tail of another thread's deque, maximizing CPU utilization.
 
-```
-  Thread-1 deque: [A1] [A2] [A3]
-  Thread-2 deque: [B1]             ← Thread-2 idle, steals A3 from Thread-1
-  Thread-3 deque: []               ← Thread-3 idle, steals A2 from Thread-1
-```
+<InteractiveFlowDiagram
+  title={"CompletableFuture"}
+  variant={"flow"}
+  nodes={[{"label":"Thread-1 deque: [A1] [A2] [A3]"},{"label":"Thread-2 deque: [B1]","sub":"Thread-2 idle, steals A3 from Thread-1","detail":"Thread-2 deque: [B1] ← Thread-2 idle, steals A3 from Thread-1"},{"label":"Thread-3 deque: []","sub":"Thread-3 idle, steals A2 from Thread-1","detail":"Thread-3 deque: [] ← Thread-3 idle, steals A2 from Thread-1"}]}
+/>
 
 ```java
 // Parallel merge sort using ForkJoinPool

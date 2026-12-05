@@ -5,6 +5,8 @@ slug: java-interview-questions
 description: Curated Java interview questions and answers spanning core language topics, JVM internals, collections, concurrency, and OOP.
 tags: [java, interview-questions, core-java, backend]
 ---
+import InteractiveFlowDiagram from '@site/src/components/InteractiveFlowDiagram';
+
 
 # Java Interview Questions & Answers
 
@@ -988,12 +990,11 @@ At 0.75, a map of capacity 16 rehashes at 12 entries, giving a good mix of time 
 
 Each ClassLoader has its own **namespace**. If `ClassA` is loaded by two different ClassLoaders, the JVM treats them as **two different classes** — even if the bytecode is identical.
 
-```
-ClassLoader1.loadClass("com.example.User") → User (version A)
-ClassLoader2.loadClass("com.example.User") → User (version B)
-// These are NOT the same class to the JVM!
-User u = (User) obj;  // ClassCastException if obj was loaded by different loader
-```
+<InteractiveFlowDiagram
+  title={"How can a custom ClassLoader cause a ClassCastException at runtime even when types look identical?"}
+  variant={"flow"}
+  nodes={[{"label":"ClassLoader1.loadClass(\"com.example.User\")","sub":"User (version A)","detail":"ClassLoader1.loadClass(\"com.example.User\") → User (version A)"},{"label":"ClassLoader2.loadClass(\"com.example.User\")","sub":"User (version B)","detail":"ClassLoader2.loadClass(\"com.example.User\") → User (version B)"},{"label":"// These are NOT the same class to the JVM!"},{"label":"User u = (User) obj; // ClassCastException if obj was loaded by different loader"}]}
+/>
 
 This is the root cause of many `ClassCastException` bugs in **Tomcat, OSGi, and hot-reload frameworks** where multiple ClassLoaders exist. The fix is ensuring both sides of a cast use the same ClassLoader.
 

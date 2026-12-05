@@ -37,9 +37,7 @@ export default function SessionAuthDiagram(): React.JSX.Element {
       <div className="interactive-diagram-svg-wrapper interactive-diagram-grid-bg">
         <svg viewBox="0 0 680 180" className="interactive-diagram-svg">
           <defs>
-            <marker id="sess-arr" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto">
-              <path d="M 0 2 L 8 5 L 0 8 z" fill="#38bdf8" />
-            </marker>
+            <marker id="sess-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38bdf8" /></marker>
           </defs>
 
           {/* Nodes */}
@@ -60,18 +58,18 @@ export default function SessionAuthDiagram(): React.JSX.Element {
 
           {/* Dynamic Step visual overlays */}
           {activeStep === 0 && (
-            <path id="path-0" d="M 160 80 L 280 80" fill="none" stroke="#38bdf8" strokeWidth="2.5" markerEnd="url(#sess-arr)" />
+            <path id="path-0" d="M 160 80 L 280 80" fill="none" stroke="#38bdf8" strokeWidth="2.5" markerEnd="url(#sess-arr)"  className="interactive-diagram-flowing-path"/>
           )}
           {activeStep === 1 && (
-            <path id="path-1" d="M 400 80 L 520 80" fill="none" stroke="#fb923c" strokeWidth="2.5" markerEnd="url(#sess-arr)" />
+            <path id="path-1" d="M 400 80 L 520 80" fill="none" stroke="#fb923c" strokeWidth="2.5" markerEnd="url(#sess-arr)"  className="interactive-diagram-flowing-path"/>
           )}
           {activeStep === 2 && (
-            <path id="path-2" d="M 280 100 L 160 100" fill="none" stroke="#4ade80" strokeWidth="2.5" markerEnd="url(#sess-arr)" />
+            <path id="path-2" d="M 280 100 L 160 100" fill="none" stroke="#4ade80" strokeWidth="2.5" markerEnd="url(#sess-arr)"  className="interactive-diagram-flowing-path"/>
           )}
           {activeStep === 3 && (
             <>
-              <path id="path-3-req" d="M 160 80 L 280 80" fill="none" stroke="#a78bfa" strokeWidth="1.5" markerEnd="url(#sess-arr)" />
-              <path id="path-3-db" d="M 400 90 L 520 90" fill="none" stroke="#4ade80" strokeWidth="2" markerEnd="url(#sess-arr)" />
+              <path id="path-3-req" d="M 160 80 L 280 80" fill="none" stroke="#a78bfa" strokeWidth="1.5" markerEnd="url(#sess-arr)"  className="interactive-diagram-flowing-path"/>
+              <path id="path-3-db" d="M 400 90 L 520 90" fill="none" stroke="#4ade80" strokeWidth="2" markerEnd="url(#sess-arr)"  className="interactive-diagram-flowing-path"/>
             </>
           )}
         </svg>

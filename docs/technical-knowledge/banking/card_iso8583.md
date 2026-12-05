@@ -6,6 +6,8 @@ sidebar_position: 3
 description: Deep principal engineering guide to card messaging wire protocols — ISO 8583 versions, MTI anatomy, 64/128-bit bitmaps, data elements catalog, Australian AS 2805 standard, and production Java 21 authorization engine.
 tags: [banking, cards, iso8583, as2805, mti, bitmaps, pin-block, dukpt, stan, authorization-engine, java21]
 ---
+import InteractiveFlowDiagram from '@site/src/components/InteractiveFlowDiagram';
+
 
 # 🔌 Card Protocols: ISO 8583 & AS 2805 Wire Architecture
 
@@ -19,12 +21,11 @@ These protocols are designed for sub-second, low-latency transaction processing 
 
 An ISO 8583 packet transmitted over a raw TCP socket consists of three distinct segments:
 
-```
-┌─────────────────┬─────────────────┬──────────────────┬────────────────────────┐
-│ 2-Byte Length   │ ISO Header      │ MTI (4 Digits)   │ Bitmap & Data Elements │
-│ (TCP Framing)   │ (Routing Info)  │ (Message Type)   │ (DE 1 .. DE 128)       │
-└─────────────────┴─────────────────┴──────────────────┴────────────────────────┘
-```
+<InteractiveFlowDiagram
+  title={"Network Framing & Message Structure"}
+  variant={"hierarchy"}
+  nodes={[{"label":"2-Byte Length ISO Header MTI (4 Digits) Bitmap & Data Elements"},{"label":"(TCP Framing) (Routing Info) (Message Type)","sub":"DE 1 .. DE 128","detail":"(TCP Framing) (Routing Info) (Message Type) (DE 1 .. DE 128)"}]}
+/>
 
 1. **Length Header**: 2 or 4 bytes representing the total byte count of the payload (Big-Endian binary integer).
 2. **ISO Header (Optional)**: 12-byte header containing network routing and station identifiers (e.g. Visa `ISO015000050`).
@@ -38,14 +39,11 @@ An ISO 8583 packet transmitted over a raw TCP socket consists of three distinct 
 
 The MTI is a 4-digit numeric code defining the function, class, and origin of the message:
 
-```
-  0   1   0   0
-  │   │   │   │
-  │   │   │   └─ Origin (0 = Acquirer, 1 = Repeat, 2 = Issuer, 3 = Reserve)
-  │   │   └───── Sub-function (0 = Request, 1 = Response, 2 = Advice, 3 = Advice Response)
-  │   └───────── Message Class (1 = Authorization, 2 = Financial, 4 = Reversal, 8 = Network)
-  └───────────── ISO 8583 Version (0 = 1987, 1 = 1993, 2 = 2003)
-```
+<InteractiveFlowDiagram
+  title={"Message Type Identifier (MTI) Anatomy"}
+  variant={"hierarchy"}
+  nodes={[{"label":"0 1 0 0"},{"label":"Origin","sub":"0 = Acquirer, 1 = Repeat, 2 = Issuer, 3 = Reserve","detail":"Origin (0 = Acquirer, 1 = Repeat, 2 = Issuer, 3 = Reserve)","level":3},{"label":"Sub-function","sub":"0 = Request, 1 = Response, 2 = Advice, 3 = Advice Response","detail":"Sub-function (0 = Request, 1 = Response, 2 = Advice, 3 = Advice Response)","level":3},{"label":"Message Class","sub":"1 = Authorization, 2 = Financial, 4 = Reversal, 8 = Network","detail":"Message Class (1 = Authorization, 2 = Financial, 4 = Reversal, 8 = Network)","level":3},{"label":"ISO 8583 Version","sub":"0 = 1987, 1 = 1993, 2 = 2003","detail":"ISO 8583 Version (0 = 1987, 1 = 1993, 2 = 2003)","level":3}]}
+/>
 
 ### Core MTI Registry
 

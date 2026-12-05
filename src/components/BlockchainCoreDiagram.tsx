@@ -36,9 +36,7 @@ function ChainPanel(): React.JSX.Element {
       <div className="interactive-diagram-svg-wrapper interactive-diagram-grid-bg">
         <svg viewBox="0 0 680 190" className="interactive-diagram-svg">
           <defs>
-            <marker id="bc-chain-arr" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto">
-              <path d="M 0 2 L 8 5 L 0 8 z" fill="context-stroke" />
-            </marker>
+            <marker id="bc-chain-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="context-stroke" /></marker>
           </defs>
           {blocks.map((b) => (
             <g key={b.title} transform={`translate(${b.x}, 20)`}>
@@ -114,9 +112,7 @@ function ConsensusPanel(): React.JSX.Element {
       <div className="interactive-diagram-svg-wrapper interactive-diagram-grid-bg">
         <svg viewBox="0 0 680 150" className="interactive-diagram-svg">
           <defs>
-            <marker id="bc-cons-arr" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto">
-              <path d="M 0 2 L 8 5 L 0 8 z" fill="context-stroke" />
-            </marker>
+            <marker id="bc-cons-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="context-stroke" /></marker>
           </defs>
           {steps.map((s, i) => (
             <g key={s}>

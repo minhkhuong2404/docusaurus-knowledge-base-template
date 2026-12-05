@@ -116,18 +116,10 @@ export default function JpaEntityLifecycleDiagram({ initialTab }: { initialTab?:
             <div className="interactive-diagram-svg-wrapper interactive-diagram-grid-bg" style={{ borderRadius: '10px', overflow: 'hidden', marginBottom: '14px' }}>
               <svg viewBox="0 0 820 250" style={{ width: '100%', height: 'auto', display: 'block' }}>
                 <defs>
-                  <marker id="arrow-green" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
-                    <path d="M 0 0 L 8 4 L 0 8 Z" fill="#34d399" />
-                  </marker>
-                  <marker id="arrow-yellow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
-                    <path d="M 0 0 L 8 4 L 0 8 Z" fill="#fbbf24" />
-                  </marker>
-                  <marker id="arrow-red" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
-                    <path d="M 0 0 L 8 4 L 0 8 Z" fill="#f87171" />
-                  </marker>
-                  <marker id="arrow-blue" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
-                    <path d="M 0 0 L 8 4 L 0 8 Z" fill="#38bdf8" />
-                  </marker>
+                  <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#34d399" /></marker>
+                  <marker id="arrow-yellow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#fbbf24" /></marker>
+                  <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#f87171" /></marker>
+                  <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38bdf8" /></marker>
                 </defs>
 
                 {/* Node 1: TRANSIENT */}
@@ -138,8 +130,8 @@ export default function JpaEntityLifecycleDiagram({ initialTab }: { initialTab?:
                     stroke="#94a3b8" strokeWidth={selectedStateId === 'transient' ? 2.5 : 1}
                   />
                   <text x="14" y="26" fill="#f1f5f9" fontSize="12" fontWeight="700">TRANSIENT (New)</text>
-                  <text x="14" y="44" fill="#94a3b8" fontSize="9.5">new User()</text>
-                  <text x="14" y="58" fill="#64748b" fontSize="8.5">No DB Identity • No Session</text>
+                  <text x="14" y="44" fill="#94a3b8" fontSize="10.5">new User()</text>
+                  <text x="14" y="58" fill="#94a3b8" fontSize="10.5">No DB Identity • No Session</text>
                 </g>
 
                 {/* Arrow: persist() */}
@@ -156,21 +148,21 @@ export default function JpaEntityLifecycleDiagram({ initialTab }: { initialTab?:
                   <text x="16" y="28" fill="#34d399" fontSize="14" fontWeight="800">MANAGED (Persistent)</text>
                   <text x="16" y="48" fill="#e2e8f0" fontSize="10.5">Inside L1 Persistence Context</text>
                   <rect x="14" y="58" width="182" height="30" rx="4" fill="rgba(15, 23, 42, 0.7)" stroke="rgba(52, 211, 153, 0.3)" />
-                  <text x="22" y="77" fill="#86efac" fontSize="9">✨ Automatic Dirty Checking</text>
-                  <text x="16" y="110" fill="#64748b" fontSize="9">Has DB ID • Tracked by Session</text>
+                  <text x="22" y="77" fill="#86efac" fontSize="10.5">✨ Automatic Dirty Checking</text>
+                  <text x="16" y="110" fill="#94a3b8" fontSize="10.5">Has DB ID • Tracked by Session</text>
                 </g>
 
                 {/* Arrow: find() / query from Database */}
                 <path d="M 410 20 L 410 48" fill="none" stroke="#38bdf8" strokeWidth="1.8" markerEnd="url(#arrow-blue)" />
-                <text x="418" y="32" fill="#38bdf8" fontSize="9.5" fontWeight="600">em.find() / JPQL</text>
+                <text x="418" y="32" fill="#38bdf8" fontSize="10.5" fontWeight="600">em.find() / JPQL</text>
 
                 {/* Arrow: detach() / clear() */}
                 <path d="M 520 90 L 630 90" fill="none" stroke="#fbbf24" strokeWidth="1.8" markerEnd="url(#arrow-yellow)" />
-                <text x="532" y="82" fill="#fbbf24" fontSize="9.5" fontWeight="600">detach() / clear()</text>
+                <text x="532" y="82" fill="#fbbf24" fontSize="10.5" fontWeight="600">detach() / clear()</text>
 
                 {/* Arrow: merge() */}
                 <path d="M 630 135 L 522 135" fill="none" stroke="#34d399" strokeWidth="1.8" markerEnd="url(#arrow-green)" className="interactive-diagram-flowing-path" />
-                <text x="548" y="150" fill="#34d399" fontSize="9.5" fontWeight="600">em.merge()</text>
+                <text x="548" y="150" fill="#34d399" fontSize="10.5" fontWeight="600">em.merge()</text>
 
                 {/* Node 3: DETACHED */}
                 <g transform="translate(640, 75)" onClick={() => setSelectedStateId('detached')} style={{ cursor: 'pointer' }}>
@@ -180,14 +172,14 @@ export default function JpaEntityLifecycleDiagram({ initialTab }: { initialTab?:
                     stroke="#fbbf24" strokeWidth={selectedStateId === 'detached' ? 2.5 : 1}
                   />
                   <text x="14" y="26" fill="#fef08a" fontSize="12" fontWeight="700">DETACHED</text>
-                  <text x="14" y="44" fill="#cbd5e1" fontSize="9.5">Session Closed / Evicted</text>
-                  <text x="14" y="62" fill="#e2e8f0" fontSize="8.5">Has ID • Not in Session</text>
-                  <text x="14" y="78" fill="#f87171" fontSize="8">Setters DO NOT update DB</text>
+                  <text x="14" y="44" fill="#cbd5e1" fontSize="10.5">Session Closed / Evicted</text>
+                  <text x="14" y="62" fill="#e2e8f0" fontSize="10.5">Has ID • Not in Session</text>
+                  <text x="14" y="78" fill="#f87171" fontSize="10.5">Setters DO NOT update DB</text>
                 </g>
 
                 {/* Arrow: remove() downwards */}
                 <path d="M 410 190 L 410 215" fill="none" stroke="#f87171" strokeWidth="2" markerEnd="url(#arrow-red)" />
-                <text x="418" y="206" fill="#f87171" fontSize="9.5" fontWeight="700">em.remove()</text>
+                <text x="418" y="206" fill="#f87171" fontSize="10.5" fontWeight="700">em.remove()</text>
 
                 {/* Node 4: REMOVED */}
                 <g transform="translate(335, 218)" onClick={() => setSelectedStateId('removed')} style={{ cursor: 'pointer' }}>

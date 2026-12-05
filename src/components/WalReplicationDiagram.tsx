@@ -49,10 +49,10 @@ export default function WalReplicationDiagram(): React.JSX.Element {
       <div className="interactive-diagram-svg-wrapper interactive-diagram-grid-bg" style={{ minHeight: '180px' }}>
         <svg viewBox="0 0 680 180" className="interactive-diagram-svg">
           <defs>
-            <marker id="rep-arr-blue" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#38bdf8" /></marker>
-            <marker id="rep-arr-green" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#34d399" /></marker>
-            <marker id="rep-arr-purple" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#a78bfa" /></marker>
-            <marker id="rep-arr-amber" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#fbbf24" /></marker>
+            <marker id="rep-arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38bdf8" /></marker>
+            <marker id="rep-arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#34d399" /></marker>
+            <marker id="rep-arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#a78bfa" /></marker>
+            <marker id="rep-arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#fbbf24" /></marker>
           </defs>
 
           {mode === 'async' && (
@@ -60,23 +60,23 @@ export default function WalReplicationDiagram(): React.JSX.Element {
               {/* Primary */}
               <rect x="50" y="60" width="130" height="60" rx="6" fill="rgba(56, 189, 248, 0.08)" stroke="#38bdf8" strokeWidth="1.5" />
               <text x="115" y="88" textAnchor="middle" fill="#38bdf8" fontSize="12" fontWeight="800">Primary Node</text>
-              <text x="115" y="103" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="9">Writes WAL locally</text>
+              <text x="115" y="103" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">Writes WAL locally</text>
 
               {/* Standby */}
               <rect x="480" y="60" width="130" height="60" rx="6" fill="rgba(251, 191, 36, 0.08)" stroke="#fbbf24" strokeWidth="1.5" />
               <text x="545" y="88" textAnchor="middle" fill="#fbbf24" fontSize="12" fontWeight="800">Replica Node</text>
-              <text x="545" y="103" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="9">Asynchronously polls</text>
+              <text x="545" y="103" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">Asynchronously polls</text>
 
               {/* Streaming path */}
               <path id="async-stream" d="M 188 90 L 468 90" fill="none" stroke="#38bdf8" strokeWidth="2" strokeDasharray="5,5" markerEnd="url(#rep-arr-blue)" className="interactive-diagram-flowing-path" />
               <circle r="3.5" fill="#38bdf8" className="interactive-diagram-flowing-dot">
                 <animateMotion dur="1.5s" repeatCount="indefinite"><mpath href="#async-stream"/></animateMotion>
               </circle>
-              <text x="329" y="80" textAnchor="middle" fill="#38bdf8" fontSize="9.5" fontWeight="bold">Background WAL Stream</text>
+              <text x="329" y="80" textAnchor="middle" fill="#38bdf8" fontSize="10.5" fontWeight="bold">Background WAL Stream</text>
 
               {/* Immediate Ack to Client */}
               <path id="async-client-ack" d="M 115 50 C 115 10, 50 10, 50 40" fill="none" stroke="#34d399" strokeWidth="1.5" markerEnd="url(#rep-arr-green)" />
-              <text x="80" y="25" fill="#34d399" fontSize="9.5" fontWeight="bold">COMMIT OK (Immediate)</text>
+              <text x="80" y="25" fill="#34d399" fontSize="10.5" fontWeight="bold">COMMIT OK (Immediate)</text>
             </g>
           )}
 
@@ -85,12 +85,12 @@ export default function WalReplicationDiagram(): React.JSX.Element {
               {/* Primary */}
               <rect x="50" y="60" width="130" height="60" rx="6" fill="rgba(56, 189, 248, 0.08)" stroke="#38bdf8" strokeWidth="1.5" />
               <text x="115" y="88" textAnchor="middle" fill="#38bdf8" fontSize="12" fontWeight="800">Primary Node</text>
-              <text x="115" y="103" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="9">Waits for Standby</text>
+              <text x="115" y="103" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">Waits for Standby</text>
 
               {/* Standby */}
               <rect x="480" y="60" width="130" height="60" rx="6" fill="rgba(52, 211, 153, 0.08)" stroke="#34d399" strokeWidth="1.5" />
               <text x="545" y="88" textAnchor="middle" fill="#34d399" fontSize="12" fontWeight="800">Standby (Sync)</text>
-              <text x="545" y="103" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="9">Applies WAL & ACKs</text>
+              <text x="545" y="103" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">Applies WAL & ACKs</text>
 
               {/* Fwd stream */}
               <path id="sync-fwd" d="M 188 80 L 468 80" fill="none" stroke="#38bdf8" strokeWidth="2" markerEnd="url(#rep-arr-blue)" className="interactive-diagram-flowing-path" />
@@ -103,11 +103,11 @@ export default function WalReplicationDiagram(): React.JSX.Element {
               <circle r="3.5" fill="#34d399" className="interactive-diagram-flowing-dot">
                 <animateMotion dur="1.2s" repeatCount="indefinite" begin="0.6s"><mpath href="#sync-ack"/></animateMotion>
               </circle>
-              <text x="329" y="115" textAnchor="middle" fill="#34d399" fontSize="9.5" fontWeight="bold">Replication ACK (Durability Guarantee)</text>
+              <text x="329" y="115" textAnchor="middle" fill="#34d399" fontSize="10.5" fontWeight="bold">Replication ACK (Durability Guarantee)</text>
 
               {/* Final client commit response */}
               <path d="M 115 50 C 115 10, 50 10, 50 40" fill="none" stroke="#34d399" strokeWidth="1.5" markerEnd="url(#rep-arr-green)" />
-              <text x="80" y="25" fill="#34d399" fontSize="9.5" fontWeight="bold">COMMIT OK (Blocked until ACK)</text>
+              <text x="80" y="25" fill="#34d399" fontSize="10.5" fontWeight="bold">COMMIT OK (Blocked until ACK)</text>
             </g>
           )}
 
@@ -116,17 +116,17 @@ export default function WalReplicationDiagram(): React.JSX.Element {
               {/* Primary */}
               <rect x="20" y="60" width="110" height="60" rx="6" fill="rgba(56, 189, 248, 0.08)" stroke="#38bdf8" strokeWidth="1.5" />
               <text x="75" y="88" textAnchor="middle" fill="#38bdf8" fontSize="11.5" fontWeight="800">Primary DB</text>
-              <text x="75" y="101" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="8.5">wal_level = logical</text>
+              <text x="75" y="101" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">wal_level = logical</text>
 
               {/* Logical Decoder */}
               <rect x="230" y="60" width="120" height="60" rx="6" fill="rgba(167, 139, 250, 0.08)" stroke="#a78bfa" strokeWidth="1.5" />
               <text x="290" y="88" textAnchor="middle" fill="#a78bfa" fontSize="11.5" fontWeight="800">Logical Decoder</text>
-              <text x="290" y="101" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="8.5">(Debezium / CDC)</text>
+              <text x="290" y="101" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">(Debezium / CDC)</text>
 
               {/* Kafka */}
               <rect x="490" y="60" width="140" height="60" rx="6" fill="rgba(251, 191, 36, 0.08)" stroke="#fbbf24" strokeWidth="1.5" />
               <text x="560" y="88" textAnchor="middle" fill="#fbbf24" fontSize="11.5" fontWeight="800">Kafka Broker</text>
-              <text x="560" y="101" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="8.5">Change Event Queue</text>
+              <text x="560" y="101" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">Change Event Queue</text>
 
               {/* Decodes WAL */}
               <path id="cdc-decode" d="M 138 90 L 222 90" fill="none" stroke="#a78bfa" strokeWidth="2" markerEnd="url(#rep-arr-purple)" className="interactive-diagram-flowing-path" />

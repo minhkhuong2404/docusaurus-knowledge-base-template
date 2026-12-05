@@ -377,21 +377,11 @@ export default function RealTimeUseCasesArchitectureDiagram(): React.JSX.Element
         <div className="interactive-diagram-svg-wrapper interactive-diagram-grid-bg" style={{ overflowX: 'auto', marginBottom: '14px' }}>
           <svg viewBox="0 0 910 230" style={{ width: '100%', minWidth: '740px', height: 'auto', display: 'block' }}>
             <defs>
-              <marker id="rtuc-arr-blue" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-                <path d="M0,0 L0,6 L8,3 z" fill="#38bdf8" />
-              </marker>
-              <marker id="rtuc-arr-green" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-                <path d="M0,0 L0,6 L8,3 z" fill="#34d399" />
-              </marker>
-              <marker id="rtuc-arr-purple" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-                <path d="M0,0 L0,6 L8,3 z" fill="#a78bfa" />
-              </marker>
-              <marker id="rtuc-arr-amber" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-                <path d="M0,0 L0,6 L8,3 z" fill="#fbbf24" />
-              </marker>
-              <marker id="rtuc-arr-pink" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-                <path d="M0,0 L0,6 L8,3 z" fill="#f472b6" />
-              </marker>
+              <marker id="rtuc-arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38bdf8" /></marker>
+              <marker id="rtuc-arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#34d399" /></marker>
+              <marker id="rtuc-arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#a78bfa" /></marker>
+              <marker id="rtuc-arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#fbbf24" /></marker>
+              <marker id="rtuc-arr-pink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#f472b6" /></marker>
             </defs>
 
             {spec.edges.map((edge, idx) => {
@@ -466,7 +456,7 @@ export default function RealTimeUseCasesArchitectureDiagram(): React.JSX.Element
                   <text x={node.x + 12} y={node.y + 44} fill="#e2e8f0" fontSize="10.5">
                     {node.sublabel}
                   </text>
-                  <text x={node.x + 12} y={node.y + 60} fill="#94a3b8" fontSize="9.5">
+                  <text x={node.x + 12} y={node.y + 60} fill="#94a3b8" fontSize="10.5">
                     Click node to inspect
                   </text>
                 </g>

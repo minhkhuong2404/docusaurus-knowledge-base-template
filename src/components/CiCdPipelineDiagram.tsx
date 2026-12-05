@@ -211,15 +211,9 @@ export default function CiCdPipelineDiagram(): React.JSX.Element {
             <div className="interactive-diagram-svg-wrapper interactive-diagram-grid-bg" style={{ borderRadius: '10px', overflow: 'hidden', marginBottom: '16px' }}>
               <svg viewBox="0 0 820 180" style={{ width: '100%', height: 'auto', display: 'block' }}>
                 <defs>
-                  <marker id="arrow-pipe-green" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
-                    <path d="M 0 0 L 8 4 L 0 8 Z" fill="#34d399" />
-                  </marker>
-                  <marker id="arrow-pipe-red" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
-                    <path d="M 0 0 L 8 4 L 0 8 Z" fill="#f87171" />
-                  </marker>
-                  <marker id="arrow-pipe-gray" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
-                    <path d="M 0 0 L 8 4 L 0 8 Z" fill="#64748b" />
-                  </marker>
+                  <marker id="arrow-pipe-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#34d399" /></marker>
+                  <marker id="arrow-pipe-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#f87171" /></marker>
+                  <marker id="arrow-pipe-gray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#64748b" /></marker>
                 </defs>
 
                 {/* Stage 1 */}
@@ -238,7 +232,7 @@ export default function CiCdPipelineDiagram(): React.JSX.Element {
                   <text x="17" y="26" fill="#000" fontSize="11" fontWeight="800">1</text>
                   <text x="36" y="25" fill="#38bdf8" fontSize="11" fontWeight="700">Trigger</text>
                   <text x="12" y="52" fill="#e2e8f0" fontSize="10">git push / PR</text>
-                  <text x="12" y="72" fill="#94a3b8" fontSize="9">Runner checkout</text>
+                  <text x="12" y="72" fill="#94a3b8" fontSize="10.5">Runner checkout</text>
                   <circle cx="115" cy="22" r="5" fill="#34d399" />
                 </g>
 
@@ -268,7 +262,7 @@ export default function CiCdPipelineDiagram(): React.JSX.Element {
                   <text x="17" y="26" fill="#000" fontSize="11" fontWeight="800">2</text>
                   <text x="36" y="25" fill="#34d399" fontSize="11" fontWeight="700">CI Tests</text>
                   <text x="12" y="52" fill="#e2e8f0" fontSize="10">Lint + Unit Tests</text>
-                  <text x="12" y="72" fill="#94a3b8" fontSize="9">Coverage report</text>
+                  <text x="12" y="72" fill="#94a3b8" fontSize="10.5">Coverage report</text>
                   <circle cx="115" cy="22" r="5" fill={stages[1].status === 'passed' ? '#34d399' : '#f87171'} />
                 </g>
 
@@ -298,7 +292,7 @@ export default function CiCdPipelineDiagram(): React.JSX.Element {
                   <text x="17" y="26" fill="#000" fontSize="11" fontWeight="800">3</text>
                   <text x="36" y="25" fill="#fbbf24" fontSize="11" fontWeight="700">Build Image</text>
                   <text x="12" y="52" fill="#e2e8f0" fontSize="10">Docker + Trivy</text>
-                  <text x="12" y="72" fill="#94a3b8" fontSize="9">GHCR Push</text>
+                  <text x="12" y="72" fill="#94a3b8" fontSize="10.5">GHCR Push</text>
                   <circle cx="115" cy="22" r="5" fill={stages[2].status === 'passed' ? '#34d399' : stages[2].status === 'failed' ? '#f87171' : '#64748b'} />
                 </g>
 
@@ -328,7 +322,7 @@ export default function CiCdPipelineDiagram(): React.JSX.Element {
                   <text x="17" y="26" fill="#000" fontSize="11" fontWeight="800">4</text>
                   <text x="36" y="25" fill="#a78bfa" fontSize="11" fontWeight="700">CD Staging</text>
                   <text x="12" y="52" fill="#e2e8f0" fontSize="10">ArgoCD Sync</text>
-                  <text x="12" y="72" fill="#94a3b8" fontSize="9">Smoke tests</text>
+                  <text x="12" y="72" fill="#94a3b8" fontSize="10.5">Smoke tests</text>
                   <circle cx="115" cy="22" r="5" fill={stages[3].status === 'passed' ? '#34d399' : '#64748b'} />
                 </g>
 
@@ -358,7 +352,7 @@ export default function CiCdPipelineDiagram(): React.JSX.Element {
                   <text x="17" y="26" fill="#000" fontSize="11" fontWeight="800">5</text>
                   <text x="36" y="25" fill="#2dd4bf" fontSize="11" fontWeight="700">Prod Release</text>
                   <text x="12" y="52" fill="#e2e8f0" fontSize="10">Canary / Blue-Green</text>
-                  <text x="12" y="72" fill="#94a3b8" fontSize="9">Auto Rollback</text>
+                  <text x="12" y="72" fill="#94a3b8" fontSize="10.5">Auto Rollback</text>
                   <circle cx="115" cy="22" r="5" fill={stages[4].status === 'passed' ? '#34d399' : '#64748b'} />
                 </g>
 

@@ -112,12 +112,8 @@ export default function LlmTrainingPipelineDiagram(): React.JSX.Element {
         >
           <svg width="100%" height="96" viewBox="0 0 760 96" style={{ display: 'block', overflow: 'visible' }}>
             <defs>
-              <marker id="llm-arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-                <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38bdf8" />
-              </marker>
-              <marker id="llm-arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-                <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#34d399" />
-              </marker>
+              <marker id="llm-arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38bdf8" /></marker>
+              <marker id="llm-arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#34d399" /></marker>
             </defs>
 
             {/* Stage 1: Pre-Training */}

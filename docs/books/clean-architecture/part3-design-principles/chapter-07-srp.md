@@ -11,6 +11,8 @@ tags:
   - design-principles
   - cohesion
 ---
+import InteractiveFlowDiagram from '@site/src/components/InteractiveFlowDiagram';
+
 
 # Chapter 7: SRP — The Single Responsibility Principle
 
@@ -47,13 +49,11 @@ Two developers modify `Employee` simultaneously — one changing `calculatePay()
 
 Move the data into a plain `EmployeeData` class with no methods. Give each actor its own class:
 
-```
-EmployeeData (plain data, no methods)
-      ↑
-PayCalculator        → used by Finance
-HourReporter         → used by HR
-EmployeeRepository   → used by DBAs
-```
+<InteractiveFlowDiagram
+  title={"The Solution: Separate the Actors"}
+  variant={"flow"}
+  nodes={[{"label":"EmployeeData","sub":"plain data, no methods","detail":"EmployeeData (plain data, no methods)"},{"label":"PayCalculator","sub":"used by Finance","detail":"PayCalculator → used by Finance"},{"label":"HourReporter","sub":"used by HR","detail":"HourReporter → used by HR"},{"label":"EmployeeRepository","sub":"used by DBAs","detail":"EmployeeRepository → used by DBAs"}]}
+/>
 
 Now each class has exactly one actor. Changes requested by Finance cannot accidentally break HR. Merge conflicts disappear.
 

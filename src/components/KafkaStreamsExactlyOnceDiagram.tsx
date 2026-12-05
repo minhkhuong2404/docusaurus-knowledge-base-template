@@ -62,29 +62,23 @@ export default function KafkaStreamsExactlyOnceDiagram(): React.JSX.Element {
         <div className="interactive-diagram-svg-wrapper interactive-diagram-grid-bg" style={{ borderRadius: '10px', marginBottom: '14px', overflow: 'hidden' }}>
           <svg viewBox="0 0 680 150" style={{ width: '100%', height: 'auto', display: 'block' }}>
             <defs>
-              <marker id="eos-arr-green" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-                <path d="M0,0 L0,6 L8,3 z" fill="#34d399" />
-              </marker>
-              <marker id="eos-arr-red" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-                <path d="M0,0 L0,6 L8,3 z" fill="#f87171" />
-              </marker>
-              <marker id="eos-arr-blue" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-                <path d="M0,0 L0,6 L8,3 z" fill="#38bdf8" />
-              </marker>
+              <marker id="eos-arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#34d399" /></marker>
+              <marker id="eos-arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#f87171" /></marker>
+              <marker id="eos-arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38bdf8" /></marker>
             </defs>
 
             {activeTab === 'txn_cycle' && (
               <g>
                 <rect x="25" y="45" width="130" height="60" rx="8" fill="rgba(56,189,248,0.12)" stroke="#38bdf8" strokeWidth="1.5" />
                 <text x="90" y="70" textAnchor="middle" fill="#38bdf8" fontSize="11" fontWeight="700">1. Poll Record</text>
-                <text x="90" y="88" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="9">beginTransaction()</text>
+                <text x="90" y="88" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">beginTransaction()</text>
 
                 <line x1="155" y1="75" x2="225" y2="75" stroke="rgba(56,189,248,0.3)" strokeWidth="2" />
                 <line x1="155" y1="75" x2="225" y2="75" stroke="#38bdf8" strokeWidth="2" strokeDasharray="6 4" className="interactive-diagram-flowing-path" markerEnd="url(#eos-arr-blue)" />
 
                 <rect x="230" y="45" width="160" height="60" rx="8" fill="rgba(56,189,248,0.12)" stroke="#38bdf8" strokeWidth="1.5" />
                 <text x="310" y="70" textAnchor="middle" fill="#38bdf8" fontSize="11" fontWeight="700">2. Stage Transforms</text>
-                <text x="310" y="88" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="9">RocksDB + Producer Buffer</text>
+                <text x="310" y="88" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">RocksDB + Producer Buffer</text>
 
                 <line x1="390" y1="75" x2="465" y2="75" stroke={txnOutcome === 'commit' ? "rgba(52,211,153,0.3)" : "rgba(248,113,113,0.3)"} strokeWidth="2" />
                 <line x1="390" y1="75" x2="465" y2="75" stroke={txnOutcome === 'commit' ? "#34d399" : "#f87171"} strokeWidth="2" strokeDasharray="6 4" className="interactive-diagram-flowing-path" markerEnd={txnOutcome === 'commit' ? "url(#eos-arr-green)" : "url(#eos-arr-red)"} />
@@ -93,7 +87,7 @@ export default function KafkaStreamsExactlyOnceDiagram(): React.JSX.Element {
                 <text x="562" y="70" textAnchor="middle" fill={txnOutcome === 'commit' ? "#34d399" : "#f87171"} fontSize="11" fontWeight="700">
                   {txnOutcome === 'commit' ? '3. Commit 2PC Marker' : '3. Transaction Aborted'}
                 </text>
-                <text x="562" y="88" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="9">
+                <text x="562" y="88" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">
                   {txnOutcome === 'commit' ? 'Outputs + Offsets Atomic' : 'Invisible to read_committed'}
                 </text>
               </g>
@@ -103,11 +97,11 @@ export default function KafkaStreamsExactlyOnceDiagram(): React.JSX.Element {
               <g>
                 <rect x="25" y="15" width="160" height="50" rx="8" fill="rgba(248,113,113,0.12)" stroke="#f87171" strokeWidth="1.5" />
                 <text x="105" y="37" textAnchor="middle" fill="#f87171" fontSize="10.5" fontWeight="700">Zombie Instance (Old PID)</text>
-                <text x="105" y="53" textAnchor="middle" fill="#fca5a5" fontSize="9">Epoch = 1 (Evicted)</text>
+                <text x="105" y="53" textAnchor="middle" fill="#fca5a5" fontSize="10.5">Epoch = 1 (Evicted)</text>
 
                 <rect x="25" y="85" width="160" height="50" rx="8" fill="rgba(52,211,153,0.12)" stroke="#34d399" strokeWidth="1.5" />
                 <text x="105" y="107" textAnchor="middle" fill="#34d399" fontSize="10.5" fontWeight="700">New Instance (Elected)</text>
-                <text x="105" y="123" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="9">Epoch = 2 (Active)</text>
+                <text x="105" y="123" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">Epoch = 2 (Active)</text>
 
                 <line x1="185" y1="40" x2="280" y2="65" stroke="rgba(248,113,113,0.3)" strokeWidth="2" />
                 <line x1="185" y1="40" x2="280" y2="65" stroke="#f87171" strokeWidth="2" strokeDasharray="6 4" className="interactive-diagram-flowing-path" markerEnd="url(#eos-arr-red)" />
@@ -117,14 +111,14 @@ export default function KafkaStreamsExactlyOnceDiagram(): React.JSX.Element {
 
                 <rect x="285" y="45" width="180" height="60" rx="8" fill="rgba(56,189,248,0.12)" stroke="#38bdf8" strokeWidth="1.5" />
                 <text x="375" y="70" textAnchor="middle" fill="#38bdf8" fontSize="11" fontWeight="700">Transaction Coordinator</text>
-                <text x="375" y="88" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="9">Validates Producer Epoch</text>
+                <text x="375" y="88" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">Validates Producer Epoch</text>
 
                 <line x1="465" y1="75" x2="535" y2="75" stroke="rgba(52,211,153,0.3)" strokeWidth="2" />
                 <line x1="465" y1="75" x2="535" y2="75" stroke="#34d399" strokeWidth="2" strokeDasharray="6 4" className="interactive-diagram-flowing-path" markerEnd="url(#eos-arr-green)" />
 
                 <rect x="540" y="45" width="115" height="60" rx="8" fill="rgba(52,211,153,0.12)" stroke="#34d399" strokeWidth="1.5" />
                 <text x="597" y="70" textAnchor="middle" fill="#34d399" fontSize="10.5" fontWeight="700">Epoch Fencing</text>
-                <text x="597" y="88" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="9">Rejects Old Writes</text>
+                <text x="597" y="88" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">Rejects Old Writes</text>
               </g>
             )}
 
@@ -132,21 +126,21 @@ export default function KafkaStreamsExactlyOnceDiagram(): React.JSX.Element {
               <g>
                 <rect x="25" y="45" width="130" height="60" rx="8" fill="rgba(56,189,248,0.12)" stroke="#38bdf8" strokeWidth="1.5" />
                 <text x="90" y="70" textAnchor="middle" fill="#38bdf8" fontSize="11" fontWeight="700">Spring Service</text>
-                <text x="90" y="88" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="9">@Transactional</text>
+                <text x="90" y="88" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">@Transactional</text>
 
                 <line x1="155" y1="75" x2="235" y2="75" stroke="rgba(56,189,248,0.3)" strokeWidth="2" />
                 <line x1="155" y1="75" x2="235" y2="75" stroke="#38bdf8" strokeWidth="2" strokeDasharray="6 4" className="interactive-diagram-flowing-path" markerEnd="url(#eos-arr-blue)" />
 
                 <rect x="240" y="45" width="160" height="60" rx="8" fill="rgba(52,211,153,0.12)" stroke="#34d399" strokeWidth="1.5" />
                 <text x="320" y="70" textAnchor="middle" fill="#34d399" fontSize="11" fontWeight="700">Relational DB</text>
-                <text x="320" y="88" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="9">Orders Table + Outbox Table</text>
+                <text x="320" y="88" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">Orders Table + Outbox Table</text>
 
                 <line x1="400" y1="75" x2="480" y2="75" stroke="rgba(52,211,153,0.3)" strokeWidth="2" />
                 <line x1="400" y1="75" x2="480" y2="75" stroke="#34d399" strokeWidth="2" strokeDasharray="6 4" className="interactive-diagram-flowing-path" markerEnd="url(#eos-arr-green)" />
 
                 <rect x="485" y="45" width="170" height="60" rx="8" fill="rgba(167,139,250,0.12)" stroke="#a78bfa" strokeWidth="1.5" />
                 <text x="570" y="70" textAnchor="middle" fill="#a78bfa" fontSize="11" fontWeight="700">Debezium CDC ➔ Kafka</text>
-                <text x="570" y="88" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="9">Idempotent Deduplication</text>
+                <text x="570" y="88" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">Idempotent Deduplication</text>
               </g>
             )}
           </svg>

@@ -4,6 +4,8 @@ title: Array
 sidebar_position: 1
 description: Master array manipulation patterns used in coding interviews
 ---
+import InteractiveFlowDiagram from '@site/src/components/InteractiveFlowDiagram';
+
 
 # 📦 Array
 
@@ -221,13 +223,11 @@ public int findDuplicate(int[] nums) {
 ```
 
 **Trace** for `[1, 3, 4, 2, 2]`:
-```
-i=0: idx=1, nums[1]=3 → negate → [-,−3,4,2,2]
-i=1: idx=3, nums[3]=2 → negate → [-,−3,4,−2,2]
-i=2: idx=4, nums[4]=2 → negate → [-,−3,4,−2,−2]
-i=3: idx=2, nums[2]=4 → negate → [-,−3,−4,−2,−2]
-i=4: idx=2, nums[2]=-4 → NEGATIVE! Return 2 ✓
-```
+<InteractiveFlowDiagram
+  title={"Worked Example: Find Duplicate Number"}
+  variant={"flow"}
+  nodes={[{"label":"i=0: idx=1, nums[1]=3","sub":"negate → [-,−3,4,2,2]","detail":"i=0: idx=1, nums[1]=3 → negate → [-,−3,4,2,2]"},{"label":"i=1: idx=3, nums[3]=2","sub":"negate → [-,−3,4,−2,2]","detail":"i=1: idx=3, nums[3]=2 → negate → [-,−3,4,−2,2]"},{"label":"i=2: idx=4, nums[4]=2","sub":"negate → [-,−3,4,−2,−2]","detail":"i=2: idx=4, nums[4]=2 → negate → [-,−3,4,−2,−2]"},{"label":"i=3: idx=2, nums[2]=4","sub":"negate → [-,−3,−4,−2,−2]","detail":"i=3: idx=2, nums[2]=4 → negate → [-,−3,−4,−2,−2]"},{"label":"i=4: idx=2, nums[2]=-4","sub":"NEGATIVE! Return 2 ✓","detail":"i=4: idx=2, nums[2]=-4 → NEGATIVE! Return 2 ✓"}]}
+/>
 
 **Time**: O(n) | **Space**: O(1)
 

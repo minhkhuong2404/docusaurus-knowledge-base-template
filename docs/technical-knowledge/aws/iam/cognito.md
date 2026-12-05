@@ -18,6 +18,8 @@ tags:
   - dva-c02
   - domain-2
 ---
+import InteractiveFlowDiagram from '@site/src/components/InteractiveFlowDiagram';
+
 
 # Amazon Cognito
 
@@ -48,11 +50,11 @@ Cognito provides **authentication, authorization, and user management** for web/
 
 ### Combined Flow (Most Common)
 
-```
-1. User → Cognito User Pool → Sign In → JWT Tokens (ID, Access, Refresh)
-2. App → Cognito Identity Pool → Exchange JWT for AWS Credentials
-3. App → Call S3/DynamoDB directly with temporary AWS credentials
-```
+<InteractiveFlowDiagram
+  title={"Combined Flow (Most Common)"}
+  variant={"flow"}
+  nodes={[{"label":"1. User","detail":"1. User → Cognito User Pool → Sign In → JWT Tokens (ID, Access, Refresh)"},{"label":"Cognito User Pool","detail":"1. User → Cognito User Pool → Sign In → JWT Tokens (ID, Access, Refresh)"},{"label":"Sign In","detail":"1. User → Cognito User Pool → Sign In → JWT Tokens (ID, Access, Refresh)"},{"label":"JWT Tokens (ID, Access, Refresh)","detail":"1. User → Cognito User Pool → Sign In → JWT Tokens (ID, Access, Refresh)"},{"label":"2. App","detail":"2. App → Cognito Identity Pool → Exchange JWT for AWS Credentials"},{"label":"Cognito Identity Pool","detail":"2. App → Cognito Identity Pool → Exchange JWT for AWS Credentials"},{"label":"Exchange JWT for AWS Credentials","detail":"2. App → Cognito Identity Pool → Exchange JWT for AWS Credentials"},{"label":"3. App","sub":"Call S3/DynamoDB directly with temporary AWS credentials","detail":"3. App → Call S3/DynamoDB directly with temporary AWS credentials"}]}
+/>
 
 ---
 
@@ -98,13 +100,11 @@ Cognito provides **authentication, authorization, and user management** for web/
 
 ### Custom Auth Flows
 
-```
-Standard: USERNAME_PASSWORD_AUTH → Cognito validates → tokens
-Custom:   CUSTOM_AUTH → Define Auth Challenge → Create Challenge
-          → User responds → Verify Challenge → tokens
-
-Use cases: Magic link login, CAPTCHA, biometrics, passwordless
-```
+<InteractiveFlowDiagram
+  title={"Custom Auth Flows"}
+  variant={"flow"}
+  nodes={[{"label":"Standard: USERNAME_PASSWORD_AUTH","sub":"Cognito validates → tokens","detail":"Standard: USERNAME_PASSWORD_AUTH → Cognito validates → tokens"},{"label":"Custom: CUSTOM_AUTH","sub":"Define Auth Challenge → Create Challenge","detail":"Custom: CUSTOM_AUTH → Define Auth Challenge → Create Challenge"},{"label":"→ User responds","sub":"Verify Challenge → tokens","detail":"→ User responds → Verify Challenge → tokens"},{"label":"Use cases: Magic link login, CAPTCHA, biometrics, passwordless"}]}
+/>
 
 ---
 
@@ -112,15 +112,11 @@ Use cases: Magic link login, CAPTCHA, biometrics, passwordless
 
 ### Flow
 
-```
-User authenticates (User Pool / Google / Facebook / SAML)
-    ↓ JWT Token
-Cognito Identity Pool
-    ↓ GetId → GetCredentialsForIdentity (or AssumeRoleWithWebIdentity)
-Temporary AWS Credentials (AccessKey + SecretKey + SessionToken)
-    ↓
-Client calls AWS APIs directly (S3, DynamoDB, etc.)
-```
+<InteractiveFlowDiagram
+  title={"Flow"}
+  variant={"flow"}
+  nodes={[{"label":"User authenticates","sub":"User Pool / Google / Facebook / SAML","detail":"User authenticates (User Pool / Google / Facebook / SAML)"},{"label":"↓ JWT Token"},{"label":"Cognito Identity Pool"},{"label":"↓ GetId","sub":"GetCredentialsForIdentity (or AssumeRoleWithWebIdentity)","detail":"↓ GetId → GetCredentialsForIdentity (or AssumeRoleWithWebIdentity)"},{"label":"Temporary AWS Credentials","sub":"AccessKey + SecretKey + SessionToken","detail":"Temporary AWS Credentials (AccessKey + SecretKey + SessionToken)"},{"label":"Client calls AWS APIs directly","sub":"S3, DynamoDB, etc.","detail":"Client calls AWS APIs directly (S3, DynamoDB, etc.)"}]}
+/>
 
 ### IAM Roles in Identity Pools
 
@@ -171,12 +167,11 @@ Assign different IAM roles based on user attributes:
 
 ### Cognito User Pool Authorizer (REST API)
 
-```
-Client → Authorization: Bearer <Access Token>
-    → API Gateway → Cognito Authorizer → Validates JWT
-    → ✅ Valid → Forward to Lambda
-    → ❌ Invalid → 401 Unauthorized
-```
+<InteractiveFlowDiagram
+  title={"Cognito User Pool Authorizer (REST API)"}
+  variant={"flow"}
+  nodes={[{"label":"Client","sub":"Authorization: Bearer <Access Token>","detail":"Client → Authorization: Bearer <Access Token>"},{"label":"→ API Gateway","sub":"Cognito Authorizer → Validates JWT","detail":"→ API Gateway → Cognito Authorizer → Validates JWT"},{"label":"→ ✅ Valid","sub":"Forward to Lambda","detail":"→ ✅ Valid → Forward to Lambda"},{"label":"→ ❌ Invalid","sub":"401 Unauthorized","detail":"→ ❌ Invalid → 401 Unauthorized"}]}
+/>
 
 - Built-in, no Lambda needed
 - Validates JWT signature against User Pool's JWKS

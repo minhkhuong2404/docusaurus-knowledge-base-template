@@ -3,6 +3,8 @@ title: Object-Oriented Programming in Java
 description: Guide to object-oriented programming in Java, covering encapsulation, inheritance, polymorphism, abstraction, and SOLID principles.
 tags: [java, oop, object-oriented-programming, solid]
 ---
+import InteractiveFlowDiagram from '@site/src/components/InteractiveFlowDiagram';
+
 
 # Object-Oriented Programming in Java
 
@@ -1135,11 +1137,11 @@ Level 5 — Service Abstraction
 
 In Clean Architecture, abstraction enforces the **Dependency Rule** — outer layers depend on inner layers through abstractions:
 
-```
-Controller → UseCase (interface) ← UseCaseImpl
-                                        ↓
-                              Repository (interface) ← JpaRepositoryImpl
-```
+<InteractiveFlowDiagram
+  title={"Abstraction and the Dependency Rule"}
+  variant={"flow"}
+  nodes={[{"label":"Controller → UseCase (interface)","sub":"UseCaseImpl","detail":"Controller → UseCase (interface) ← UseCaseImpl"},{"label":"Repository (interface)","sub":"JpaRepositoryImpl","detail":"Repository (interface) ← JpaRepositoryImpl"}]}
+/>
 
 Inner layers define the interfaces. Outer layers implement them. This is abstraction + DIP working together.
 
@@ -1222,16 +1224,11 @@ public class OrderService {
 
 The four OOP pillars aren't isolated concepts — they **reinforce each other**:
 
-```
-Encapsulation
-    ↓ protects internal state
-Abstraction
-    ↓ hides complexity behind interfaces
-Inheritance / Composition
-    ↓ enables code reuse and specialization
-Polymorphism
-    ↓ allows runtime flexibility and extensibility
-```
+<InteractiveFlowDiagram
+  title={"How the 4 Pillars Work Together"}
+  variant={"flow"}
+  nodes={[{"label":"Encapsulation"},{"label":"↓ protects internal state"},{"label":"Abstraction"},{"label":"↓ hides complexity behind interfaces"},{"label":"Inheritance / Composition"},{"label":"↓ enables code reuse and specialization"},{"label":"Polymorphism"},{"label":"↓ allows runtime flexibility and extensibility"}]}
+/>
 
 **A real example showing all four:**
 
@@ -1331,13 +1328,11 @@ public class OrderService {
 
 ## Quick Reference
 
-```
-OOP in Java
-├── Encapsulation  → private fields + public getters/setters + business methods
-├── Inheritance    → extends (single), implements (multiple), sealed (Java 17+)
-├── Polymorphism   → overloading (compile-time), overriding (runtime), generics
-└── Abstraction    → abstract class, interface, default methods, records
-```
+<InteractiveFlowDiagram
+  title={"Quick Reference"}
+  variant={"hierarchy"}
+  nodes={[{"label":"OOP in Java"},{"label":"Encapsulation","sub":"private fields + public getters/setters + business methods","detail":"Encapsulation → private fields + public getters/setters + business methods","level":1},{"label":"Inheritance","sub":"extends (single), implements (multiple), sealed (Java 17+)","detail":"Inheritance → extends (single), implements (multiple), sealed (Java 17+)","level":1},{"label":"Polymorphism","sub":"overloading (compile-time), overriding (runtime), generics","detail":"Polymorphism → overloading (compile-time), overriding (runtime), generics","level":1},{"label":"Abstraction","sub":"abstract class, interface, default methods, records","detail":"Abstraction → abstract class, interface, default methods, records","level":1}]}
+/>
 
 ---
 

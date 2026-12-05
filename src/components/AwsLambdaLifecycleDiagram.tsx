@@ -70,39 +70,39 @@ export default function AwsLambdaLifecycleDiagram(): React.JSX.Element {
           {phase === 'cold' ? (
             <svg viewBox="0 0 760 190" style={{ width: '100%', height: 'auto', display: 'block' }}>
               <defs>
-                <marker id="cold-arr" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto"><path d="M 0 0 L 6 3 L 0 6 Z" fill="#38bdf8" /></marker>
+                <marker id="cold-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38bdf8" /></marker>
               </defs>
 
               {/* Step 1: Download */}
               <g transform="translate(25, 45)">
                 <rect width="155" height="75" rx="8" fill="rgba(56, 189, 248, 0.12)" stroke="#38bdf8" strokeWidth="1.5" />
                 <text x="77" y="24" textAnchor="middle" fill="#38bdf8" fontSize="11" fontWeight="700">1. Download Code</text>
-                <text x="77" y="44" textAnchor="middle" fill="#94a3b8" fontSize="9">Fetches ZIP from S3</text>
-                <text x="77" y="58" textAnchor="middle" fill="#64748b" fontSize="8.5">or ECR Container</text>
+                <text x="77" y="44" textAnchor="middle" fill="#94a3b8" fontSize="10.5">Fetches ZIP from S3</text>
+                <text x="77" y="58" textAnchor="middle" fill="#94a3b8" fontSize="10.5">or ECR Container</text>
               </g>
 
               {/* Step 2: MicroVM */}
               <g transform="translate(210, 45)">
                 <rect width="155" height="75" rx="8" fill="rgba(56, 189, 248, 0.12)" stroke="#38bdf8" strokeWidth="1.5" />
                 <text x="77" y="24" textAnchor="middle" fill="#38bdf8" fontSize="11" fontWeight="700">2. Firecracker VM</text>
-                <text x="77" y="44" textAnchor="middle" fill="#94a3b8" fontSize="9">Isolates microVM</text>
-                <text x="77" y="58" textAnchor="middle" fill="#64748b" fontSize="8.5">Dedicated cgroups/ENI</text>
+                <text x="77" y="44" textAnchor="middle" fill="#94a3b8" fontSize="10.5">Isolates microVM</text>
+                <text x="77" y="58" textAnchor="middle" fill="#94a3b8" fontSize="10.5">Dedicated cgroups/ENI</text>
               </g>
 
               {/* Step 3: Runtime Init */}
               <g transform="translate(395, 45)">
                 <rect width="155" height="75" rx="8" fill="rgba(56, 189, 248, 0.12)" stroke="#38bdf8" strokeWidth="1.5" />
                 <text x="77" y="24" textAnchor="middle" fill="#38bdf8" fontSize="11" fontWeight="700">3. Boot Runtime</text>
-                <text x="77" y="44" textAnchor="middle" fill="#94a3b8" fontSize="9">JVM / Node.js / Python</text>
-                <text x="77" y="58" textAnchor="middle" fill="#64748b" fontSize="8.5">Bootstrap environment</text>
+                <text x="77" y="44" textAnchor="middle" fill="#94a3b8" fontSize="10.5">JVM / Node.js / Python</text>
+                <text x="77" y="58" textAnchor="middle" fill="#94a3b8" fontSize="10.5">Bootstrap environment</text>
               </g>
 
               {/* Step 4: Run Static Init */}
               <g transform="translate(580, 45)">
                 <rect width="155" height="75" rx="8" fill="rgba(167, 139, 250, 0.15)" stroke="#a78bfa" strokeWidth="1.5" />
                 <text x="77" y="24" textAnchor="middle" fill="#a78bfa" fontSize="11" fontWeight="700">4. Run Static Init</text>
-                <text x="77" y="44" textAnchor="middle" fill="#c4b5fd" fontSize="9">DB Pools &amp; SDK Clients</text>
-                <text x="77" y="58" textAnchor="middle" fill="#94a3b8" fontSize="8.5">Up to 10s (Unbilled)</text>
+                <text x="77" y="44" textAnchor="middle" fill="#c4b5fd" fontSize="10.5">DB Pools &amp; SDK Clients</text>
+                <text x="77" y="58" textAnchor="middle" fill="#94a3b8" fontSize="10.5">Up to 10s (Unbilled)</text>
               </g>
 
               {/* Connecting Paths */}
@@ -117,7 +117,7 @@ export default function AwsLambdaLifecycleDiagram(): React.JSX.Element {
           ) : phase === 'warm' ? (
             <svg viewBox="0 0 760 190" style={{ width: '100%', height: 'auto', display: 'block' }}>
               <defs>
-                <marker id="warm-arr" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto"><path d="M 0 0 L 6 3 L 0 6 Z" fill="#34d399" /></marker>
+                <marker id="warm-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#34d399" /></marker>
               </defs>
 
               {/* Cached MicroVM Container */}
@@ -139,7 +139,7 @@ export default function AwsLambdaLifecycleDiagram(): React.JSX.Element {
                   <text x="115" y="20" textAnchor="middle" fill="#34d399" fontSize="11" fontWeight="700">
                     5. Execute Handler()
                   </text>
-                  <text x="115" y="34" textAnchor="middle" fill="#86efac" fontSize="9">
+                  <text x="115" y="34" textAnchor="middle" fill="#86efac" fontSize="10.5">
                     Only Billed Phase (~5ms – 100ms)
                   </text>
                 </g>
@@ -155,21 +155,21 @@ export default function AwsLambdaLifecycleDiagram(): React.JSX.Element {
           ) : (
             <svg viewBox="0 0 760 190" style={{ width: '100%', height: 'auto', display: 'block' }}>
               <defs>
-                <marker id="shut-arr" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto"><path d="M 0 0 L 6 3 L 0 6 Z" fill="#f87171" /></marker>
+                <marker id="shut-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#f87171" /></marker>
               </defs>
 
               <g transform="translate(100, 35)">
                 <rect width="250" height="80" rx="8" fill="rgba(245, 158, 11, 0.12)" stroke="#f59e0b" strokeWidth="1.5" />
                 <text x="125" y="30" textAnchor="middle" fill="#f59e0b" fontSize="12" fontWeight="700">6. Environment Frozen</text>
-                <text x="125" y="50" textAnchor="middle" fill="#fcd34d" fontSize="9.5">Execution paused between invokes</text>
-                <text x="125" y="65" textAnchor="middle" fill="#94a3b8" fontSize="8.5">Background threads halted</text>
+                <text x="125" y="50" textAnchor="middle" fill="#fcd34d" fontSize="10.5">Execution paused between invokes</text>
+                <text x="125" y="65" textAnchor="middle" fill="#94a3b8" fontSize="10.5">Background threads halted</text>
               </g>
 
               <g transform="translate(410, 35)">
                 <rect width="250" height="80" rx="8" fill="rgba(248, 113, 113, 0.15)" stroke="#f87171" strokeWidth="1.5" />
                 <text x="125" y="30" textAnchor="middle" fill="#f87171" fontSize="12" fontWeight="700">7. MicroVM Reclaimed</text>
-                <text x="125" y="50" textAnchor="middle" fill="#fca5a5" fontSize="9.5">After ~5–15 mins idle time</text>
-                <text x="125" y="65" textAnchor="middle" fill="#ef4444" fontSize="8.5">Environment destroyed</text>
+                <text x="125" y="50" textAnchor="middle" fill="#fca5a5" fontSize="10.5">After ~5–15 mins idle time</text>
+                <text x="125" y="65" textAnchor="middle" fill="#ef4444" fontSize="10.5">Environment destroyed</text>
               </g>
 
               <path d="M 350 75 L 405 75" fill="none" stroke="#f87171" strokeWidth="2" markerEnd="url(#shut-arr)" className="interactive-diagram-flowing-path" />

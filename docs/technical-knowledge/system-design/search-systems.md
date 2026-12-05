@@ -5,6 +5,8 @@ sidebar_label: Search Systems
 description: Design patterns for full-text search, autocomplete, faceted search, and search-as-you-type using Elasticsearch, inverted indexes, and Spring Data Elasticsearch.
 tags: [search, elasticsearch, full-text-search, autocomplete, inverted-index, relevance, faceted-search]
 ---
+import InteractiveFlowDiagram from '@site/src/components/InteractiveFlowDiagram';
+
 
 # Search Systems
 
@@ -31,24 +33,11 @@ SELECT * FROM products WHERE description LIKE '%bluetooth speaker%';
 
 ## Inverted Index
 
-```
-Documents:
-  Doc1: "bluetooth speaker portable"
-  Doc2: "wireless speaker home"
-  Doc3: "bluetooth headphones portable"
-
-Inverted Index:
-  "bluetooth"  → [Doc1, Doc3]
-  "speaker"    → [Doc1, Doc2]
-  "portable"   → [Doc1, Doc3]
-  "wireless"   → [Doc2]
-  "headphones" → [Doc3]
-
-Query "bluetooth speaker":
-  "bluetooth" → [Doc1, Doc3]
-  "speaker"   → [Doc1, Doc2]
-  Intersection → Doc1 (highest score: matches both terms)
-```
+<InteractiveFlowDiagram
+  title={"Inverted Index"}
+  variant={"flow"}
+  nodes={[{"label":"Documents:"},{"label":"Doc1: \"bluetooth speaker portable\""},{"label":"Doc2: \"wireless speaker home\""},{"label":"Doc3: \"bluetooth headphones portable\""},{"label":"Inverted Index:"},{"label":"\"bluetooth\"","sub":"[Doc1, Doc3]","detail":"\"bluetooth\" → [Doc1, Doc3]"},{"label":"\"speaker\"","sub":"[Doc1, Doc2]","detail":"\"speaker\" → [Doc1, Doc2]"},{"label":"\"portable\"","sub":"[Doc1, Doc3]","detail":"\"portable\" → [Doc1, Doc3]"},{"label":"\"wireless\"","sub":"[Doc2]","detail":"\"wireless\" → [Doc2] · Additional stages: \"headphones\" → [Doc3] · Query \"bluetooth speaker\": · \"bluetooth\" → [Doc1, Doc3] · \"speaker\" → [Doc1, Doc2] · Intersection → Doc1 (highest score: matches both terms)"}]}
+/>
 
 ---
 
@@ -291,36 +280,19 @@ Better for partial word matching:
 
 ## Search Architecture
 
-```
-User Input → Search API
-                ↓
-           Query Parser (handle special chars, operators, quotes)
-                ↓
-           Query Builder (build ES query with filters, boosts)
-                ↓
-           Elasticsearch Cluster
-           (5 shards, 1 replica each = 10 nodes total for 100M docs)
-                ↓
-           Result Ranker (personalization, A/B test scoring)
-                ↓
-           Response Formatter
-                ↓
-           Client
-```
+<InteractiveFlowDiagram
+  title={"Search Architecture"}
+  variant={"flow"}
+  nodes={[{"label":"User Input","sub":"Search API","detail":"User Input → Search API"},{"label":"Query Parser","sub":"handle special chars, operators, quotes","detail":"Query Parser (handle special chars, operators, quotes)"},{"label":"Query Builder","sub":"build ES query with filters, boosts","detail":"Query Builder (build ES query with filters, boosts)"},{"label":"Elasticsearch Cluster"},{"label":"(5 shards, 1 replica each = 10 nodes total for 100M docs)"},{"label":"Result Ranker","sub":"personalization, A/B test scoring","detail":"Result Ranker (personalization, A/B test scoring)"},{"label":"Response Formatter"},{"label":"Client"}]}
+/>
 
 ### Data Sync: DB → Elasticsearch
 
-```
-Option 1: Dual-write (write to DB + ES in same transaction)
-  Risk: partial failure → inconsistency
-
-Option 2: CDC (Change Data Capture) via Debezium
-  DB binlog → Debezium → Kafka → ES Consumer
-  Reliable, near real-time (~1s lag)
-
-Option 3: Batch sync (nightly full reindex)
-  Simple, but stale data during day
-```
+<InteractiveFlowDiagram
+  title={"Data Sync: DB → Elasticsearch"}
+  variant={"flow"}
+  nodes={[{"label":"Option 1: Dual-write","sub":"write to DB + ES in same transaction","detail":"Option 1: Dual-write (write to DB + ES in same transaction)"},{"label":"Risk: partial failure","sub":"inconsistency","detail":"Risk: partial failure → inconsistency"},{"label":"Option 2: CDC (Change Data Capture) via Debezium"},{"label":"DB binlog","sub":"Debezium → Kafka → ES Consumer","detail":"DB binlog → Debezium → Kafka → ES Consumer"},{"label":"Reliable, near real-time","sub":"~1s lag","detail":"Reliable, near real-time (~1s lag)"},{"label":"Option 3: Batch sync","sub":"nightly full reindex","detail":"Option 3: Batch sync (nightly full reindex)"},{"label":"Simple, but stale data during day"}]}
+/>
 
 ```java
 // Debezium + Kafka → ES indexer
@@ -361,14 +333,11 @@ When designing a hyperscale search engine (Elasticsearch, OpenSearch, Apache Sol
 
 A production inverted index does not store a naive `HashMap<String, List<Integer>>` in memory (which would immediately trigger `OutOfMemoryError` at 100M+ unique terms). Instead, Apache Lucene splits the index into three ultra-compressed physical layers:
 
-```
-  [1. Term Index (FST in RAM)]      [2. Term Dictionary (.tim)]     [3. Posting Lists (.doc / .pos)]
-  ┌──────────────────────────┐      ┌─────────────────────────┐     ┌──────────────────────────────────┐
-  │ Finite State Transducer  │      │ On-Disk Sorted Terms    │     │ Compressed DocIDs + Term Freqs   │
-  │   "bl" ──► Block Offset  │ ───► │ • "bluetooth" (DF: 42k) │ ──► │ • FOR Delta: [102, +3, +14, +2]  │
-  │   "sp" ──► Block Offset  │      │ • "speaker"   (DF: 91k) │     │ • Roaring Bitmap (Filter Cache)  │
-  └──────────────────────────┘      └─────────────────────────┘     └──────────────────────────────────┘
-```
+<InteractiveFlowDiagram
+  title={"Inverted Index Internals: FST Term Dictionary, FOR Delta Encoding & Roaring Bitmaps"}
+  variant={"hierarchy"}
+  nodes={[{"label":"[1. Term Index (FST in RAM)] [2. Term Dictionary (.tim)] [3. Posting Lists (.doc / .pos)]"},{"label":"Finite State Transducer On-Disk Sorted Terms Compressed DocIDs + Term Freqs","level":1},{"label":"\"bl\" Block Offset • \"bluetooth\" (DF: 42k) • FOR Delta: [102, +3, +14, +2]","level":2},{"label":"\"sp\" Block Offset • \"speaker\" (DF: 91k) • Roaring Bitmap","sub":"Filter Cache","detail":"\"sp\" Block Offset • \"speaker\" (DF: 91k) • Roaring Bitmap (Filter Cache)","level":2}]}
+/>
 
 1. **Term Index via Finite State Transducer (FST in Heap RAM)**:
    - Storing every unique string term in RAM is prohibitively expensive. Lucene builds a **Finite State Transducer (FST)**—a directed acyclic word graph (automaton) that shares both **common prefixes and common suffixes** across terms while mapping each prefix to the disk block offset of the `.tim` Term Dictionary.
@@ -389,19 +358,11 @@ A production inverted index does not store a naive `HashMap<String, List<Integer
 
 Why are Lucene segments **strictly immutable**, and how does Elasticsearch make newly indexed documents searchable within **1 second** without calling expensive disk `fsync` on every write?
 
-```
-  Incoming Document Write (PUT /products/_doc/1)
-        │
-        ├──────────────────────────────────────► [1. In-Memory IndexBuffer]
-        │                                                  │
-        │                                        (Every 1s: Refresh)
-        │                                                  ▼
-        │                                        [2. OS Page Cache Segment] ◄── Searchable in 1s (NRT)!
-        ▼                                                  │
-  [3. Translog (WAL)]                            (Every 30m or Translog Full: Flush / Lucene Commit)
-  (fsync every 5s or per-request)                          ▼
-        └──────────────────────────────────────► [4. Physical Disk Segment (.cfs/.doc) + Truncate Translog]
-```
+<InteractiveFlowDiagram
+  title={"Lucene Immutable Segments, Tiered Merging & Near Real-Time (NRT) Lifecycle"}
+  variant={"hierarchy"}
+  nodes={[{"label":"Incoming Document Write","sub":"PUT /products/_doc/1","detail":"Incoming Document Write (PUT /products/_doc/1)"},{"label":"[1. In-Memory IndexBuffer]","level":3},{"label":"(Every 1s: Refresh)","level":3},{"label":"[2. OS Page Cache Segment] Searchable in 1s (NRT)!","level":3},{"label":"[3. Translog (WAL)]","sub":"Every 30m or Translog Full: Flush / Lucene Commit","detail":"[3. Translog (WAL)] (Every 30m or Translog Full: Flush / Lucene Commit)"},{"label":"(fsync every 5s or per-request)"},{"label":"[4. Physical Disk Segment (.cfs/.doc) + Truncate Translog]","level":3}]}
+/>
 
 1. **Why Immutability?** Rewriting compressed FSTs and delta-encoded posting lists in-place when a single document changes is physically impossible without corrupting bit-packed offsets. Therefore, Lucene writes new documents into **new, immutable mini-inverted indexes called Segments**:
    - **Lock-Free Concurrent Reads**: Because segments never mutate, search threads require zero locks and rely heavily on the Linux **OS Page Cache (`mmap`)**.

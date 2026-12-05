@@ -93,9 +93,7 @@ export default function CapMicroservicesDiagram(): React.JSX.Element {
         <div className="interactive-diagram-svg-wrapper interactive-diagram-grid-bg">
           <svg viewBox="0 0 350 200" className="interactive-diagram-svg">
             <defs>
-              <marker id="mc-arr" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
-                <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="rgba(148,163,184,0.2)" />
-              </marker>
+              <marker id="mc-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="rgba(148,163,184,0.2)" /></marker>
             </defs>
 
             {/* Service connections */}
@@ -139,7 +137,7 @@ export default function CapMicroservicesDiagram(): React.JSX.Element {
               );
             })}
 
-            <text x="175" y="190" textAnchor="middle" fill="#475569" fontSize="8" fontStyle="italic">
+            <text x="175" y="190" textAnchor="middle" fill="#cbd5e1" fontSize="10.5" fontStyle="italic">
               💡 Click any service box to check its database requirements.
             </text>
           </svg>

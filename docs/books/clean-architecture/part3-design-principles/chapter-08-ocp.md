@@ -12,6 +12,8 @@ tags:
   - extension
   - architecture
 ---
+import InteractiveFlowDiagram from '@site/src/components/InteractiveFlowDiagram';
+
 
 # Chapter 8: OCP — The Open-Closed Principle
 
@@ -75,15 +77,11 @@ Martin makes a bold statement: **OCP is the driving motivation behind Clean Arch
 
 The "closed" part is about **protection hierarchy**:
 
-```
-Business Rules (closed to everything below)
-       ↑ depends on abstractions
-Use Cases (closed to presenters and DB)
-       ↑ depends on abstractions
-Interface Adapters (closed to frameworks)
-       ↑ depends on abstractions
-Frameworks & Drivers (open, changes freely)
-```
+<InteractiveFlowDiagram
+  title={"OCP as the Goal of Architecture"}
+  variant={"flow"}
+  nodes={[{"label":"Business Rules","sub":"closed to everything below","detail":"Business Rules (closed to everything below)"},{"label":"↑ depends on abstractions"},{"label":"Use Cases","sub":"closed to presenters and DB","detail":"Use Cases (closed to presenters and DB)"},{"label":"↑ depends on abstractions"},{"label":"Interface Adapters","sub":"closed to frameworks","detail":"Interface Adapters (closed to frameworks)"},{"label":"↑ depends on abstractions"},{"label":"Frameworks & Drivers","sub":"open, changes freely","detail":"Frameworks & Drivers (open, changes freely)"}]}
+/>
 
 When a framework changes (Spring Boot version upgrade, JPA API change), only the outermost ring is affected. Business rules are not recompiled, not retested.
 

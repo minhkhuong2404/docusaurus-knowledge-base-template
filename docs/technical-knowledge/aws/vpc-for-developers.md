@@ -17,6 +17,8 @@ tags:
   - dva-c02
   - domain-2
 ---
+import InteractiveFlowDiagram from '@site/src/components/InteractiveFlowDiagram';
+
 
 # VPC Fundamentals for Developers
 
@@ -26,17 +28,11 @@ tags:
 
 ## VPC Building Blocks
 
-```
-VPC (10.0.0.0/16)
-  ├── Public Subnet (10.0.1.0/24)  ← Internet Gateway attached → internet access
-  │     ├── NAT Gateway
-  │     └── Load Balancer
-  │
-  └── Private Subnet (10.0.10.0/24)  ← No direct internet route
-        ├── Lambda (in VPC)
-        ├── EC2 App Servers
-        └── RDS / ElastiCache
-```
+<InteractiveFlowDiagram
+  title={"VPC Building Blocks"}
+  variant={"hierarchy"}
+  nodes={[{"label":"VPC","sub":"10.0.0.0/16","detail":"VPC (10.0.0.0/16)"},{"label":"Public Subnet (10.0.1.0/24)","sub":"Internet Gateway attached → internet access","detail":"Public Subnet (10.0.1.0/24) ← Internet Gateway attached → internet access","level":2},{"label":"NAT Gateway","level":3},{"label":"Load Balancer","level":3},{"label":"Private Subnet (10.0.10.0/24)","sub":"No direct internet route","detail":"Private Subnet (10.0.10.0/24) ← No direct internet route","level":2},{"label":"Lambda","sub":"in VPC","detail":"Lambda (in VPC)","level":3},{"label":"EC2 App Servers","level":3},{"label":"RDS / ElastiCache","level":3}]}
+/>
 
 ---
 
@@ -61,11 +57,11 @@ VPC (10.0.0.0/16)
 
 Allows **private subnet resources** (Lambda, EC2) to access the internet **outbound only**:
 
-```
-Private Lambda → NAT Gateway (public subnet) → Internet Gateway → Internet
-                     ↑
-                Elastic IP attached
-```
+<InteractiveFlowDiagram
+  title={"NAT Gateway"}
+  variant={"flow"}
+  nodes={[{"label":"Private Lambda","detail":"Private Lambda → NAT Gateway (public subnet) → Internet Gateway → Internet"},{"label":"NAT Gateway (public subnet)","detail":"Private Lambda → NAT Gateway (public subnet) → Internet Gateway → Internet"},{"label":"Internet Gateway","detail":"Private Lambda → NAT Gateway (public subnet) → Internet Gateway → Internet"},{"label":"Internet","detail":"Private Lambda → NAT Gateway (public subnet) → Internet Gateway → Internet"},{"label":"Elastic IP attached"}]}
+/>
 
 - NAT Gateway must be in a **public subnet**
 - Costs money per hour + per GB processed
@@ -88,15 +84,11 @@ Access AWS services **privately** — traffic stays within AWS backbone, no inte
 | **Gateway Endpoint** | S3, DynamoDB | Free — added to route table |
 | **Interface Endpoint (PrivateLink)** | Most AWS services (SQS, SNS, Lambda, Secrets Manager...) | ENI in your subnet — costs per hour + per GB |
 
-```
-# Without VPC Endpoint:
-Lambda (private subnet) → NAT Gateway → Internet → DynamoDB endpoint
-                          ($$$, public internet)
-
-# With Gateway Endpoint for DynamoDB:
-Lambda (private subnet) → VPC Endpoint → DynamoDB
-                          (free, private, no NAT needed)
-```
+<InteractiveFlowDiagram
+  title={"VPC Endpoints"}
+  variant={"flow"}
+  nodes={[{"label":"# Without VPC Endpoint:"},{"label":"Lambda (private subnet)","sub":"NAT Gateway → Internet → DynamoDB endpoint","detail":"Lambda (private subnet) → NAT Gateway → Internet → DynamoDB endpoint"},{"label":"($$$, public internet)"},{"label":"# With Gateway Endpoint for DynamoDB:"},{"label":"Lambda (private subnet)","sub":"VPC Endpoint → DynamoDB","detail":"Lambda (private subnet) → VPC Endpoint → DynamoDB"},{"label":"(free, private, no NAT needed)"}]}
+/>
 
 ### When to Use VPC Endpoints
 - Lambda in VPC accessing DynamoDB/S3 → **Gateway Endpoint** (free)
@@ -126,13 +118,11 @@ Previously, Lambda VPC cold starts were slow (ENI creation took ~10s). Since 202
 
 ### Common Lambda in VPC Pattern
 
-```
-Lambda (private subnet)
-  ├── RDS / ElastiCache → via Security Group (same VPC)
-  ├── DynamoDB / S3 → via Gateway VPC Endpoint (no internet)
-  ├── SQS / Secrets Manager → via Interface VPC Endpoint
-  └── External API (Stripe, etc.) → via NAT Gateway
-```
+<InteractiveFlowDiagram
+  title={"Common Lambda in VPC Pattern"}
+  variant={"hierarchy"}
+  nodes={[{"label":"Lambda","sub":"private subnet","detail":"Lambda (private subnet)"},{"label":"RDS / ElastiCache","sub":"via Security Group (same VPC)","detail":"RDS / ElastiCache → via Security Group (same VPC)","level":2},{"label":"DynamoDB / S3","sub":"via Gateway VPC Endpoint (no internet)","detail":"DynamoDB / S3 → via Gateway VPC Endpoint (no internet)","level":2},{"label":"SQS / Secrets Manager","sub":"via Interface VPC Endpoint","detail":"SQS / Secrets Manager → via Interface VPC Endpoint","level":2},{"label":"External API (Stripe, etc.)","sub":"via NAT Gateway","detail":"External API (Stripe, etc.) → via NAT Gateway","level":2}]}
+/>
 
 ---
 

@@ -180,60 +180,56 @@ export default function MacAddressArpDiagram(): React.JSX.Element {
             <div style={{ backgroundColor: 'var(--ifm-card-background-color, #f7fdf9)', borderRadius: '10px', padding: '12px', border: '1px solid rgba(152, 162, 179, 0.3)', marginBottom: '14px' }}>
               <svg viewBox="0 0 800 200" width="100%" height="auto" style={{ overflow: 'visible' }}>
                 <defs>
-                  <marker id="arp-req-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-                    <path d="M 0 1 L 9 5 L 0 9 z" fill="#0284c7" />
-                  </marker>
-                  <marker id="arp-reply-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-                    <path d="M 0 1 L 9 5 L 0 9 z" fill="#15803d" />
-                  </marker>
+                  <marker id="arp-req-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0284c7" /></marker>
+                  <marker id="arp-reply-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#15803d" /></marker>
                 </defs>
 
                 {/* Host A */}
                 <g transform="translate(30, 40)">
                   <rect width="180" height="90" rx="8" fill="var(--ifm-background-color, #ffffff)" stroke="#0284c7" strokeWidth="2"/>
                   <text x="90" y="24" textAnchor="middle" fill="var(--ifm-color-content)" fontWeight="700" fontSize="12">Host A (Initiator)</text>
-                  <text x="90" y="44" textAnchor="middle" fill="#334155" fontSize="10">IP: 192.168.1.10</text>
-                  <text x="90" y="60" textAnchor="middle" fill="#64748b" fontSize="10">MAC: 00:AA:11:22:33:44</text>
+                  <text x="90" y="44" textAnchor="middle" fill="#cbd5e1" fontSize="10">IP: 192.168.1.10</text>
+                  <text x="90" y="60" textAnchor="middle" fill="#94a3b8" fontSize="10">MAC: 00:AA:11:22:33:44</text>
                   <rect x="20" y="70" width="140" height="15" rx="3" fill="rgba(2, 132, 199, 0.1)"/>
-                  <text x="90" y="81" textAnchor="middle" fill="#0284c7" fontSize="9" fontWeight="600">ARP Cache: Empty</text>
+                  <text x="90" y="81" textAnchor="middle" fill="#0284c7" fontSize="10.5" fontWeight="600">ARP Cache: Empty</text>
                 </g>
 
                 {/* Layer 2 Switch */}
                 <g transform="translate(320, 30)">
                   <rect width="160" height="110" rx="8" fill="var(--ifm-background-color, #ffffff)" stroke="#64748b" strokeWidth="2"/>
                   <text x="80" y="24" textAnchor="middle" fill="var(--ifm-color-content)" fontWeight="700" fontSize="12">L2 Switch</text>
-                  <text x="80" y="42" textAnchor="middle" fill="#334155" fontSize="10">CAM Table (Port-MAC)</text>
+                  <text x="80" y="42" textAnchor="middle" fill="#cbd5e1" fontSize="10">CAM Table (Port-MAC)</text>
                   <rect x="15" y="52" width="130" height="46" rx="4" fill="var(--ifm-background-color, #f2f4f7)" stroke="rgba(152, 162, 179, 0.3)"/>
-                  <text x="25" y="68" fill="#334155" fontSize="9">Port 1: 00:AA:... (Learned)</text>
-                  <text x="25" y="86" fill="#334155" fontSize="9">{arpStep >= 2 ? 'Port 2: 00:BB:... (Learned)' : 'Floods Broadcast!'}</text>
+                  <text x="25" y="68" fill="#cbd5e1" fontSize="10.5">Port 1: 00:AA:... (Learned)</text>
+                  <text x="25" y="86" fill="#cbd5e1" fontSize="10.5">{arpStep >= 2 ? 'Port 2: 00:BB:... (Learned)' : 'Floods Broadcast!'}</text>
                 </g>
 
                 {/* Host B */}
                 <g transform="translate(590, 40)">
                   <rect width="180" height="90" rx="8" fill="var(--ifm-background-color, #ffffff)" stroke="#15803d" strokeWidth="2"/>
                   <text x="90" y="24" textAnchor="middle" fill="var(--ifm-color-content)" fontWeight="700" fontSize="12">Host B (Target)</text>
-                  <text x="90" y="44" textAnchor="middle" fill="#334155" fontSize="10">IP: 192.168.1.20</text>
-                  <text x="90" y="60" textAnchor="middle" fill="#64748b" fontSize="10">MAC: 00:BB:55:66:77:88</text>
+                  <text x="90" y="44" textAnchor="middle" fill="#cbd5e1" fontSize="10">IP: 192.168.1.20</text>
+                  <text x="90" y="60" textAnchor="middle" fill="#94a3b8" fontSize="10">MAC: 00:BB:55:66:77:88</text>
                   <rect x="20" y="70" width="140" height="15" rx="3" fill="rgba(21, 128, 61, 0.1)"/>
-                  <text x="90" y="81" textAnchor="middle" fill="#15803d" fontSize="9" fontWeight="600">{arpStep >= 2 ? 'Reply Sent' : 'Awaiting Request'}</text>
+                  <text x="90" y="81" textAnchor="middle" fill="#15803d" fontSize="10.5" fontWeight="600">{arpStep >= 2 ? 'Reply Sent' : 'Awaiting Request'}</text>
                 </g>
 
                 {/* Packet Flow Arrows */}
                 {arpStep === 1 && (
                   <g>
-                    <path d="M 216 75 L 314 75" fill="none" stroke="#0284c7" strokeWidth="2.5" markerEnd="url(#arp-req-arrow)" />
-                    <text x="265" y="65" textAnchor="middle" fill="#0284c7" fontSize="9" fontWeight="600">ARP Request (Who has .20?)</text>
-                    <path d="M 486 75 L 584 75" fill="none" stroke="#0284c7" strokeWidth="2.5" markerEnd="url(#arp-req-arrow)" />
-                    <text x="535" y="65" textAnchor="middle" fill="#0284c7" fontSize="9" fontWeight="600">Flooded Broadcast (FF:FF:FF...)</text>
+                    <path d="M 216 75 L 314 75" fill="none" stroke="#0284c7" strokeWidth="2.5" markerEnd="url(#arp-req-arrow)"  className="interactive-diagram-flowing-path"/>
+                    <text x="265" y="65" textAnchor="middle" fill="#0284c7" fontSize="10.5" fontWeight="600">ARP Request (Who has .20?)</text>
+                    <path d="M 486 75 L 584 75" fill="none" stroke="#0284c7" strokeWidth="2.5" markerEnd="url(#arp-req-arrow)"  className="interactive-diagram-flowing-path"/>
+                    <text x="535" y="65" textAnchor="middle" fill="#0284c7" fontSize="10.5" fontWeight="600">Flooded Broadcast (FF:FF:FF...)</text>
                   </g>
                 )}
 
                 {arpStep === 2 && (
                   <g>
-                    <path d="M 584 95 L 486 95" fill="none" stroke="#15803d" strokeWidth="2.5" markerEnd="url(#arp-reply-arrow)" />
-                    <text x="535" y="112" textAnchor="middle" fill="#15803d" fontSize="9" fontWeight="600">ARP Reply (.20 is at 00:BB...)</text>
-                    <path d="M 314 95 L 216 95" fill="none" stroke="#15803d" strokeWidth="2.5" markerEnd="url(#arp-reply-arrow)" />
-                    <text x="265" y="112" textAnchor="middle" fill="#15803d" fontSize="9" fontWeight="600">Unicast Direct to Port 1</text>
+                    <path d="M 584 95 L 486 95" fill="none" stroke="#15803d" strokeWidth="2.5" markerEnd="url(#arp-reply-arrow)"  className="interactive-diagram-flowing-path"/>
+                    <text x="535" y="112" textAnchor="middle" fill="#15803d" fontSize="10.5" fontWeight="600">ARP Reply (.20 is at 00:BB...)</text>
+                    <path d="M 314 95 L 216 95" fill="none" stroke="#15803d" strokeWidth="2.5" markerEnd="url(#arp-reply-arrow)"  className="interactive-diagram-flowing-path"/>
+                    <text x="265" y="112" textAnchor="middle" fill="#15803d" fontSize="10.5" fontWeight="600">Unicast Direct to Port 1</text>
                   </g>
                 )}
 

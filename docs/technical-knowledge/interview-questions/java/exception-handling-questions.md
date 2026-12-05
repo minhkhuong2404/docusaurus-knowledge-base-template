@@ -5,6 +5,8 @@ sidebar_label: Exception Handling
 description: "Advanced exception handling interview questions focused on propagation, chaining, and layered design."
 tags: [java, interview, exception-handling, backend]
 ---
+import InteractiveFlowDiagram from '@site/src/components/InteractiveFlowDiagram';
+
 
 # Exception Handling Interview Questions - Part 2
 
@@ -15,17 +17,11 @@ This guide explores exception propagation through application layers, chaining, 
 Exception propagation is the process where an unhandled exception "bubbles up" the call stack from the method where it occurred to each successive caller until it is caught or reaches the JVM.
 
 ### The Flow in a Spring Boot Application
-```
-Database Driver (SQLException)
-    ↓ propagates to
-DAO/Repository Layer
-    ↓ propagates to
-Service Layer
-    ↓ propagates to
-Controller Layer
-    ↓ propagates to
-DispatcherServlet → ErrorController → HTTP Response
-```
+<InteractiveFlowDiagram
+  title={"The Flow in a Spring Boot Application"}
+  variant={"flow"}
+  nodes={[{"label":"Database Driver","sub":"SQLException","detail":"Database Driver (SQLException)"},{"label":"↓ propagates to"},{"label":"DAO/Repository Layer"},{"label":"↓ propagates to"},{"label":"Service Layer"},{"label":"↓ propagates to"},{"label":"Controller Layer"},{"label":"↓ propagates to"},{"label":"DispatcherServlet","sub":"ErrorController → HTTP Response","detail":"DispatcherServlet → ErrorController → HTTP Response"}]}
+/>
 
 ### The Risk
 If no layer handles the exception, it propagates to the JVM's default `UncaughtExceptionHandler`, which:

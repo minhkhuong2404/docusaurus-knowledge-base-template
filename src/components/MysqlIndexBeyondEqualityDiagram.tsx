@@ -132,12 +132,8 @@ export default function MysqlIndexBeyondEqualityDiagram({
             <div style={{ background: 'rgba(0,0,0,0.25)', borderRadius: '10px', padding: '14px', border: '1px solid rgba(255,255,255,0.08)', marginBottom: '14px' }}>
               <svg viewBox="0 0 820 280" style={{ width: '100%', height: 'auto', display: 'block' }}>
                 <defs>
-                  <marker id="seek-arrow-blue" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8" />
-                  </marker>
-                  <marker id="seek-arrow-red" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#f87171" />
-                  </marker>
+                  <marker id="seek-arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38bdf8" /></marker>
+                  <marker id="seek-arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#f87171" /></marker>
                 </defs>
 
                 {/* Left side: Query Box */}
@@ -485,9 +481,7 @@ export default function MysqlIndexBeyondEqualityDiagram({
             <div style={{ background: 'rgba(0,0,0,0.25)', borderRadius: '10px', padding: '14px', border: '1px solid rgba(255,255,255,0.08)', marginBottom: '14px' }}>
               <svg viewBox="0 0 820 260" style={{ width: '100%', height: 'auto', display: 'block' }}>
                 <defs>
-                  <marker id="icp-arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                    <path d="M 0 1 L 10 5 L 0 9 z" fill={icpMode === 'with_icp' ? '#34d399' : '#f87171'} />
-                  </marker>
+                  <marker id="icp-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill={icpMode === 'with_icp' ? '#34d399' : '#f87171'} /></marker>
                 </defs>
 
                 {/* Storage Engine InnoDB boundary */}
@@ -545,7 +539,7 @@ export default function MysqlIndexBeyondEqualityDiagram({
 
                 {/* Connecting arrow from Engine to Server */}
                 <path d="M 370 190 L 440 190" stroke={icpMode === 'with_icp' ? '#34d399' : '#f87171'} strokeWidth="2" strokeDasharray="3 3" className="interactive-diagram-flowing-path" markerEnd="url(#icp-arrow)" />
-                <text x="380" y="180" fill={icpMode === 'with_icp' ? '#34d399' : '#f87171'} fontSize="9" fontWeight="700">
+                <text x="380" y="180" fill={icpMode === 'with_icp' ? '#34d399' : '#f87171'} fontSize="10.5" fontWeight="700">
                   {icpMode === 'with_icp' ? '20 rows' : '10,000 rows'}
                 </text>
               </svg>

@@ -160,9 +160,7 @@ export default function SweToAiEngineerEvolutionDiagram(): React.JSX.Element {
 
           <svg viewBox="0 0 760 170" className="interactive-diagram-svg" style={{ maxHeight: '190px' }}>
             <defs>
-              <marker id="evo-arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                <path d="M 0 1 L 10 5 L 0 9 z" fill={phase.color} />
-              </marker>
+              <marker id="evo-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill={phase.color} /></marker>
               <filter id="glowBallEvo" x="-20%" y="-20%" width="140%" height="140%">
                 <feGaussianBlur stdDeviation="3" result="blur" />
                 <feComposite in="SourceGraphic" in2="blur" operator="over" />

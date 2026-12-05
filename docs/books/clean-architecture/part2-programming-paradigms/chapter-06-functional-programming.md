@@ -11,6 +11,8 @@ tags:
   - concurrency
   - architecture
 ---
+import InteractiveFlowDiagram from '@site/src/components/InteractiveFlowDiagram';
+
 
 # Chapter 6: Functional Programming
 
@@ -123,13 +125,11 @@ The aggregate only publishes immutable events; state is always reconstructed fro
 
 Spring's `@Transactional` boundary is exactly the "mutable state fence":
 
-```
-Domain / Use Cases       ← Pure: no side effects, fully unit-testable
-       ↕  (immutable DTOs / commands / events)
-Adapters / Repositories  ← @Transactional: where mutation is committed
-       ↕
-Database / Message Bus   ← Where state actually persists
-```
+<InteractiveFlowDiagram
+  title={"The Architectural Segregation Pattern"}
+  variant={"flow"}
+  nodes={[{"label":"Domain / Use Cases","sub":"Pure: no side effects, fully unit-testable","detail":"Domain / Use Cases ← Pure: no side effects, fully unit-testable"},{"label":"↕","sub":"immutable DTOs / commands / events","detail":"↕ (immutable DTOs / commands / events)"},{"label":"Adapters / Repositories","sub":"@Transactional: where mutation is committed","detail":"Adapters / Repositories ← @Transactional: where mutation is committed"},{"label":"Database / Message Bus","sub":"Where state actually persists","detail":"Database / Message Bus ← Where state actually persists"}]}
+/>
 
 Everything inside the use case should be a pure function of its inputs. Spring infrastructure handles the commit.
 

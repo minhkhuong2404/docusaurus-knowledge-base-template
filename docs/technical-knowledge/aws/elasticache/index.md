@@ -15,6 +15,8 @@ tags:
   - dva-c02
   - domain-1
 ---
+import InteractiveFlowDiagram from '@site/src/components/InteractiveFlowDiagram';
+
 
 # Amazon ElastiCache
 
@@ -52,11 +54,11 @@ tags:
 
 ### 1. Lazy Loading (Cache-Aside)
 
-```
-App → Cache? 
-        ├── HIT → Return data ✅
-        └── MISS → Query DB → Write to Cache → Return data
-```
+<InteractiveFlowDiagram
+  title={"Lazy Loading (Cache-Aside)"}
+  variant={"hierarchy"}
+  nodes={[{"label":"App","sub":"Cache?","detail":"App → Cache?"},{"label":"HIT","sub":"Return data ✅","detail":"HIT → Return data ✅","level":3},{"label":"MISS","sub":"Query DB → Write to Cache → Return data","detail":"MISS → Query DB → Write to Cache → Return data","level":3}]}
+/>
 
 ```java
 // Spring Boot with Redis (Spring Data Redis)

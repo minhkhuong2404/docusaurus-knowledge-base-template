@@ -133,9 +133,7 @@ export default function TokenInvalidationFlowDiagram(): React.JSX.Element {
       <div className="interactive-diagram-svg-wrapper interactive-diagram-grid-bg" style={{ padding: '1.25rem 0' }}>
         <svg viewBox="0 0 800 280" className="interactive-diagram-svg">
           <defs>
-            <marker id="arrow-blue" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-              <path d="M 0 2 L 8 5 L 0 8 z" fill="context-fill" />
-            </marker>
+            <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="context-fill" /></marker>
 
             <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
               <feDropShadow dx="0" dy="2" stdDeviation="3" floodColor="#000" floodOpacity="0.4" />
@@ -146,8 +144,8 @@ export default function TokenInvalidationFlowDiagram(): React.JSX.Element {
           <g transform="translate(60, 40)" filter="url(#shadow)">
             <rect x="0" y="0" width="130" height="70" rx="8" fill="#0f172a" stroke="#34d399" strokeWidth="1.8" />
             <text x="65" y="24" fill="#34d399" fontSize="11" fontWeight="700" textAnchor="middle">📱 Device A (Current)</text>
-            <text x="65" y="42" fill="#94a3b8" fontSize="9" textAnchor="middle">Session: sess_101</text>
-            <text x="65" y="56" fill="#64748b" fontSize="8" textAnchor="middle">TokenVer: v1</text>
+            <text x="65" y="42" fill="#94a3b8" fontSize="10.5" textAnchor="middle">Session: sess_101</text>
+            <text x="65" y="56" fill="#94a3b8" fontSize="10.5" textAnchor="middle">TokenVer: v1</text>
           </g>
 
           {/* Node 2: Device B (Remote / Stolen) */}
@@ -173,33 +171,33 @@ export default function TokenInvalidationFlowDiagram(): React.JSX.Element {
             >
               💻 Device B {activeMode !== 'rotation' ? '(Evicted)' : '(Remote)'}
             </text>
-            <text x="65" y="42" fill="#94a3b8" fontSize="9" textAnchor="middle">Session: sess_202</text>
-            <text x="65" y="56" fill="#64748b" fontSize="8" textAnchor="middle">TokenVer: v1</text>
+            <text x="65" y="42" fill="#94a3b8" fontSize="10.5" textAnchor="middle">Session: sess_202</text>
+            <text x="65" y="56" fill="#94a3b8" fontSize="10.5" textAnchor="middle">TokenVer: v1</text>
           </g>
 
           {/* Node 3: API Gateway & Auth Server */}
           <g transform="translate(320, 100)" filter="url(#shadow)">
             <rect x="0" y="0" width="160" height="85" rx="8" fill="#0f172a" stroke="#a78bfa" strokeWidth="2" />
             <text x="80" y="25" fill="#a78bfa" fontSize="12" fontWeight="700" textAnchor="middle">🛡️ API Gateway / Auth</text>
-            <text x="80" y="44" fill="#cbd5e1" fontSize="9.5" textAnchor="middle">JWT Verification Filter</text>
-            <text x="80" y="60" fill="#94a3b8" fontSize="8.5" textAnchor="middle">Checks iat vs pwd_updated_at</text>
-            <text x="80" y="73" fill="#64748b" fontSize="8" textAnchor="middle">Verifies Token Version</text>
+            <text x="80" y="44" fill="#cbd5e1" fontSize="10.5" textAnchor="middle">JWT Verification Filter</text>
+            <text x="80" y="60" fill="#94a3b8" fontSize="10.5" textAnchor="middle">Checks iat vs pwd_updated_at</text>
+            <text x="80" y="73" fill="#94a3b8" fontSize="10.5" textAnchor="middle">Verifies Token Version</text>
           </g>
 
           {/* Node 4: Database (Refresh Tokens Table) */}
           <g transform="translate(590, 35)" filter="url(#shadow)">
             <rect x="0" y="0" width="150" height="75" rx="8" fill="#0f172a" stroke="#38bdf8" strokeWidth="1.8" />
             <text x="75" y="23" fill="#38bdf8" fontSize="11" fontWeight="700" textAnchor="middle">🗄️ Primary Database</text>
-            <text x="75" y="40" fill="#94a3b8" fontSize="9" textAnchor="middle">users (token_version)</text>
-            <text x="75" y="54" fill="#94a3b8" fontSize="9" textAnchor="middle">refresh_tokens (family_id)</text>
+            <text x="75" y="40" fill="#94a3b8" fontSize="10.5" textAnchor="middle">users (token_version)</text>
+            <text x="75" y="54" fill="#94a3b8" fontSize="10.5" textAnchor="middle">refresh_tokens (family_id)</text>
           </g>
 
           {/* Node 5: Redis Revocation Cache */}
           <g transform="translate(590, 160)" filter="url(#shadow)">
             <rect x="0" y="0" width="150" height="75" rx="8" fill="#0f172a" stroke="#f59e0b" strokeWidth="1.8" />
             <text x="75" y="23" fill="#f59e0b" fontSize="11" fontWeight="700" textAnchor="middle">⚡ Redis Cache</text>
-            <text x="75" y="40" fill="#94a3b8" fontSize="9" textAnchor="middle">user:revoked_before:&lt;uid&gt;</text>
-            <text x="75" y="55" fill="#64748b" fontSize="8.5" textAnchor="middle">TTL = Access Token max_exp</text>
+            <text x="75" y="40" fill="#94a3b8" fontSize="10.5" textAnchor="middle">user:revoked_before:&lt;uid&gt;</text>
+            <text x="75" y="55" fill="#94a3b8" fontSize="10.5" textAnchor="middle">TTL = Access Token max_exp</text>
           </g>
 
           {/* Connections & Flows according to Active Mode */}
@@ -207,16 +205,16 @@ export default function TokenInvalidationFlowDiagram(): React.JSX.Element {
             <>
               {/* Device A -> Gateway */}
               <path id="flow-a" d="M 190 75 L 320 120" fill="none" stroke="#34d399" strokeWidth="2" markerEnd="url(#arrow-blue)" fillOpacity="1" />
-              <text x="245" y="88" fill="#34d399" fontSize="8.5" fontWeight="600" textAnchor="middle">POST /refresh (v1)</text>
+              <text x="245" y="88" fill="#34d399" fontSize="10.5" fontWeight="600" textAnchor="middle">POST /refresh (v1)</text>
               <circle r="3.5" fill="#34d399"><animateMotion dur="2s" repeatCount="indefinite"><mpath href="#flow-a" /></animateMotion></circle>
 
               {/* Gateway -> DB */}
               <path id="flow-db" d="M 480 125 L 590 75" fill="none" stroke="#38bdf8" strokeWidth="1.8" markerEnd="url(#arrow-blue)" />
-              <text x="545" y="92" fill="#38bdf8" fontSize="8" textAnchor="middle">Rotate v1→v2 & Set Used</text>
+              <text x="545" y="92" fill="#38bdf8" fontSize="10.5" textAnchor="middle">Rotate v1→v2 & Set Used</text>
 
               {/* Device B Theft Attempt -> Gateway */}
               <path id="flow-b" d="M 190 200 L 320 160" fill="none" stroke="#f43f5e" strokeWidth="1.8" strokeDasharray="4,2" markerEnd="url(#arrow-blue)" />
-              <text x="245" y="195" fill="#f43f5e" fontSize="8.5" fontWeight="600" textAnchor="middle">Replay Stale v1 🚨</text>
+              <text x="245" y="195" fill="#f43f5e" fontSize="10.5" fontWeight="600" textAnchor="middle">Replay Stale v1 🚨</text>
               <circle r="3.5" fill="#f43f5e"><animateMotion dur="1.5s" repeatCount="indefinite"><mpath href="#flow-b" /></animateMotion></circle>
             </>
           )}
@@ -225,16 +223,16 @@ export default function TokenInvalidationFlowDiagram(): React.JSX.Element {
             <>
               {/* Device A Update Password -> Gateway */}
               <path id="flow-pass-a" d="M 190 75 L 320 120" fill="none" stroke="#34d399" strokeWidth="2" markerEnd="url(#arrow-blue)" />
-              <text x="240" y="88" fill="#34d399" fontSize="8.5" fontWeight="600" textAnchor="middle">Update Password (Keep Current)</text>
+              <text x="240" y="88" fill="#34d399" fontSize="10.5" fontWeight="600" textAnchor="middle">Update Password (Keep Current)</text>
               <circle r="3.5" fill="#34d399"><animateMotion dur="2s" repeatCount="indefinite"><mpath href="#flow-pass-a" /></animateMotion></circle>
 
               {/* Gateway -> DB Selective Delete */}
               <path id="flow-pass-db" d="M 480 125 L 590 75" fill="none" stroke="#34d399" strokeWidth="1.8" markerEnd="url(#arrow-blue)" />
-              <text x="540" y="92" fill="#34d399" fontSize="8" textAnchor="middle">DELETE session_id != sess_101</text>
+              <text x="540" y="92" fill="#34d399" fontSize="10.5" textAnchor="middle">DELETE session_id != sess_101</text>
 
               {/* Device B Attempted Access -> Gateway REJECTED */}
               <path id="flow-b-rej" d="M 190 200 L 320 160" fill="none" stroke="#f43f5e" strokeWidth="2" strokeDasharray="3,3" markerEnd="url(#arrow-blue)" />
-              <text x="250" y="198" fill="#f43f5e" fontSize="8.5" fontWeight="600" textAnchor="middle">401 Session Deleted ❌</text>
+              <text x="250" y="198" fill="#f43f5e" fontSize="10.5" fontWeight="600" textAnchor="middle">401 Session Deleted ❌</text>
             </>
           )}
 
@@ -242,16 +240,16 @@ export default function TokenInvalidationFlowDiagram(): React.JSX.Element {
             <>
               {/* Emergency Trigger -> Gateway */}
               <path id="flow-hack-trigger" d="M 190 75 L 320 120" fill="none" stroke="#f43f5e" strokeWidth="2" markerEnd="url(#arrow-blue)" />
-              <text x="235" y="85" fill="#f43f5e" fontSize="8.5" fontWeight="700" textAnchor="middle">Account Hacked! Wipe All</text>
+              <text x="235" y="85" fill="#f43f5e" fontSize="10.5" fontWeight="700" textAnchor="middle">Account Hacked! Wipe All</text>
               <circle r="3.5" fill="#f43f5e"><animateMotion dur="1.2s" repeatCount="indefinite"><mpath href="#flow-hack-trigger" /></animateMotion></circle>
 
               {/* Gateway -> DB Wipes All Refresh Tokens */}
               <path id="flow-hack-db" d="M 480 125 L 590 75" fill="none" stroke="#f43f5e" strokeWidth="2" markerEnd="url(#arrow-blue)" />
-              <text x="540" y="90" fill="#f43f5e" fontSize="8" textAnchor="middle">token_version++ & Wipe Tokens</text>
+              <text x="540" y="90" fill="#f43f5e" fontSize="10.5" textAnchor="middle">token_version++ & Wipe Tokens</text>
 
               {/* Gateway -> Redis Cache Push */}
               <path id="flow-hack-redis" d="M 480 145 L 590 195" fill="none" stroke="#f59e0b" strokeWidth="2" markerEnd="url(#arrow-blue)" />
-              <text x="540" y="180" fill="#f59e0b" fontSize="8" textAnchor="middle">SET user:revoked_before = NOW()</text>
+              <text x="540" y="180" fill="#f59e0b" fontSize="10.5" textAnchor="middle">SET user:revoked_before = NOW()</text>
               <circle r="3.5" fill="#f59e0b"><animateMotion dur="1.2s" repeatCount="indefinite"><mpath href="#flow-hack-redis" /></animateMotion></circle>
             </>
           )}

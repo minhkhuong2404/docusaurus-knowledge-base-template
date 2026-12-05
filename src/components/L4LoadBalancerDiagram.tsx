@@ -14,9 +14,7 @@ export default function L4LoadBalancerDiagram() {
       <div className="interactive-diagram-svg-wrapper interactive-diagram-grid-bg" style={{ padding: '16px' }}>
         <svg viewBox="0 0 500 130" className="interactive-diagram">
           <defs>
-            <marker id="arr-top2" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto">
-              <path d="M0,0 L0,6 L6,3 z" fill="#38bdf8" />
-            </marker>
+            <marker id="arr-top2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38bdf8" /></marker>
           </defs>
 
           {/* Client */}
@@ -26,7 +24,7 @@ export default function L4LoadBalancerDiagram() {
           {/* AWS NLB */}
           <rect x="150" y="40" width="110" height="50" rx="6" fill="#34d39918" stroke="#34d399" strokeWidth="1.5" />
           <text x="205" y="63" textAnchor="middle" fill="#34d399" fontSize="11" fontWeight="bold">AWS NLB (L4)</text>
-          <text x="205" y="77" textAnchor="middle" fill="#94a3b8" fontSize="8.5">(TCP Distribution)</text>
+          <text x="205" y="77" textAnchor="middle" fill="#94a3b8" fontSize="10.5">(TCP Distribution)</text>
 
           {/* Nginx Cluster */}
           <rect x="300" y="15" width="100" height="40" rx="6" fill="#a78bfa18" stroke="#a78bfa" strokeWidth="1.5" />
@@ -40,9 +38,9 @@ export default function L4LoadBalancerDiagram() {
           <text x="465" y="69" textAnchor="middle" fill="#fbbf24" fontSize="10" fontWeight="bold">Apps</text>
 
           {/* Connectors */}
-          <path d="M 100 65 L 142 65" stroke="#38bdf8" strokeWidth="1.5" markerEnd="url(#arr-top2)" />
-          <path d="M 260 60 L 292 35" stroke="#34d399" strokeWidth="1.5" markerEnd="url(#arr-top2)" />
-          <path d="M 260 70 L 292 95" stroke="#34d399" strokeWidth="1.5" markerEnd="url(#arr-top2)" />
+          <path d="M 100 65 L 142 65" stroke="#38bdf8" strokeWidth="1.5" markerEnd="url(#arr-top2)"  className="interactive-diagram-flowing-path"/>
+          <path d="M 260 60 L 292 35" stroke="#34d399" strokeWidth="1.5" markerEnd="url(#arr-top2)"  className="interactive-diagram-flowing-path"/>
+          <path d="M 260 70 L 292 95" stroke="#34d399" strokeWidth="1.5" markerEnd="url(#arr-top2)"  className="interactive-diagram-flowing-path"/>
           <path d="M 400 35 L 427 60" stroke="#a78bfa" strokeWidth="1.5" />
           <path d="M 400 95 L 427 65" stroke="#a78bfa" strokeWidth="1.5" />
         </svg>

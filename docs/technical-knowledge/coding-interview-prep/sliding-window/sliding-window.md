@@ -4,6 +4,8 @@ title: Sliding Window
 sidebar_position: 3
 description: Solve subarray and substring problems with the sliding window pattern
 ---
+import InteractiveFlowDiagram from '@site/src/components/InteractiveFlowDiagram';
+
 
 # 🪟 Sliding Window
 
@@ -94,18 +96,11 @@ public int lengthOfLongestSubstring(String s) {
 ```
 
 **Trace** for `"abcabcbb"`:
-```
-right=0 (a): window=[0,0]="a"  len=1
-right=1 (b): window=[0,1]="ab" len=2
-right=2 (c): window=[0,2]="abc" len=3
-right=3 (a): 'a' seen at 0 ≥ left=0 → left=1, window=[1,3]="bca" len=3
-right=4 (b): 'b' seen at 1 ≥ left=1 → left=2, window=[2,4]="cab" len=3
-right=5 (c): 'c' seen at 2 ≥ left=2 → left=3, window=[3,5]="abc" len=3
-right=6 (b): 'b' seen at 4 ≥ left=3 → left=5, window=[5,6]="cb" len=2
-right=7 (b): 'b' seen at 6 ≥ left=5 → left=7, window=[7,7]="b" len=1
-
-maxLen = 3
-```
+<InteractiveFlowDiagram
+  title={"Worked Example 1: Longest Substring Without Repeating Characters"}
+  variant={"flow"}
+  nodes={[{"label":"right=0 (a): window=[0,0]=\"a\" len=1"},{"label":"right=1 (b): window=[0,1]=\"ab\" len=2"},{"label":"right=2 (c): window=[0,2]=\"abc\" len=3"},{"label":"right=3 (a): 'a' seen at 0 ≥ left=0","sub":"left=1, window=[1,3]=\"bca\" len=3","detail":"right=3 (a): 'a' seen at 0 ≥ left=0 → left=1, window=[1,3]=\"bca\" len=3"},{"label":"right=4 (b): 'b' seen at 1 ≥ left=1","sub":"left=2, window=[2,4]=\"cab\" len=3","detail":"right=4 (b): 'b' seen at 1 ≥ left=1 → left=2, window=[2,4]=\"cab\" len=3"},{"label":"right=5 (c): 'c' seen at 2 ≥ left=2","sub":"left=3, window=[3,5]=\"abc\" len=3","detail":"right=5 (c): 'c' seen at 2 ≥ left=2 → left=3, window=[3,5]=\"abc\" len=3"},{"label":"right=6 (b): 'b' seen at 4 ≥ left=3","sub":"left=5, window=[5,6]=\"cb\" len=2","detail":"right=6 (b): 'b' seen at 4 ≥ left=3 → left=5, window=[5,6]=\"cb\" len=2"},{"label":"right=7 (b): 'b' seen at 6 ≥ left=5","sub":"left=7, window=[7,7]=\"b\" len=1","detail":"right=7 (b): 'b' seen at 6 ≥ left=5 → left=7, window=[7,7]=\"b\" len=1"},{"label":"maxLen = 3"}]}
+/>
 
 ---
 

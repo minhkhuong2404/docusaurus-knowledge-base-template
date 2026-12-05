@@ -56,12 +56,8 @@ export default function CacheStampedeThunderingHerdDiagram(): React.JSX.Element 
         <div className="interactive-diagram-svg-wrapper interactive-diagram-grid-bg">
           <svg viewBox="0 0 350 200" className="interactive-diagram-svg">
             <defs>
-              <marker id="stm-arr" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
-                <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="rgba(148,163,184,0.3)" />
-              </marker>
-              <marker id="stm-arr-color" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
-                <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#ef4444" />
-              </marker>
+              <marker id="stm-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="rgba(148,163,184,0.3)" /></marker>
+              <marker id="stm-arr-color" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#ef4444" /></marker>
             </defs>
 
             {/* Concurrent Requesters */}
@@ -82,7 +78,7 @@ export default function CacheStampedeThunderingHerdDiagram(): React.JSX.Element 
             {mode === 'STAMPEDE' ? (
               <g>
                 <rect x="140" y="55" width="70" height="50" rx="4" fill="rgba(239,68,68,0.1)" stroke="#ef4444" strokeWidth="1.2" strokeDasharray="3 3" />
-                <text x="175" y="80" textAnchor="middle" fill="#ef4444" fontSize="8" fontWeight="bold">Cache Miss</text>
+                <text x="175" y="80" textAnchor="middle" fill="#ef4444" fontSize="10.5" fontWeight="bold">Cache Miss</text>
                 <text x="175" y="92" textAnchor="middle" fill="#cbd5e1" fontSize="6.5">Expired Key</text>
 
                 {/* DB connection lines */}
@@ -92,7 +88,7 @@ export default function CacheStampedeThunderingHerdDiagram(): React.JSX.Element 
 
                 {/* Database target */}
                 <rect x="250" y="55" width="80" height="50" rx="5" fill="rgba(239,68,68,0.15)" stroke="#ef4444" strokeWidth="1.5" />
-                <text x="290" y="78" textAnchor="middle" fill="#ef4444" fontSize="8" fontWeight="bold">Database Server</text>
+                <text x="290" y="78" textAnchor="middle" fill="#ef4444" fontSize="10.5" fontWeight="bold">Database Server</text>
                 <text x="290" y="90" textAnchor="middle" fill="#ef4444" fontSize="6.5" fontWeight="bold">💥 OVERLOAD</text>
 
                 {/* Connections from Cache to DB */}
@@ -104,14 +100,14 @@ export default function CacheStampedeThunderingHerdDiagram(): React.JSX.Element 
               <g>
                 {/* SingleFlight Coalescing Lock */}
                 <rect x="140" y="45" width="80" height="75" rx="5" fill="rgba(52,211,153,0.1)" stroke="#34d399" strokeWidth="1.5" />
-                <text x="180" y="65" textAnchor="middle" fill="#34d399" fontSize="8" fontWeight="bold">SingleFlight</text>
+                <text x="180" y="65" textAnchor="middle" fill="#34d399" fontSize="10.5" fontWeight="bold">SingleFlight</text>
                 <rect x="150" y="78" width="60" height="30" rx="3" fill="rgba(251,191,36,0.1)" stroke="#fbbf24" strokeWidth="1.2" />
                 <text x="180" y="90" textAnchor="middle" fill="#fbbf24" fontSize="6.5" fontWeight="bold">Mutex Lock</text>
                 <text x="180" y="100" textAnchor="middle" fill="#cbd5e1" fontSize="5.5">1 queries, N wait</text>
 
                 {/* DB Connection - Only 1 line */}
                 <rect x="260" y="55" width="70" height="50" rx="5" fill="rgba(56,189,248,0.06)" stroke="#38bdf8" strokeWidth="1.2" />
-                <text x="295" y="80" textAnchor="middle" fill="#38bdf8" fontSize="8" fontWeight="bold">Database DB</text>
+                <text x="295" y="80" textAnchor="middle" fill="#38bdf8" fontSize="10.5" fontWeight="bold">Database DB</text>
                 <text x="295" y="92" textAnchor="middle" fill="#cbd5e1" fontSize="6.5">1 Safe Query</text>
 
                 <path d="M 220 80 L 252 80" fill="none" stroke="#34d399" strokeWidth="1.5" className="interactive-diagram-flowing-path active-path-green" markerEnd="url(#stm-arr)" />

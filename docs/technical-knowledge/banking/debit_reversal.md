@@ -5,6 +5,8 @@ sidebar_label: Debit Reversal
 description: Deep architectural guide to debit reversals in banking engines, double-entry immutable ledgers, ISO 8583 0400/0420 Store-and-Forward mechanisms, and distributed Saga compensation patterns.
 tags: [banking, ledger, reversal, microservices, saga, iso8583, iso20022]
 ---
+import InteractiveFlowDiagram from '@site/src/components/InteractiveFlowDiagram';
+
 
 # Debit Reversals — Ledger Accounting, Protocols & Distributed Sagas
 
@@ -20,28 +22,11 @@ In regulated banking systems (governed by Basel III, SOX, and GAAP), core ledger
 
 Every monetary movement requires an immutable debit and credit pair.
 
-```
-┌────────────────────────────────────────────────────────────────────────────────────────┐
-│                        DOUBLE-ENTRY LEDGER REVERSAL MECHANICS                          │
-│                                                                                        │
-│  STAGE 1: ORIGINAL TRANSACTION EXECUTION                                               │
-│  Customer initiates $500 payment. Funds leave deposit account into settlement transit. │
-│                                                                                        │
-│       DR (Debit)  Customer Deposit Liability (#2001)       $500.00                    │
-│       CR (Credit) Outbound Clearing Suspense Account (#1050)              $500.00      │
-│                                                                                        │
-│  ────────────────────────────────────────────────────────────────────────────────────  │
-│                                                                                        │
-│  STAGE 2: NETWORK FAILURE & COMPENSATING REVERSAL                                      │
-│  Payment fails to clear external switch. Compensating entry reverses the positions.   │
-│                                                                                        │
-│       DR (Debit)  Outbound Clearing Suspense Account (#1050) $500.00                   │
-│       CR (Credit) Customer Deposit Liability (#2001)                      $500.00      │
-│                                                                                        │
-│  Net Suspense Balance: $0.00  |  Customer Net Ledger Movement: $0.00                  │
-│  Audit Trail: 2 Distinct Journal Entries, Cryptographically Linked by OriginalTxID     │
-└────────────────────────────────────────────────────────────────────────────────────────┘
-```
+<InteractiveFlowDiagram
+  title={"Physical Ledger Mechanics: Double-Entry Immutability"}
+  variant={"hierarchy"}
+  nodes={[{"label":"DOUBLE-ENTRY LEDGER REVERSAL MECHANICS","level":3},{"label":"STAGE 1: ORIGINAL TRANSACTION EXECUTION","level":1},{"label":"Customer initiates $500 payment. Funds leave deposit account into settlement transit.","level":1},{"label":"DR (Debit) Customer Deposit Liability (#2001) $500.00","level":2},{"label":"CR (Credit) Outbound Clearing Suspense Account (#1050) $500.00","level":2},{"label":"STAGE 2: NETWORK FAILURE & COMPENSATING REVERSAL","level":1},{"label":"Payment fails to clear external switch. Compensating entry reverses the positions.","level":1},{"label":"DR (Debit) Outbound Clearing Suspense Account (#1050) $500.00","level":2},{"label":"CR (Credit) Customer Deposit Liability (#2001) $500.00","detail":"CR (Credit) Customer Deposit Liability (#2001) $500.00 · Additional stages: Net Suspense Balance: $0.00 | Customer Net Ledger Movement: $0.00 · Audit Trail: 2 Distinct Journal Entries, Cryptographically Linked by OriginalTxID","level":2}]}
+/>
 
 ### Ledger Booking Invariants
 1. **Balance Separation (Available vs. Booked / Current Balance)**:
@@ -58,27 +43,11 @@ Reversals are modeled differently across card networks (ISO 8583 / AS 2805) and 
 ### 2.1 ISO 8583 Card Switches (0400 / 0420 Reversals)
 In card acquiring and ATM networks, communication between POS terminals, ATM controllers, and the card switch relies on the ISO 8583 message hierarchy:
 
-```
-┌────────────────────────────────────────────────────────────────────────────────────────┐
-│                   ISO 8583 REVERSAL STORE-AND-FORWARD (SAF) FLOW                       │
-│                                                                                        │
-│   POS TERMINAL / ATM                         ACQUIRER / ISSUER SWITCH                  │
-│   ┌────────────────────┐                     ┌─────────────────────────────────────┐   │
-│   │ 1. Sends 0200 Auth │ ──────────────────> │ 2. Debits Customer / Reserves Hold  │   │
-│   │    (Financial Req) │                     │ 3. Generates 0210 Auth Response     │   │
-│   │                    │                     │    (Network packet dropped or slow) │   │
-│   │ 4. Read Timeout!   │                     └─────────────────────────────────────┘   │
-│   │    (Timer > 2500ms)│                                                               │
-│   │                    │                                                               │
-│   │ 5. Writes 0420 to  │                                                               │
-│   │    NVRAM SAF Queue │                                                               │
-│   │ 6. Sends 0420 Msg  │ ──────────────────> │ 7. Parses Field 90 (Orig Data Elem) │   │
-│   │    (Reversal Adv)  │                     │ 8. Matches Original STAN & RRN      │   │
-│   │                    │ <────────────────── │ 9. Executes Reversal & Sends 0430   │   │
-│   │ 10. Removes from   │    0430 (Resp)      │    (Response Code: 00 Approved)     │   │
-│   │     NVRAM queue    │                     └─────────────────────────────────────┘   │
-└────────────────────────────────────────────────────────────────────────────────────────┘
-```
+<InteractiveFlowDiagram
+  title={"1 ISO 8583 Card Switches (0400 / 0420 Reversals)"}
+  variant={"hierarchy"}
+  nodes={[{"label":"ISO 8583 REVERSAL STORE-AND-FORWARD (SAF) FLOW","level":3},{"label":"POS TERMINAL / ATM ACQUIRER / ISSUER SWITCH","level":1},{"label":"1. Sends 0200 Auth > 2. Debits Customer / Reserves Hold","level":2},{"label":"(Financial Req) 3. Generates 0210 Auth Response","level":3},{"label":"(Network packet dropped or slow)","level":3},{"label":"4. Read Timeout!","level":2},{"label":"(Timer > 2500ms)","level":3},{"label":"5. Writes 0420 to","level":2},{"label":"NVRAM SAF Queue","detail":"NVRAM SAF Queue · Additional stages: 6. Sends 0420 Msg > 7. Parses Field 90 (Orig Data Elem) · (Reversal Adv) 8. Matches Original STAN & RRN · < 9. Executes Reversal & Sends 0430 · 10. Removes from 0430 (Resp) (Response Code: 00 Approved) · NVRAM queue","level":3}]}
+/>
 
 #### Message Type Identifiers (MTI)
 - **`0400` (Acquirer Reversal Request)**: Requires immediate real-time response from the host switch.
@@ -140,27 +109,11 @@ In modern real-time gross settlement systems (e.g. SEPA Instant, FedNow, Austral
 
 Modern cloud banking architectures decompose core functions into distributed microservices. A single database ACID transaction cannot span across payment orchestration, risk analysis, core ledgers, and external SWIFT/FedNow gateways.
 
-```
-┌────────────────────────────────────────────────────────────────────────────────────────┐
-│                        SAGA ORCHESTRATION WITH COMPENSATING REVERSAL                   │
-│                                                                                        │
-│   PAYMENT ORCHESTRATOR           CORE LEDGER SERVICE           SCHEME GATEWAY (SWIFT)  │
-│   ┌────────────────────┐         ┌─────────────────────┐       ┌───────────────────┐   │
-│   │ 1. Start Saga      │         │                     │       │                   │   │
-│   │ 2. Execute Action  │ ──────> │ 3. Dr Customer Acct │       │                   │   │
-│   │                    │ <────── │    Returns: SUCCESS │       │                   │   │
-│   │                    │         └─────────────────────┘       │                   │   │
-│   │ 4. Dispatch pacs   │ ────────────────────────────────────> │ 5. Send Wire      │   │
-│   │                    │ < - - - - - - - - - - - - - - - - - - │    TIMEOUT (504)  │   │
-│   │                    │         (Network partition / crash)   └───────────────────┘   │
-│   │                    │                                                               │
-│   │ 6. TRIGGER SAGA    │                                                               │
-│   │    COMPENSATION    │ ──────> ┌─────────────────────┐                               │
-│   │                    │         │ 7. Post Compensating│                               │
-│   │                    │ <────── │    Ledger Credit    │                               │
-│   │ 8. Mark FAILED_REV │         └─────────────────────┘                               │
-└────────────────────────────────────────────────────────────────────────────────────────┘
-```
+<InteractiveFlowDiagram
+  title={"Distributed Systems Engineering: The Saga Compensation Pattern"}
+  variant={"hierarchy"}
+  nodes={[{"label":"SAGA ORCHESTRATION WITH COMPENSATING REVERSAL","level":3},{"label":"PAYMENT ORCHESTRATOR CORE LEDGER SERVICE SCHEME GATEWAY","sub":"SWIFT","detail":"PAYMENT ORCHESTRATOR CORE LEDGER SERVICE SCHEME GATEWAY (SWIFT)","level":1},{"label":"1. Start Saga","level":2},{"label":"2. Execute Action > 3. Dr Customer Acct","level":2},{"label":"< Returns: SUCCESS","level":3},{"label":"4. Dispatch pacs > 5. Send Wire","level":2},{"label":"< - - - - - - - - - - - - - - - - - - TIMEOUT (504)","level":3},{"label":"(Network partition / crash)","level":3},{"label":"6. TRIGGER SAGA","detail":"6. TRIGGER SAGA · Additional stages: COMPENSATION > · 7. Post Compensating · < Ledger Credit · 8. Mark FAILED_REV","level":2}]}
+/>
 
 ### 3.1 Compensating Transaction Guarantees
 1. **Semantic Reversibility**: A compensating transaction does not undo the original write; it applies an equal and opposite forward operation that restores financial neutrality.
@@ -179,22 +132,11 @@ In distributed payment routing, network latency can cause messages to arrive out
 3. The POS terminal times out after 3 seconds, cancels the transaction, and sends an `0420 Reversal Advice` over a secondary path.
 4. The **`0420 Reversal` arrives at the bank BEFORE the original `0200`**!
 
-```
-┌────────────────────────────────────────────────────────────────────────────────────────┐
-│                 RACE CONDITION: 0420 ARRIVES BEFORE ORIGINAL 0200                      │
-│                                                                                        │
-│   Time  Terminal                     Payment Switch / Core Ledger                      │
-│    │                                                                                   │
-│   T1    Sends 0200 ───────────────> (Trapped in slow network buffer)                   │
-│   T2    Timeout!                                                                       │
-│   T3    Sends 0420 ───────────────> Arrives at Switch!                                 │
-│                                     Query: "Find original 0200 to reverse"             │
-│                                     Result: NOT FOUND!                                 │
-│                                                                                        │
-│   FATAL FLAW APPROACH: If switch ignores the 0420, then at T4 when 0200 arrives:      │
-│   Switch processes 0200 -> Customer is debited for a purchase they never received!     │
-└────────────────────────────────────────────────────────────────────────────────────────┘
-```
+<InteractiveFlowDiagram
+  title={"Gotcha 1: The Out-of-Order \"Late-Arriving Transaction\" Race Condition"}
+  variant={"hierarchy"}
+  nodes={[{"label":"RACE CONDITION: 0420 ARRIVES BEFORE ORIGINAL 0200","level":3},{"label":"Time Terminal Payment Switch / Core Ledger","level":1},{"label":"T1 Sends 0200 >","sub":"Trapped in slow network buffer","detail":"T1 Sends 0200 > (Trapped in slow network buffer)","level":1},{"label":"T2 Timeout!","level":1},{"label":"T3 Sends 0420 > Arrives at Switch!","level":1},{"label":"Query: \"Find original 0200 to reverse\"","level":3},{"label":"Result: NOT FOUND!","level":3},{"label":"FATAL FLAW APPROACH: If switch ignores the 0420, then at T4 when 0200 arrives:","level":1},{"label":"Switch processes 0200","sub":"Customer is debited for a purchase they never received!","detail":"Switch processes 0200 -> Customer is debited for a purchase they never received!","level":1}]}
+/>
 
 #### Production Defense: The Ghost Matching / Pending Reversal Table
 - When an `0420 Reversal` arrives and the original transaction does not exist in the active ledger, the engine **must not drop it**.

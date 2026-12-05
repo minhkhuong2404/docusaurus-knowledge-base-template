@@ -33,15 +33,13 @@ export default function GitCommitInternalsDiagram(): React.JSX.Element {
             <svg viewBox="0 0 580 170" style={{ width: '100%', height: 'auto' }}>
               <defs>
                 {['#38bdf8', '#fbbf24', '#34d399'].map(c => (
-                  <marker key={c} id={`git-arr-${c.slice(1)}`} markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-                    <path d="M0,0 L0,6 L8,3 z" fill={c} />
-                  </marker>
+                  <marker key={c} id={`git-arr-${c.slice(1)}`} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill={c} /></marker>
                 ))}
               </defs>
 
-              <line x1="180" y1="82" x2="222" y2="82" stroke="#38bdf8" strokeWidth="2" markerEnd="url(#git-arr-38bdf8)" />
-              <line x1="370" y1="65" x2="412" y2="47" stroke="#fbbf24" strokeWidth="2" markerEnd="url(#git-arr-fbbf24)" />
-              <line x1="370" y1="95" x2="412" y2="115" stroke="#fbbf24" strokeWidth="2" markerEnd="url(#git-arr-fbbf24)" />
+              <line x1="180" y1="82" x2="222" y2="82" stroke="#38bdf8" strokeWidth="2" markerEnd="url(#git-arr-38bdf8)"  className="interactive-diagram-flowing-path"/>
+              <line x1="370" y1="65" x2="412" y2="47" stroke="#fbbf24" strokeWidth="2" markerEnd="url(#git-arr-fbbf24)"  className="interactive-diagram-flowing-path"/>
+              <line x1="370" y1="95" x2="412" y2="115" stroke="#fbbf24" strokeWidth="2" markerEnd="url(#git-arr-fbbf24)"  className="interactive-diagram-flowing-path"/>
 
               {OBJECTS.map(n => {
                 const isActive = selected === n.id;
@@ -49,7 +47,7 @@ export default function GitCommitInternalsDiagram(): React.JSX.Element {
                   <g key={n.id} onClick={() => setSelected(selected === n.id ? null : n.id)} style={{ cursor: 'pointer' }}>
                     <rect x={n.x} y={n.y} width={n.w} height={n.h} rx="8" fill={isActive ? `${n.color}25` : `${n.color}10`} stroke={n.color} strokeWidth={isActive ? 2 : 1.5} />
                     <text x={n.x + n.w / 2} y={n.y + 26} textAnchor="middle" fill={n.color} fontSize="11" fontWeight="700">{n.label}</text>
-                    <text x={n.x + n.w / 2} y={n.y + 44} textAnchor="middle" fill={n.color} fontSize="8.5" opacity={0.7}>{n.subtitle}</text>
+                    <text x={n.x + n.w / 2} y={n.y + 44} textAnchor="middle" fill={n.color} fontSize="10.5" opacity={0.7}>{n.subtitle}</text>
                   </g>
                 );
               })}

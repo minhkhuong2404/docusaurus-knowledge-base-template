@@ -5,6 +5,8 @@ sidebar_label: Cryptography
 description: Practical cryptography for Java engineers — AES-GCM, RSA, HMAC, digital signatures, key management, secure random, constant-time comparisons. Pairs with the Keys, Signing & TLS doc.
 tags: [cryptography, encryption, hashing, aes, rsa, hmac, digital-signature, key-management, java, spring]
 ---
+import InteractiveFlowDiagram from '@site/src/components/InteractiveFlowDiagram';
+
 
 # Cryptography & Secure Design
 
@@ -164,15 +166,11 @@ String hexHash = HexFormat.of().formatHex(hash);
 
 ### Key Hierarchy
 
-```
-Master Key (HSM — Hardware Security Module)
-    ↓ encrypts
-Key Encryption Key (KEK) — stored in Vault
-    ↓ encrypts
-Data Encryption Key (DEK) — rotates frequently
-    ↓ encrypts
-Your Data
-```
+<InteractiveFlowDiagram
+  title={"Key Hierarchy"}
+  variant={"flow"}
+  nodes={[{"label":"Master Key (HSM","sub":"Hardware Security Module)","detail":"Master Key (HSM — Hardware Security Module)"},{"label":"↓ encrypts"},{"label":"Key Encryption Key (KEK)","sub":"stored in Vault","detail":"Key Encryption Key (KEK) — stored in Vault"},{"label":"↓ encrypts"},{"label":"Data Encryption Key (DEK)","sub":"rotates frequently","detail":"Data Encryption Key (DEK) — rotates frequently"},{"label":"↓ encrypts"},{"label":"Your Data"}]}
+/>
 
 ### Key Rotation with Version Tracking
 

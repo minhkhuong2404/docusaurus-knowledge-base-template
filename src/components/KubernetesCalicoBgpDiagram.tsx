@@ -141,12 +141,8 @@ export default function KubernetesCalicoBgpDiagram({ initialTab }: { initialTab?
               <div className="interactive-diagram-svg-wrapper interactive-diagram-grid-bg" style={{ borderRadius: '8px', padding: '12px', background: '#0d0f1e' }}>
                 <svg viewBox="0 0 460 300" style={{ width: '100%', height: 'auto', display: 'block' }}>
                   <defs>
-                    <marker id="calico-arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
-                      <path d="M 0 0 L 6 3 L 0 6 Z" fill="#38bdf8" />
-                    </marker>
-                    <marker id="calico-arrow-green" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
-                      <path d="M 0 0 L 6 3 L 0 6 Z" fill="#34d399" />
-                    </marker>
+                    <marker id="calico-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38bdf8" /></marker>
+                    <marker id="calico-arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#34d399" /></marker>
                   </defs>
 
                   {/* Worker Node Host Boundary */}
@@ -158,15 +154,15 @@ export default function KubernetesCalicoBgpDiagram({ initialTab }: { initialTab?
                   <text x="35" y="65" fill="#34d399" fontSize="11" fontWeight="700">Pod Netns (10.244.1.5)</text>
                   <rect x="35" y="75" width="70" height="24" rx="4" fill="#047857" />
                   <text x="50" y="91" fill="#ffffff" fontSize="10" fontWeight="600">eth0</text>
-                  <text x="115" y="91" fill="#94a3b8" fontSize="9">App Container</text>
+                  <text x="115" y="91" fill="#94a3b8" fontSize="10.5">App Container</text>
 
                   {/* Veth Connection */}
                   <path d="M 105 87 C 150 87, 160 130, 110 138" fill="none" stroke="#34d399" strokeWidth="2" strokeDasharray="3 3" />
-                  <text x="145" y="112" fill="#34d399" fontSize="8">veth pair</text>
+                  <text x="145" y="112" fill="#34d399" fontSize="10.5">veth pair</text>
 
                   {/* Host Root Namespace caliXXX */}
                   <rect x="35" y="128" width="75" height="24" rx="4" fill="#1e293b" stroke="#34d399" />
-                  <text x="44" y="144" fill="#86efac" fontSize="9.5" fontWeight="600">cali9b4c</text>
+                  <text x="44" y="144" fill="#86efac" fontSize="10.5" fontWeight="600">cali9b4c</text>
 
                   {/* Calico-node DaemonSet Box */}
                   <rect x="235" y="45" width="200" height="150" rx="6" fill="rgba(30, 41, 59, 0.9)" stroke="#38bdf8" strokeWidth="1.5" />
@@ -194,7 +190,7 @@ export default function KubernetesCalicoBgpDiagram({ initialTab }: { initialTab?
                   <g onClick={() => setSelectedComp('kernel_fib')} style={{ cursor: 'pointer' }}>
                     <rect x="25" y="210" width="410" height="42" rx="6" fill={selectedComp === 'kernel_fib' ? 'rgba(167, 139, 250, 0.3)' : 'rgba(15, 23, 42, 0.95)'} stroke="#a78bfa" strokeWidth={selectedComp === 'kernel_fib' ? 2 : 1.2} />
                     <text x="35" y="230" fill="#e9d5ff" fontSize="10.5" fontWeight="700">🧠 Linux Kernel FIB & Netfilter (Routing Table & iptables/eBPF)</text>
-                    <text x="35" y="244" fill="#94a3b8" fontSize="8.5">10.244.2.0/26 via 192.168.1.20 dev eth0 (Direct L3 Routing - No Encap)</text>
+                    <text x="35" y="244" fill="#94a3b8" fontSize="10.5">10.244.2.0/26 via 192.168.1.20 dev eth0 (Direct L3 Routing - No Encap)</text>
                   </g>
 
                   {/* Physical eth0 */}
@@ -277,19 +273,19 @@ export default function KubernetesCalicoBgpDiagram({ initialTab }: { initialTab?
 
                       {/* 5 Nodes in a ring, fully interconnected */}
                       <circle cx="220" cy="55" r="18" fill="#1e293b" stroke="#f87171" strokeWidth="2" />
-                      <text x="220" y="59" textAnchor="middle" fill="#ffffff" fontSize="9" fontWeight="700">Node 1</text>
+                      <text x="220" y="59" textAnchor="middle" fill="#ffffff" fontSize="10.5" fontWeight="700">Node 1</text>
 
                       <circle cx="340" cy="115" r="18" fill="#1e293b" stroke="#f87171" strokeWidth="2" />
-                      <text x="340" y="119" textAnchor="middle" fill="#ffffff" fontSize="9" fontWeight="700">Node 2</text>
+                      <text x="340" y="119" textAnchor="middle" fill="#ffffff" fontSize="10.5" fontWeight="700">Node 2</text>
 
                       <circle cx="300" cy="210" r="18" fill="#1e293b" stroke="#f87171" strokeWidth="2" />
-                      <text x="300" y="214" textAnchor="middle" fill="#ffffff" fontSize="9" fontWeight="700">Node 3</text>
+                      <text x="300" y="214" textAnchor="middle" fill="#ffffff" fontSize="10.5" fontWeight="700">Node 3</text>
 
                       <circle cx="140" cy="210" r="18" fill="#1e293b" stroke="#f87171" strokeWidth="2" />
-                      <text x="140" y="214" textAnchor="middle" fill="#ffffff" fontSize="9" fontWeight="700">Node 4</text>
+                      <text x="140" y="214" textAnchor="middle" fill="#ffffff" fontSize="10.5" fontWeight="700">Node 4</text>
 
                       <circle cx="100" cy="115" r="18" fill="#1e293b" stroke="#f87171" strokeWidth="2" />
-                      <text x="100" y="119" textAnchor="middle" fill="#ffffff" fontSize="9" fontWeight="700">Node 5</text>
+                      <text x="100" y="119" textAnchor="middle" fill="#ffffff" fontSize="10.5" fontWeight="700">Node 5</text>
 
                       {/* Fully connected lines */}
                       <line x1="220" y1="55" x2="340" y2="115" stroke="#f87171" strokeWidth="1" strokeDasharray="3 3" />
@@ -307,7 +303,7 @@ export default function KubernetesCalicoBgpDiagram({ initialTab }: { initialTab?
                       <line x1="140" y1="210" x2="100" y2="115" stroke="#f87171" strokeWidth="1" strokeDasharray="3 3" />
 
                       <rect x="130" y="235" width="180" height="20" rx="4" fill="rgba(248, 113, 113, 0.2)" stroke="#f87171" />
-                      <text x="220" y="249" textAnchor="middle" fill="#fca5a5" fontSize="9" fontWeight="700">
+                      <text x="220" y="249" textAnchor="middle" fill="#fca5a5" fontSize="10.5" fontWeight="700">
                         N = 1000 ➔ 499,500 BGP Sessions!
                       </text>
                     </g>
@@ -320,13 +316,13 @@ export default function KubernetesCalicoBgpDiagram({ initialTab }: { initialTab?
                       {/* Central Route Reflectors */}
                       <rect x="150" y="50" width="140" height="42" rx="6" fill="#064e3b" stroke="#34d399" strokeWidth="2" />
                       <text x="220" y="68" textAnchor="middle" fill="#a7f3d0" fontSize="10" fontWeight="700">Route Reflectors (RR)</text>
-                      <text x="220" y="82" textAnchor="middle" fill="#6ee7b7" fontSize="8">Hosted on Control-Plane Nodes</text>
+                      <text x="220" y="82" textAnchor="middle" fill="#6ee7b7" fontSize="10.5">Hosted on Control-Plane Nodes</text>
 
                       {/* Worker nodes at bottom */}
                       {[-140, -70, 0, 70, 140].map((offset, i) => (
                         <g key={i}>
                           <circle cx={220 + offset} cy="180" r="16" fill="#1e293b" stroke="#38bdf8" strokeWidth="1.5" />
-                          <text x={220 + offset} y="184" textAnchor="middle" fill="#e0f2fe" fontSize="8" fontWeight="600">
+                          <text x={220 + offset} y="184" textAnchor="middle" fill="#e0f2fe" fontSize="10.5" fontWeight="600">
                             W{i + 1}
                           </text>
                           {/* Directed BGP line to RR */}
@@ -335,7 +331,7 @@ export default function KubernetesCalicoBgpDiagram({ initialTab }: { initialTab?
                       ))}
 
                       <rect x="120" y="232" width="200" height="22" rx="4" fill="rgba(52, 211, 153, 0.15)" stroke="#34d399" />
-                      <text x="220" y="247" textAnchor="middle" fill="#6ee7b7" fontSize="9" fontWeight="700">
+                      <text x="220" y="247" textAnchor="middle" fill="#6ee7b7" fontSize="10.5" fontWeight="700">
                         N = 1000, 3 RRs ➔ Only 3,000 BGP Sessions (99.4% drop!)
                       </text>
                     </g>

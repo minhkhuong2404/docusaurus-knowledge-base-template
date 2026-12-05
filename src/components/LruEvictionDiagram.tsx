@@ -144,7 +144,7 @@ export default function LruEvictionDiagram(): React.JSX.Element {
                   {/* Connecting line / arrow */}
                   {!isTail && (
                     <svg width="20" height="20" viewBox="0 0 20 20" style={{ fill: 'none', stroke: 'rgba(255,255,255,0.15)', strokeWidth: '1.5' }}>
-                      <path d="M 0 10 L 16 10" markerEnd="url(#aside-arr)" stroke="rgba(255,255,255,0.3)" />
+                      <path d="M 0 10 L 16 10" markerEnd="url(#aside-arr)" stroke="rgba(255,255,255,0.3)"  className="interactive-diagram-flowing-path"/>
                       <polygon points="12,7 17,10 12,13" fill="rgba(255,255,255,0.3)" />
                     </svg>
                   )}

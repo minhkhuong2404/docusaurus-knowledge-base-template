@@ -260,29 +260,21 @@ export default function OpenSearchSplunkMigrationDiagram({
           <div className="interactive-diagram-svg-wrapper interactive-diagram-grid-bg" style={{ padding: '12px' }}>
             <svg viewBox="0 0 800 250" className="interactive-diagram-svg" style={{ width: '100%', minWidth: '660px' }}>
               <defs>
-                <marker id="os-arr-cyan" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-                  <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="context-fill" stroke="context-stroke" style={{ fill: '#38bdf8' }} />
-                </marker>
-                <marker id="os-arr-amber" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-                  <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="context-fill" stroke="context-stroke" style={{ fill: '#fbbf24' }} />
-                </marker>
-                <marker id="os-arr-emerald" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-                  <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="context-fill" stroke="context-stroke" style={{ fill: '#34d399' }} />
-                </marker>
-                <marker id="os-arr-purple" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-                  <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="context-fill" stroke="context-stroke" style={{ fill: '#a78bfa' }} />
-                </marker>
+                <marker id="os-arr-cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="context-fill" /></marker>
+                <marker id="os-arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="context-fill" /></marker>
+                <marker id="os-arr-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="context-fill" /></marker>
+                <marker id="os-arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="context-fill" /></marker>
               </defs>
 
               {/* Row 1 Label: Legacy Splunk Tier */}
-              <text x="20" y="24" fill="#f87171" fontSize="9.5" fontWeight="700">
+              <text x="20" y="24" fill="#f87171" fontSize="10.5" fontWeight="700">
                 SPLUNK LEGACY PIPELINE (Schema-on-Read • Per-GB Ingest License)
               </text>
               <rect x="20" y="32" width="155" height="44" rx="6" fill="#0d0f1e" stroke="rgba(248, 113, 113, 0.5)" strokeWidth="1.3" />
               <text x="97" y="51" textAnchor="middle" fill="#f87171" fontSize="10" fontWeight="700">
                 Universal Forwarder
               </text>
-              <text x="97" y="65" textAnchor="middle" fill="#94a3b8" fontSize="8">
+              <text x="97" y="65" textAnchor="middle" fill="#94a3b8" fontSize="10.5">
                 inputs.conf / outputs.conf
               </text>
 
@@ -290,7 +282,7 @@ export default function OpenSearchSplunkMigrationDiagram({
               <text x="302" y="51" textAnchor="middle" fill="#f87171" fontSize="10" fontWeight="700">
                 Heavy Forwarder (HF)
               </text>
-              <text x="302" y="65" textAnchor="middle" fill="#94a3b8" fontSize="8">
+              <text x="302" y="65" textAnchor="middle" fill="#94a3b8" fontSize="10.5">
                 props.conf / transforms.conf
               </text>
 
@@ -298,7 +290,7 @@ export default function OpenSearchSplunkMigrationDiagram({
               <text x="515" y="51" textAnchor="middle" fill="#f87171" fontSize="10" fontWeight="700">
                 Splunk Indexer Tier
               </text>
-              <text x="515" y="65" textAnchor="middle" fill="#94a3b8" fontSize="8">
+              <text x="515" y="65" textAnchor="middle" fill="#94a3b8" fontSize="10.5">
                 rawdata journal + tsidx files
               </text>
 
@@ -306,7 +298,7 @@ export default function OpenSearchSplunkMigrationDiagram({
               <text x="710" y="51" textAnchor="middle" fill="#f87171" fontSize="10" fontWeight="700">
                 Search Head (SPL)
               </text>
-              <text x="710" y="65" textAnchor="middle" fill="#94a3b8" fontSize="8">
+              <text x="710" y="65" textAnchor="middle" fill="#94a3b8" fontSize="10.5">
                 Regex parse at Query Time
               </text>
 
@@ -317,7 +309,7 @@ export default function OpenSearchSplunkMigrationDiagram({
               <path d="M 710 80 L 710 128" className="interactive-diagram-flowing-path" stroke="#a78bfa" strokeWidth="1.6" fill="none" markerEnd="url(#os-arr-purple)" />
 
               {/* Row 2 Label: Modern OpenSearch Architecture */}
-              <text x="20" y="120" fill="#34d399" fontSize="9.5" fontWeight="700">
+              <text x="20" y="120" fill="#34d399" fontSize="10.5" fontWeight="700">
                 OPENSEARCH CLOUD-NATIVE PIPELINE (Schema-on-Write • Apache 2.0 Open Source)
               </text>
 
@@ -423,15 +415,9 @@ export default function OpenSearchSplunkMigrationDiagram({
           <div className="interactive-diagram-svg-wrapper interactive-diagram-grid-bg" style={{ padding: '12px' }}>
             <svg viewBox="0 0 800 240" className="interactive-diagram-svg" style={{ width: '100%', minWidth: '660px' }}>
               <defs>
-                <marker id="se-arr-cyan" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-                  <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="context-fill" stroke="context-stroke" style={{ fill: '#38bdf8' }} />
-                </marker>
-                <marker id="se-arr-emerald" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-                  <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="context-fill" stroke="context-stroke" style={{ fill: '#34d399' }} />
-                </marker>
-                <marker id="se-arr-amber" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-                  <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="context-fill" stroke="context-stroke" style={{ fill: '#fbbf24' }} />
-                </marker>
+                <marker id="se-arr-cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="context-fill" /></marker>
+                <marker id="se-arr-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="context-fill" /></marker>
+                <marker id="se-arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="context-fill" /></marker>
               </defs>
 
               {/* Step 1: Ingest & Buffer + Translog */}
@@ -440,14 +426,14 @@ export default function OpenSearchSplunkMigrationDiagram({
                 1. Primary Shard Write
               </text>
               <rect x="34" y="70" width="142" height="50" rx="5" fill="rgba(56, 189, 248, 0.08)" stroke="#38bdf8" strokeWidth="1" />
-              <text x="105" y="90" textAnchor="middle" fill="#ffffff" fontSize="9" fontWeight="600">
+              <text x="105" y="90" textAnchor="middle" fill="#ffffff" fontSize="10.5" fontWeight="600">
                 JVM Indexing Buffer
               </text>
               <text x="105" y="105" textAnchor="middle" fill="#94a3b8" fontSize="7.8">
                 Not yet searchable!
               </text>
               <rect x="34" y="132" width="142" height="52" rx="5" fill="rgba(251, 191, 36, 0.08)" stroke="#fbbf24" strokeWidth="1" />
-              <text x="105" y="152" textAnchor="middle" fill="#fbbf24" fontSize="9" fontWeight="600">
+              <text x="105" y="152" textAnchor="middle" fill="#fbbf24" fontSize="10.5" fontWeight="600">
                 Translog (Disk WAL)
               </text>
               <text x="105" y="167" textAnchor="middle" fill="#94a3b8" fontSize="7.8">
@@ -463,7 +449,7 @@ export default function OpenSearchSplunkMigrationDiagram({
                 Created on Refresh (1s default / 30s for log streams)
               </text>
               <rect x="260" y="86" width="108" height="46" rx="4" fill="#090b14" stroke="rgba(52, 211, 153, 0.4)" />
-              <text x="314" y="104" textAnchor="middle" fill="#34d399" fontSize="8.5" fontWeight="700">
+              <text x="314" y="104" textAnchor="middle" fill="#34d399" fontSize="10.5" fontWeight="700">
                 Inverted Index
               </text>
               <text x="314" y="119" textAnchor="middle" fill="#94a3b8" fontSize="7.5">
@@ -471,7 +457,7 @@ export default function OpenSearchSplunkMigrationDiagram({
               </text>
 
               <rect x="378" y="86" width="108" height="46" rx="4" fill="#090b14" stroke="rgba(56, 189, 248, 0.4)" />
-              <text x="432" y="104" textAnchor="middle" fill="#38bdf8" fontSize="8.5" fontWeight="700">
+              <text x="432" y="104" textAnchor="middle" fill="#38bdf8" fontSize="10.5" fontWeight="700">
                 DocValues (.dvd)
               </text>
               <text x="432" y="119" textAnchor="middle" fill="#94a3b8" fontSize="7.5">
@@ -479,7 +465,7 @@ export default function OpenSearchSplunkMigrationDiagram({
               </text>
 
               <rect x="260" y="140" width="108" height="46" rx="4" fill="#090b14" stroke="rgba(251, 191, 36, 0.4)" />
-              <text x="314" y="158" textAnchor="middle" fill="#fbbf24" fontSize="8.5" fontWeight="700">
+              <text x="314" y="158" textAnchor="middle" fill="#fbbf24" fontSize="10.5" fontWeight="700">
                 BKD-Trees (.kdd)
               </text>
               <text x="314" y="173" textAnchor="middle" fill="#94a3b8" fontSize="7.5">
@@ -487,7 +473,7 @@ export default function OpenSearchSplunkMigrationDiagram({
               </text>
 
               <rect x="378" y="140" width="108" height="46" rx="4" fill="#090b14" stroke="rgba(167, 139, 250, 0.4)" />
-              <text x="432" y="158" textAnchor="middle" fill="#a78bfa" fontSize="8.5" fontWeight="700">
+              <text x="432" y="158" textAnchor="middle" fill="#a78bfa" fontSize="10.5" fontWeight="700">
                 Stored _source
               </text>
               <text x="432" y="173" textAnchor="middle" fill="#94a3b8" fontSize="7.5">
@@ -499,14 +485,14 @@ export default function OpenSearchSplunkMigrationDiagram({
               <text x="667" y="58" textAnchor="middle" fill="#fbbf24" fontSize="10.5" fontWeight="700">
                 3. Segment Replication &amp; Merge
               </text>
-              <text x="667" y="82" textAnchor="middle" fill="#e2e8f0" fontSize="8.5">
+              <text x="667" y="82" textAnchor="middle" fill="#e2e8f0" fontSize="10.5">
                 Copies raw Lucene segment bytes
               </text>
               <text x="667" y="97" textAnchor="middle" fill="#34d399" fontSize="8.3" fontWeight="600">
                 Replicas skip tokenization/indexing!
               </text>
               <rect x="572" y="112" width="190" height="72" rx="5" fill="#090b14" stroke="rgba(251, 191, 36, 0.35)" />
-              <text x="667" y="132" textAnchor="middle" fill="#fbbf24" fontSize="8.5" fontWeight="700">
+              <text x="667" y="132" textAnchor="middle" fill="#fbbf24" fontSize="10.5" fontWeight="700">
                 Background Tiered Merge
               </text>
               <text x="667" y="148" textAnchor="middle" fill="#94a3b8" fontSize="7.8">
@@ -518,12 +504,12 @@ export default function OpenSearchSplunkMigrationDiagram({
 
               {/* Conduits */}
               <path d="M 196 95 L 237 95" className="interactive-diagram-flowing-path" stroke="#34d399" strokeWidth="2.2" fill="none" markerEnd="url(#se-arr-emerald)" />
-              <text x="216" y="85" textAnchor="middle" fill="#34d399" fontSize="8" fontWeight="700">
+              <text x="216" y="85" textAnchor="middle" fill="#34d399" fontSize="10.5" fontWeight="700">
                 Refresh
               </text>
 
               <path d="M 506 115 L 547 115" className="interactive-diagram-flowing-path" stroke="#fbbf24" strokeWidth="2.2" fill="none" markerEnd="url(#se-arr-amber)" />
-              <text x="526" y="105" textAnchor="middle" fill="#fbbf24" fontSize="8" fontWeight="700">
+              <text x="526" y="105" textAnchor="middle" fill="#fbbf24" fontSize="10.5" fontWeight="700">
                 SegRep
               </text>
             </svg>
@@ -619,9 +605,7 @@ export default function OpenSearchSplunkMigrationDiagram({
           <div className="interactive-diagram-svg-wrapper interactive-diagram-grid-bg" style={{ padding: '12px' }}>
             <svg viewBox="0 0 800 215" className="interactive-diagram-svg" style={{ width: '100%', minWidth: '660px' }}>
               <defs>
-                <marker id="ism-arr" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-                  <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="context-fill" stroke="context-stroke" style={{ fill: '#a78bfa' }} />
-                </marker>
+                <marker id="ism-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="context-fill" /></marker>
               </defs>
 
               {/* Hot Tier */}
@@ -629,16 +613,16 @@ export default function OpenSearchSplunkMigrationDiagram({
               <text x="105" y="58" textAnchor="middle" fill="#f87171" fontSize="10.5" fontWeight="700">
                 HOT Tier (Day 0–7)
               </text>
-              <text x="105" y="76" textAnchor="middle" fill="#ffffff" fontSize="8.5" fontWeight="600">
+              <text x="105" y="76" textAnchor="middle" fill="#ffffff" fontSize="10.5" fontWeight="600">
                 Local NVMe SSD Nodes
               </text>
-              <text x="105" y="94" textAnchor="middle" fill="#cbd5e1" fontSize="8">
+              <text x="105" y="94" textAnchor="middle" fill="#cbd5e1" fontSize="10.5">
                 Active Write Index + Rollover
               </text>
-              <text x="105" y="110" textAnchor="middle" fill="#cbd5e1" fontSize="8">
+              <text x="105" y="110" textAnchor="middle" fill="#cbd5e1" fontSize="10.5">
                 max_primary_shard_size: 50gb
               </text>
-              <text x="105" y="126" textAnchor="middle" fill="#34d399" fontSize="8" fontWeight="600">
+              <text x="105" y="126" textAnchor="middle" fill="#34d399" fontSize="10.5" fontWeight="600">
                 p99 Query: 20–150 ms
               </text>
               <text x="105" y="146" textAnchor="middle" fill="#94a3b8" fontSize="7.5">
@@ -650,16 +634,16 @@ export default function OpenSearchSplunkMigrationDiagram({
               <text x="317" y="58" textAnchor="middle" fill="#fbbf24" fontSize="10.5" fontWeight="700">
                 ULTRAWARM (Day 7–30)
               </text>
-              <text x="317" y="76" textAnchor="middle" fill="#ffffff" fontSize="8.5" fontWeight="600">
+              <text x="317" y="76" textAnchor="middle" fill="#ffffff" fontSize="10.5" fontWeight="600">
                 S3 + Local NVMe Prefetch Cache
               </text>
-              <text x="317" y="94" textAnchor="middle" fill="#cbd5e1" fontSize="8">
+              <text x="317" y="94" textAnchor="middle" fill="#cbd5e1" fontSize="10.5">
                 force_merge (max_num_segments: 1)
               </text>
-              <text x="317" y="110" textAnchor="middle" fill="#cbd5e1" fontSize="8">
+              <text x="317" y="110" textAnchor="middle" fill="#cbd5e1" fontSize="10.5">
                 Read-only Searchable Snapshots
               </text>
-              <text x="317" y="126" textAnchor="middle" fill="#fbbf24" fontSize="8" fontWeight="600">
+              <text x="317" y="126" textAnchor="middle" fill="#fbbf24" fontSize="10.5" fontWeight="600">
                 ~70% Lower Storage Cost
               </text>
               <text x="317" y="146" textAnchor="middle" fill="#94a3b8" fontSize="7.5">
@@ -671,16 +655,16 @@ export default function OpenSearchSplunkMigrationDiagram({
               <text x="530" y="58" textAnchor="middle" fill="#38bdf8" fontSize="10.5" fontWeight="700">
                 COLD Tier (Day 30–90)
               </text>
-              <text x="530" y="76" textAnchor="middle" fill="#ffffff" fontSize="8.5" fontWeight="600">
+              <text x="530" y="76" textAnchor="middle" fill="#ffffff" fontSize="10.5" fontWeight="600">
                 Pure Object Storage (S3)
               </text>
-              <text x="530" y="94" textAnchor="middle" fill="#cbd5e1" fontSize="8">
+              <text x="530" y="94" textAnchor="middle" fill="#cbd5e1" fontSize="10.5">
                 Detached from Compute RAM
               </text>
-              <text x="530" y="110" textAnchor="middle" fill="#cbd5e1" fontSize="8">
+              <text x="530" y="110" textAnchor="middle" fill="#cbd5e1" fontSize="10.5">
                 On-demand attach for audits
               </text>
-              <text x="530" y="126" textAnchor="middle" fill="#38bdf8" fontSize="8" fontWeight="600">
+              <text x="530" y="126" textAnchor="middle" fill="#38bdf8" fontSize="10.5" fontWeight="600">
                 ~$0.023 / GB / Month
               </text>
               <text x="530" y="146" textAnchor="middle" fill="#94a3b8" fontSize="7.5">
@@ -692,13 +676,13 @@ export default function OpenSearchSplunkMigrationDiagram({
               <text x="715" y="58" textAnchor="middle" fill="#a78bfa" fontSize="10.5" fontWeight="700">
                 EXPIRE (Day 90+)
               </text>
-              <text x="715" y="82" textAnchor="middle" fill="#cbd5e1" fontSize="8">
+              <text x="715" y="82" textAnchor="middle" fill="#cbd5e1" fontSize="10.5">
                 ISM Delete Action
               </text>
-              <text x="715" y="100" textAnchor="middle" fill="#cbd5e1" fontSize="8">
+              <text x="715" y="100" textAnchor="middle" fill="#cbd5e1" fontSize="10.5">
                 or S3 Glacier Deep
               </text>
-              <text x="715" y="118" textAnchor="middle" fill="#a78bfa" fontSize="8" fontWeight="600">
+              <text x="715" y="118" textAnchor="middle" fill="#a78bfa" fontSize="10.5" fontWeight="600">
                 Zero Re-hydration Fee
               </text>
 

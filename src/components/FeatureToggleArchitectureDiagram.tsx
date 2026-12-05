@@ -90,9 +90,9 @@ export default function FeatureToggleArchitectureDiagram({ initialTab = 'evaluat
             <div className="interactive-diagram-svg-wrapper interactive-diagram-grid-bg" style={{ borderRadius: '10px', overflow: 'hidden', marginBottom: '14px' }}>
               <svg viewBox="0 0 760 210" className="interactive-diagram-svg">
                 <defs>
-                  <marker id="ft-blue" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto"><path d="M 0 0 L 6 3 L 0 6 Z" fill="#38bdf8" /></marker>
-                  <marker id="ft-green" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto"><path d="M 0 0 L 6 3 L 0 6 Z" fill="#34d399" /></marker>
-                  <marker id="ft-amber" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto"><path d="M 0 0 L 6 3 L 0 6 Z" fill="#fbbf24" /></marker>
+                  <marker id="ft-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38bdf8" /></marker>
+                  <marker id="ft-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#34d399" /></marker>
+                  <marker id="ft-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#fbbf24" /></marker>
                 </defs>
 
                 {/* Incoming Request */}
@@ -100,10 +100,10 @@ export default function FeatureToggleArchitectureDiagram({ initialTab = 'evaluat
                   <rect width="140" height="120" rx="8" fill="rgba(56, 189, 248, 0.12)" stroke="#38bdf8" strokeWidth="1.5" />
                   <text x="70" y="24" textAnchor="middle" fill="#38bdf8" fontSize="11" fontWeight="700">INCOMING REQUEST</text>
                   <line x1="12" y1="32" x2="128" y2="32" stroke="rgba(255,255,255,0.1)" />
-                  <text x="20" y="52" fill="var(--ifm-color-content)" fontSize="9">User: {testUserId}</text>
-                  <text x="20" y="70" fill="var(--ifm-color-content)" fontSize="9">Plan: {userPlan.toUpperCase()}</text>
-                  <text x="20" y="88" fill="var(--ifm-color-content-secondary)" fontSize="8.5">Bucket: {userBucket}%</text>
-                  <text x="20" y="106" fill="#86efac" fontSize="8">Geo: US-East</text>
+                  <text x="20" y="52" fill="var(--ifm-color-content)" fontSize="10.5">User: {testUserId}</text>
+                  <text x="20" y="70" fill="var(--ifm-color-content)" fontSize="10.5">Plan: {userPlan.toUpperCase()}</text>
+                  <text x="20" y="88" fill="var(--ifm-color-content-secondary)" fontSize="10.5">Bucket: {userBucket}%</text>
+                  <text x="20" y="106" fill="#86efac" fontSize="10.5">Geo: US-East</text>
                 </g>
 
                 {/* Arrow to Evaluator */}
@@ -116,13 +116,13 @@ export default function FeatureToggleArchitectureDiagram({ initialTab = 'evaluat
                   <line x1="15" y1="32" x2="195" y2="32" stroke="rgba(255,255,255,0.1)" />
 
                   <rect x="15" y="44" width="180" height="26" rx="4" fill="rgba(255,255,255,0.04)" />
-                  <text x="25" y="60" fill="#fbbf24" fontSize="9">1. Kill Switch Check: {killSwitchActive ? 'TRIGGERED 🚨' : 'OFF (OK)'}</text>
+                  <text x="25" y="60" fill="#fbbf24" fontSize="10.5">1. Kill Switch Check: {killSwitchActive ? 'TRIGGERED 🚨' : 'OFF (OK)'}</text>
 
                   <rect x="15" y="76" width="180" height="26" rx="4" fill="rgba(255,255,255,0.04)" />
-                  <text x="25" y="92" fill="#38bdf8" fontSize="9">2. Plan Rule: enterprise ➔ ALWAYS ON</text>
+                  <text x="25" y="92" fill="#38bdf8" fontSize="10.5">2. Plan Rule: enterprise ➔ ALWAYS ON</text>
 
                   <rect x="15" y="108" width="180" height="26" rx="4" fill="rgba(255,255,255,0.04)" />
-                  <text x="25" y="124" fill="#34d399" fontSize="9">3. Hash Bucket &lt; {rolloutPct}% ➔ {isEnrolledByHash ? 'MATCH' : 'SKIP'}</text>
+                  <text x="25" y="124" fill="#34d399" fontSize="10.5">3. Hash Bucket &lt; {rolloutPct}% ➔ {isEnrolledByHash ? 'MATCH' : 'SKIP'}</text>
                 </g>
 
                 {/* Arrow to Execution Result */}
@@ -138,10 +138,10 @@ export default function FeatureToggleArchitectureDiagram({ initialTab = 'evaluat
                   <text x="92" y="62" textAnchor="middle" fill="var(--ifm-color-content)" fontSize="10">
                     {isFeatureActive ? 'New React Checkout Modal' : 'Standard Checkout Form'}
                   </text>
-                  <text x="92" y="84" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="8.5">
+                  <text x="92" y="84" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">
                     {isFeatureActive ? 'Stripe Elements SDK' : 'Legacy Payment Gateway'}
                   </text>
-                  <text x="92" y="105" textAnchor="middle" fill={isFeatureActive ? '#86efac' : '#fca5a5'} fontSize="9" fontWeight="700">
+                  <text x="92" y="105" textAnchor="middle" fill={isFeatureActive ? '#86efac' : '#fca5a5'} fontSize="10.5" fontWeight="700">
                     Latency: &lt;0.05ms (Local RAM)
                   </text>
                 </g>

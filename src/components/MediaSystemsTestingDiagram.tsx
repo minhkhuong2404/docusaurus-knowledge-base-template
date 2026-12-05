@@ -71,28 +71,8 @@ export default function MediaSystemsTestingDiagram(): React.JSX.Element {
           aria-label="Video streaming chunk pipeline and adaptive bitrate delivery"
         >
           <defs>
-            <marker
-              id="arrow-amber-med"
-              viewBox="0 0 10 10"
-              refX="7"
-              refY="5"
-              markerWidth="6"
-              markerHeight="6"
-              orient="auto-start-reverse"
-            >
-              <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#fbbf24" />
-            </marker>
-            <marker
-              id="arrow-green-med"
-              viewBox="0 0 10 10"
-              refX="7"
-              refY="5"
-              markerWidth="6"
-              markerHeight="6"
-              orient="auto-start-reverse"
-            >
-              <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#34d399" />
-            </marker>
+            <marker id="arrow-amber-med" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#fbbf24" /></marker>
+            <marker id="arrow-green-med" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#34d399" /></marker>
           </defs>
 
           {/* Raw Video Upload */}
@@ -102,7 +82,7 @@ export default function MediaSystemsTestingDiagram(): React.JSX.Element {
             <text x="55" y="77" textAnchor="middle" fill="#fbbf24" fontSize="12" fontWeight="800">1</text>
             <text x="115" y="70" textAnchor="middle" fill="var(--ifm-color-content)" fontSize="12" fontWeight="700">Raw Ingestion</text>
             <text x="115" y="88" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10">ProRes / MP4 Source</text>
-            <text x="115" y="112" textAnchor="middle" fill="#fbbf24" fontSize="9.5" fontWeight="600">S3 Multi-Part Upload</text>
+            <text x="115" y="112" textAnchor="middle" fill="#fbbf24" fontSize="10.5" fontWeight="600">S3 Multi-Part Upload</text>
           </g>
 
           {/* Flow Line 1 to 2 */}
@@ -125,7 +105,7 @@ export default function MediaSystemsTestingDiagram(): React.JSX.Element {
             <text x="300" y="77" textAnchor="middle" fill="#38bdf8" fontSize="12" fontWeight="800">2</text>
             <text x="370" y="70" textAnchor="middle" fill="var(--ifm-color-content)" fontSize="12" fontWeight="700">Chunk Transcoder</text>
             <text x="370" y="88" textAnchor="middle" fill="#38bdf8" fontSize="10">FFmpeg / GPU Fleet</text>
-            <text x="370" y="112" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="9.5">4s GOP Chunks (H.264/AV1)</text>
+            <text x="370" y="112" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">4s GOP Chunks (H.264/AV1)</text>
           </g>
 
           {/* Flow Line 2 to 3 */}
@@ -147,7 +127,7 @@ export default function MediaSystemsTestingDiagram(): React.JSX.Element {
             <text x="565" y="77" textAnchor="middle" fill="#a78bfa" fontSize="12" fontWeight="800">3</text>
             <text x="635" y="70" textAnchor="middle" fill="var(--ifm-color-content)" fontSize="12" fontWeight="700">ABR Ladder Gen</text>
             <text x="635" y="88" textAnchor="middle" fill="#a78bfa" fontSize="10">HLS (m3u8) / DASH (mpd)</text>
-            <text x="635" y="112" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="9.5">1080p, 720p, 480p, 360p</text>
+            <text x="635" y="112" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">1080p, 720p, 480p, 360p</text>
           </g>
 
           {/* Flow Line 3 to 4 */}
@@ -169,8 +149,8 @@ export default function MediaSystemsTestingDiagram(): React.JSX.Element {
             <circle cx="820" cy="72" r="14" fill="#34d39922" stroke="#34d399" strokeWidth="1.5" />
             <text x="820" y="77" textAnchor="middle" fill="#34d399" fontSize="12" fontWeight="800">▶</text>
             <text x="860" y="70" textAnchor="middle" fill="var(--ifm-color-content)" fontSize="11" fontWeight="700">Player Edge</text>
-            <text x="860" y="88" textAnchor="middle" fill="#34d399" fontSize="9.5">MSE / Shaka</text>
-            <text x="860" y="112" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="9">Smooth Playback</text>
+            <text x="860" y="88" textAnchor="middle" fill="#34d399" fontSize="10.5">MSE / Shaka</text>
+            <text x="860" y="112" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">Smooth Playback</text>
           </g>
         </svg>
       </div>

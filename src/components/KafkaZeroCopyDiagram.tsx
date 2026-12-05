@@ -150,18 +150,10 @@ export default function KafkaZeroCopyDiagram(): React.JSX.Element {
         <div className="interactive-diagram-svg-wrapper interactive-diagram-grid-bg" style={{ borderRadius: '10px', marginBottom: '14px', overflow: 'hidden' }}>
           <svg viewBox="0 0 720 220" style={{ width: '100%', height: 'auto', display: 'block' }}>
             <defs>
-              <marker id="zarr-blue" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-                <path d="M0,0 L0,6 L8,3 z" fill="#38bdf8" />
-              </marker>
-              <marker id="zarr-green" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-                <path d="M0,0 L0,6 L8,3 z" fill="#34d399" />
-              </marker>
-              <marker id="zarr-red" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-                <path d="M0,0 L0,6 L8,3 z" fill="#f87171" />
-              </marker>
-              <marker id="zarr-purple" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-                <path d="M0,0 L0,6 L8,3 z" fill="#a78bfa" />
-              </marker>
+              <marker id="zarr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38bdf8" /></marker>
+              <marker id="zarr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#34d399" /></marker>
+              <marker id="zarr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#f87171" /></marker>
+              <marker id="zarr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#a78bfa" /></marker>
             </defs>
 
             {/* Boundary Regions: User Space vs Kernel Space vs Hardware */}
@@ -180,12 +172,12 @@ export default function KafkaZeroCopyDiagram(): React.JSX.Element {
             {/* Node 1: NVMe/SSD Storage */}
             <rect x="40" y="125" width="100" height="40" rx="6" fill="rgba(251,191,36,0.12)" stroke="#fbbf24" strokeWidth="1.5" />
             <text x="90" y="145" textAnchor="middle" fill="#fbbf24" fontSize="10.5" fontWeight="700">NVMe / Disk</text>
-            <text x="90" y="157" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="8.5">Partition .log</text>
+            <text x="90" y="157" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">Partition .log</text>
 
             {/* Node 2: OS Page Cache */}
             <rect x="190" y="100" width="130" height="50" rx="6" fill="rgba(52,211,153,0.15)" stroke="#34d399" strokeWidth="1.5" />
             <text x="255" y="122" textAnchor="middle" fill="#34d399" fontSize="11" fontWeight="700">OS Page Cache</text>
-            <text x="255" y="138" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="8.5">Kernel RAM</text>
+            <text x="255" y="138" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">Kernel RAM</text>
 
             {/* Path 1: Disk -> Page Cache DMA */}
             <line x1="140" y1="135" x2="185" y2="125" stroke="rgba(52,211,153,0.3)" strokeWidth="2" />
@@ -196,7 +188,7 @@ export default function KafkaZeroCopyDiagram(): React.JSX.Element {
                 {/* Node 3: JVM Heap Buffer */}
                 <rect x="290" y="20" width="140" height="40" rx="6" fill="rgba(248,113,113,0.15)" stroke="#f87171" strokeWidth="1.5" />
                 <text x="360" y="38" textAnchor="middle" fill="#f87171" fontSize="10.5" fontWeight="700">JVM Heap Buffer</text>
-                <text x="360" y="50" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="8.5">byte[] memory array</text>
+                <text x="360" y="50" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">byte[] memory array</text>
 
                 {/* Path 2: Page Cache -> JVM (CPU Copy 1) */}
                 <path d="M 270 100 Q 285 65 310 60" fill="none" stroke="rgba(248,113,113,0.3)" strokeWidth="2" />
@@ -205,7 +197,7 @@ export default function KafkaZeroCopyDiagram(): React.JSX.Element {
                 {/* Node 4: Socket Buffer */}
                 <rect x="440" y="100" width="120" height="50" rx="6" fill="rgba(248,113,113,0.15)" stroke="#f87171" strokeWidth="1.5" />
                 <text x="500" y="122" textAnchor="middle" fill="#f87171" fontSize="10.5" fontWeight="700">Socket Buffer</text>
-                <text x="500" y="138" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="8.5">Kernel Socket</text>
+                <text x="500" y="138" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">Kernel Socket</text>
 
                 {/* Path 3: JVM -> Socket Buffer (CPU Copy 2) */}
                 <path d="M 410 60 Q 435 65 455 100" fill="none" stroke="rgba(248,113,113,0.3)" strokeWidth="2" />
@@ -214,7 +206,7 @@ export default function KafkaZeroCopyDiagram(): React.JSX.Element {
                 {/* Node 5: NIC Network Interface */}
                 <rect x="580" y="125" width="110" height="40" rx="6" fill="rgba(56,189,248,0.15)" stroke="#38bdf8" strokeWidth="1.5" />
                 <text x="635" y="145" textAnchor="middle" fill="#38bdf8" fontSize="10.5" fontWeight="700">NIC Buffer</text>
-                <text x="635" y="157" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="8.5">Network Output</text>
+                <text x="635" y="157" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">Network Output</text>
 
                 {/* Path 4: Socket -> NIC (DMA Copy) */}
                 <line x1="560" y1="135" x2="575" y2="140" stroke="rgba(56,189,248,0.3)" strokeWidth="2" />
@@ -226,8 +218,8 @@ export default function KafkaZeroCopyDiagram(): React.JSX.Element {
               <g>
                 {/* File Descriptor Socket Node */}
                 <rect x="420" y="90" width="130" height="35" rx="6" fill="rgba(56,189,248,0.1)" stroke="#38bdf8" strokeWidth="1" />
-                <text x="485" y="106" textAnchor="middle" fill="#38bdf8" fontSize="9.5" fontWeight="700">Socket Descriptor</text>
-                <text x="485" y="118" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="8">Offset & Length pointer only</text>
+                <text x="485" y="106" textAnchor="middle" fill="#38bdf8" fontSize="10.5" fontWeight="700">Socket Descriptor</text>
+                <text x="485" y="118" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">Offset & Length pointer only</text>
 
                 {/* Direct Scatter-Gather DMA Highway */}
                 <path d="M 320 125 C 440 160 520 160 580 145" fill="none" stroke="rgba(52,211,153,0.3)" strokeWidth="3" />
@@ -240,7 +232,7 @@ export default function KafkaZeroCopyDiagram(): React.JSX.Element {
                 {/* NIC Buffer */}
                 <rect x="585" y="125" width="105" height="40" rx="6" fill="rgba(52,211,153,0.15)" stroke="#34d399" strokeWidth="1.5" />
                 <text x="637" y="145" textAnchor="middle" fill="#34d399" fontSize="10.5" fontWeight="700">NIC Buffer</text>
-                <text x="637" y="157" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="8.5">Consumer Network</text>
+                <text x="637" y="157" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">Consumer Network</text>
               </g>
             )}
 
@@ -249,7 +241,7 @@ export default function KafkaZeroCopyDiagram(): React.JSX.Element {
                 {/* Node 3: OpenSSL / Java SSLEngine */}
                 <rect x="300" y="20" width="150" height="40" rx="6" fill="rgba(167,139,250,0.15)" stroke="#a78bfa" strokeWidth="1.5" />
                 <text x="375" y="38" textAnchor="middle" fill="#a78bfa" fontSize="10.5" fontWeight="700">SSLEngine / OpenSSL</text>
-                <text x="375" y="50" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="8.5">AES-GCM Encryption</text>
+                <text x="375" y="50" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">AES-GCM Encryption</text>
 
                 <path d="M 285 100 Q 300 65 330 60" fill="none" stroke="rgba(167,139,250,0.3)" strokeWidth="2" />
                 <path d="M 285 100 Q 300 65 330 60" fill="none" stroke="#a78bfa" strokeWidth="2" strokeDasharray="6 4" className="interactive-diagram-flowing-path" markerEnd="url(#zarr-purple)" />
@@ -257,7 +249,7 @@ export default function KafkaZeroCopyDiagram(): React.JSX.Element {
                 {/* Node 4: Encrypted Socket */}
                 <rect x="460" y="100" width="115" height="50" rx="6" fill="rgba(167,139,250,0.15)" stroke="#a78bfa" strokeWidth="1.5" />
                 <text x="517" y="122" textAnchor="middle" fill="#a78bfa" fontSize="10" fontWeight="700">Encrypted Socket</text>
-                <text x="517" y="138" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="8.5">TLS Ciphertext</text>
+                <text x="517" y="138" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">TLS Ciphertext</text>
 
                 <path d="M 430 60 Q 455 65 475 100" fill="none" stroke="rgba(167,139,250,0.3)" strokeWidth="2" />
                 <path d="M 430 60 Q 455 65 475 100" fill="none" stroke="#a78bfa" strokeWidth="2" strokeDasharray="6 4" className="interactive-diagram-flowing-path" markerEnd="url(#zarr-purple)" />
@@ -265,7 +257,7 @@ export default function KafkaZeroCopyDiagram(): React.JSX.Element {
                 {/* NIC Buffer */}
                 <rect x="590" y="125" width="100" height="40" rx="6" fill="rgba(167,139,250,0.15)" stroke="#a78bfa" strokeWidth="1.5" />
                 <text x="640" y="145" textAnchor="middle" fill="#a78bfa" fontSize="10.5" fontWeight="700">NIC Buffer</text>
-                <text x="640" y="157" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="8.5">TLS Wire Packet</text>
+                <text x="640" y="157" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">TLS Wire Packet</text>
 
                 <line x1="575" y1="135" x2="585" y2="140" stroke="rgba(167,139,250,0.3)" strokeWidth="2" />
                 <line x1="575" y1="135" x2="585" y2="140" stroke="#a78bfa" strokeWidth="2" strokeDasharray="6 4" className="interactive-diagram-flowing-path" markerEnd="url(#zarr-purple)" />

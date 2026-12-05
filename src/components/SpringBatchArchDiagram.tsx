@@ -78,23 +78,17 @@ export default function SpringBatchArchDiagram({ initialTab = 'architecture' }: 
             <div className="interactive-diagram-svg-wrapper interactive-diagram-grid-bg" style={{ borderRadius: '10px', overflow: 'hidden', marginBottom: '14px' }}>
               <svg viewBox="0 0 820 180" style={{ width: '100%', height: 'auto', display: 'block' }}>
                 <defs>
-                  <marker id="sb-arrow-purple" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
-                    <path d="M 0 0 L 8 4 L 0 8 Z" fill="#a855f7" />
-                  </marker>
-                  <marker id="sb-arrow-green" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
-                    <path d="M 0 0 L 8 4 L 0 8 Z" fill="#34d399" />
-                  </marker>
-                  <marker id="sb-arrow-blue" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
-                    <path d="M 0 0 L 8 4 L 0 8 Z" fill="#38bdf8" />
-                  </marker>
+                  <marker id="sb-arrow-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#a855f7" /></marker>
+                  <marker id="sb-arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#34d399" /></marker>
+                  <marker id="sb-arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38bdf8" /></marker>
                 </defs>
 
                 {/* 1. JobLauncher */}
                 <g transform="translate(15, 45)">
                   <rect x="0" y="0" width="140" height="85" rx="6" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.15)" strokeWidth="1.5" />
                   <text x="12" y="26" fill="#ffffff" fontSize="11" fontWeight="700">🚀 JobLauncher</text>
-                  <text x="12" y="46" fill="#94a3b8" fontSize="9">Trigger: REST / Cron</text>
-                  <text x="12" y="66" fill="#a855f7" fontSize="8" fontWeight="700">+ JobParameters</text>
+                  <text x="12" y="46" fill="#94a3b8" fontSize="10.5">Trigger: REST / Cron</text>
+                  <text x="12" y="66" fill="#a855f7" fontSize="10.5" fontWeight="700">+ JobParameters</text>
                 </g>
 
                 <path d="M 160 85 L 210 85" fill="none" stroke="#a855f7" strokeWidth="2" markerEnd="url(#sb-arrow-purple)" className="interactive-diagram-flowing-path" />
@@ -106,17 +100,17 @@ export default function SpringBatchArchDiagram({ initialTab = 'architecture' }: 
 
                   {/* Step 1 */}
                   <rect x="15" y="38" width="130" height="40" rx="4" fill="rgba(56, 189, 248, 0.15)" stroke="#38bdf8" />
-                  <text x="25" y="58" fill="#38bdf8" fontSize="9" fontWeight="700">Step 1: Read CSV</text>
+                  <text x="25" y="58" fill="#38bdf8" fontSize="10.5" fontWeight="700">Step 1: Read CSV</text>
                   <text x="25" y="70" fill="#e2e8f0" fontSize="7.5">Chunked ETL</text>
 
                   {/* Step 2 */}
                   <rect x="165" y="38" width="130" height="40" rx="4" fill="rgba(52, 211, 153, 0.15)" stroke="#34d399" />
-                  <text x="175" y="58" fill="#34d399" fontSize="9" fontWeight="700">Step 2: Generate PDF</text>
+                  <text x="175" y="58" fill="#34d399" fontSize="10.5" fontWeight="700">Step 2: Generate PDF</text>
                   <text x="175" y="70" fill="#e2e8f0" fontSize="7.5">Bulk Storage Upload</text>
 
                   {/* Step 3 */}
                   <rect x="15" y="86" width="280" height="36" rx="4" fill="rgba(251, 191, 36, 0.12)" stroke="#fbbf24" />
-                  <text x="25" y="104" fill="#fbbf24" fontSize="9" fontWeight="700">Step 3: Email Notification (Tasklet / Cleanup)</text>
+                  <text x="25" y="104" fill="#fbbf24" fontSize="10.5" fontWeight="700">Step 3: Email Notification (Tasklet / Cleanup)</text>
                   <text x="25" y="116" fill="#e2e8f0" fontSize="7.5">Executes once upon Step 2 SUCCESS</text>
                 </g>
 
@@ -127,13 +121,13 @@ export default function SpringBatchArchDiagram({ initialTab = 'architecture' }: 
                   <rect x="0" y="0" width="220" height="135" rx="8" fill="rgba(15, 23, 42, 0.85)" stroke="#34d399" strokeWidth="1.5" />
                   <text x="15" y="24" fill="#34d399" fontSize="11" fontWeight="700">🗄️ JobRepository (DB)</text>
                   <rect x="15" y="35" width="190" height="24" rx="4" fill="rgba(52, 211, 153, 0.15)" stroke="#34d399" />
-                  <text x="22" y="51" fill="#ffffff" fontSize="8" fontWeight="600">BATCH_JOB_INSTANCE</text>
+                  <text x="22" y="51" fill="#ffffff" fontSize="10.5" fontWeight="600">BATCH_JOB_INSTANCE</text>
 
                   <rect x="15" y="65" width="190" height="24" rx="4" fill="rgba(52, 211, 153, 0.15)" stroke="#34d399" />
-                  <text x="22" y="81" fill="#ffffff" fontSize="8" fontWeight="600">BATCH_JOB_EXECUTION</text>
+                  <text x="22" y="81" fill="#ffffff" fontSize="10.5" fontWeight="600">BATCH_JOB_EXECUTION</text>
 
                   <rect x="15" y="95" width="190" height="24" rx="4" fill="rgba(52, 211, 153, 0.15)" stroke="#34d399" />
-                  <text x="22" y="111" fill="#ffffff" fontSize="8" fontWeight="600">BATCH_STEP_EXECUTION (Commit Index)</text>
+                  <text x="22" y="111" fill="#ffffff" fontSize="10.5" fontWeight="600">BATCH_STEP_EXECUTION (Commit Index)</text>
                 </g>
               </svg>
             </div>
@@ -165,8 +159,8 @@ export default function SpringBatchArchDiagram({ initialTab = 'architecture' }: 
                 <g transform="translate(15, 45)">
                   <rect x="0" y="0" width="120" height="80" rx="6" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.15)" />
                   <text x="12" y="30" fill="#94a3b8" fontSize="10" fontWeight="700">Data Source</text>
-                  <text x="12" y="50" fill="#e2e8f0" fontSize="8">• CSV / JSON file</text>
-                  <text x="12" y="65" fill="#e2e8f0" fontSize="8">• Database Cursor</text>
+                  <text x="12" y="50" fill="#e2e8f0" fontSize="10.5">• CSV / JSON file</text>
+                  <text x="12" y="65" fill="#e2e8f0" fontSize="10.5">• Database Cursor</text>
                 </g>
 
                 <path d="M 140 85 L 180 85" fill="none" stroke="#2dd4bf" strokeWidth="2" markerEnd="url(#sb-arrow-blue)" className="interactive-diagram-flowing-path" />
@@ -175,9 +169,9 @@ export default function SpringBatchArchDiagram({ initialTab = 'architecture' }: 
                 <g transform="translate(185, 35)">
                   <rect x="0" y="0" width="140" height="95" rx="6" fill="rgba(45, 212, 191, 0.12)" stroke="#2dd4bf" strokeWidth="1.5" />
                   <text x="12" y="24" fill="#2dd4bf" fontSize="11" fontWeight="700">1. ItemReader</text>
-                  <text x="12" y="44" fill="#ffffff" fontSize="9">Reads 1 item at a time</text>
-                  <text x="12" y="62" fill="#94a3b8" fontSize="8">Loop until chunkSize=100</text>
-                  <text x="12" y="80" fill="#a7f3d0" fontSize="8">Returns null at EOF</text>
+                  <text x="12" y="44" fill="#ffffff" fontSize="10.5">Reads 1 item at a time</text>
+                  <text x="12" y="62" fill="#94a3b8" fontSize="10.5">Loop until chunkSize=100</text>
+                  <text x="12" y="80" fill="#a7f3d0" fontSize="10.5">Returns null at EOF</text>
                 </g>
 
                 <path d="M 330 85 L 370 85" fill="none" stroke="#2dd4bf" strokeWidth="2" markerEnd="url(#sb-arrow-blue)" className="interactive-diagram-flowing-path" />
@@ -186,9 +180,9 @@ export default function SpringBatchArchDiagram({ initialTab = 'architecture' }: 
                 <g transform="translate(375, 35)">
                   <rect x="0" y="0" width="150" height="95" rx="6" fill="rgba(56, 189, 248, 0.12)" stroke="#38bdf8" strokeWidth="1.5" />
                   <text x="12" y="24" fill="#38bdf8" fontSize="11" fontWeight="700">2. ItemProcessor</text>
-                  <text x="12" y="44" fill="#ffffff" fontSize="9">Transforms / Validates</text>
-                  <text x="12" y="62" fill="#94a3b8" fontSize="8">Return null ➔ Skip item</text>
-                  <text x="12" y="80" fill="#fecaca" fontSize="8">Skip/Retry Policy on err</text>
+                  <text x="12" y="44" fill="#ffffff" fontSize="10.5">Transforms / Validates</text>
+                  <text x="12" y="62" fill="#94a3b8" fontSize="10.5">Return null ➔ Skip item</text>
+                  <text x="12" y="80" fill="#fecaca" fontSize="10.5">Skip/Retry Policy on err</text>
                 </g>
 
                 <path d="M 530 85 L 570 85" fill="none" stroke="#34d399" strokeWidth="2" markerEnd="url(#sb-arrow-green)" className="interactive-diagram-flowing-path" />
@@ -200,10 +194,10 @@ export default function SpringBatchArchDiagram({ initialTab = 'architecture' }: 
 
                   <rect x="15" y="32" width="195" height="55" rx="4" fill="rgba(52, 211, 153, 0.2)" stroke="#34d399" />
                   <text x="22" y="52" fill="#34d399" fontSize="11" fontWeight="700">3. ItemWriter (Bulk)</text>
-                  <text x="22" y="70" fill="#ffffff" fontSize="8">JdbcBatchItemWriter / JPA Bulk Insert</text>
+                  <text x="22" y="70" fill="#ffffff" fontSize="10.5">JdbcBatchItemWriter / JPA Bulk Insert</text>
 
                   <rect x="15" y="94" width="195" height="24" rx="4" fill="rgba(15, 23, 42, 0.9)" stroke="#34d399" />
-                  <text x="25" y="110" fill="#86efac" fontSize="8" fontWeight="700">✅ COMMIT Chunk & Update StepExecution</text>
+                  <text x="25" y="110" fill="#86efac" fontSize="10.5" fontWeight="700">✅ COMMIT Chunk & Update StepExecution</text>
                 </g>
               </svg>
             </div>

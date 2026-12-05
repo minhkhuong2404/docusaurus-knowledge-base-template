@@ -12,6 +12,8 @@ tags:
   - fat-interfaces
   - dependencies
 ---
+import InteractiveFlowDiagram from '@site/src/components/InteractiveFlowDiagram';
+
 
 # Chapter 10: ISP — The Interface Segregation Principle
 
@@ -124,12 +126,11 @@ ISP violations at the build level manifest as Maven/Gradle dependency bloat:
 
 The domain module has no business importing Hibernate. ISP says: depend only on what you use. In a multi-module Maven project:
 
-```
-my-app-domain/         ← pom.xml has ZERO Spring/JPA dependencies
-my-app-application/    ← depends on domain only
-my-app-infrastructure/ ← depends on domain + Spring Data JPA + Hibernate
-my-app-web/            ← depends on application + Spring MVC
-```
+<InteractiveFlowDiagram
+  title={"ISP and Dependency Management in Maven/Gradle"}
+  variant={"flow"}
+  nodes={[{"label":"my-app-domain/","sub":"pom.xml has ZERO Spring/JPA dependencies","detail":"my-app-domain/ ← pom.xml has ZERO Spring/JPA dependencies"},{"label":"my-app-application/","sub":"depends on domain only","detail":"my-app-application/ ← depends on domain only"},{"label":"my-app-infrastructure/","sub":"depends on domain + Spring Data JPA + Hibernate","detail":"my-app-infrastructure/ ← depends on domain + Spring Data JPA + Hibernate"},{"label":"my-app-web/","sub":"depends on application + Spring MVC","detail":"my-app-web/ ← depends on application + Spring MVC"}]}
+/>
 
 ### ISP and Microservice Contracts
 

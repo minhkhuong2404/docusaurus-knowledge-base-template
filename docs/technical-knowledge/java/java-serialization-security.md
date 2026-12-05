@@ -6,6 +6,8 @@ sidebar_position: 10
 description: Comprehensive principal engineering guide to Java native serialization stream wire protocols, deserialization remote code execution (RCE) gadget chains, and JEP 290 / JEP 415 Look-Ahead Deserialization Filters.
 tags: [java, serialization, deserialization, security, rce, gadget-chains, jep290, objectinputfilter, commons-collections]
 ---
+import InteractiveFlowDiagram from '@site/src/components/InteractiveFlowDiagram';
+
 
 # 📦 Java Native Serialization Stream & RCE Gadget Chains
 
@@ -17,12 +19,11 @@ Serialization converts an in-memory Java object graph into a sequential stream o
 
 A native Java serialized stream begins with standardized 4-byte magic stream headers:
 
-```
-┌──────────────┬──────────────┬──────────────────┬────────────────────────┐
-│ STREAM_MAGIC │ STREAM_VER   │ Object Descriptor│ Class Hierarchy Data   │
-│ 0xACED       │ 0x0005       │ TC_OBJECT (0x73) │ TC_CLASSDESC (0x72)    │
-└──────────────┴──────────────┴──────────────────┴────────────────────────┘
-```
+<InteractiveFlowDiagram
+  title={"Java Native Serialization Wire Format"}
+  variant={"hierarchy"}
+  nodes={[{"label":"STREAM_MAGIC STREAM_VER Object Descriptor Class Hierarchy Data"},{"label":"0xACED 0x0005 TC_OBJECT (0x73) TC_CLASSDESC","sub":"0x72","detail":"0xACED 0x0005 TC_OBJECT (0x73) TC_CLASSDESC (0x72)"}]}
+/>
 
 ### The `serialVersionUID` Contract
 * Every `Serializable` class has a 64-bit hash (`serialVersionUID`) reflecting its method signatures, fields, and inheritance.
@@ -35,22 +36,11 @@ A native Java serialized stream begins with standardized 4-byte magic stream hea
 
 Native Java deserialization is fundamentally unsafe because `ObjectInputStream.readObject()` reconstructs an object graph **without invoking the class's constructor**.
 
-```
-[Attacker Network Payload: 0xACED...]
-                  │
-                  ▼
-[ObjectInputStream.readObject()]
-                  │
-                  ├── Allocates uninitialized object memory directly via Unsafe
-                  │
-                  ├── Deserializes fields and instantiates nested classes
-                  │
-                  ▼
-[Implicit Method Execution: e.g. HashMap.readObject() ──► key.hashCode()]
-                  │
-                  ▼
-[Gadget Chain Triggers InvokerTransformer ──► Runtime.getRuntime().exec()]
-```
+<InteractiveFlowDiagram
+  title={"The Deserialization Hazard & Gadget Chains"}
+  variant={"hierarchy"}
+  nodes={[{"label":"[Attacker Network Payload: 0xACED...]"},{"label":"[ObjectInputStream.readObject()]"},{"label":"Allocates uninitialized object memory directly via Unsafe","level":3},{"label":"Deserializes fields and instantiates nested classes","level":3},{"label":"[Implicit Method Execution: e.g. HashMap.readObject() key.hashCode()]"},{"label":"[Gadget Chain Triggers InvokerTransformer Runtime.getRuntime().exec()]"}]}
+/>
 
 ### How Gadget Chains Work (e.g. Apache Commons Collections)
 1. An attacker constructs a nested payload using standard libraries present on the application's classpath.

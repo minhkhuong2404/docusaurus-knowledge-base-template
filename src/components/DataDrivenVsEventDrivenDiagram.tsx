@@ -180,15 +180,9 @@ export default function DataDrivenVsEventDrivenDiagram({
 
             <svg viewBox="0 0 880 260" style={{ width: '100%', height: 'auto', display: 'block' }}>
               <defs>
-                <marker id="marker-blue" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
-                  <polygon points="0 0, 8 4, 0 8" fill="#38bdf8" />
-                </marker>
-                <marker id="marker-amber" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
-                  <polygon points="0 0, 8 4, 0 8" fill="#fbbf24" />
-                </marker>
-                <marker id="marker-red" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
-                  <polygon points="0 0, 8 4, 0 8" fill="#f87171" />
-                </marker>
+                <marker id="marker-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38bdf8" /></marker>
+                <marker id="marker-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#fbbf24" /></marker>
+                <marker id="marker-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#f87171" /></marker>
                 <linearGradient id="dbGrad" x1="0%" y1="0%" x2="100%" y2="100%">
                   <stop offset="0%" stopColor="#1e3a8a" />
                   <stop offset="100%" stopColor="#0f172a" />
@@ -246,13 +240,13 @@ export default function DataDrivenVsEventDrivenDiagram({
                 <line x1="20" y1="65" x2="170" y2="65" stroke="#334155" strokeWidth="1" />
 
                 <rect x="25" y="75" width="140" height="22" rx="3" fill="#1e293b" stroke="#475569" />
-                <text x="95" y="90" fill="#94a3b8" fontSize="9.5" textAnchor="middle">orders (id, state, total)</text>
+                <text x="95" y="90" fill="#94a3b8" fontSize="10.5" textAnchor="middle">orders (id, state, total)</text>
 
                 <rect x="25" y="103" width="140" height="22" rx="3" fill="#1e293b" stroke="#475569" />
-                <text x="95" y="118" fill="#94a3b8" fontSize="9.5" textAnchor="middle">inventory (sku, quantity)</text>
+                <text x="95" y="118" fill="#94a3b8" fontSize="10.5" textAnchor="middle">inventory (sku, quantity)</text>
 
                 <rect x="25" y="131" width="140" height="22" rx="3" fill="#1e293b" stroke="#475569" />
-                <text x="95" y="146" fill="#94a3b8" fontSize="9.5" textAnchor="middle">invoices (inv_id, status)</text>
+                <text x="95" y="146" fill="#94a3b8" fontSize="10.5" textAnchor="middle">invoices (inv_id, status)</text>
               </g>
 
               {/* Right Downstream / Consumer Services */}
@@ -265,7 +259,7 @@ export default function DataDrivenVsEventDrivenDiagram({
                 <rect width="170" height="65" rx="6" fill="#1e293b" stroke="#a78bfa" strokeWidth="1.5" />
                 <text x="85" y="24" fill="#ffffff" fontSize="12" fontWeight="700" textAnchor="middle">Analytics DWH</text>
                 <text x="85" y="42" fill="#94a3b8" fontSize="10" textAnchor="middle">Snowflake / BigQuery</text>
-                <text x="85" y="56" fill="#a78bfa" fontSize="9" textAnchor="middle">Batch Ingestion (Daily/Hourly)</text>
+                <text x="85" y="56" fill="#a78bfa" fontSize="10.5" textAnchor="middle">Batch Ingestion (Daily/Hourly)</text>
               </g>
 
               <g
@@ -277,25 +271,25 @@ export default function DataDrivenVsEventDrivenDiagram({
                 <rect width="170" height="65" rx="6" fill="#1e293b" stroke="#f87171" strokeWidth="1.5" />
                 <text x="85" y="24" fill="#ffffff" fontSize="12" fontWeight="700" textAnchor="middle">Fulfillment Service</text>
                 <text x="85" y="42" fill="#f87171" fontSize="10" textAnchor="middle">Tight Schema Coupling</text>
-                <text x="85" y="56" fill="#94a3b8" fontSize="9" textAnchor="middle">Polls DB table for "NEW"</text>
+                <text x="85" y="56" fill="#94a3b8" fontSize="10.5" textAnchor="middle">Polls DB table for "NEW"</text>
               </g>
 
               {/* Paths Client -> DB */}
               <path d="M 210 59 L 340 90" stroke="#38bdf8" strokeWidth="2" fill="none" className="dda-flowing-conduit" markerEnd="url(#marker-blue)" />
-              <text x="270" y="65" fill="#38bdf8" fontSize="9" fontWeight="600">INSERT / UPDATE</text>
+              <text x="270" y="65" fill="#38bdf8" fontSize="10.5" fontWeight="600">INSERT / UPDATE</text>
 
               <path d="M 210 139 L 340 130" stroke="#38bdf8" strokeWidth="2" fill="none" className="dda-flowing-conduit" markerEnd="url(#marker-blue)" />
-              <text x="270" y="125" fill="#38bdf8" fontSize="9" fontWeight="600">SELECT (Sync)</text>
+              <text x="270" y="125" fill="#38bdf8" fontSize="10.5" fontWeight="600">SELECT (Sync)</text>
 
               <path d="M 210 219 L 340 170" stroke="#fbbf24" strokeWidth="2" fill="none" className="dda-flowing-conduit" markerEnd="url(#marker-amber)" />
-              <text x="270" y="205" fill="#fbbf24" fontSize="9" fontWeight="600">Periodic Polling</text>
+              <text x="270" y="205" fill="#fbbf24" fontSize="10.5" fontWeight="600">Periodic Polling</text>
 
               {/* Paths DB -> Downstream */}
               <path d="M 540 110 L 660 78" stroke="#a78bfa" strokeWidth="1.8" fill="none" strokeDasharray="5 5" markerEnd="url(#marker-blue)" />
-              <text x="590" y="85" fill="#a78bfa" fontSize="9" fontWeight="600">Nightly ETL Dump</text>
+              <text x="590" y="85" fill="#a78bfa" fontSize="10.5" fontWeight="600">Nightly ETL Dump</text>
 
               <path d="M 540 160 L 660 182" stroke="#f87171" strokeWidth="1.8" fill="none" className="dda-flowing-conduit" markerEnd="url(#marker-red)" />
-              <text x="590" y="165" fill="#f87171" fontSize="9" fontWeight="600">Continuous Polling Lock</text>
+              <text x="590" y="165" fill="#f87171" fontSize="10.5" fontWeight="600">Continuous Polling Lock</text>
             </svg>
           </div>
 
@@ -343,9 +337,7 @@ export default function DataDrivenVsEventDrivenDiagram({
 
             <svg viewBox="0 0 880 260" style={{ width: '100%', height: 'auto', display: 'block' }}>
               <defs>
-                <marker id="marker-green" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
-                  <polygon points="0 0, 8 4, 0 8" fill="#34d399" />
-                </marker>
+                <marker id="marker-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#34d399" /></marker>
                 <linearGradient id="brokerGrad" x1="0%" y1="0%" x2="100%" y2="100%">
                   <stop offset="0%" stopColor="#064e3b" />
                   <stop offset="100%" stopColor="#0f172a" />
@@ -359,14 +351,14 @@ export default function DataDrivenVsEventDrivenDiagram({
                 <rect width="170" height="70" rx="6" fill="#1e293b" stroke="#34d399" strokeWidth="1.5" />
                 <text x="85" y="24" fill="#ffffff" fontSize="12" fontWeight="700" textAnchor="middle">Order Service</text>
                 <text x="85" y="42" fill="#34d399" fontSize="10" textAnchor="middle">Publishes: OrderPlaced</text>
-                <text x="85" y="58" fill="#94a3b8" fontSize="9" textAnchor="middle">Sub-millisecond ack (acks=1)</text>
+                <text x="85" y="58" fill="#94a3b8" fontSize="10.5" textAnchor="middle">Sub-millisecond ack (acks=1)</text>
               </g>
 
               <g className="dda-node-card" transform="translate(40, 145)">
                 <rect width="170" height="70" rx="6" fill="#1e293b" stroke="#38bdf8" strokeWidth="1.5" />
                 <text x="85" y="24" fill="#ffffff" fontSize="12" fontWeight="700" textAnchor="middle">Payment Service</text>
                 <text x="85" y="42" fill="#38bdf8" fontSize="10" textAnchor="middle">Publishes: PaymentCaptured</text>
-                <text x="85" y="58" fill="#94a3b8" fontSize="9" textAnchor="middle">Zero dependency on Orders</text>
+                <text x="85" y="58" fill="#94a3b8" fontSize="10.5" textAnchor="middle">Zero dependency on Orders</text>
               </g>
 
               {/* Event Broker / Log Backbone */}
@@ -379,19 +371,19 @@ export default function DataDrivenVsEventDrivenDiagram({
                 {/* Partitions */}
                 <g transform="translate(20, 68)">
                   <rect width="180" height="32" rx="4" fill="#0f172a" stroke="#059669" strokeWidth="1" />
-                  <text x="10" y="16" fill="#34d399" fontSize="9.5" fontWeight="700">Topic: order.events</text>
-                  <text x="10" y="27" fill="#6ee7b7" fontSize="8">Offset: [0][1][2][3] ➔ [NEW]</text>
+                  <text x="10" y="16" fill="#34d399" fontSize="10.5" fontWeight="700">Topic: order.events</text>
+                  <text x="10" y="27" fill="#6ee7b7" fontSize="10.5">Offset: [0][1][2][3] ➔ [NEW]</text>
                 </g>
 
                 <g transform="translate(20, 108)">
                   <rect width="180" height="32" rx="4" fill="#0f172a" stroke="#059669" strokeWidth="1" />
-                  <text x="10" y="16" fill="#38bdf8" fontSize="9.5" fontWeight="700">Topic: payment.events</text>
-                  <text x="10" y="27" fill="#7dd3fc" fontSize="8">Offset: [0][1][2] ➔ [NEW]</text>
+                  <text x="10" y="16" fill="#38bdf8" fontSize="10.5" fontWeight="700">Topic: payment.events</text>
+                  <text x="10" y="27" fill="#7dd3fc" fontSize="10.5">Offset: [0][1][2] ➔ [NEW]</text>
                 </g>
 
                 <g transform="translate(20, 148)">
                   <rect width="180" height="28" rx="4" fill="#1e293b" />
-                  <text x="90" y="18" fill="#94a3b8" fontSize="9" textAnchor="middle">Immutable Append-Only Log</text>
+                  <text x="90" y="18" fill="#94a3b8" fontSize="10.5" textAnchor="middle">Immutable Append-Only Log</text>
                 </g>
               </g>
 
@@ -399,22 +391,22 @@ export default function DataDrivenVsEventDrivenDiagram({
               <g className="dda-node-card" transform="translate(670, 25)">
                 <rect width="170" height="55" rx="6" fill="#1e293b" stroke="#34d399" strokeWidth="1.5" />
                 <text x="85" y="22" fill="#ffffff" fontSize="11.5" fontWeight="700" textAnchor="middle">Inventory Service</text>
-                <text x="85" y="38" fill="#34d399" fontSize="9" textAnchor="middle">Listens: OrderPlaced</text>
-                <text x="85" y="50" fill="#94a3b8" fontSize="8.5" textAnchor="middle">Auto-reserves stock</text>
+                <text x="85" y="38" fill="#34d399" fontSize="10.5" textAnchor="middle">Listens: OrderPlaced</text>
+                <text x="85" y="50" fill="#94a3b8" fontSize="10.5" textAnchor="middle">Auto-reserves stock</text>
               </g>
 
               <g className="dda-node-card" transform="translate(670, 95)">
                 <rect width="170" height="55" rx="6" fill="#1e293b" stroke="#fbbf24" strokeWidth="1.5" />
                 <text x="85" y="22" fill="#ffffff" fontSize="11.5" fontWeight="700" textAnchor="middle">Notification Service</text>
-                <text x="85" y="38" fill="#fbbf24" fontSize="9" textAnchor="middle">Listens: PaymentCaptured</text>
-                <text x="85" y="50" fill="#94a3b8" fontSize="8.5" textAnchor="middle">Sends SMS / Email Receipt</text>
+                <text x="85" y="38" fill="#fbbf24" fontSize="10.5" textAnchor="middle">Listens: PaymentCaptured</text>
+                <text x="85" y="50" fill="#94a3b8" fontSize="10.5" textAnchor="middle">Sends SMS / Email Receipt</text>
               </g>
 
               <g className="dda-node-card" transform="translate(670, 165)">
                 <rect width="170" height="55" rx="6" fill="#1e293b" stroke="#a78bfa" strokeWidth="1.5" />
                 <text x="85" y="22" fill="#ffffff" fontSize="11.5" fontWeight="700" textAnchor="middle">Fraud ML Pipeline</text>
-                <text x="85" y="38" fill="#a78bfa" fontSize="9" textAnchor="middle">Subscribes to all streams</text>
-                <text x="85" y="50" fill="#94a3b8" fontSize="8.5" textAnchor="middle">Calculates risk score &lt; 5ms</text>
+                <text x="85" y="38" fill="#a78bfa" fontSize="10.5" textAnchor="middle">Subscribes to all streams</text>
+                <text x="85" y="50" fill="#94a3b8" fontSize="10.5" textAnchor="middle">Calculates risk score &lt; 5ms</text>
               </g>
 
               {/* Streaming Paths */}
@@ -471,9 +463,7 @@ export default function DataDrivenVsEventDrivenDiagram({
 
             <svg viewBox="0 0 880 260" style={{ width: '100%', height: 'auto', display: 'block' }}>
               <defs>
-                <marker id="marker-purple" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
-                  <polygon points="0 0, 8 4, 0 8" fill="#a78bfa" />
-                </marker>
+                <marker id="marker-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#a78bfa" /></marker>
               </defs>
 
               <rect width="880" height="260" fill="#0b0f19" rx="8" />
@@ -488,65 +478,65 @@ export default function DataDrivenVsEventDrivenDiagram({
                 {/* Table: orders */}
                 <rect x="25" y="60" width="190" height="35" rx="4" fill="#1e293b" stroke="#475569" />
                 <text x="35" y="78" fill="#ffffff" fontSize="10" fontWeight="600">Table: orders</text>
-                <text x="35" y="90" fill="#94a3b8" fontSize="8.5">INSERT INTO orders (id, total, status)</text>
+                <text x="35" y="90" fill="#94a3b8" fontSize="10.5">INSERT INTO orders (id, total, status)</text>
 
                 {/* Table: outbox */}
                 <rect x="25" y="105" width="190" height="38" rx="4" fill="#1e293b" stroke="#38bdf8" />
                 <text x="35" y="122" fill="#38bdf8" fontSize="10" fontWeight="700">Table: outbox_events</text>
-                <text x="35" y="136" fill="#94a3b8" fontSize="8.5">INSERT INTO outbox (payload, key)</text>
+                <text x="35" y="136" fill="#94a3b8" fontSize="10.5">INSERT INTO outbox (payload, key)</text>
 
                 {/* Local DB WAL */}
                 <rect x="25" y="152" width="190" height="30" rx="4" fill="#0f172a" stroke="#60a5fa" />
-                <text x="120" y="171" fill="#60a5fa" fontSize="9.5" fontWeight="700" textAnchor="middle">PostgreSQL Write-Ahead Log (WAL)</text>
+                <text x="120" y="171" fill="#60a5fa" fontSize="10.5" fontWeight="700" textAnchor="middle">PostgreSQL Write-Ahead Log (WAL)</text>
               </g>
 
               {/* 2. CDC Engine (Debezium) */}
               <g className="dda-node-card" transform="translate(310, 75)">
                 <rect width="130" height="110" rx="8" fill="#1e1b4b" stroke="#a78bfa" strokeWidth="2" />
                 <text x="65" y="26" fill="#ffffff" fontSize="12" fontWeight="800" textAnchor="middle">Debezium CDC</text>
-                <text x="65" y="44" fill="#a78bfa" fontSize="9.5" textAnchor="middle">Kafka Connect</text>
+                <text x="65" y="44" fill="#a78bfa" fontSize="10.5" textAnchor="middle">Kafka Connect</text>
                 <line x1="15" y1="54" x2="115" y2="54" stroke="#4338ca" />
-                <text x="65" y="72" fill="#cbd5e1" fontSize="9" textAnchor="middle">Tails WAL Stream</text>
-                <text x="65" y="88" fill="#34d399" fontSize="8.5" textAnchor="middle">Zero App Overhead</text>
-                <text x="65" y="102" fill="#f87171" fontSize="8" textAnchor="middle">No Dual-Write Danger</text>
+                <text x="65" y="72" fill="#cbd5e1" fontSize="10.5" textAnchor="middle">Tails WAL Stream</text>
+                <text x="65" y="88" fill="#34d399" fontSize="10.5" textAnchor="middle">Zero App Overhead</text>
+                <text x="65" y="102" fill="#f87171" fontSize="10.5" textAnchor="middle">No Dual-Write Danger</text>
               </g>
 
               {/* 3. Kafka Broker */}
               <g className="dda-node-card" transform="translate(480, 50)">
                 <rect width="140" height="160" rx="8" fill="#064e3b" stroke="#34d399" strokeWidth="1.5" />
                 <text x="70" y="26" fill="#ffffff" fontSize="12" fontWeight="800" textAnchor="middle">Kafka Stream</text>
-                <text x="70" y="44" fill="#34d399" fontSize="9.5" textAnchor="middle">orders.v1</text>
+                <text x="70" y="44" fill="#34d399" fontSize="10.5" textAnchor="middle">orders.v1</text>
                 <line x1="15" y1="54" x2="125" y2="54" stroke="#047857" />
 
                 <rect x="15" y="65" width="110" height="24" rx="3" fill="#022c22" stroke="#059669" />
-                <text x="70" y="81" fill="#a7f3d0" fontSize="9" textAnchor="middle">Partition 0</text>
+                <text x="70" y="81" fill="#a7f3d0" fontSize="10.5" textAnchor="middle">Partition 0</text>
 
                 <rect x="15" y="95" width="110" height="24" rx="3" fill="#022c22" stroke="#059669" />
-                <text x="70" y="111" fill="#a7f3d0" fontSize="9" textAnchor="middle">Partition 1</text>
+                <text x="70" y="111" fill="#a7f3d0" fontSize="10.5" textAnchor="middle">Partition 1</text>
 
-                <text x="70" y="145" fill="#6ee7b7" fontSize="8.5" textAnchor="middle">Guaranteed Order by Key</text>
+                <text x="70" y="145" fill="#6ee7b7" fontSize="10.5" textAnchor="middle">Guaranteed Order by Key</text>
               </g>
 
               {/* 4. CQRS Read Projections & Downstream */}
               <g className="dda-node-card" transform="translate(660, 30)">
                 <rect width="190" height="60" rx="6" fill="#1e293b" stroke="#fbbf24" strokeWidth="1.5" />
                 <text x="95" y="22" fill="#ffffff" fontSize="11" fontWeight="700" textAnchor="middle">Elasticsearch / OpenSearch</text>
-                <text x="95" y="38" fill="#fbbf24" fontSize="9" textAnchor="middle">CQRS Full-Text Read Model</text>
-                <text x="95" y="50" fill="#94a3b8" fontSize="8" textAnchor="middle">Sub-10ms search queries</text>
+                <text x="95" y="38" fill="#fbbf24" fontSize="10.5" textAnchor="middle">CQRS Full-Text Read Model</text>
+                <text x="95" y="50" fill="#94a3b8" fontSize="10.5" textAnchor="middle">Sub-10ms search queries</text>
               </g>
 
               <g className="dda-node-card" transform="translate(660, 100)">
                 <rect width="190" height="60" rx="6" fill="#1e293b" stroke="#38bdf8" strokeWidth="1.5" />
                 <text x="95" y="22" fill="#ffffff" fontSize="11" fontWeight="700" textAnchor="middle">Redis Cache Invalidation</text>
-                <text x="95" y="38" fill="#38bdf8" fontSize="9" textAnchor="middle">Real-time cache updater</text>
-                <text x="95" y="50" fill="#94a3b8" fontSize="8" textAnchor="middle">Evicts stale user orders</text>
+                <text x="95" y="38" fill="#38bdf8" fontSize="10.5" textAnchor="middle">Real-time cache updater</text>
+                <text x="95" y="50" fill="#94a3b8" fontSize="10.5" textAnchor="middle">Evicts stale user orders</text>
               </g>
 
               <g className="dda-node-card" transform="translate(660, 170)">
                 <rect width="190" height="60" rx="6" fill="#1e293b" stroke="#34d399" strokeWidth="1.5" />
                 <text x="95" y="22" fill="#ffffff" fontSize="11" fontWeight="700" textAnchor="middle">ClickHouse / Iceberg Lakehouse</text>
-                <text x="95" y="38" fill="#34d399" fontSize="9" textAnchor="middle">Streaming Analytical OLAP</text>
-                <text x="95" y="50" fill="#94a3b8" fontSize="8" textAnchor="middle">Real-time revenue metrics</text>
+                <text x="95" y="38" fill="#34d399" fontSize="10.5" textAnchor="middle">Streaming Analytical OLAP</text>
+                <text x="95" y="50" fill="#94a3b8" fontSize="10.5" textAnchor="middle">Real-time revenue metrics</text>
               </g>
 
               {/* Paths */}

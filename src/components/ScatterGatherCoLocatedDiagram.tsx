@@ -49,9 +49,9 @@ export default function ScatterGatherCoLocatedDiagram(): React.JSX.Element {
       <div className="interactive-diagram-svg-wrapper interactive-diagram-grid-bg">
         <svg viewBox="0 0 680 180" className="interactive-diagram-svg">
           <defs>
-            <marker id="sg-arr-green" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#34d399" /></marker>
-            <marker id="sg-arr-amber" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#fbbf24" /></marker>
-            <marker id="sg-arr-red" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#f87171" /></marker>
+            <marker id="sg-arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#34d399" /></marker>
+            <marker id="sg-arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#fbbf24" /></marker>
+            <marker id="sg-arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#f87171" /></marker>
           </defs>
 
           {/* Client Node */}
@@ -64,7 +64,7 @@ export default function ScatterGatherCoLocatedDiagram(): React.JSX.Element {
           <g>
             <rect x="180" y="60" width="110" height="60" rx="6" fill="rgba(255, 255, 255, 0.03)" stroke="rgba(255, 255, 255, 0.2)" strokeWidth="1.5" />
             <text x="235" y="88" textAnchor="middle" fill="var(--ifm-color-content)" fontSize="11" fontWeight="800">Query Router</text>
-            <text x="235" y="101" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="8.5">
+            <text x="235" y="101" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">
               {tab === 'colocated' ? 'usr_id filter present' : 'filter on age / email'}
             </text>
           </g>
@@ -76,13 +76,13 @@ export default function ScatterGatherCoLocatedDiagram(): React.JSX.Element {
             <g>
               {/* Shards */}
               <rect x="420" y="15" width="110" height="35" rx="4" fill="rgba(0,0,0,0.15)" stroke="rgba(255,255,255,0.1)" strokeWidth="1" />
-              <text x="475" y="36" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="9.5">Shard A</text>
+              <text x="475" y="36" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">Shard A</text>
 
               <rect x="420" y="70" width="110" height="40" rx="5" fill="rgba(52,211,153,0.1)" stroke="#34d399" strokeWidth="1.5" />
               <text x="475" y="94" textAnchor="middle" fill="#34d399" fontSize="10.5" fontWeight="800">Shard B (Target)</text>
 
               <rect x="420" y="130" width="110" height="35" rx="4" fill="rgba(0,0,0,0.15)" stroke="rgba(255,255,255,0.1)" strokeWidth="1" />
-              <text x="475" y="151" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="9.5">Shard C</text>
+              <text x="475" y="151" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">Shard C</text>
 
               {/* Direct Arrow to Shard B */}
               <path id="sg-col-path" d="M 290 90 L 410 90" fill="none" stroke="#34d399" strokeWidth="2.2" markerEnd="url(#sg-arr-green)" className="interactive-diagram-flowing-path" />
@@ -96,13 +96,13 @@ export default function ScatterGatherCoLocatedDiagram(): React.JSX.Element {
             <g>
               {/* Shards */}
               <rect x="420" y="15" width="110" height="35" rx="4" fill="rgba(251,191,36,0.1)" stroke="#fbbf24" strokeWidth="1.5" />
-              <text x="475" y="36" textAnchor="middle" fill="#fbbf24" fontSize="9.5" fontWeight="800">Shard A</text>
+              <text x="475" y="36" textAnchor="middle" fill="#fbbf24" fontSize="10.5" fontWeight="800">Shard A</text>
 
               <rect x="420" y="70" width="110" height="35" rx="4" fill="rgba(251,191,36,0.1)" stroke="#fbbf24" strokeWidth="1.5" />
-              <text x="475" y="91" textAnchor="middle" fill="#fbbf24" fontSize="9.5" fontWeight="800">Shard B</text>
+              <text x="475" y="91" textAnchor="middle" fill="#fbbf24" fontSize="10.5" fontWeight="800">Shard B</text>
 
               <rect x="420" y="130" width="110" height="35" rx="4" fill="rgba(248,113,113,0.12)" stroke="#f87171" strokeWidth="1.5" />
-              <text x="475" y="151" textAnchor="middle" fill="#f87171" fontSize="9.5" fontWeight="800">Shard C (Slow)</text>
+              <text x="475" y="151" textAnchor="middle" fill="#f87171" fontSize="10.5" fontWeight="800">Shard C (Slow)</text>
 
               {/* Parallel arrows */}
               <path id="sg-scat-A" d="M 290 85 Q 340 50, 410 32" fill="none" stroke="#fbbf24" strokeWidth="1.5" markerEnd="url(#sg-arr-amber)" className="interactive-diagram-flowing-path" />

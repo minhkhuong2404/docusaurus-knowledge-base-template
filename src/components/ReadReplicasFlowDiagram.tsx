@@ -57,28 +57,22 @@ export default function ReadReplicasFlowDiagram(): React.JSX.Element {
         <div className="interactive-diagram-svg-wrapper interactive-diagram-grid-bg">
           <svg viewBox="0 0 350 200" className="interactive-diagram-svg">
             <defs>
-              <marker id="rep-arr" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
-                <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="rgba(148,163,184,0.3)" />
-              </marker>
-              <marker id="rep-arr-green" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
-                <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#34d399" />
-              </marker>
-              <marker id="rep-arr-red" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
-                <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#ef4444" />
-              </marker>
+              <marker id="rep-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="rgba(148,163,184,0.3)" /></marker>
+              <marker id="rep-arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#34d399" /></marker>
+              <marker id="rep-arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#ef4444" /></marker>
             </defs>
 
             {/* App server node */}
             <g>
               <rect x="135" y="20" width="80" height="35" rx="4" fill="rgba(255,255,255,0.02)" stroke="rgba(255,255,255,0.15)" strokeWidth="1" />
-              <text x="175" y="42" textAnchor="middle" fill="#cbd5e1" fontSize="8.5" fontWeight="bold">Application</text>
+              <text x="175" y="42" textAnchor="middle" fill="#cbd5e1" fontSize="10.5" fontWeight="bold">Application</text>
             </g>
 
             {/* Primary DB */}
             <g>
               <rect x="25" y="110" width="70" height="50" rx="5" fill="rgba(52,211,153,0.1)" stroke="#34d399" strokeWidth="1.5" />
-              <text x="60" y="130" textAnchor="middle" fill="#34d399" fontSize="9" fontWeight="bold">Primary DB</text>
-              <text x="60" y="145" textAnchor="middle" fill="#cbd5e1" fontSize="8" fontFamily="monospace">
+              <text x="60" y="130" textAnchor="middle" fill="#34d399" fontSize="10.5" fontWeight="bold">Primary DB</text>
+              <text x="60" y="145" textAnchor="middle" fill="#cbd5e1" fontSize="10.5" fontFamily="monospace">
                 {mode === 'STEADY' ? 'Val: v2' : 'Val: v2 (Write)'}
               </text>
             </g>
@@ -86,8 +80,8 @@ export default function ReadReplicasFlowDiagram(): React.JSX.Element {
             {/* Read Replica DB */}
             <g>
               <rect x="255" y="110" width="70" height="50" rx="5" fill="rgba(56,189,248,0.1)" stroke="#38bdf8" strokeWidth="1.5" />
-              <text x="290" y="130" textAnchor="middle" fill="#38bdf8" fontSize="9" fontWeight="bold">Replica DB</text>
-              <text x="290" y="145" textAnchor="middle" fill="#cbd5e1" fontSize="8" fontFamily="monospace">
+              <text x="290" y="130" textAnchor="middle" fill="#38bdf8" fontSize="10.5" fontWeight="bold">Replica DB</text>
+              <text x="290" y="145" textAnchor="middle" fill="#cbd5e1" fontSize="10.5" fontFamily="monospace">
                 {mode === 'STEADY' ? 'Val: v2' : mode === 'LAG_TRAP' ? 'Val: v1 (Lag)' : 'Val: v1 (Lagging)'}
               </text>
             </g>

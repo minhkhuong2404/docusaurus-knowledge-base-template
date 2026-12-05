@@ -417,16 +417,16 @@ export default function JavaObjectLayoutDiagram(): React.JSX.Element {
                   {paddingEnabled ? (
                     <>
                       <rect x="210" y="135" width="80" height="18" rx="3" fill="#38bdf8" />
-                      <text x="250" y="148" fill="#000" fontSize="9" fontWeight="800" textAnchor="middle">valueA (8B)</text>
+                      <text x="250" y="148" fill="#000" fontSize="10.5" fontWeight="800" textAnchor="middle">valueA (8B)</text>
                       <rect x="295" y="135" width="255" height="18" rx="3" fill="rgba(52,211,153,0.3)" stroke="#34d399" strokeWidth="1" strokeDasharray="3,3" />
-                      <text x="422" y="148" fill="#34d399" fontSize="9" fontWeight="700" textAnchor="middle">56 Bytes Padding (valueB pushed to next Line)</text>
+                      <text x="422" y="148" fill="#34d399" fontSize="10.5" fontWeight="700" textAnchor="middle">56 Bytes Padding (valueB pushed to next Line)</text>
                     </>
                   ) : (
                     <>
                       <rect x="230" y="135" width="140" height="18" rx="3" fill="#38bdf8" />
-                      <text x="300" y="148" fill="#000" fontSize="9" fontWeight="800" textAnchor="middle">valueA (Core 1 - 8B)</text>
+                      <text x="300" y="148" fill="#000" fontSize="10.5" fontWeight="800" textAnchor="middle">valueA (Core 1 - 8B)</text>
                       <rect x="390" y="135" width="140" height="18" rx="3" fill="#fbbf24" />
-                      <text x="460" y="148" fill="#000" fontSize="9" fontWeight="800" textAnchor="middle">valueB (Core 2 - 8B)</text>
+                      <text x="460" y="148" fill="#000" fontSize="10.5" fontWeight="800" textAnchor="middle">valueB (Core 2 - 8B)</text>
                     </>
                   )}
 

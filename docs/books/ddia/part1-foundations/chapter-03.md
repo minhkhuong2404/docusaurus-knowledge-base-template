@@ -12,6 +12,8 @@ tags:
 - part1-foundations
 - chapter-03
 ---
+import InteractiveFlowDiagram from '@site/src/components/InteractiveFlowDiagram';
+
 # Chapter 3: Storage and Retrieval
 
 ## The Big Idea
@@ -40,11 +42,11 @@ This two-function "database" uses an **append-only log**. Writes are O(1) (just 
 
 The simplest index: an **in-memory hash map** mapping each key to the **byte offset** of its value in the data file.
 
-```
-key="cat"  → offset 0
-key="dog"  → offset 64
-key="fish" → offset 128
-```
+<InteractiveFlowDiagram
+  title={"Hash Indexes"}
+  variant={"flow"}
+  nodes={[{"label":"key=\"cat\"","sub":"offset 0","detail":"key=\"cat\" → offset 0"},{"label":"key=\"dog\"","sub":"offset 64","detail":"key=\"dog\" → offset 64"},{"label":"key=\"fish\"","sub":"offset 128","detail":"key=\"fish\" → offset 128"}]}
+/>
 
 **Bitcask** (Riak's storage engine) works this way. Perfect for:
 - High-volume writes (just append + update in-memory map)
@@ -78,10 +80,11 @@ This is the **LSM-Tree (Log-Structured Merge-Tree)** approach, used by:
 - Cassandra, HBase (distributed)
 - Lucene (full-text search indexes)
 
-```
-Writes → memtable (RAM) → SSTable L0 → SSTable L1 → ... (compaction in background)
-Reads  → check memtable → check L0 → check L1 → ...
-```
+<InteractiveFlowDiagram
+  title={"SSTables and LSM-Trees"}
+  variant={"flow"}
+  nodes={[{"label":"Writes","detail":"Writes → memtable (RAM) → SSTable L0 → SSTable L1 → ... (compaction in background)"},{"label":"memtable (RAM)","detail":"Writes → memtable (RAM) → SSTable L0 → SSTable L1 → ... (compaction in background)"},{"label":"SSTable L0","detail":"Writes → memtable (RAM) → SSTable L0 → SSTable L1 → ... (compaction in background)"},{"label":"SSTable L1","detail":"Writes → memtable (RAM) → SSTable L0 → SSTable L1 → ... (compaction in background)"},{"label":"... (compaction in background)","detail":"Writes → memtable (RAM) → SSTable L0 → SSTable L1 → ... (compaction in background)"},{"label":"Reads","detail":"Reads → check memtable → check L0 → check L1 → ..."},{"label":"check memtable","detail":"Reads → check memtable → check L0 → check L1 → ..."},{"label":"check L0","detail":"Reads → check memtable → check L0 → check L1 → ..."},{"label":"check L1","detail":"Reads → check memtable → check L0 → check L1 → ... · Additional stages: Reads → check memtable → check L0 → check L1 → ..."}]}
+/>
 
 **Bloom filters** are used to avoid unnecessary disk reads for keys that don't exist.
 
@@ -93,17 +96,11 @@ B-Trees are the **most widely used** index structure — the standard in virtual
 
 Unlike LSM-Trees that break data into variable-size segments, B-Trees break data into fixed-size **pages** (typically 4 KB), matching the underlying hardware page size.
 
-```
-Root Page
-├── Ref to page [keys < 100]
-│   ├── [key 1, val 1]
-│   ├── [key 50, val 50]
-│   └── [key 99, val 99]
-├── Ref to page [100 ≤ keys < 200]
-│   └── ...
-└── Ref to page [keys ≥ 200]
-    └── ...
-```
+<InteractiveFlowDiagram
+  title={"B-Trees"}
+  variant={"hierarchy"}
+  nodes={[{"label":"Root Page"},{"label":"Ref to page [keys < 100]","level":1},{"label":"[key 1, val 1]","level":2},{"label":"[key 50, val 50]","level":2},{"label":"[key 99, val 99]","level":2},{"label":"Ref to page [100 ≤ keys < 200]","level":1},{"label":"Ref to page [keys ≥ 200]","level":1}]}
+/>
 
 A B-Tree with n keys has depth O(log n). A 4-level tree with 4 KB pages can store up to **256 TB** of data.
 
@@ -164,13 +161,11 @@ Examples: Amazon Redshift, Google BigQuery, Apache Hive, Snowflake.
 - A central **fact table** (each row = one event)
 - Surrounding **dimension tables** (who, what, where, when, how, why)
 
-```
-         dim_date
-            ↑
-dim_store ← fact_sales → dim_product
-            ↓
-         dim_customer
-```
+<InteractiveFlowDiagram
+  title={"Data Warehousing"}
+  variant={"flow"}
+  nodes={[{"label":"dim_date"},{"label":"dim_store","sub":"fact_sales → dim_product","detail":"dim_store ← fact_sales → dim_product"},{"label":"dim_customer"}]}
+/>
 
 ---
 

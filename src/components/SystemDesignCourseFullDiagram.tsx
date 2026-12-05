@@ -176,15 +176,9 @@ export default function SystemDesignCourseFullDiagram(): React.JSX.Element {
 
             <svg viewBox="0 0 880 250" style={{ width: '100%', height: 'auto', display: 'block' }}>
               <defs>
-                <marker id="sdc-blue-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
-                  <polygon points="0 0, 8 4, 0 8" fill="#38bdf8" />
-                </marker>
-                <marker id="sdc-green-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
-                  <polygon points="0 0, 8 4, 0 8" fill="#34d399" />
-                </marker>
-                <marker id="sdc-red-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
-                  <polygon points="0 0, 8 4, 0 8" fill="#f87171" />
-                </marker>
+                <marker id="sdc-blue-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38bdf8" /></marker>
+                <marker id="sdc-green-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#34d399" /></marker>
+                <marker id="sdc-red-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#f87171" /></marker>
               </defs>
 
               <rect width="880" height="250" fill="#0b0f19" rx="8" />
@@ -197,15 +191,15 @@ export default function SystemDesignCourseFullDiagram(): React.JSX.Element {
 
                 <rect x="25" y="55" width="310" height="35" rx="4" fill="#1e293b" stroke="#64748b" />
                 <text x="180" y="74" fill="#ffffff" fontSize="11" fontWeight="600" textAnchor="middle">Web Application Server (Node / Spring / Go)</text>
-                <text x="180" y="86" fill="#f87171" fontSize="8.5" textAnchor="middle">Competes for CPU threads &amp; OS memory</text>
+                <text x="180" y="86" fill="#f87171" fontSize="10.5" textAnchor="middle">Competes for CPU threads &amp; OS memory</text>
 
                 <rect x="25" y="100" width="310" height="35" rx="4" fill="#1e293b" stroke="#64748b" />
                 <text x="180" y="119" fill="#ffffff" fontSize="11" fontWeight="600" textAnchor="middle">Database Engine (PostgreSQL / MySQL)</text>
-                <text x="180" y="131" fill="#f87171" fontSize="8.5" textAnchor="middle">Disk I/O saturation triggers connection timeouts</text>
+                <text x="180" y="131" fill="#f87171" fontSize="10.5" textAnchor="middle">Disk I/O saturation triggers connection timeouts</text>
 
                 <rect x="25" y="145" width="310" height="35" rx="4" fill="#1e293b" stroke="#64748b" />
                 <text x="180" y="164" fill="#ffffff" fontSize="11" fontWeight="600" textAnchor="middle">In-Memory Cache (Redis Local)</text>
-                <text x="180" y="176" fill="#f87171" fontSize="8.5" textAnchor="middle">Server reboot loses entire ephemeral cache state</text>
+                <text x="180" y="176" fill="#f87171" fontSize="10.5" textAnchor="middle">Server reboot loses entire ephemeral cache state</text>
               </g>
 
               {/* Evolution Arrow */}
@@ -228,22 +222,22 @@ export default function SystemDesignCourseFullDiagram(): React.JSX.Element {
                 {/* App Fleet */}
                 <g transform="translate(135, 55)">
                   <rect width="95" height="26" rx="3" fill="#1e293b" stroke="#38bdf8" />
-                  <text x="47" y="17" fill="#ffffff" fontSize="9.5" textAnchor="middle">App Pod 1</text>
+                  <text x="47" y="17" fill="#ffffff" fontSize="10.5" textAnchor="middle">App Pod 1</text>
                   <rect y="32" width="95" height="26" rx="3" fill="#1e293b" stroke="#38bdf8" />
-                  <text x="47" y="49" fill="#ffffff" fontSize="9.5" textAnchor="middle">App Pod 2</text>
+                  <text x="47" y="49" fill="#ffffff" fontSize="10.5" textAnchor="middle">App Pod 2</text>
                   <rect y="64" width="95" height="26" rx="3" fill="#1e293b" stroke="#38bdf8" />
-                  <text x="47" y="81" fill="#ffffff" fontSize="9.5" textAnchor="middle">App Pod 3</text>
+                  <text x="47" y="81" fill="#ffffff" fontSize="10.5" textAnchor="middle">App Pod 3</text>
                 </g>
 
                 {/* Database & Cache */}
                 <g transform="translate(250, 55)">
                   <rect width="90" height="42" rx="3" fill="#1e293b" stroke="#a78bfa" />
-                  <text x="45" y="20" fill="#a78bfa" fontSize="9" fontWeight="700" textAnchor="middle">Redis Cluster</text>
-                  <text x="45" y="34" fill="#94a3b8" fontSize="8" textAnchor="middle">Shared Sessions</text>
+                  <text x="45" y="20" fill="#a78bfa" fontSize="10.5" fontWeight="700" textAnchor="middle">Redis Cluster</text>
+                  <text x="45" y="34" fill="#94a3b8" fontSize="10.5" textAnchor="middle">Shared Sessions</text>
 
                   <rect y="48" width="90" height="42" rx="3" fill="#1e293b" stroke="#34d399" />
-                  <text x="45" y="68" fill="#34d399" fontSize="9" fontWeight="700" textAnchor="middle">Primary DB</text>
-                  <text x="45" y="82" fill="#94a3b8" fontSize="8" textAnchor="middle">+ Read Replicas</text>
+                  <text x="45" y="68" fill="#34d399" fontSize="10.5" fontWeight="700" textAnchor="middle">Primary DB</text>
+                  <text x="45" y="82" fill="#94a3b8" fontSize="10.5" textAnchor="middle">+ Read Replicas</text>
                 </g>
 
                 {/* Conduits */}
@@ -515,10 +509,10 @@ export default function SystemDesignCourseFullDiagram(): React.JSX.Element {
                 <g key={idx} transform={`translate(${step.x}, 30)`}>
                   <rect width="140" height="120" rx="6" fill="#1e293b" stroke={step.color} strokeWidth="1.5" />
                   <text x="70" y="24" fill={step.color} fontSize="11" fontWeight="700" textAnchor="middle">{step.title}</text>
-                  <text x="70" y="44" fill="#ffffff" fontSize="9.5" fontWeight="600" textAnchor="middle">{step.sub}</text>
+                  <text x="70" y="44" fill="#ffffff" fontSize="10.5" fontWeight="600" textAnchor="middle">{step.sub}</text>
                   <line x1="15" y1="54" x2="125" y2="54" stroke="#334155" />
-                  <text x="70" y="75" fill="#94a3b8" fontSize="8.5" textAnchor="middle">{step.desc}</text>
-                  <text x="70" y="95" fill="#64748b" fontSize="8" textAnchor="middle">Latency: {idx === 0 ? '15ms' : idx === 1 ? '3ms' : idx === 2 ? '0.1ms' : idx === 3 ? '2ms' : '25ms'}</text>
+                  <text x="70" y="75" fill="#94a3b8" fontSize="10.5" textAnchor="middle">{step.desc}</text>
+                  <text x="70" y="95" fill="#94a3b8" fontSize="10.5" textAnchor="middle">Latency: {idx === 0 ? '15ms' : idx === 1 ? '3ms' : idx === 2 ? '0.1ms' : idx === 3 ? '2ms' : '25ms'}</text>
                 </g>
               ))}
 

@@ -195,25 +195,17 @@ export default function BankingFinCrimeFraudDiagram(): React.JSX.Element {
               <div style={{ width: '100%', overflowX: 'auto' }}>
                 <svg viewBox="0 0 880 230" style={{ width: '100%', minWidth: '760px', height: 'auto', display: 'block' }}>
                   <defs>
-                    <marker id="marker-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-                      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8" />
-                    </marker>
-                    <marker id="marker-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-                      <path d="M 0 1 L 10 5 L 0 9 z" fill="#f87171" />
-                    </marker>
-                    <marker id="marker-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-                      <path d="M 0 1 L 10 5 L 0 9 z" fill="#34d399" />
-                    </marker>
-                    <marker id="marker-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-                      <path d="M 0 1 L 10 5 L 0 9 z" fill="#a78bfa" />
-                    </marker>
+                    <marker id="marker-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38bdf8" /></marker>
+                    <marker id="marker-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#f87171" /></marker>
+                    <marker id="marker-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#34d399" /></marker>
+                    <marker id="marker-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#a78bfa" /></marker>
                   </defs>
 
                   {/* Node 1: Client Ingress */}
                   <rect x="10" y="70" width="130" height="75" rx="8" fill="#13172b" stroke="#38bdf8" strokeWidth="1.5" />
                   <text x="75" y="95" fill="#38bdf8" fontSize="12" fontWeight="700" textAnchor="middle">1. Client Ingress</text>
                   <text x="75" y="115" fill="#94a3b8" fontSize="10" textAnchor="middle">App / Web / API</text>
-                  <text x="75" y="130" fill="#64748b" fontSize="9" textAnchor="middle">+ Device Telemetry</text>
+                  <text x="75" y="130" fill="#94a3b8" fontSize="10.5" textAnchor="middle">+ Device Telemetry</text>
 
                   {/* Flow 1 -> 2 */}
                   <line x1="140" y1="107" x2="185" y2="107" stroke="#38bdf8" strokeWidth="2" className="fraud-flowing-line" markerEnd="url(#marker-blue)" />
@@ -222,9 +214,9 @@ export default function BankingFinCrimeFraudDiagram(): React.JSX.Element {
                   <rect x="195" y="55" width="160" height="105" rx="8" fill="#13172b" stroke="#a78bfa" strokeWidth="1.5" />
                   <text x="275" y="80" fill="#a78bfa" fontSize="12" fontWeight="700" textAnchor="middle">2. Feature Store</text>
                   <text x="275" y="100" fill="#e2e8f0" fontSize="10" textAnchor="middle">Flink + Redis Cluster</text>
-                  <text x="275" y="120" fill="#94a3b8" fontSize="9" textAnchor="middle">Sliding Window Counters</text>
-                  <text x="275" y="135" fill="#64748b" fontSize="9" textAnchor="middle">(5m, 1h, 24h, 7d velocity)</text>
-                  <text x="275" y="150" fill="#34d399" fontSize="9" fontWeight="700" textAnchor="middle">Read Latency: &lt; 5ms</text>
+                  <text x="275" y="120" fill="#94a3b8" fontSize="10.5" textAnchor="middle">Sliding Window Counters</text>
+                  <text x="275" y="135" fill="#94a3b8" fontSize="10.5" textAnchor="middle">(5m, 1h, 24h, 7d velocity)</text>
+                  <text x="275" y="150" fill="#34d399" fontSize="10.5" fontWeight="700" textAnchor="middle">Read Latency: &lt; 5ms</text>
 
                   {/* Flow 2 -> 3 */}
                   <line x1="355" y1="107" x2="400" y2="107" stroke="#a78bfa" strokeWidth="2" className="fraud-flowing-line" markerEnd="url(#marker-purple)" />
@@ -233,10 +225,10 @@ export default function BankingFinCrimeFraudDiagram(): React.JSX.Element {
                   <rect x="410" y="40" width="180" height="135" rx="8" fill="#13172b" stroke="#fbbf24" strokeWidth="1.5" />
                   <text x="500" y="65" fill="#fbbf24" fontSize="12" fontWeight="700" textAnchor="middle">3. Hybrid Scoring</text>
                   <text x="500" y="85" fill="#e2e8f0" fontSize="10" textAnchor="middle">Ensemble Engine</text>
-                  <text x="500" y="105" fill="#94a3b8" fontSize="9" textAnchor="middle">• Rules Engine (Drools / DSL)</text>
-                  <text x="500" y="120" fill="#94a3b8" fontSize="9" textAnchor="middle">• ML LightGBM (Score 0-1000)</text>
-                  <text x="500" y="135" fill="#94a3b8" fontSize="9" textAnchor="middle">• Graph Entity Resolution</text>
-                  <text x="500" y="155" fill="#38bdf8" fontSize="9" fontWeight="700" textAnchor="middle">Infer Latency: &lt; 15ms</text>
+                  <text x="500" y="105" fill="#94a3b8" fontSize="10.5" textAnchor="middle">• Rules Engine (Drools / DSL)</text>
+                  <text x="500" y="120" fill="#94a3b8" fontSize="10.5" textAnchor="middle">• ML LightGBM (Score 0-1000)</text>
+                  <text x="500" y="135" fill="#94a3b8" fontSize="10.5" textAnchor="middle">• Graph Entity Resolution</text>
+                  <text x="500" y="155" fill="#38bdf8" fontSize="10.5" fontWeight="700" textAnchor="middle">Infer Latency: &lt; 15ms</text>
 
                   {/* Flow 3 -> 4 */}
                   <line x1="590" y1="107" x2="635" y2="107" stroke="#fbbf24" strokeWidth="2" className="fraud-flowing-line" markerEnd="url(#marker-blue)" />
@@ -247,22 +239,22 @@ export default function BankingFinCrimeFraudDiagram(): React.JSX.Element {
 
                   {/* Decision branches */}
                   <rect x="660" y="82" width="85" height="22" rx="4" fill="rgba(52,211,153,0.15)" stroke="#34d399" strokeWidth="1" />
-                  <text x="702" y="97" fill="#34d399" fontSize="9" fontWeight="700" textAnchor="middle">ALLOW (NPP/Card)</text>
+                  <text x="702" y="97" fill="#34d399" fontSize="10.5" fontWeight="700" textAnchor="middle">ALLOW (NPP/Card)</text>
 
                   <rect x="760" y="82" width="90" height="22" rx="4" fill="rgba(251,191,36,0.15)" stroke="#fbbf24" strokeWidth="1" />
-                  <text x="805" y="97" fill="#fbbf24" fontSize="9" fontWeight="700" textAnchor="middle">STEP-UP (FIDO2)</text>
+                  <text x="805" y="97" fill="#fbbf24" fontSize="10.5" fontWeight="700" textAnchor="middle">STEP-UP (FIDO2)</text>
 
                   <rect x="660" y="112" width="85" height="22" rx="4" fill="rgba(249,115,22,0.15)" stroke="#f97316" strokeWidth="1" />
-                  <text x="702" y="127" fill="#f97316" fontSize="9" fontWeight="700" textAnchor="middle">24H HOLD (Scam)</text>
+                  <text x="702" y="127" fill="#f97316" fontSize="10.5" fontWeight="700" textAnchor="middle">24H HOLD (Scam)</text>
 
                   <rect x="760" y="112" width="90" height="22" rx="4" fill="rgba(248,113,113,0.15)" stroke="#f87171" strokeWidth="1" />
-                  <text x="805" y="127" fill="#f87171" fontSize="9" fontWeight="700" textAnchor="middle">BLOCK & SMR</text>
+                  <text x="805" y="127" fill="#f87171" fontSize="10.5" fontWeight="700" textAnchor="middle">BLOCK & SMR</text>
 
-                  <text x="755" y="155" fill="#94a3b8" fontSize="9" textAnchor="middle">Total Roundtrip: &lt; 45ms</text>
+                  <text x="755" y="155" fill="#94a3b8" fontSize="10.5" textAnchor="middle">Total Roundtrip: &lt; 45ms</text>
 
                   {/* Async branch to Case Management */}
                   <path d="M 500 175 L 500 205 L 755 205" fill="none" stroke="#64748b" strokeWidth="1.5" strokeDasharray="4,4" markerEnd="url(#marker-blue)" />
-                  <text x="610" y="200" fill="#64748b" fontSize="9" textAnchor="middle">Async Event Stream (Kafka ➔ AUSTRAC / FinCEN Case Ops)</text>
+                  <text x="610" y="200" fill="#94a3b8" fontSize="10.5" textAnchor="middle">Async Event Stream (Kafka ➔ AUSTRAC / FinCEN Case Ops)</text>
                 </svg>
               </div>
             </div>

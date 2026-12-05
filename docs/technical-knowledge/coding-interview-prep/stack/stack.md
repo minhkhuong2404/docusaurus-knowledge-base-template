@@ -4,6 +4,8 @@ title: Stack
 sidebar_position: 7
 description: Master stack-based patterns including monotonic stack and expression evaluation
 ---
+import InteractiveFlowDiagram from '@site/src/components/InteractiveFlowDiagram';
+
 
 # 📚 Stack
 
@@ -114,22 +116,11 @@ public int largestRectangleArea(int[] heights) {
 ```
 
 **Trace** for `[2, 1, 5, 6, 2, 3]`:
-```
-i=0: push 0     → stack=[0]
-i=1: h[1]=1 < h[0]=2 → pop 0, width=1, area=2*1=2; push 1 → stack=[1]
-i=2: push 2     → stack=[1,2]
-i=3: push 3     → stack=[1,2,3]
-i=4: h[4]=2 < h[3]=6 → pop 3, width=4-2-1=1, area=6*1=6
-         h[4]=2 < h[2]=5 → pop 2, width=4-1-1=2, area=5*2=10
-         push 4 → stack=[1,4]
-i=5: push 5     → stack=[1,4,5]
-i=6 (sentinel=0):
-     pop 5, h=3, width=6-4-1=1, area=3
-     pop 4, h=2, width=6-1-1=4, area=8
-     pop 1, h=1, width=6,       area=6
-
-maxArea = 10
-```
+<InteractiveFlowDiagram
+  title={"Worked Example 2: Largest Rectangle in Histogram"}
+  variant={"flow"}
+  nodes={[{"label":"i=0: push 0","sub":"stack=[0]","detail":"i=0: push 0 → stack=[0]"},{"label":"i=1: h[1]=1 < h[0]=2","sub":"pop 0, width=1, area=2*1=2; push 1 → stack=[1]","detail":"i=1: h[1]=1 < h[0]=2 → pop 0, width=1, area=2*1=2; push 1 → stack=[1]"},{"label":"i=2: push 2","sub":"stack=[1,2]","detail":"i=2: push 2 → stack=[1,2]"},{"label":"i=3: push 3","sub":"stack=[1,2,3]","detail":"i=3: push 3 → stack=[1,2,3]"},{"label":"i=4: h[4]=2 < h[3]=6","sub":"pop 3, width=4-2-1=1, area=6*1=6","detail":"i=4: h[4]=2 < h[3]=6 → pop 3, width=4-2-1=1, area=6*1=6"},{"label":"h[4]=2 < h[2]=5","sub":"pop 2, width=4-1-1=2, area=5*2=10","detail":"h[4]=2 < h[2]=5 → pop 2, width=4-1-1=2, area=5*2=10"},{"label":"push 4","sub":"stack=[1,4]","detail":"push 4 → stack=[1,4]"},{"label":"i=5: push 5","sub":"stack=[1,4,5]","detail":"i=5: push 5 → stack=[1,4,5]"},{"label":"i=6 (sentinel=0):","detail":"i=6 (sentinel=0): · Additional stages: pop 5, h=3, width=6-4-1=1, area=3 · pop 4, h=2, width=6-1-1=4, area=8 · pop 1, h=1, width=6, area=6 · maxArea = 10"}]}
+/>
 
 ---
 

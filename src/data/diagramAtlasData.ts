@@ -9,7 +9,7 @@ export interface DiagramAtlasEntry {
   docPath: string;
 }
 
-export const DIAGRAM_ATLAS_TOTAL_COMPONENTS = 765;
+export const DIAGRAM_ATLAS_TOTAL_COMPONENTS = 767;
 
 export const DIAGRAM_ATLAS_ENTRIES: DiagramAtlasEntry[] = [
   {
@@ -2407,6 +2407,13 @@ export const DIAGRAM_ATLAS_ENTRIES: DiagramAtlasEntry[] = [
     "docPath": "/technical-knowledge/database/database-patterns-microservices"
   },
   {
+    "id": "InteractiveFlowDiagram",
+    "title": "Interactive Flow",
+    "category": "Engineering Books",
+    "docTitle": "Clean Architecture — Book Overview",
+    "docPath": "/books/clean-architecture/intro"
+  },
+  {
     "id": "InterpreterDiagram",
     "title": "Interpreter",
     "category": "Design Patterns",
@@ -4603,6 +4610,13 @@ export const DIAGRAM_ATLAS_ENTRIES: DiagramAtlasEntry[] = [
     "category": "Spring & Boot",
     "docTitle": "Spring Data JPA: Custom Queries with @Query",
     "docPath": "/technical-knowledge/spring/spring-data-jpa-query-annotation"
+  },
+  {
+    "id": "SpringDataJpaRepositoryLifecycleDiagram",
+    "title": "Spring Data Jpa Repository Lifecycle",
+    "category": "Spring & Boot",
+    "docTitle": "Spring Data JPA Interview Questions",
+    "docPath": "/technical-knowledge/spring/spring-data-jpa-interview-questions"
   },
   {
     "id": "SpringDataPerformanceChecklistDiagram",

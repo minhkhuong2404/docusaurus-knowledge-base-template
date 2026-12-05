@@ -49,7 +49,7 @@ export default function DsaWeek16TrieDiagram(): React.JSX.Element {
           <g transform="translate(160, 145)">
             <circle r="15" fill={word === 'app' ? 'rgba(52,211,153,0.35)' : 'rgba(56,189,248,0.2)'} stroke={word === 'app' ? '#34d399' : '#38bdf8'} strokeWidth={word === 'app' ? 2 : 1} />
             <text textAnchor="middle" dy="4" fill="#ffffff" fontSize="12" fontWeight="700">p</text>
-            <text x="24" y="4" fill="#34d399" fontSize="9" fontWeight="700">isEnd</text>
+            <text x="24" y="4" fill="#34d399" fontSize="10.5" fontWeight="700">isEnd</text>
           </g>
         </svg>
       </div>

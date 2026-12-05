@@ -451,21 +451,11 @@ export default function KafkaIncrementalCooperativeRebalanceDiagram(): React.JSX
         <div className="interactive-diagram-svg-wrapper interactive-diagram-grid-bg" style={{ overflowX: 'auto', marginBottom: '14px' }}>
           <svg viewBox="0 0 920 315" style={{ width: '100%', minWidth: '720px', height: 'auto', display: 'block' }}>
             <defs>
-              <marker id="kcr-arr-blue" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-                <path d="M0,0 L0,6 L8,3 z" fill="#38bdf8" />
-              </marker>
-              <marker id="kcr-arr-green" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-                <path d="M0,0 L0,6 L8,3 z" fill="#34d399" />
-              </marker>
-              <marker id="kcr-arr-purple" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-                <path d="M0,0 L0,6 L8,3 z" fill="#a78bfa" />
-              </marker>
-              <marker id="kcr-arr-amber" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-                <path d="M0,0 L0,6 L8,3 z" fill="#fbbf24" />
-              </marker>
-              <marker id="kcr-arr-red" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-                <path d="M0,0 L0,6 L8,3 z" fill="#f87171" />
-              </marker>
+              <marker id="kcr-arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38bdf8" /></marker>
+              <marker id="kcr-arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#34d399" /></marker>
+              <marker id="kcr-arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#a78bfa" /></marker>
+              <marker id="kcr-arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#fbbf24" /></marker>
+              <marker id="kcr-arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#f87171" /></marker>
             </defs>
 
             {/* Flowing protocol arrows between consumers and Group Coordinator */}
@@ -579,7 +569,7 @@ export default function KafkaIncrementalCooperativeRebalanceDiagram(): React.JSX
                       </g>
                     ))
                   ) : (
-                    <text x={box.x + 12} y={box.y + 59} fill="#64748b" fontSize="10.5" fontStyle="italic">
+                    <text x={box.x + 12} y={box.y + 59} fill="#94a3b8" fontSize="10.5" fontStyle="italic">
                       [ No active partitions ]
                     </text>
                   )}
@@ -623,7 +613,7 @@ export default function KafkaIncrementalCooperativeRebalanceDiagram(): React.JSX
               rx={5}
               fill={current.badgeColor}
             />
-            <text x={NODE_COORDS.coord.x + 14} y={NODE_COORDS.coord.y + 106} fill="#94a3b8" fontSize="9.5">
+            <text x={NODE_COORDS.coord.x + 14} y={NODE_COORDS.coord.y + 106} fill="#94a3b8" fontSize="10.5">
               __consumer_offsets state &amp; generation epoch
             </text>
           </svg>

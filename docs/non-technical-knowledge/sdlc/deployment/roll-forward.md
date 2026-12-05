@@ -11,6 +11,8 @@ tags:
 - deployment
 - roll-forward
 ---
+import InteractiveFlowDiagram from '@site/src/components/InteractiveFlowDiagram';
+
 # Roll-Forward Strategy
 
 ## What is Roll-Forward?
@@ -51,20 +53,11 @@ Use roll-forward when **any** of the following conditions are met:
 
 ## Roll-Forward Decision Flowchart
 
-```
-Issue detected post-deployment
-            ↓
-    Is it a P1 (Critical)?
-     ↙ Yes         ↘ No
-  Can we        Is a fix
-  fix in        available in
-  < 15 min?     < 30 min?
-  ↙    ↘          ↙    ↘
-Yes    No        Yes    No
- ↓      ↓         ↓      ↓
-Fix   Roll-      Fix   Roll-
-fwd   back       fwd   back
-```
+<InteractiveFlowDiagram
+  title={"Roll-Forward Decision Flowchart"}
+  variant={"flow"}
+  nodes={[{"label":"Issue detected post-deployment"},{"label":"Is it a P1 (Critical)?"},{"label":"↙ Yes ↘ No"},{"label":"Can we Is a fix"},{"label":"fix in available in"},{"label":"< 15 min? < 30 min?"},{"label":"↙ ↘ ↙ ↘"},{"label":"Yes No Yes No"},{"label":"Fix Roll- Fix Roll-","detail":"Fix Roll- Fix Roll- · Additional stages: fwd back fwd back"}]}
+/>
 
 ---
 

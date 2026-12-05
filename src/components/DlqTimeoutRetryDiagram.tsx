@@ -101,12 +101,8 @@ export default function DlqTimeoutRetryDiagram(): React.JSX.Element {
         <div className="interactive-diagram-svg-wrapper interactive-diagram-grid-bg">
           <svg viewBox="0 0 350 200" className="interactive-diagram-svg">
             <defs>
-              <marker id="concept-arr" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
-                <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="rgba(148,163,184,0.3)" />
-              </marker>
-              <marker id="concept-arr-color" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
-                <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill={current.color} />
-              </marker>
+              <marker id="concept-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="rgba(148,163,184,0.3)" /></marker>
+              <marker id="concept-arr-color" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill={current.color} /></marker>
             </defs>
 
             {activeTab === 'VISIBILITY' ? (
@@ -114,7 +110,7 @@ export default function DlqTimeoutRetryDiagram(): React.JSX.Element {
               <g>
                 {/* SQS Queue box */}
                 <rect x="20" y="40" width="120" height="120" rx="8" fill="rgba(56,189,248,0.06)" stroke="#38bdf8" strokeWidth="1.5" />
-                <text x="80" y="55" textAnchor="middle" fill="#38bdf8" fontSize="9" fontWeight="800">SQS Queue</text>
+                <text x="80" y="55" textAnchor="middle" fill="#38bdf8" fontSize="10.5" fontWeight="800">SQS Queue</text>
                 
                 {/* Hidden Message 1 */}
                 <rect x="35" y="80" width="90" height="30" rx="4" fill="rgba(15,23,42,0.8)" stroke="#fbbf24" strokeWidth="1.2" strokeDasharray="3 3" />
@@ -123,13 +119,13 @@ export default function DlqTimeoutRetryDiagram(): React.JSX.Element {
 
                 {/* Consumer A box */}
                 <rect x="210" y="25" width="110" height="50" rx="6" fill="rgba(251,191,36,0.1)" stroke="#fbbf24" strokeWidth="1.5" />
-                <text x="265" y="42" textAnchor="middle" fill="#fbbf24" fontSize="8.5" fontWeight="800">Consumer A</text>
+                <text x="265" y="42" textAnchor="middle" fill="#fbbf24" fontSize="10.5" fontWeight="800">Consumer A</text>
                 <text x="265" y="54" textAnchor="middle" fill="#94a3b8" fontSize="7">Processing (Slow GC)...</text>
                 <text x="265" y="65" textAnchor="middle" fill="#ef4444" fontSize="6.5" fontWeight="bold">T = 32s (Overrun!)</text>
 
                 {/* Consumer B box */}
                 <rect x="210" y="115" width="110" height="50" rx="6" fill="rgba(167,135,250,0.1)" stroke="#a78bfa" strokeWidth="1.5" />
-                <text x="265" y="132" textAnchor="middle" fill="#a78bfa" fontSize="8.5" fontWeight="800">Consumer B</text>
+                <text x="265" y="132" textAnchor="middle" fill="#a78bfa" fontSize="10.5" fontWeight="800">Consumer B</text>
                 <text x="265" y="144" textAnchor="middle" fill="#94a3b8" fontSize="7">Dequeues Msg 1</text>
                 <text x="265" y="155" textAnchor="middle" fill="#ef4444" fontSize="6.5" fontWeight="bold">⚠️ DUPLICATE RUN</text>
 
@@ -145,17 +141,17 @@ export default function DlqTimeoutRetryDiagram(): React.JSX.Element {
               <g>
                 {/* Main Queue */}
                 <rect x="20" y="40" width="120" height="50" rx="6" fill="rgba(56,189,248,0.06)" stroke="#38bdf8" strokeWidth="1.5" />
-                <text x="80" y="60" textAnchor="middle" fill="#38bdf8" fontSize="9" fontWeight="800">Main Queue</text>
+                <text x="80" y="60" textAnchor="middle" fill="#38bdf8" fontSize="10.5" fontWeight="800">Main Queue</text>
                 <text x="80" y="73" textAnchor="middle" fill="#94a3b8" fontSize="7">receiveCount: 3 / max: 3</text>
 
                 {/* Dead Letter Queue */}
                 <rect x="20" y="125" width="120" height="50" rx="6" fill="rgba(244,114,182,0.1)" stroke="#f472b6" strokeWidth="1.5" />
-                <text x="80" y="145" textAnchor="middle" fill="#f472b6" fontSize="9" fontWeight="800">DLQ (Dead Letter)</text>
+                <text x="80" y="145" textAnchor="middle" fill="#f472b6" fontSize="10.5" fontWeight="800">DLQ (Dead Letter)</text>
                 <text x="80" y="158" textAnchor="middle" fill="#94a3b8" fontSize="7">Isolates message 🔒</text>
 
                 {/* Consumer */}
                 <rect x="210" y="80" width="110" height="60" rx="6" fill="rgba(251,191,36,0.1)" stroke="#fbbf24" strokeWidth="1.5" />
-                <text x="265" y="100" textAnchor="middle" fill="#fbbf24" fontSize="8.5" fontWeight="800">Consumer</text>
+                <text x="265" y="100" textAnchor="middle" fill="#fbbf24" fontSize="10.5" fontWeight="800">Consumer</text>
                 <text x="265" y="112" textAnchor="middle" fill="#ef4444" fontSize="7">Fails 3rd Attempt</text>
                 <text x="265" y="125" textAnchor="middle" fill="#94a3b8" fontSize="6">NACK returned</text>
 

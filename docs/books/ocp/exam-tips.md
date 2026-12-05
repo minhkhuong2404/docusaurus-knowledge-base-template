@@ -13,6 +13,8 @@ tags:
   - 1z0-830
   - quick-reference
 ---
+import InteractiveFlowDiagram from '@site/src/components/InteractiveFlowDiagram';
+
 
 # Exam Tips & Quick Reference
 
@@ -367,18 +369,11 @@ module C { requires A; } // C can use types from B without explicit requires B
 
 ## 📐 Inheritance & Polymorphism Decision Tree
 
-```
-Is the method static?
-  ├── YES → Method HIDING (resolved at compile time by reference type)
-  └── NO  → Method OVERRIDING (resolved at runtime by object type)
-
-Is the member a field?
-  └── ALWAYS → Field HIDING (resolved at compile time by reference type)
-
-What runs: Parent p = new Child(); p.method();
-  ├── method() is static   → Parent.method() (hiding)
-  └── method() is instance → Child.method()  (overriding)
-```
+<InteractiveFlowDiagram
+  title={"Inheritance & Polymorphism Decision Tree"}
+  variant={"hierarchy"}
+  nodes={[{"label":"Is the method static?"},{"label":"YES","sub":"Method HIDING (resolved at compile time by reference type)","detail":"YES → Method HIDING (resolved at compile time by reference type)","level":2},{"label":"NO → Method OVERRIDING","sub":"resolved at runtime by object type","detail":"NO → Method OVERRIDING (resolved at runtime by object type)","level":2},{"label":"Is the member a field?"},{"label":"ALWAYS","sub":"Field HIDING (resolved at compile time by reference type)","detail":"ALWAYS → Field HIDING (resolved at compile time by reference type)","level":2},{"label":"What runs: Parent p = new Child(); p.method();"},{"label":"method() is static","sub":"Parent.method() (hiding)","detail":"method() is static → Parent.method() (hiding)","level":2},{"label":"method() is instance","sub":"Child.method() (overriding)","detail":"method() is instance → Child.method() (overriding)","level":2}]}
+/>
 
 ---
 
@@ -425,24 +420,11 @@ What runs: Parent p = new Child(); p.method();
 
 ## 🧩 Generics Wildcard Decision Guide
 
-```
-Do you need to READ from the collection?
-  └── Use ? extends T  (upper bounded — Producer Extends)
-      List<? extends Number> → can call .get(), returns Number
-      Cannot add (except null)
-
-Do you need to WRITE to the collection?
-  └── Use ? super T   (lower bounded — Consumer Super)
-      List<? super Integer> → can add Integer and subtypes
-      .get() returns Object
-
-Need both read and write?
-  └── Use a concrete type: List<Number>
-
-Unbounded wildcard ?
-  └── Only when method doesn't care about element type at all
-      void printList(List<?> list) { list.forEach(System.out::println); }
-```
+<InteractiveFlowDiagram
+  title={"Generics Wildcard Decision Guide"}
+  variant={"hierarchy"}
+  nodes={[{"label":"Do you need to READ from the collection?"},{"label":"Use ? extends T (upper bounded","sub":"Producer Extends)","detail":"Use ? extends T (upper bounded — Producer Extends)","level":2},{"label":"List<? extends Number>","sub":"can call .get(), returns Number","detail":"List<? extends Number> → can call .get(), returns Number","level":2},{"label":"Cannot add","sub":"except null","detail":"Cannot add (except null)","level":2},{"label":"Do you need to WRITE to the collection?"},{"label":"Use ? super T (lower bounded","sub":"Consumer Super)","detail":"Use ? super T (lower bounded — Consumer Super)","level":2},{"label":"List<? super Integer>","sub":"can add Integer and subtypes","detail":"List<? super Integer> → can add Integer and subtypes","level":2},{"label":".get() returns Object","level":2},{"label":"Need both read and write?","detail":"Need both read and write? · Additional stages: Use a concrete type: List<Number> · Unbounded wildcard ? · Only when method doesn't care about element type at all · void printList(List<?> list) { list.forEach(System.out::println); }"}]}
+/>
 
 ---
 

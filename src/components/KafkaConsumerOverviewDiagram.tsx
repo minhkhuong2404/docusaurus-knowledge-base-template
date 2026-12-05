@@ -62,36 +62,34 @@ export default function KafkaConsumerOverviewDiagram(): React.JSX.Element {
             <svg viewBox="0 0 580 380" style={{ width: '100%', height: 'auto' }}>
               <defs>
                 {['#a78bfa', '#38bdf8', '#34d399', '#fbbf24', '#f97316', '#f472b6'].map(c => (
-                  <marker key={c} id={`co-arr-${c.slice(1)}`} markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto">
-                    <path d="M0,0 L0,6 L7,3 z" fill={c} />
-                  </marker>
+                  <marker key={c} id={`co-arr-${c.slice(1)}`} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill={c} /></marker>
                 ))}
               </defs>
 
               {/* Edges */}
               {/* app → poll */}
-              <path d="M 150 168 Q 185 168 220 98" fill="none" stroke="#a78bfa" strokeWidth="1.5" markerEnd="url(#co-arr-a78bfa)" opacity="0.55" />
+              <path d="M 150 168 Q 185 168 220 98" fill="none" stroke="#a78bfa" strokeWidth="1.5" markerEnd="url(#co-arr-a78bfa)" opacity="0.55"  className="interactive-diagram-flowing-path"/>
               {/* poll → broker */}
-              <path d="M 350 98 L 420 98" fill="none" stroke="#38bdf8" strokeWidth="1.5" markerEnd="url(#co-arr-38bdf8)" opacity="0.55" />
+              <path d="M 350 98 L 420 98" fill="none" stroke="#38bdf8" strokeWidth="1.5" markerEnd="url(#co-arr-38bdf8)" opacity="0.55"  className="interactive-diagram-flowing-path"/>
               {/* broker → poll */}
-              <path d="M 420 108 L 350 108" fill="none" stroke="#34d399" strokeWidth="1.5" markerEnd="url(#co-arr-34d399)" opacity="0.55" strokeDasharray="4 2" />
+              <path d="M 420 108 L 350 108" fill="none" stroke="#34d399" strokeWidth="1.5" markerEnd="url(#co-arr-34d399)" opacity="0.55" strokeDasharray="4 2"  className="interactive-diagram-flowing-path"/>
               {/* poll → process */}
-              <path d="M 285 126 L 285 175" fill="none" stroke="#fbbf24" strokeWidth="1.5" markerEnd="url(#co-arr-fbbf24)" opacity="0.55" />
+              <path d="M 285 126 L 285 175" fill="none" stroke="#fbbf24" strokeWidth="1.5" markerEnd="url(#co-arr-fbbf24)" opacity="0.55"  className="interactive-diagram-flowing-path"/>
               {/* process → commit */}
-              <path d="M 350 203 L 420 203" fill="none" stroke="#f97316" strokeWidth="1.5" markerEnd="url(#co-arr-f97316)" opacity="0.55" />
+              <path d="M 350 203 L 420 203" fill="none" stroke="#f97316" strokeWidth="1.5" markerEnd="url(#co-arr-f97316)" opacity="0.55"  className="interactive-diagram-flowing-path"/>
               {/* commit → broker */}
-              <path d="M 485 175 L 485 126" fill="none" stroke="#f97316" strokeWidth="1.5" markerEnd="url(#co-arr-f97316)" opacity="0.55" strokeDasharray="4 2" />
+              <path d="M 485 175 L 485 126" fill="none" stroke="#f97316" strokeWidth="1.5" markerEnd="url(#co-arr-f97316)" opacity="0.55" strokeDasharray="4 2"  className="interactive-diagram-flowing-path"/>
               {/* commit → app (loop) */}
-              <path d="M 420 220 Q 300 280 150 195" fill="none" stroke="#a78bfa" strokeWidth="1.2" markerEnd="url(#co-arr-a78bfa)" opacity="0.4" strokeDasharray="5 3" />
+              <path d="M 420 220 Q 300 280 150 195" fill="none" stroke="#a78bfa" strokeWidth="1.2" markerEnd="url(#co-arr-a78bfa)" opacity="0.4" strokeDasharray="5 3"  className="interactive-diagram-flowing-path"/>
               {/* heartbeat → broker */}
-              <path d="M 350 318 Q 440 318 485 230" fill="none" stroke="#f472b6" strokeWidth="1.3" markerEnd="url(#co-arr-f472b6)" opacity="0.5" strokeDasharray="4 2" />
+              <path d="M 350 318 Q 440 318 485 230" fill="none" stroke="#f472b6" strokeWidth="1.3" markerEnd="url(#co-arr-f472b6)" opacity="0.5" strokeDasharray="4 2"  className="interactive-diagram-flowing-path"/>
 
               {/* Labels on arrows */}
-              <text x="168" y="142" fill="#a78bfa" fontSize="8.5">poll()</text>
-              <text x="370" y="92" fill="#38bdf8" fontSize="8.5">FetchRequest</text>
-              <text x="370" y="120" fill="#34d399" fontSize="8.5">ConsumerRecords</text>
-              <text x="356" y="196" fill="#f97316" fontSize="8.5">commitSync</text>
-              <text x="260" y="265" fill="#a78bfa" fontSize="8.5" opacity="0.6">loop back</text>
+              <text x="168" y="142" fill="#a78bfa" fontSize="10.5">poll()</text>
+              <text x="370" y="92" fill="#38bdf8" fontSize="10.5">FetchRequest</text>
+              <text x="370" y="120" fill="#34d399" fontSize="10.5">ConsumerRecords</text>
+              <text x="356" y="196" fill="#f97316" fontSize="10.5">commitSync</text>
+              <text x="260" y="265" fill="#a78bfa" fontSize="10.5" opacity="0.6">loop back</text>
 
               {/* Nodes */}
               {NODES.map(node => {
@@ -109,7 +107,7 @@ export default function KafkaConsumerOverviewDiagram(): React.JSX.Element {
                         {line}
                       </text>
                     ))}
-                    <text x={node.x + node.w / 2} y={node.y + node.h - 7} textAnchor="middle" fill={node.color} fontSize="8.5" opacity={(selected && !isActive) ? 0.25 : 0.6}>
+                    <text x={node.x + node.w / 2} y={node.y + node.h - 7} textAnchor="middle" fill={node.color} fontSize="10.5" opacity={(selected && !isActive) ? 0.25 : 0.6}>
                       {node.subtitle}
                     </text>
                   </g>
@@ -117,7 +115,7 @@ export default function KafkaConsumerOverviewDiagram(): React.JSX.Element {
               })}
 
               {/* Loop label */}
-              <text x="290" y="375" textAnchor="middle" fill="rgba(255,255,255,0.2)" fontSize="9.5">Consumer Poll Loop</text>
+              <text x="290" y="375" textAnchor="middle" fill="rgba(255,255,255,0.2)" fontSize="10.5">Consumer Poll Loop</text>
             </svg>
           </div>
 

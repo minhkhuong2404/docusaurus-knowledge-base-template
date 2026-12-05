@@ -11,6 +11,8 @@ tags:
 - kafka
 - vault
 ---
+import InteractiveFlowDiagram from '@site/src/components/InteractiveFlowDiagram';
+
 
 # Deployment Configuration & Infrastructure Verification
 
@@ -151,12 +153,11 @@ This is especially important after a Kubernetes `ConfigMap`/`Secret` is updated 
 
 To avoid checking raw passwords and certificates into source control, use **HashiCorp Vault** for secrets management. In a Spring Boot application, this is typically handled via `spring-cloud-vault` or Kubernetes secret injections.
 
-```
-+------------------+         Auth (Token/Kubernetes)         +------------------+
-|   Spring Boot    | --------------------------------------> | HashiCorp Vault  |
-|   Application    | <-------------------------------------- |   (Secret Engine)|
-+------------------+          Fetch database credentials     +------------------+
-```
+<InteractiveFlowDiagram
+  title={"HashiCorp Vault Integration & Verification"}
+  variant={"flow"}
+  nodes={[{"label":"+------------------+ Auth (Token/Kubernetes) +------------------+"},{"label":"| Spring Boot | --------------------------------------> | HashiCorp Vault |"},{"label":"| Application | <-------------------------------------- | (Secret Engine)|"},{"label":"+------------------+ Fetch database credentials +------------------+"}]}
+/>
 
 ### Spring Boot Setup
 Configure the Vault integration in your `application.yml` or `bootstrap.yml`:

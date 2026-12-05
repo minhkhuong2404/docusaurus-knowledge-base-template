@@ -5,6 +5,8 @@ sidebar_label: Web Vulnerabilities
 description: Comprehensive guide to OWASP Top 10 — SQL injection, XSS, CSRF, SSRF, XXE, IDOR, insecure deserialization, and their mitigations in Spring Boot applications.
 tags: [security, owasp, sql-injection, xss, csrf, ssrf, xxe, idor, insecure-deserialization, spring-security]
 ---
+import InteractiveFlowDiagram from '@site/src/components/InteractiveFlowDiagram';
+
 
 # Web Vulnerabilities & Defenses
 
@@ -18,17 +20,11 @@ The #1 risk. Restrictions on what users can do are not properly enforced server-
 
 ### Attack Examples
 
-```
-# IDOR — Insecure Direct Object Reference
-GET /api/orders/1234   ← User A's order
-GET /api/orders/1235   ← User B's order (attacker increments ID)
-
-# Privilege escalation via mass assignment
-PUT /api/users/42 { "role": "ADMIN" }   ← Regular user sets own role
-
-# Forced browsing
-GET /admin/dashboard   ← No role check on backend
-```
+<InteractiveFlowDiagram
+  title={"Attack Examples"}
+  variant={"flow"}
+  nodes={[{"label":"# IDOR","sub":"Insecure Direct Object Reference","detail":"# IDOR — Insecure Direct Object Reference"},{"label":"GET /api/orders/1234","sub":"User A's order","detail":"GET /api/orders/1234 ← User A's order"},{"label":"GET /api/orders/1235","sub":"User B's order (attacker increments ID)","detail":"GET /api/orders/1235 ← User B's order (attacker increments ID)"},{"label":"# Privilege escalation via mass assignment"},{"label":"PUT /api/users/42 { \"role\": \"ADMIN\" }","sub":"Regular user sets own role","detail":"PUT /api/users/42 { \"role\": \"ADMIN\" } ← Regular user sets own role"},{"label":"# Forced browsing"},{"label":"GET /admin/dashboard","sub":"No role check on backend","detail":"GET /admin/dashboard ← No role check on backend"}]}
+/>
 
 ### Defenses
 

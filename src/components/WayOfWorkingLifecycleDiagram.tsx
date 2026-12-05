@@ -225,12 +225,8 @@ export default function WayOfWorkingLifecycleDiagram(): React.JSX.Element {
               <div className="interactive-diagram-svg-wrapper interactive-diagram-grid-bg" style={{ position: 'relative', borderRadius: '10px', overflow: 'hidden' }}>
                 <svg viewBox="0 0 620 380" style={{ width: '100%', height: 'auto', display: 'block' }}>
                   <defs>
-                    <marker id="wow-arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
-                      <polygon points="0 0, 8 4, 0 8" fill="#38bdf8" />
-                    </marker>
-                    <marker id="wow-arrow-green" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
-                      <polygon points="0 0, 8 4, 0 8" fill="#34d399" />
-                    </marker>
+                    <marker id="wow-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38bdf8" /></marker>
+                    <marker id="wow-arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#34d399" /></marker>
                   </defs>
 
                   {/* Flow conduits with dynamic moving arrows */}
@@ -263,7 +259,7 @@ export default function WayOfWorkingLifecycleDiagram(): React.JSX.Element {
                     <text x="12" y="24" fill="#38bdf8" fontSize="12" fontWeight="700">1. Discovery</text>
                     <text x="12" y="42" fill="#94a3b8" fontSize="10">3 Amigos &amp; BDD</text>
                     <rect x="12" y="58" width="60" height="18" rx="4" fill="rgba(56, 189, 248, 0.15)" />
-                    <text x="18" y="71" fill="#38bdf8" fontSize="9" fontWeight="600">WIP: 3 / 4</text>
+                    <text x="18" y="71" fill="#38bdf8" fontSize="10.5" fontWeight="600">WIP: 3 / 4</text>
                   </g>
 
                   {/* STAGE 2: Ready for Dev */}
@@ -277,7 +273,7 @@ export default function WayOfWorkingLifecycleDiagram(): React.JSX.Element {
                     <text x="12" y="24" fill="#34d399" fontSize="12" fontWeight="700">2. Ready Queue</text>
                     <text x="12" y="42" fill="#94a3b8" fontSize="10">DoR Passed &amp; Sized</text>
                     <rect x="12" y="58" width="60" height="18" rx="4" fill="rgba(52, 211, 153, 0.15)" />
-                    <text x="18" y="71" fill="#34d399" fontSize="9" fontWeight="600">WIP: 5 / 6</text>
+                    <text x="18" y="71" fill="#34d399" fontSize="10.5" fontWeight="600">WIP: 5 / 6</text>
                   </g>
 
                   {/* STAGE 3: In Progress (Dev & Pairing) */}
@@ -291,7 +287,7 @@ export default function WayOfWorkingLifecycleDiagram(): React.JSX.Element {
                     <text x="12" y="24" fill="#fbbf24" fontSize="12" fontWeight="700">3. In Progress</text>
                     <text x="12" y="42" fill="#94a3b8" fontSize="10">TDD &amp; Pairing</text>
                     <rect x="12" y="58" width="60" height="18" rx="4" fill="rgba(251, 191, 36, 0.15)" />
-                    <text x="18" y="71" fill="#fbbf24" fontSize="9" fontWeight="600">WIP: 4 / 4 (MAX)</text>
+                    <text x="18" y="71" fill="#fbbf24" fontSize="10.5" fontWeight="600">WIP: 4 / 4 (MAX)</text>
                   </g>
 
                   {/* STAGE 4: PR Review & CI */}
@@ -305,7 +301,7 @@ export default function WayOfWorkingLifecycleDiagram(): React.JSX.Element {
                     <text x="12" y="24" fill="#a78bfa" fontSize="12" fontWeight="700">4. PR Review</text>
                     <text x="12" y="42" fill="#94a3b8" fontSize="10">&lt; 4h SLA &amp; CI Gate</text>
                     <rect x="12" y="58" width="60" height="18" rx="4" fill="rgba(167, 139, 250, 0.15)" />
-                    <text x="18" y="71" fill="#a78bfa" fontSize="9" fontWeight="600">WIP: 2 / 3</text>
+                    <text x="18" y="71" fill="#a78bfa" fontSize="10.5" fontWeight="600">WIP: 2 / 3</text>
                   </g>
 
                   {/* STAGE 5: QA & Staging */}
@@ -319,7 +315,7 @@ export default function WayOfWorkingLifecycleDiagram(): React.JSX.Element {
                     <text x="12" y="24" fill="#f97316" fontSize="12" fontWeight="700">5. QA &amp; Staging</text>
                     <text x="12" y="42" fill="#94a3b8" fontSize="10">E2E &amp; DoD Validation</text>
                     <rect x="12" y="58" width="60" height="18" rx="4" fill="rgba(249, 115, 22, 0.15)" />
-                    <text x="18" y="71" fill="#f97316" fontSize="9" fontWeight="600">WIP: 2 / 3</text>
+                    <text x="18" y="71" fill="#f97316" fontSize="10.5" fontWeight="600">WIP: 2 / 3</text>
                   </g>
 
                   {/* STAGE 6: Release & Telemetry */}
@@ -333,13 +329,13 @@ export default function WayOfWorkingLifecycleDiagram(): React.JSX.Element {
                     <text x="12" y="24" fill="#2dd4bf" fontSize="12" fontWeight="700">6. Rollout &amp; APM</text>
                     <text x="12" y="42" fill="#94a3b8" fontSize="10">Canary / Feature Flags</text>
                     <rect x="12" y="58" width="60" height="18" rx="4" fill="rgba(45, 212, 191, 0.15)" />
-                    <text x="18" y="71" fill="#2dd4bf" fontSize="9" fontWeight="600">WIP: 1 / 2</text>
+                    <text x="18" y="71" fill="#2dd4bf" fontSize="10.5" fontWeight="600">WIP: 1 / 2</text>
                   </g>
 
                   {/* Feedback line back to discovery for production learnings */}
                   <path d="M 100,225 L 100,135" fill="none" stroke="rgba(56, 189, 248, 0.4)" strokeWidth="2" strokeDasharray="4 4" />
                   <path d="M 100,225 L 100,135" fill="none" className="interactive-diagram-flowing-path" stroke="#38bdf8" strokeWidth="2" strokeDasharray="4 4" markerEnd="url(#wow-arrow)" />
-                  <text x="108" y="185" fill="#38bdf8" fontSize="9" fontWeight="600">Observability Feedback</text>
+                  <text x="108" y="185" fill="#38bdf8" fontSize="10.5" fontWeight="600">Observability Feedback</text>
                 </svg>
               </div>
 

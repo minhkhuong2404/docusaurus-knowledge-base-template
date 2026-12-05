@@ -38,27 +38,25 @@ export default function NetworkSegmentationDiagram(): React.JSX.Element {
             <svg viewBox="0 0 985 290" style={{ width: '100%', height: 'auto' }}>
               <defs>
                 {['#f87171', '#f97316', '#fbbf24', '#34d399', '#a78bfa'].map(c => (
-                  <marker key={c} id={`ns-arr-${c.slice(1)}`} markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto">
-                    <path d="M0,0 L0,6 L7,3 z" fill={c} />
-                  </marker>
+                  <marker key={c} id={`ns-arr-${c.slice(1)}`} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill={c} /></marker>
                 ))}
               </defs>
 
               {/* Zone backgrounds */}
               <rect x="370" y="88" width="218" height="186" rx="10" fill="rgba(251,191,36,0.06)" stroke="rgba(251,191,36,0.2)" strokeWidth="1.5" strokeDasharray="5 3" />
-              <text x="479" y="282" textAnchor="middle" fill="rgba(251,191,36,0.5)" fontSize="9">DMZ</text>
+              <text x="479" y="282" textAnchor="middle" fill="rgba(251,191,36,0.5)" fontSize="10.5">DMZ</text>
               <rect x="780" y="108" width="185" height="178" rx="10" fill="rgba(52,211,153,0.04)" stroke="rgba(52,211,153,0.2)" strokeWidth="1.5" strokeDasharray="5 3" />
-              <text x="870" y="293" textAnchor="middle" fill="rgba(52,211,153,0.5)" fontSize="9">Internal</text>
+              <text x="870" y="293" textAnchor="middle" fill="rgba(52,211,153,0.5)" fontSize="10.5">Internal</text>
 
               {/* Arrows */}
-              <line x1="145" y1="185" x2="196" y2="185" stroke="#f87171" strokeWidth="2" markerEnd="url(#ns-arr-f87171)" opacity="0.7" />
-              <line x1="314" y1="185" x2="372" y2="175" stroke="#fbbf24" strokeWidth="2" markerEnd="url(#ns-arr-fbbf24)" opacity="0.7" />
-              <line x1="591" y1="175" x2="617" y2="185" stroke="#fbbf24" strokeWidth="2" markerEnd="url(#ns-arr-fbbf24)" opacity="0.7" />
-              <line x1="733" y1="185" x2="781" y2="152" stroke="#34d399" strokeWidth="2" markerEnd="url(#ns-arr-34d399)" opacity="0.7" />
-              <line x1="733" y1="195" x2="781" y2="240" stroke="#a78bfa" strokeWidth="2" markerEnd="url(#ns-arr-a78bfa)" opacity="0.7" />
-              <line x1="872" y1="185" x2="872" y2="215" stroke="#a78bfa" strokeWidth="1.5" markerEnd="url(#ns-arr-a78bfa)" opacity="0.5" strokeDasharray="4 2" />
-              <text x="165" y="178" fill="#f87171" fontSize="8.5">HTTPS:443</text>
-              <text x="630" y="178" fill="#34d399" fontSize="8.5">App:8080</text>
+              <line x1="145" y1="185" x2="196" y2="185" stroke="#f87171" strokeWidth="2" markerEnd="url(#ns-arr-f87171)" opacity="0.7"  className="interactive-diagram-flowing-path"/>
+              <line x1="314" y1="185" x2="372" y2="175" stroke="#fbbf24" strokeWidth="2" markerEnd="url(#ns-arr-fbbf24)" opacity="0.7"  className="interactive-diagram-flowing-path"/>
+              <line x1="591" y1="175" x2="617" y2="185" stroke="#fbbf24" strokeWidth="2" markerEnd="url(#ns-arr-fbbf24)" opacity="0.7"  className="interactive-diagram-flowing-path"/>
+              <line x1="733" y1="185" x2="781" y2="152" stroke="#34d399" strokeWidth="2" markerEnd="url(#ns-arr-34d399)" opacity="0.7"  className="interactive-diagram-flowing-path"/>
+              <line x1="733" y1="195" x2="781" y2="240" stroke="#a78bfa" strokeWidth="2" markerEnd="url(#ns-arr-a78bfa)" opacity="0.7"  className="interactive-diagram-flowing-path"/>
+              <line x1="872" y1="185" x2="872" y2="215" stroke="#a78bfa" strokeWidth="1.5" markerEnd="url(#ns-arr-a78bfa)" opacity="0.5" strokeDasharray="4 2"  className="interactive-diagram-flowing-path"/>
+              <text x="165" y="178" fill="#f87171" fontSize="10.5">HTTPS:443</text>
+              <text x="630" y="178" fill="#34d399" fontSize="10.5">App:8080</text>
 
               {/* Nodes */}
               {NODES.map(n => {
@@ -73,7 +71,7 @@ export default function NetworkSegmentationDiagram(): React.JSX.Element {
                     {n.label.split('\n').map((line, li) => (
                       <text key={li} x={n.x + n.w / 2} y={n.y + 20 + li * 15} textAnchor="middle" fill={n.color} fontSize="11" fontWeight="700" opacity={selected && !isActive ? 0.3 : 1}>{line}</text>
                     ))}
-                    <text x={n.x + n.w / 2} y={n.y + n.h - 7} textAnchor="middle" fill={n.color} fontSize="8.5" opacity={selected && !isActive ? 0.25 : 0.65}>{n.subtitle}</text>
+                    <text x={n.x + n.w / 2} y={n.y + n.h - 7} textAnchor="middle" fill={n.color} fontSize="10.5" opacity={selected && !isActive ? 0.25 : 0.65}>{n.subtitle}</text>
                   </g>
                 );
               })}

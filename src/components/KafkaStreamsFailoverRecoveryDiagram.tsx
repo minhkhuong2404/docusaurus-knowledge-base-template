@@ -77,60 +77,54 @@ export default function KafkaStreamsFailoverRecoveryDiagram(): React.JSX.Element
         <div className="interactive-diagram-svg-wrapper interactive-diagram-grid-bg" style={{ borderRadius: '10px', marginBottom: '14px', overflow: 'hidden' }}>
           <svg viewBox="0 0 680 150" style={{ width: '100%', height: 'auto', display: 'block' }}>
             <defs>
-              <marker id="fail-arr-green" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-                <path d="M0,0 L0,6 L8,3 z" fill="#34d399" />
-              </marker>
-              <marker id="fail-arr-red" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-                <path d="M0,0 L0,6 L8,3 z" fill="#f87171" />
-              </marker>
-              <marker id="fail-arr-amber" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-                <path d="M0,0 L0,6 L8,3 z" fill="#fbbf24" />
-              </marker>
+              <marker id="fail-arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#34d399" /></marker>
+              <marker id="fail-arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#f87171" /></marker>
+              <marker id="fail-arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#fbbf24" /></marker>
             </defs>
 
             {mode === 'standby' ? (
               <g>
                 <rect x="25" y="15" width="160" height="50" rx="8" fill="rgba(248,113,113,0.12)" stroke="#f87171" strokeWidth="1.5" />
                 <text x="105" y="37" textAnchor="middle" fill="#f87171" fontSize="10.5" fontWeight="700">Instance A (Primary)</text>
-                <text x="105" y="53" textAnchor="middle" fill="#fca5a5" fontSize="9">💥 Crashes at t=0s</text>
+                <text x="105" y="53" textAnchor="middle" fill="#fca5a5" fontSize="10.5">💥 Crashes at t=0s</text>
 
                 <rect x="25" y="85" width="160" height="50" rx="8" fill="rgba(52,211,153,0.12)" stroke="#34d399" strokeWidth="1.5" />
                 <text x="105" y="107" textAnchor="middle" fill="#34d399" fontSize="10.5" fontWeight="700">Instance B (Standby Task)</text>
-                <text x="105" y="123" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="9">Maintains warm RocksDB copy</text>
+                <text x="105" y="123" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">Maintains warm RocksDB copy</text>
 
                 <line x1="185" y1="110" x2="280" y2="110" stroke="rgba(52,211,153,0.3)" strokeWidth="2" />
                 <line x1="185" y1="110" x2="280" y2="110" stroke="#34d399" strokeWidth="2" strokeDasharray="6 4" className="interactive-diagram-flowing-path" markerEnd="url(#fail-arr-green)" />
 
                 <rect x="285" y="85" width="180" height="50" rx="8" fill="rgba(52,211,153,0.15)" stroke="#34d399" strokeWidth="1.5" />
                 <text x="375" y="107" textAnchor="middle" fill="#34d399" fontSize="11" fontWeight="700">Instant Promotion (t ≈ 2s)</text>
-                <text x="375" y="123" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="9">Replay only last ~10 records</text>
+                <text x="375" y="123" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">Replay only last ~10 records</text>
 
                 <line x1="465" y1="110" x2="535" y2="110" stroke="rgba(52,211,153,0.3)" strokeWidth="2" />
                 <line x1="465" y1="110" x2="535" y2="110" stroke="#34d399" strokeWidth="2" strokeDasharray="6 4" className="interactive-diagram-flowing-path" markerEnd="url(#fail-arr-green)" />
 
                 <rect x="540" y="85" width="115" height="50" rx="8" fill="rgba(52,211,153,0.12)" stroke="#34d399" strokeWidth="1.5" />
                 <text x="597" y="107" textAnchor="middle" fill="#34d399" fontSize="11" fontWeight="700">RUNNING</text>
-                <text x="597" y="123" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="9.5">MTTR: ~2s</text>
+                <text x="597" y="123" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">MTTR: ~2s</text>
               </g>
             ) : (
               <g>
                 <rect x="25" y="45" width="140" height="60" rx="8" fill="rgba(248,113,113,0.12)" stroke="#f87171" strokeWidth="1.5" />
                 <text x="95" y="70" textAnchor="middle" fill="#f87171" fontSize="11" fontWeight="700">1. Crash (t=0s)</text>
-                <text x="95" y="88" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="9">Session timeout (30s)</text>
+                <text x="95" y="88" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">Session timeout (30s)</text>
 
                 <line x1="165" y1="75" x2="235" y2="75" stroke="rgba(248,113,113,0.3)" strokeWidth="2" />
                 <line x1="165" y1="75" x2="235" y2="75" stroke="#f87171" strokeWidth="2" strokeDasharray="6 4" className="interactive-diagram-flowing-path" markerEnd="url(#fail-arr-red)" />
 
                 <rect x="240" y="45" width="160" height="60" rx="8" fill="rgba(251,191,36,0.12)" stroke="#fbbf24" strokeWidth="1.5" />
                 <text x="320" y="70" textAnchor="middle" fill="#fbbf24" fontSize="11" fontWeight="700">2. Rebalance (t=30s)</text>
-                <text x="320" y="88" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="9">Task reassigned to Instance B</text>
+                <text x="320" y="88" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">Task reassigned to Instance B</text>
 
                 <line x1="400" y1="75" x2="475" y2="75" stroke="rgba(251,191,36,0.3)" strokeWidth="2" />
                 <line x1="400" y1="75" x2="475" y2="75" stroke="#fbbf24" strokeWidth="2" strokeDasharray="6 4" className="interactive-diagram-flowing-path" markerEnd="url(#fail-arr-amber)" />
 
                 <rect x="480" y="45" width="175" height="60" rx="8" fill="rgba(248,113,113,0.12)" stroke="#f87171" strokeWidth="1.5" />
                 <text x="567" y="70" textAnchor="middle" fill="#f87171" fontSize="10.5" fontWeight="700">3. Cold Changelog Replay</text>
-                <text x="567" y="88" textAnchor="middle" fill="#fca5a5" fontSize="9">RESTORING for ~{coldRestoreSecs}s</text>
+                <text x="567" y="88" textAnchor="middle" fill="#fca5a5" fontSize="10.5">RESTORING for ~{coldRestoreSecs}s</text>
               </g>
             )}
           </svg>

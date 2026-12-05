@@ -15,6 +15,8 @@ tags:
   - dva-c02
   - domain-2
 ---
+import InteractiveFlowDiagram from '@site/src/components/InteractiveFlowDiagram';
+
 
 # SSM Parameter Store
 
@@ -55,27 +57,11 @@ Parameter Store is a **centralized, hierarchical configuration management servic
 
 ## Hierarchical Organization
 
-```
-/                              (root)
-├── prod/
-│   ├── myapp/
-│   │   ├── db-url             String
-│   │   ├── db-password        SecureString (KMS encrypted)
-│   │   ├── db-port            String
-│   │   ├── feature-flags      StringList
-│   │   └── api-key            SecureString
-│   └── shared/
-│       ├── cors-origins       StringList
-│       └── jwt-secret         SecureString
-├── staging/
-│   └── myapp/
-│       ├── db-url             String
-│       └── db-password        SecureString
-└── dev/
-    └── myapp/
-        ├── db-url             String
-        └── db-password        SecureString
-```
+<InteractiveFlowDiagram
+  title={"Hierarchical Organization"}
+  variant={"hierarchy"}
+  nodes={[{"label":"/","sub":"root","detail":"/ (root)"},{"label":"prod/","level":1},{"label":"myapp/","level":2},{"label":"db-url String","level":3},{"label":"db-password SecureString","sub":"KMS encrypted","detail":"db-password SecureString (KMS encrypted)","level":3},{"label":"db-port String","level":3},{"label":"feature-flags StringList","level":3},{"label":"api-key SecureString","level":3},{"label":"shared/","detail":"shared/ · Additional stages: cors-origins StringList · jwt-secret SecureString · staging/ · myapp/ · db-url String · db-password SecureString · dev/ · myapp/ · db-url String · db-password SecureString","level":2}]}
+/>
 
 ### Benefits of Hierarchy
 

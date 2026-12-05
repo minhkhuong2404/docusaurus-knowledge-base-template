@@ -3,6 +3,8 @@ id: overview
 title: Design Patterns Overview
 sidebar_label: Overview
 ---
+import InteractiveFlowDiagram from '@site/src/components/InteractiveFlowDiagram';
+
 
 # Design Patterns Overview
 
@@ -93,23 +95,11 @@ Don't force a pattern onto every problem. The simplest code that expresses inten
 
 When you identify a design decision in an interview, ask yourself:
 
-```
-1. What VARIES in this design?
-   → The variation point is where a pattern should live.
-
-2. What STAYS THE SAME?
-   → This is the stable core — protect it from change.
-
-3. What RELATIONSHIP exists between objects?
-   → is-a → inheritance/interface
-   → has-a → composition
-   → uses-a → dependency injection
-
-4. What CHANGES OVER TIME?
-   → State pattern for behavior changes
-   → Observer for data propagation
-   → Command for action history
-```
+<InteractiveFlowDiagram
+  title={"The Pattern Selection Framework"}
+  variant={"flow"}
+  nodes={[{"label":"1. What VARIES in this design?"},{"label":"→ The variation point is where a pattern should live."},{"label":"2. What STAYS THE SAME?"},{"label":"→ This is the stable core","sub":"protect it from change.","detail":"→ This is the stable core — protect it from change."},{"label":"3. What RELATIONSHIP exists between objects?"},{"label":"→ is-a","sub":"inheritance/interface","detail":"→ is-a → inheritance/interface"},{"label":"→ has-a","sub":"composition","detail":"→ has-a → composition"},{"label":"→ uses-a","sub":"dependency injection","detail":"→ uses-a → dependency injection"},{"label":"4. What CHANGES OVER TIME?","detail":"4. What CHANGES OVER TIME? · Additional stages: → State pattern for behavior changes · → Observer for data propagation · → Command for action history"}]}
+/>
 
 ---
 
