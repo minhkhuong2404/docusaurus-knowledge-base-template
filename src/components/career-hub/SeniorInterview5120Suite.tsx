@@ -169,6 +169,12 @@ ${q.juniorTrap}
 **🧠 Lập Luận & Giải Pháp của Principal/Senior:**
 ${q.seniorSolution}
 
+**✅ Ưu Điểm (Pros):**
+${(q.pros || []).map((p) => `- ${p}`).join('\n')}
+
+**⚖️ Nhược Điểm & Đánh Đổi (Cons):**
+${(q.cons || []).map((c) => `- ${c}`).join('\n')}
+
 **💻 Code / Lệnh Kiểm Chứng Thực Tế:**
 \`\`\`
 ${q.practicalProof}
@@ -202,12 +208,12 @@ ${q.practicalProof}
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '0.5rem' }}>
           <span style={{ fontSize: '2rem' }}>🧠</span>
           <h1 style={{ margin: 0, fontSize: '1.85rem', fontWeight: 800 }}>
-            128 Câu Hỏi Phỏng Vấn Kỹ Sư Thực Chiến Tinh Hoa
+            200 Câu Hỏi Phỏng Vấn Kỹ Sư Thực Chiến Tinh Hoa
           </h1>
         </div>
         <p style={{ margin: 0, color: 'var(--ifm-color-content-secondary)', fontSize: '1.05rem', lineHeight: 1.6 }}>
-          Ngân hàng <strong>128 câu hỏi kỹ thuật chuyên sâu tuyển chọn</strong>, phân bổ đều cho 8 trụ cột công nghệ cốt lõi (16 câu/trụ cột: 8 Thực Hành + 8 Phân Tích Sự Cố).
-          Triệt tiêu 100% trùng lặp, đi thẳng vào bản chất engine, phân tích đánh đổi kiến trúc (trade-offs) theo tiêu chuẩn <strong>Senior, Staff &amp; Principal Engineer</strong>.
+          Ngân hàng <strong>200 câu hỏi kỹ thuật chuyên sâu tuyển chọn</strong>, phân bổ đều cho 8 trụ cột công nghệ cốt lõi (25 câu/trụ cột: 100 Thực Hành + 100 Phân Tích Sự Cố), kèm phân tích <strong>Ưu &amp; Nhược Điểm (Pros &amp; Cons)</strong> chi tiết.
+          Triệt tiêu 100% trùng lặp, đi thẳng vào bản chất engine và đánh đổi kiến trúc (trade-offs) theo tiêu chuẩn <strong>Senior, Staff &amp; Principal Engineer</strong>.
         </p>
 
         {/* High-Level Metric Cards */}
@@ -244,7 +250,7 @@ ${q.practicalProof}
           >
             <div style={{ fontSize: '1.75rem', fontWeight: 800, color: '#0ea5e9' }}>8 Trụ Cột</div>
             <div style={{ fontSize: '0.85rem', color: 'var(--ifm-color-content-secondary)', fontWeight: 600 }}>
-              16 Câu Mỗi Công Nghệ
+              25 Câu Mỗi Công Nghệ
             </div>
           </div>
           <div
@@ -256,7 +262,7 @@ ${q.practicalProof}
               textAlign: 'center'
             }}
           >
-            <div style={{ fontSize: '1.75rem', fontWeight: 800, color: '#10b981' }}>64 Câu</div>
+            <div style={{ fontSize: '1.75rem', fontWeight: 800, color: '#10b981' }}>100 Câu</div>
             <div style={{ fontSize: '0.85rem', color: 'var(--ifm-color-content-secondary)', fontWeight: 600 }}>
               🛠️ Thực Hành &amp; Áp Dụng
             </div>
@@ -270,7 +276,7 @@ ${q.practicalProof}
               textAlign: 'center'
             }}
           >
-            <div style={{ fontSize: '1.75rem', fontWeight: 800, color: '#f59e0b' }}>64 Câu</div>
+            <div style={{ fontSize: '1.75rem', fontWeight: 800, color: '#f59e0b' }}>100 Câu</div>
             <div style={{ fontSize: '0.85rem', color: 'var(--ifm-color-content-secondary)', fontWeight: 600 }}>
               🔬 Phân Tích &amp; Điều Tra
             </div>
@@ -850,6 +856,58 @@ ${q.practicalProof}
                     </div>
                     <div style={{ fontSize: '0.92rem', lineHeight: 1.5 }}>{q.seniorSolution}</div>
                   </div>
+
+                  {/* Pros & Cons Trade-off Matrix */}
+                  {(q.pros?.length > 0 || q.cons?.length > 0) && (
+                    <div
+                      style={{
+                        display: 'grid',
+                        gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',
+                        gap: '0.85rem'
+                      }}
+                    >
+                      <div
+                        style={{
+                          background: 'rgba(16, 185, 129, 0.08)',
+                          padding: '0.85rem 1rem',
+                          borderRadius: '8px',
+                          border: '1px solid rgba(16, 185, 129, 0.3)',
+                          borderLeft: '4px solid #10b981'
+                        }}
+                      >
+                        <div style={{ fontWeight: 700, fontSize: '0.84rem', color: '#10b981', marginBottom: '0.45rem' }}>
+                          ✅ ƯU ĐIỂM (PROS)
+                        </div>
+                        <ul style={{ margin: 0, paddingLeft: '1.15rem', fontSize: '0.9rem', lineHeight: 1.55, color: 'var(--ifm-color-content)' }}>
+                          {(q.pros || []).map((pro, i) => (
+                            <li key={i} style={{ marginBottom: '0.3rem' }}>
+                              {pro}
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                      <div
+                        style={{
+                          background: 'rgba(245, 158, 11, 0.08)',
+                          padding: '0.85rem 1rem',
+                          borderRadius: '8px',
+                          border: '1px solid rgba(245, 158, 11, 0.3)',
+                          borderLeft: '4px solid #f59e0b'
+                        }}
+                      >
+                        <div style={{ fontWeight: 700, fontSize: '0.84rem', color: '#d97706', marginBottom: '0.45rem' }}>
+                          ⚖️ NHƯỢC ĐIỂM &amp; ĐÁNH ĐỔI (CONS / TRADE-OFFS)
+                        </div>
+                        <ul style={{ margin: 0, paddingLeft: '1.15rem', fontSize: '0.9rem', lineHeight: 1.55, color: 'var(--ifm-color-content)' }}>
+                          {(q.cons || []).map((con, i) => (
+                            <li key={i} style={{ marginBottom: '0.3rem' }}>
+                              {con}
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    </div>
+                  )}
 
                   {/* Code Proof */}
                   <div

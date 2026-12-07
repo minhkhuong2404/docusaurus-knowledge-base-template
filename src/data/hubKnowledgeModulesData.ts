@@ -4332,6 +4332,136 @@ Anh cho em xin 5 phút hướng dẫn xem em nên tách DTO hay viết EntityGra
         interviewTip: 'Kỹ năng hỏi bài thông minh chính là tấm vé thông hành đưa bạn vượt qua kỳ thử việc với lời khen ngợi từ mọi thành viên trong team. Người hỏi thông minh tiết kiệm 80% thời gian cho Senior và thể hiện tinh thần trách nhiệm cao độ với công việc của mình.'
       }
     ]
+  },
+  {
+    id: 'observability-production',
+    title: 'Observability, Tracing & Gỡ Rối Production',
+    icon: '🔭',
+    accentColor: '#2dd4bf',
+    tagline: 'Làm chủ Structured Logging, Metrics p99, OpenTelemetry và bắt bệnh CPU/RAM trên Production',
+    topics: [
+      {
+        id: 'obs-structured-logging-mdc',
+        title: '1. Structured JSON Logging & MDC TraceId Propagation',
+        badge: 'Chuẩn Production',
+        summary: 'Log dạng chuỗi tự do không thể truy vấn khi có hàng triệu dòng log/phút. Chuẩn Production dùng JSON Logging kết hợp SLF4J MDC để gắn traceId và userId xuyên suốt mọi dòng log.',
+        explanation: `Trong hệ thống Microservices thực tế, hàng chục request chạy đồng thời trên nhiều thread khác nhau. Nếu log chỉ viết dạng \`log.info("Order failed for " + id)\`:
+1. Các dòng log từ nhiều request xen kẽ nhau, không thể lọc toàn bộ hành trình của 1 request duy nhất.
+2. Không thể thống kê tự động trên Kibana / OpenSearch / Grafana Loki (ví dụ: đếm số lỗi theo \`merchantId\` hoặc \`errorCode\`).
+
+**Giải pháp chuẩn Kỹ sư Backend:**
+- Xuất log định dạng **JSON** (dùng \`logstash-logback-encoder\`) với các trường có cấu trúc rõ ràng (\`traceId\`, \`spanId\`, \`orderId\`, \`latencyMs\`).
+- Dùng **SLF4J MDC** (Mapped Diagnostic Context — lưu trên \`ThreadLocal\`) để tự động đính kèm \`traceId\` vào mọi dòng log trong request đó.
+- **Bẫy chết người:** Nếu dùng Thread Pool (như \`@Async\` hoặc \`ExecutorService\`), bạn PHẢI **copy MDC context sang thread con** và **LUÔN gọi \`MDC.clear()\` trong khối \`finally\`** để tránh rò rỉ \`traceId\` của user A sang request của user B!`,
+        badCodeTitle: '❌ Log chuỗi tự do + quên xóa MDC gây lộ dữ liệu chéo giữa các request',
+        badCode: `// ❌ Log text rời rạc, không có traceId, rò rỉ MDC khi tái sử dụng thread
+public void processOrder(String orderId, String userId) {
+    MDC.put("userId", userId); // Không clear() sau khi xong!
+    log.info("Start processing order " + orderId); // Nối chuỗi thủ công + không cấu trúc
+    asyncExecutor.submit(() -> {
+        // Thread con KHÔNG có MDC userId/traceId!
+        log.error("Payment failed for order " + orderId);
+    });
+}`,
+        goodCodeTitle: '✅ Structured Logging + MDC an toàn với try-finally và TaskDecorator',
+        goodCode: `// ✅ Gắn MDC an toàn + copy ngữ cảnh sang Async Thread Pool
+public void processOrder(String orderId, String userId) {
+    try (MDC.MDCCloseable ignored = MDC.putCloseable("orderId", orderId)) {
+        log.atInfo()
+           .addKeyValue("userId", userId)
+           .addKeyValue("stage", "ORDER_INIT")
+           .log("Processing order");
+        // Context propagation via Spring TaskDecorator / Micrometer Context Propagation
+        paymentAsyncService.chargeAsync(orderId);
+    } // Tự động xóa key khỏi ThreadLocal kể cả khi có Exception!
+}`,
+        interviewTip: 'Khi được hỏi về Logging trên Production, hãy nhắc ngay 3 từ khóa: "Structured JSON Logging, Correlation/TraceId qua MDC, và MDC.clear() trong finally để tránh thread-pool pollution". Tuyệt đối không log PII (mật khẩu, số thẻ, JWT token).'
+      },
+      {
+        id: 'obs-red-metrics-p99',
+        title: '2. RED Metrics & Bẫy Độ Trễ Trung Bình (Average vs p95/p99)',
+        badge: 'Tư Duy Tải Cao',
+        summary: 'Độ trễ trung bình (Average Latency) che giấu những khách hàng đang chờ 10 giây. Luôn đo bằng Percentiles (p95, p99) theo mô hình RED (Rate, Errors, Duration).',
+        explanation: `Giả sử API thanh toán phục vụ 100 request: 99 request chạy hết 20ms, còn 1 request bị treo DB lock mất 10,000ms (10 giây).
+- **Average Latency:** $(99 \\times 20 + 10000) / 100 = 119\\text{ms}$ ➔ Dashboard báo "Xanh mượt"!
+- **p99 Latency:** **10,000ms** ➔ 1% khách hàng (tức 10,000 người/ngày nếu có 1 triệu req) đang dính timeout và bỏ giỏ hàng!
+
+**Mô hình chuẩn công nghiệp:**
+1. **RED Method (cho Microservices/API):** Rate (req/s), Errors (tỉ lệ lỗi 5xx), Duration (Histogram p50/p95/p99).
+2. **USE Method (cho Hạ tầng CPU/RAM/DB Pool):** Utilization (% sử dụng), Saturation (hàng đợi chờ), Errors.
+3. **Bẫy High Cardinality trên Prometheus:** KHÔNG BAO GIỜ đưa \`userId\`, \`orderId\` hay \`traceId\` vào làm Label/Tag của Metric! Mỗi giá trị duy nhất tạo ra 1 Time Series mới làm nổ RAM Prometheus Server ngay lập tức.`,
+        badCodeTitle: '❌ Đưa userId (High Cardinality) vào Prometheus Metric Tag gây sập Monitoring',
+        badCode: `// ❌ THẢM HỌA HIGH CARDINALITY: 1 triệu user = 1 triệu Time Series trên Prometheus!
+meterRegistry.counter("orders.created",
+    "userId", user.getId(),       // ❌ CẤM TUYỆT ĐỐI!
+    "orderId", order.getId()      // ❌ Làm OOM Prometheus / Datadog!
+).increment();`,
+        goodCodeTitle: '✅ Dùng Low-Cardinality Tags + Micrometer Timer với Histogram p95/p99',
+        goodCode: `// ✅ Tags giới hạn giá trị hữu hạn (paymentMethod <= 5, status <= 4)
+Timer.builder("orders.checkout.duration")
+    .tag("payment_method", order.getPaymentMethod()) // CARD, QR, WALLET
+    .tag("outcome", "SUCCESS")
+    .publishPercentileHistogram() // Xuất Prometheus histogram buckets cho p95/p99
+    .register(meterRegistry)
+    .record(durationMs, TimeUnit.MILLISECONDS);`,
+        interviewTip: 'Nếu phỏng vấn viên hỏi "Làm sao bạn biết API có đang khỏe trên Production không?", hãy trả lời theo cấu trúc RED + p95/p99 + cảnh báo High Cardinality trên Prometheus tags.'
+      },
+      {
+        id: 'obs-opentelemetry-kafka',
+        title: '3. Distributed Tracing (OpenTelemetry) Xuyên Suốt HTTP & Kafka',
+        badge: 'Kiến Trúc Phân Tán',
+        summary: 'Một request người dùng đi qua 6 microservices và 2 Kafka topics. OpenTelemetry (W3C Trace Context) giúp nối liền toàn bộ thành 1 biểu đồ Waterfall duy nhất.',
+        explanation: `Khi hệ thống tách thành Microservices + Event-Driven (Kafka), việc tìm xem service nào làm chậm request là cực kỳ khó nếu thiếu Distributed Tracing.
+
+**Cơ chế hoạt động dưới tầng giao thức:**
+1. **HTTP:** Gateway tạo \`traceparent\` header theo chuẩn **W3C Trace Context** (\`00-<traceId>-<spanId>-01\`) và truyền dọc theo mọi lời gọi RestClient/WebClient/gRPC.
+2. **Kafka / RabbitMQ:** Producer tự động inject \`traceparent\` vào **Kafka Record Headers**. Consumer đọc header này ra để nối Span xử lý sự kiện làm **Child Span** của đúng \`traceId\` gốc!
+3. **Sampling (Lấy mẫu thông minh):** Ở tải cao (50,000 req/s), lưu 100% trace sẽ tốn chi phí khổng lồ. Production dùng **Tail-Based Sampling**: luôn giữ lại **100% các trace bị lỗi (5xx) hoặc chậm vượt ngưỡng (> 1s)**, còn request thành công bình thường chỉ lấy mẫu 1–5%.`,
+        badCodeTitle: '❌ Tự tạo Thread / Kafka Consumer thủ công làm đứt gãy TraceId',
+        badCode: `// ❌ Đứt chuỗi Trace: Kafka consumer không khôi phục ngữ cảnh tracing
+@KafkaListener(topics = "order-events")
+public void onEvent(String payload) {
+    // Thiếu observationEnabled = true -> tạo TraceId hoàn toàn mới!
+    // Không thể nối từ HTTP request gốc sang quá trình xử lý đơn hàng.
+    orderProcessor.handle(payload);
+}`,
+        goodCodeTitle: '✅ Bật Spring Boot 3 Micrometer Observation cho cả Kafka Producer & Consumer',
+        goodCode: `// ✅ Spring Boot 3+ tự động propagate W3C traceparent qua Kafka Record Headers
+@Bean
+public ConcurrentKafkaListenerContainerFactory<String, String> kafkaListenerContainerFactory(
+        ConsumerFactory<String, String> consumerFactory) {
+    var factory = new ConcurrentKafkaListenerContainerFactory<String, String>();
+    factory.setConsumerFactory(consumerFactory);
+    factory.getContainerProperties().setObservationEnabled(true); // Tự nối Child Span!
+    return factory;
+}`,
+        interviewTip: 'Nhắc đến "Tail-Based Sampling" (lưu 100% trace lỗi/chậm, 1-5% trace thường) và "W3C traceparent qua Kafka Headers" sẽ chứng minh bạn thực sự từng vận hành hệ thống phân tán ở quy mô lớn.'
+      },
+      {
+        id: 'obs-jvm-profiling-dumps',
+        title: '4. Chẩn Đoán CPU 100% & Memory Leak: Thread Dump, Heap Dump & Flamegraph',
+        badge: 'Cứu Hộ Sự Cố',
+        summary: 'Đừng bao giờ vội restart pod ngay khi thấy CPU 100% hay OOM — hãy thu thập Thread Dump / Heap Dump / JFR trước để tìm nguyên nhân gốc rễ (RCA).',
+        explanation: `Khi pod Java trên Kubernetes báo CPU chạm trần 100% hoặc chuẩn bị \`OutOfMemoryError\`, phản xạ của Junior là "restart pod cho nhanh". Hậu quả: Mất sạch bằng chứng và 2 tiếng sau hệ thống sập lại!
+
+**Bộ công cụ chẩn đoán thực chiến của Senior/Staff:**
+1. **CPU 100% / Treo Request (Deadlock / Infinite Loop):** Chụp 3 bản **Thread Dump** cách nhau 5 giây (\`jcmd <pid> Thread.print\`) để so sánh xem thread nào liên tục đứng ở trạng thái \`RUNNABLE\` (vòng lặp vô tận / Regex backtracking) hoặc \`BLOCKED\` (lock contention / deadlock).
+2. **Memory Leak (Heap tăng hình răng cưa đi lên mãi không giảm sau Full GC):** Bật sẵn cờ JVM \`-XX:+HeapDumpOnOutOfMemoryError -XX:HeapDumpPath=/tmp/dump.hprof\` và phân tích bằng **Eclipse MAT** (tìm *Dominator Tree* & *Leak Suspects*).
+3. **Zero-Overhead Production Profiling:** Dùng **Java Flight Recorder (JFR)** hoặc **async-profiler** tạo **Flamegraph** (overhead < 1% CPU) để nhìn trực quan hàm nào đang ngốn CPU/Allocation nhiều nhất.`,
+        badCodeTitle: '❌ Restart ngay lập tức và chạy JVM không có cờ tự động chụp Heap Dump',
+        badCode: `# ❌ Dockerfile thiếu cờ chẩn đoán khi OOM -> Crash xong mất sạch dấu vết!
+ENTRYPOINT ["java", "-jar", "app.jar"]`,
+        goodCodeTitle: '✅ Cấu hình cờ JVM chuẩn Production cho Container & JFR Profiling',
+        goodCode: `# ✅ Tự động giới hạn Heap theo cgroups + lưu Heap Dump khi OOM
+ENTRYPOINT ["java", \\
+  "-XX:MaxRAMPercentage=75.0", \\
+  "-XX:+HeapDumpOnOutOfMemoryError", \\
+  "-XX:HeapDumpPath=/var/log/dumps/heap.hprof", \\
+  "-XX:+ExitOnOutOfMemoryError", \\
+  "-jar", "app.jar"]`,
+        interviewTip: 'Cờ `-XX:+ExitOnOutOfMemoryError` cực kỳ quan trọng trên Kubernetes: Nếu không có nó, JVM bị OOM có thể rơi vào trạng thái "zombie" (không chết hẳn nhưng không phục vụ được request) khiến K8s chậm restart!'
+      }
+    ]
   }
 ];
 

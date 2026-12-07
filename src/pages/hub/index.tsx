@@ -324,7 +324,8 @@ function FormattedDocContent({ text, accentColor }: { text: string; accentColor:
 // ==========================================
 
 export default function CareerHubPage(): React.JSX.Element {
-  const [activeMainTab, setActiveMainTab] = useState<'lessons' | 'mock-interview' | 'interview' | 'interview5120' | 'tips50' | 'battles' | 'cv' | 'probation'>('lessons');
+  const [activeMainTab, setActiveMainTab] = useState<'lessons' | 'mock-interview' | 'interview' | 'tips50' | 'battles' | 'cv'>('lessons');
+  const [interviewSubMode, setInterviewSubMode] = useState<'scenarios' | 'foundations'>('scenarios');
 
   // Lessons state
   const [selectedModuleId, setSelectedModuleId] = useState<string>('core-java');
@@ -426,8 +427,9 @@ export default function CareerHubPage(): React.JSX.Element {
       const tabParam = params.get('tab');
       if (tabParam === 'mock-interview' || tabParam === 'mock') {
         setActiveMainTab('mock-interview');
-      } else if (tabParam === 'interview5120' || tabParam === '5120' || tabParam === '128' || tabParam === 'interview128') {
-        setActiveMainTab('interview5120');
+      } else if (tabParam === 'interview5120' || tabParam === '5120' || tabParam === '128' || tabParam === 'interview128' || tabParam === '160' || tabParam === '200') {
+        setActiveMainTab('interview');
+        setInterviewSubMode('scenarios');
       } else if (tabParam === 'lessons' || tabParam === 'interview' || tabParam === 'tips50' || tabParam === 'battles' || tabParam === 'cv' || tabParam === 'probation') {
         setActiveMainTab(tabParam as any);
       }
@@ -558,11 +560,10 @@ export default function CareerHubPage(): React.JSX.Element {
               gap: '12px'
             }}>
               {[
-                { label: `${KNOWLEDGE_MODULES.length} Khối Kiến Thức (${totalTopicsCount} Chuyên Đề)`, desc: 'Java • Spring • JPA • Test • Clean Code • Redis • Kafka • Security • Tải Cao • Entry-Level', color: '#38bdf8' },
-                { label: '5,120 Câu Hỏi Thực Chiến', desc: '8 trụ cột công nghệ x 640 câu hỏi chuyên sâu', color: '#8b5cf6' },
+                { label: `${KNOWLEDGE_MODULES.length} Khối Kiến Thức (${totalTopicsCount} Chuyên Đề)`, desc: 'Java • Spring • JPA • Test • Clean Code • Redis • Kafka • Security • Observability', color: '#38bdf8' },
+                { label: `${INTERVIEW_QUESTIONS.length + 200} Câu Hỏi Phỏng Vấn Senior`, desc: '200 Tình Huống Sự Cố (kèm Pros & Cons) + 165 Nền Tảng → Middle Trúng Tủ', color: '#8b5cf6' },
                 { label: `${FIFTY_PRACTICAL_TIPS.length} Bí Quyết Thực Chiến`, desc: 'Quy tắc vàng sống còn khi đi làm', color: '#ec4899' },
-                { label: `${INTERVIEW_QUESTIONS.length} Câu Hỏi "Trúng Tủ"`, desc: 'Bẫy phỏng vấn & Cách trả lời 10 điểm', color: '#fbbf24' },
-                { label: 'Checklist 60 Ngày Thử Việc', desc: `Tiến độ: ${progressPercent}% (${completedCount}/${PROBATION_TASKS.length})`, color: '#f97316' }
+                { label: `${CODE_BATTLES.length} Trận So Kèo Code`, desc: 'So sánh trực diện code Junior vs chuẩn Senior Production', color: '#fbbf24' }
               ].map((chip, i) => (
                 <div key={i} className={`hub-metric-card metric-${i}`} style={{
                   padding: '10px 16px',
@@ -608,12 +609,10 @@ export default function CareerHubPage(): React.JSX.Element {
             {[
               { id: 'lessons', label: '📘 Kho Tri Thức Thực Chiến', color: '#38bdf8' },
               { id: 'mock-interview', label: '🎙️ Phỏng Vấn Thử (AI Evaluator)', color: '#0ea5e9' },
-              { id: 'interview5120', label: '🧠 128 Câu Hỏi Thực Chiến', color: '#8b5cf6' },
-              { id: 'interview', label: `🎯 Phỏng Vấn "Trúng Tủ" (${INTERVIEW_QUESTIONS.length})`, color: '#34d399' },
+              { id: 'interview', label: `🎯 Ngân Hàng Phỏng Vấn Senior (${INTERVIEW_QUESTIONS.length + 200} Câu)`, color: '#34d399' },
               { id: 'tips50', label: `⚡ ${FIFTY_PRACTICAL_TIPS.length} Bí Quyết Đi Làm`, color: '#ec4899' },
               { id: 'battles', label: `⚔️ So Kèo Code (${CODE_BATTLES.length} Trận)`, color: '#fbbf24' },
-              { id: 'cv', label: `📄 Bác Sĩ Sửa CV & Khung Lương`, color: '#a78bfa' },
-              { id: 'probation', label: `📋 Checklist Thử Việc (${progressPercent}%)`, color: '#f97316' }
+              { id: 'cv', label: `📄 Bác Sĩ Sửa CV & Khung Lương`, color: '#a78bfa' }
             ].map((tab) => {
               const isActive = activeMainTab === tab.id;
               return (
@@ -1331,15 +1330,6 @@ export default function CareerHubPage(): React.JSX.Element {
           )}
 
           {/* ======================================================== */}
-          {/* TAB: 5,120 CÂU HỎI PHỎNG VẤN THỰC CHIẾN */}
-          {/* ======================================================== */}
-          {activeMainTab === 'interview5120' && (
-            <div style={{ marginTop: '8px' }}>
-              <SeniorInterview5120Suite />
-            </div>
-          )}
-
-          {/* ======================================================== */}
           {/* TAB: 50 BÍ QUYẾT ĐI LÀM THỰC CHIẾN */}
           {/* ======================================================== */}
           {activeMainTab === 'tips50' && (
@@ -1587,10 +1577,70 @@ export default function CareerHubPage(): React.JSX.Element {
           )}
 
           {/* ======================================================== */}
-          {/* TAB 2: PHỎNG VẤN TRÚNG TỦ */}
+          {/* TAB 2: NGÂN HÀNG PHỎNG VẤN SENIOR & THỰC CHIẾN (HỢP NHẤT) */}
           {/* ======================================================== */}
           {activeMainTab === 'interview' && (
             <div>
+              {/* Unified Senior Interview Sub-Mode Switcher */}
+              <div
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  flexWrap: 'wrap',
+                  gap: '12px',
+                  marginBottom: '20px',
+                  padding: '14px 18px',
+                  borderRadius: '12px',
+                  background: 'rgba(15, 23, 42, 0.72)',
+                  border: '1px solid rgba(56, 189, 248, 0.25)'
+                }}
+              >
+                <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
+                  <button
+                    type="button"
+                    onClick={() => setInterviewSubMode('scenarios')}
+                    style={{
+                      padding: '9px 18px',
+                      borderRadius: '9px',
+                      fontWeight: 800,
+                      fontSize: '14px',
+                      cursor: 'pointer',
+                      border: interviewSubMode === 'scenarios' ? '1.5px solid #8b5cf6' : '1px solid rgba(255,255,255,0.14)',
+                      background: interviewSubMode === 'scenarios' ? 'rgba(139, 92, 246, 0.2)' : 'rgba(255,255,255,0.04)',
+                      color: interviewSubMode === 'scenarios' ? '#c4b5fd' : 'var(--ifm-color-content-secondary, #cbd5e1)',
+                      transition: 'all 0.2s ease'
+                    }}
+                  >
+                    🔥 Tình Huống Senior &amp; Điều Tra Sự Cố (200 Câu)
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setInterviewSubMode('foundations')}
+                    style={{
+                      padding: '9px 18px',
+                      borderRadius: '9px',
+                      fontWeight: 800,
+                      fontSize: '14px',
+                      cursor: 'pointer',
+                      border: interviewSubMode === 'foundations' ? '1.5px solid #34d399' : '1px solid rgba(255,255,255,0.14)',
+                      background: interviewSubMode === 'foundations' ? 'rgba(52, 211, 153, 0.18)' : 'rgba(255,255,255,0.04)',
+                      color: interviewSubMode === 'foundations' ? '#34d399' : 'var(--ifm-color-content-secondary, #cbd5e1)',
+                      transition: 'all 0.2s ease'
+                    }}
+                  >
+                    🎯 Nền Tảng → Middle "Trúng Tủ" ({INTERVIEW_QUESTIONS.length} Câu)
+                  </button>
+                </div>
+                <span style={{ fontSize: '12.5px', fontWeight: 600, color: 'var(--ifm-color-content-secondary, #94a3b8)' }}>
+                  Chuẩn trả lời Senior: Luận điểm cốt lõi → Bản chất Engine → Trade-off &amp; Phản đòn bẫy
+                </span>
+              </div>
+
+              {interviewSubMode === 'scenarios' ? (
+                <SeniorInterview5120Suite />
+              ) : (
+                <div>
               {/* Filter and Search Bar */}
               <div
                 className="hub-interview-filter-card"
@@ -1654,7 +1704,8 @@ export default function CareerHubPage(): React.JSX.Element {
                     { id: 'All', label: 'Tất cả Level' },
                     { id: 'Intern', label: '🌱 Intern (Thực tập sinh)' },
                     { id: 'Fresher', label: '🚀 Fresher (Mới ra trường)' },
-                    { id: 'Junior', label: '⚡ Junior (1-2 năm kn)' }
+                    { id: 'Junior', label: '⚡ Junior (1-2 năm kn)' },
+                    { id: 'Middle', label: '🔥 Middle (2-4 năm kn)' }
                   ].map(lvl => {
                     const isActive = selectedLevelFilter === lvl.id;
                     return (
@@ -1739,7 +1790,8 @@ export default function CareerHubPage(): React.JSX.Element {
                   filteredInterviewQuestions.map((q) => {
                     const isExpanded = expandedQuestionId === q.id;
                     const levelBadgeColor = q.level === 'Intern' ? '#34d399' :
-                                           q.level === 'Fresher' ? '#38bdf8' : '#a78bfa';
+                                           q.level === 'Fresher' ? '#38bdf8' :
+                                           q.level === 'Junior' ? '#a78bfa' : '#f59e0b';
                     const catBadgeColor = q.category === 'Core Java' ? '#38bdf8' :
                                          q.category === 'Spring Boot' ? '#fbbf24' :
                                          q.category === 'Database / JPA' ? '#f97316' :
@@ -1856,14 +1908,15 @@ export default function CareerHubPage(): React.JSX.Element {
                                 padding: '12px 16px',
                                 borderRadius: '8px',
                                 background: 'rgba(248, 113, 113, 0.08)',
-                                border: '1px solid rgba(248, 113, 113, 0.25)'
+                                border: '1px solid rgba(248, 113, 113, 0.25)',
+                                marginBottom: '12px'
                               }}
                             >
                               <div
                                 className="hub-question-trap-title"
                                 style={{ fontSize: '12.5px', fontWeight: 800, textTransform: 'uppercase', color: '#f87171', marginBottom: '4px', display: 'flex', alignItems: 'center', gap: '6px' }}
                               >
-                                <span>⚠️</span> Bẫy phỏng vấn viên sẽ hỏi tiếp
+                                <span>⚠️</span> Bẫy hỏi ngược &amp; Cách phản đòn chuẩn Senior
                               </div>
                               <div
                                 className="hub-question-trap-content"
@@ -1872,6 +1925,24 @@ export default function CareerHubPage(): React.JSX.Element {
                                 {q.trapWarning}
                               </div>
                             </div>
+
+                            <div
+                              style={{
+                                padding: '12px 16px',
+                                borderRadius: '8px',
+                                background: 'rgba(167, 139, 250, 0.08)',
+                                border: '1px solid rgba(167, 139, 250, 0.25)'
+                              }}
+                            >
+                              <div style={{ fontSize: '12px', fontWeight: 800, textTransform: 'uppercase', color: '#a78bfa', marginBottom: '6px' }}>
+                                🏆 Khung Nâng Tầm Câu Trả Lời Lên Level Senior / Staff
+                              </div>
+                              <ul style={{ margin: 0, paddingLeft: '18px', fontSize: '13.5px', color: 'var(--ifm-color-content-secondary, #cbd5e1)', lineHeight: 1.65 }}>
+                                <li><strong>Nêu rõ Trade-off &amp; Phương án thay thế:</strong> Không chỉ dừng ở định nghĩa — luôn chỉ ra khi nào KHÔNG nên dùng giải pháp này và phương án thay thế là gì.</li>
+                                <li><strong>Chỉ rõ điểm gãy ở tải 10×:</strong> Phân tích nút thắt cổ chai vật lý (CPU Cache, Lock Contention, Connection Pool, Network RTT, GC Pause) khi lưu lượng tăng đột biến.</li>
+                                <li><strong>Gắn với vận hành Day-2 (Observability):</strong> Đề cập cách đo lường thực tế (p95/p99 latency, Thread/Heap Dump, `EXPLAIN ANALYZE`, Alerting) để chứng minh kinh nghiệm Production.</li>
+                              </ul>
+                            </div>
                           </div>
                         )}
                       </div>
@@ -1879,6 +1950,8 @@ export default function CareerHubPage(): React.JSX.Element {
                   })
                 )}
               </div>
+                </div>
+              )}
             </div>
           )}
 
@@ -2224,96 +2297,6 @@ export default function CareerHubPage(): React.JSX.Element {
                     </div>
                   ))}
                 </div>
-              </div>
-            </div>
-          )}
-
-          {/* ======================================================== */}
-          {/* TAB 5: CHECKLIST 60 NGÀY THỬ VIỆC */}
-          {/* ======================================================== */}
-          {activeMainTab === 'probation' && (
-            <div>
-              {/* Progress Bar */}
-              <div
-                className="hub-probation-container"
-                style={{
-                  background: 'rgba(15, 23, 42, 0.7)',
-                  border: '1px solid rgba(255, 255, 255, 0.08)',
-                  borderRadius: '12px',
-                  padding: '22px',
-                  marginBottom: '22px'
-                }}
-              >
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px' }}>
-                  <div style={{ fontSize: '16.5px', fontWeight: 800, color: 'var(--ifm-color-content, #ffffff)' }}>
-                    Tiến Độ Sẵn Sàng Vượt Qua 2 Tháng Thử Việc (Probation Survival Tracker)
-                  </div>
-                  <span style={{ fontSize: '20px', fontWeight: 900, color: progressPercent >= 70 ? '#34d399' : '#fbbf24' }}>
-                    {completedCount} / {PROBATION_TASKS.length} ({progressPercent}%)
-                  </span>
-                </div>
-                <div style={{ width: '100%', height: '10px', background: 'rgba(255, 255, 255, 0.1)', borderRadius: '5px', overflow: 'hidden' }}>
-                  <div style={{
-                    width: `${progressPercent}%`,
-                    height: '100%',
-                    background: progressPercent >= 70 ? 'linear-gradient(90deg, #34d399, #38bdf8)' : 'linear-gradient(90deg, #fbbf24, #f97316)',
-                    transition: 'width 0.3s ease'
-                  }} />
-                </div>
-              </div>
-
-              {/* Tasks List */}
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-                {PROBATION_TASKS.map((t) => {
-                  const isChecked = !!checkedProbation[t.id];
-                  return (
-                    <div
-                      key={t.id}
-                      className={`hub-checklist-task-card ${isChecked ? 'checked' : ''}`}
-                      onClick={() => toggleCheck(t.id)}
-                      style={{
-                        display: 'flex',
-                        alignItems: 'flex-start',
-                        gap: '14px',
-                        padding: '14px 18px',
-                        borderRadius: '10px',
-                        background: isChecked ? 'rgba(52, 211, 153, 0.08)' : 'rgba(255, 255, 255, 0.02)',
-                        border: `1px solid ${isChecked ? 'rgba(52, 211, 153, 0.35)' : 'rgba(255, 255, 255, 0.08)'}`,
-                        cursor: 'pointer',
-                        transition: 'all 0.2s ease'
-                      }}
-                    >
-                      <input
-                        type="checkbox"
-                        checked={isChecked}
-                        onChange={() => {}}
-                        style={{ marginTop: '4px', cursor: 'pointer', accentColor: '#34d399', width: '18px', height: '18px' }}
-                      />
-                      <div style={{ flex: 1 }}>
-                        <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '4px' }}>
-                          <span style={{
-                            fontSize: '12px',
-                            fontWeight: 800,
-                            padding: '2px 8px',
-                            borderRadius: '4px',
-                            background: t.phase.includes('Tuần 1') ? 'rgba(56, 189, 248, 0.2)' :
-                                        t.phase.includes('Tuần 2-4') ? 'rgba(251, 191, 36, 0.2)' : 'rgba(167, 139, 250, 0.2)',
-                            color: t.phase.includes('Tuần 1') ? '#38bdf8' :
-                                   t.phase.includes('Tuần 2-4') ? '#fbbf24' : '#a78bfa'
-                          }}>
-                            {t.phase}
-                          </span>
-                          <span style={{ fontSize: '15px', fontWeight: 700, color: isChecked ? '#34d399' : 'var(--ifm-color-content, #ffffff)' }}>
-                            {t.text}
-                          </span>
-                        </div>
-                        <div style={{ fontSize: '13.5px', color: 'var(--ifm-color-content-secondary, rgba(255, 255, 255, 0.72))', lineHeight: 1.55 }}>
-                          {t.desc}
-                        </div>
-                      </div>
-                    </div>
-                  );
-                })}
               </div>
             </div>
           )}

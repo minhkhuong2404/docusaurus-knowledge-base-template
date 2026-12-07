@@ -4,7 +4,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { getUndeclaredIdentifiers, loadTsModule } = require('./helpers/transpileHelper');
 
-describe('128 Senior Interview Questions Bank (Curated Edition) Test Suite', () => {
+describe('200 Senior Interview Questions Bank (Curated Edition with Pros & Cons) Test Suite', () => {
   const dataFilePath = path.join(process.cwd(), 'src', 'data', 'interviewQuestions5120Data.ts');
   const componentPath = path.join(process.cwd(), 'src', 'components', 'career-hub', 'SeniorInterview5120Suite.tsx');
   const hubIndexPath = path.join(process.cwd(), 'src', 'pages', 'hub', 'index.tsx');
@@ -17,7 +17,7 @@ describe('128 Senior Interview Questions Bank (Curated Edition) Test Suite', () 
     assert.deepStrictEqual(undeclared, [], `interviewQuestions5120Data.ts has undeclared variables: ${undeclared.join(', ')}`);
   });
 
-  test('Data invariants: exactly 128 curated questions, 8 domains, equal division (16 Qs each)', () => {
+  test('Data invariants: exactly 200 curated questions, 8 domains (25 Qs each), 100/100 split & Pros/Cons', () => {
     const dataModule = loadTsModule(dataFilePath);
     const { getInterview5120Questions, getRandomInterview5120Questions, DOMAINS_META, ALL_INTERVIEW_QUESTIONS_128 } = dataModule;
 
@@ -27,36 +27,49 @@ describe('128 Senior Interview Questions Bank (Curated Edition) Test Suite', () 
     const actualCodes = DOMAINS_META.map((d) => d.shortCode);
     assert.deepStrictEqual(actualCodes, expectedDomainCodes, 'Domain codes must match expected set');
 
+    const expectedDomainSplit = {
+      JAVA: { applying: 13, analyzing: 12 },
+      SPRING: { applying: 13, analyzing: 12 },
+      GIT: { applying: 13, analyzing: 12 },
+      DOCKER: { applying: 13, analyzing: 12 },
+      SQL: { applying: 12, analyzing: 13 },
+      REDIS: { applying: 12, analyzing: 13 },
+      KAFKA: { applying: 12, analyzing: 13 },
+      SYS: { applying: 12, analyzing: 13 }
+    };
+
     // Check domain counts
     DOMAINS_META.forEach((d) => {
-      assert.strictEqual(d.totalCount, 16, `Domain ${d.shortCode} must have 16 total count in metadata`);
-      assert.strictEqual(d.applyingCount, 8, `Domain ${d.shortCode} must have 8 applying count`);
-      assert.strictEqual(d.analyzingCount, 8, `Domain ${d.shortCode} must have 8 analyzing count`);
+      const expected = expectedDomainSplit[d.shortCode];
+      assert.strictEqual(d.totalCount, 25, `Domain ${d.shortCode} must have 25 total count in metadata`);
+      assert.strictEqual(d.applyingCount, expected.applying, `Domain ${d.shortCode} must have ${expected.applying} applying count`);
+      assert.strictEqual(d.analyzingCount, expected.analyzing, `Domain ${d.shortCode} must have ${expected.analyzing} analyzing count`);
     });
 
     // 2. Questions generation check
     const allQuestions = getInterview5120Questions();
-    assert.strictEqual(allQuestions.length, 128, 'getInterview5120Questions must return exactly 128 items');
-    assert.strictEqual(ALL_INTERVIEW_QUESTIONS_128.length, 128, 'ALL_INTERVIEW_QUESTIONS_128 must have 128 items');
+    assert.strictEqual(allQuestions.length, 200, 'getInterview5120Questions must return exactly 200 items');
+    assert.strictEqual(ALL_INTERVIEW_QUESTIONS_128.length, 200, 'ALL_INTERVIEW_QUESTIONS_128 must have 200 items');
 
     // 3. Category division check
     const applyingQuestions = allQuestions.filter((q) => q.category === 'Thực Hành & Áp Dụng');
     const analyzingQuestions = allQuestions.filter((q) => q.category === 'Phân Tích & Điều Tra Sự Cố');
-    assert.strictEqual(applyingQuestions.length, 64, 'Must have exactly 64 Thực Hành & Áp Dụng questions');
-    assert.strictEqual(analyzingQuestions.length, 64, 'Must have exactly 64 Phân Tích & Điều Tra Sự Cố questions');
+    assert.strictEqual(applyingQuestions.length, 100, 'Must have exactly 100 Thực Hành & Áp Dụng questions');
+    assert.strictEqual(analyzingQuestions.length, 100, 'Must have exactly 100 Phân Tích & Điều Tra Sự Cố questions');
 
     // 4. Per-domain division check
     expectedDomainCodes.forEach((code) => {
       const domainQs = allQuestions.filter((q) => q.domainCode === code);
-      assert.strictEqual(domainQs.length, 16, `Domain ${code} must have exactly 16 questions`);
+      assert.strictEqual(domainQs.length, 25, `Domain ${code} must have exactly 25 questions`);
 
+      const expected = expectedDomainSplit[code];
       const domainApp = domainQs.filter((q) => q.category === 'Thực Hành & Áp Dụng');
       const domainAna = domainQs.filter((q) => q.category === 'Phân Tích & Điều Tra Sự Cố');
-      assert.strictEqual(domainApp.length, 8, `Domain ${code} must have 8 applying questions`);
-      assert.strictEqual(domainAna.length, 8, `Domain ${code} must have 8 analyzing questions`);
+      assert.strictEqual(domainApp.length, expected.applying, `Domain ${code} must have ${expected.applying} applying questions`);
+      assert.strictEqual(domainAna.length, expected.analyzing, `Domain ${code} must have ${expected.analyzing} analyzing questions`);
     });
 
-    // 5. Deduplication & Unique IDs check
+    // 5. Deduplication, Unique IDs & Pros/Cons check
     const idSet = new Set();
     const questionTextSet = new Set();
     allQuestions.forEach((q) => {
@@ -75,11 +88,15 @@ describe('128 Senior Interview Questions Bank (Curated Edition) Test Suite', () 
       assert.ok(q.scenarioContext && q.scenarioContext.trim().length > 10, `ID ${q.id} scenarioContext too short`);
       assert.ok(q.juniorTrap && q.juniorTrap.trim().length > 10, `ID ${q.id} juniorTrap too short`);
       assert.ok(q.seniorSolution && q.seniorSolution.trim().length > 10, `ID ${q.id} seniorSolution too short`);
+      assert.ok(Array.isArray(q.pros) && q.pros.length >= 2, `ID ${q.id} must have at least 2 pros`);
+      assert.ok(Array.isArray(q.cons) && q.cons.length >= 2, `ID ${q.id} must have at least 2 cons`);
+      q.pros.forEach((p, idx) => assert.ok(typeof p === 'string' && p.trim().length > 10, `ID ${q.id} pro[${idx}] too short`));
+      q.cons.forEach((c, idx) => assert.ok(typeof c === 'string' && c.trim().length > 10, `ID ${q.id} con[${idx}] too short`));
       assert.ok(q.practicalProof && q.practicalProof.trim().length > 5, `ID ${q.id} practicalProof too short`);
       assert.ok(Array.isArray(q.tags) && q.tags.length > 0, `ID ${q.id} must have tags`);
     });
-    assert.strictEqual(idSet.size, 128, 'All 128 IDs must be strictly unique');
-    assert.strictEqual(questionTextSet.size, 128, 'All 128 Question texts must be strictly unique without duplication');
+    assert.strictEqual(idSet.size, 200, 'All 200 IDs must be strictly unique');
+    assert.strictEqual(questionTextSet.size, 200, 'All 200 Question texts must be strictly unique without duplication');
 
     // 6. Random selection utility check
     const random5 = getRandomInterview5120Questions(5);
@@ -102,9 +119,12 @@ describe('128 Senior Interview Questions Bank (Curated Edition) Test Suite', () 
 
   test('Career Hub page integration check', () => {
     const hubContent = fs.readFileSync(hubIndexPath, 'utf8');
-    assert.ok(hubContent.includes('interview5120'), 'hub/index.tsx must contain interview5120 tab ID');
     assert.ok(hubContent.includes('SeniorInterview5120Suite'), 'hub/index.tsx must import SeniorInterview5120Suite');
-    assert.ok(hubContent.includes('128 Câu Hỏi Thực Chiến'), 'hub/index.tsx must contain 128 Câu Hỏi Thực Chiến tab label');
+    assert.ok(hubContent.includes('Ngân Hàng Phỏng Vấn Senior'), 'hub/index.tsx must contain unified Ngân Hàng Phỏng Vấn Senior tab label');
+    assert.ok(hubContent.includes('200 Câu'), 'hub/index.tsx must surface the 200 Senior scenario questions inside the unified interview tab');
+    const suiteContent = fs.readFileSync(componentPath, 'utf8');
+    assert.ok(suiteContent.includes('200 Câu Hỏi Phỏng Vấn Kỹ Sư Thực Chiến Tinh Hoa'), 'SeniorInterview5120Suite must display 200 questions header');
+    assert.ok(suiteContent.includes('ƯU ĐIỂM (PROS)') && suiteContent.includes('NHƯỢC ĐIỂM'), 'SeniorInterview5120Suite must render Pros & Cons panel');
   });
 
   test('No Bloom Taxonomy wording in user-facing UI labels, categories or headers', () => {
