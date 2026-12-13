@@ -76,7 +76,6 @@ In a 10-node cluster ($N=10$), adding one node forces **90%** ($\frac{10}{11} \a
 
 <NaiveModuloCascadeDiagram />
 
-
 ### Impact on Production Systems
 
 **Cache Miss Storm:**
@@ -108,7 +107,6 @@ To safely scale without catastrophic data movement, we must decouple the data ma
 #### Visual Representation
 
 <HashRingMechanicsDiagram />
-
 
 ### 2.2 Time Complexity and Implementation
 
@@ -202,7 +200,6 @@ Because mapping is determined by clockwise proximity rather than a rigid modulo 
 
 <GracefulScalingDiagram />
 
-
 ### Benefits of Virtual Nodes
 
 | Feature                | Impact of Virtual Nodes                                                                                                                                                                                                                       |
@@ -283,7 +280,6 @@ When a write request arrives, the coordinator node finds the primary owner by wa
 ### Visual Example
 
 <RingReplicationDiagram />
-
 
 ### Replication Strategies
 
@@ -1410,6 +1406,17 @@ class SecureRing:
 
 To fully grasp how data movement is localized during scaling events, and how virtual nodes smooth out data distribution, interact with the Consistent Hashing visualizer below.
 
-
 ```json?chameleon
 {"component":"LlmGeneratedComponent","props":{"height":"700px","prompt":"Create an interactive Consistent Hashing visualization using D3.js. Objective: Visualize a consistent hash ring showing data assignment and the effect of adding/removing nodes. Data State: A circular ring representing hash space 0-100. Start with 4 server nodes at positions 0, 25, 50, and 75. Generate 20 random data items around the ring. Strategy: Standard Layout. Inputs: A button to 'Add Server', a button to 'Remove Server', and a toggle for 'Virtual Nodes'. Behavior: Draw a large circular ring. Plot server nodes and data items as distinct markers on the ring. Visually distinguish servers from data items. Visually connect or associate each data item to its assigned server (the first server encountered moving clockwise). When a server is added or removed, animate the visual reassignment of only the affected data items to their new server, demonstrating minimal redistribution. When the Virtual Nodes toggle is activated, place multiple instances of each server around the ring and update the data assignments to show a more evenly distributed load.","id":"im_66bc41562050e97b"}}
+
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [Database Design & Normalization](/technical-knowledge/database/database-design)
+- [Replication & Partitioning](/technical-knowledge/database/replication-partitioning)
+- [Database Re-Sharding: Zero-Downtime Migration Approaches & Trade-Offs](/technical-knowledge/system-design/database-resharding-strategies)
+- [Scaling Writes](/technical-knowledge/system-design/scaling-writes)
+- [Database Sharding & Partitioning](/technical-knowledge/system-design/sharding-partitioning)

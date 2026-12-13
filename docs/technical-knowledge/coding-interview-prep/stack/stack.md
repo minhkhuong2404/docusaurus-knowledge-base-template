@@ -6,7 +6,6 @@ description: Master stack-based patterns including monotonic stack and expressio
 ---
 import InteractiveFlowDiagram from '@site/src/components/InteractiveFlowDiagram';
 
-
 # 📚 Stack
 
 ## Concept
@@ -178,3 +177,12 @@ class MinStack {
 | 84 | [Largest Rectangle in Histogram](https://leetcode.com/problems/largest-rectangle-in-histogram/) | Monotonic stack |
 | 85 | [Maximal Rectangle](https://leetcode.com/problems/maximal-rectangle/) | Row-by-row histogram |
 | 224 | [Basic Calculator](https://leetcode.com/problems/basic-calculator/) | Expression eval |
+
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [Monotonic Stack](/technical-knowledge/coding-interview-prep/monotonic-stack/)
+- [Week 5: Stacks, Queues & Monotonic Stack](/technical-knowledge/dsa/week-5-stacks-queues-monotonic)

@@ -6,11 +6,10 @@ tags: [database, nosql, mongodb, document-store, aggregation, indexes, replica-s
 ---
 import InteractiveFlowDiagram from '@site/src/components/InteractiveFlowDiagram';
 
-
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-# NoSQL & MongoDB — Complete Guide
+> **Canonical Cross-Reference:** For broader NoSQL architectural patterns (DynamoDB, Cassandra, Raft/Paxos trade-offs & storage comparisons), see **[NoSQL & Distributed Databases](/technical-knowledge/database/nosql-distributed)**.
 
 ## What is MongoDB?
 
@@ -909,3 +908,11 @@ public interface UserRepository extends MongoRepository<User, String> {
 - [Microservices Patterns — Database-per-Service](./microservices-patterns.md)
 - [Caching Strategies](./caching-strategies.md)
 - [Observability](./observability.md)
+
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [NoSQL & Distributed Databases](/technical-knowledge/database/nosql-distributed)

@@ -70,7 +70,6 @@ At approximately **100 microseconds** per SSD-to-RAM round trip, scanning 1 mill
 
 ---
 
-
 ## B-Trees (B+ Trees): The Industry Workhorse
 
 <BTreeWritePathDiagram />
@@ -189,7 +188,6 @@ def search(btree, key):
 
 ---
 
-
 ## Composite Indexes & Column Order
 
 ```sql
@@ -210,7 +208,6 @@ The **left-prefix rule**: the index is usable only if queries filter on columns 
 
 ---
 
-
 ## Covering Index
 
 A covering index includes **all columns** needed by a query — no heap (table) lookup required.
@@ -227,7 +224,6 @@ CREATE INDEX idx_covering ON orders (status, user_id, total);
 MySQL EXPLAIN will show `Using index` (not `Using index condition`) for a true covering index.
 
 ---
-
 
 ## Hash Indexes: Fast but Inflexible
 
@@ -295,7 +291,6 @@ Despite offering $O(1)$ lookups, Hash Indexes explicitly **destroy ordering**. I
 | **Best For** | Exact lookups | General purpose |
 
 ---
-
 
 ## Geospatial Indexing: Solving Multi-Dimensional Data
 
@@ -513,7 +508,6 @@ class RTreeNode:
 
 ---
 
-
 ## Inverted Indexes: Full-Text Search
 
 If you need to query partial string matches (e.g., `WHERE business_name LIKE '%pizza%'`), a B-Tree is rendered useless. Because B-trees are sorted lexicographically, they can optimize prefix searches (`'pizza%'`) but wildcard suffix searches force a Full Table Scan.
@@ -659,7 +653,6 @@ def phrase_search(index, phrase):
 
 ---
 
-
 ## Analyzing Queries with EXPLAIN
 
 <DatabaseIndexScanTypesDiagram />
@@ -693,7 +686,6 @@ Index Scan using idx_status on orders  (cost=0.43..8.45 rows=1 width=50)
 ```
 
 ---
-
 
 ## Common Query Optimization Techniques
 
@@ -793,7 +785,6 @@ For large-scale analytical rollups scanning tens of millions of rows, hardware I
 
 ---
 
-
 :::tip[Deep Dive: Query Optimization After Indexing & UPSERT Traps]
 Even after creating the correct indexes, queries can still crawl due to Hash Join memory spills (`join_buffer_size`). Learn how to separate JOINs into application-level lookups without causing N+1 queries, use the `SELECT id` then write-by-ID deterministic lock pattern, and avoid the 4 traps of `ON DUPLICATE KEY UPDATE` at **[After Indexing is Correct: Hash Joins & 4 UPSERT Traps](./query-optimization-beyond-indexes-upsert-traps.md)**.
 :::
@@ -813,7 +804,6 @@ SELECT COUNT(DISTINCT status) / COUNT(*) AS selectivity FROM orders;
 
 ---
 
-
 ## Index Maintenance
 
 ```sql
@@ -830,7 +820,6 @@ SELECT * FROM pg_stat_user_indexes WHERE idx_scan = 0;
 ```
 
 ---
-
 
 ## Spring / JPA Notes
 
@@ -1055,7 +1044,6 @@ class QueryPlanner:
 ```
 
 ---
-
 
 ## Real-World Implementations
 
@@ -1300,7 +1288,6 @@ CREATE INDEX idx_products_total ON products((price * quantity));
 
 ---
 
-
 ## Pros and Cons
 
 ### B-Tree Indexes
@@ -1357,7 +1344,6 @@ CREATE INDEX idx_products_total ON products((price * quantity));
 
 ---
 
-
 ## 📋 System Design Cheatsheet: Choosing the Right Index
 
 In a system design interview, your choice of index explicitly dictates the performance of your system. Use this decision matrix:
@@ -1392,11 +1378,9 @@ In a system design interview, your choice of index explicitly dictates the perfo
 
 ---
 
-
 ## Interview Questions
 
 ### Database & Query Execution Questions
-
 
 **Q1. What is a B-Tree index and how does it work?**
 > A B-Tree is a self-balancing tree where each node holds multiple keys and pointers to child nodes. Searches traverse from root to leaf in O(log n). In B+ Trees (used in practice), only leaf nodes hold data pointers and leaves are linked for efficient range scans.
@@ -1429,9 +1413,7 @@ In a system design interview, your choice of index explicitly dictates the perfo
 
 ---
 
-
 ### System Design & Architectural Index Questions
-
 
 ### Beginner Level
 
@@ -1502,7 +1484,6 @@ A: Monitor index usage statistics, track query performance metrics, analyze inde
 A: Implement tenant-specific indexes, use partial indexes with tenant filters, implement index partitioning by tenant, use composite indexes with tenant ID, and implement index isolation strategies to prevent cross-tenant index contention.
 
 ---
-
 
 ## Senior Deep Dive: Advanced Topics: Advanced Topics
 
@@ -1720,7 +1701,6 @@ class OnlineIndexRebuilder:
 
 ---
 
-
 ## Advanced Editorial Pass: Index Strategy as Cost Engineering
 
 ### Senior Engineering Focus
@@ -1742,3 +1722,14 @@ class OnlineIndexRebuilder:
 - [Query Planner & Optimizer](./query-planner-optimizer.md)
 - [Performance & Monitoring](./performance-monitoring.md)
 - [Advanced SQL](./advanced-sql.md)
+
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [MySQL Indexing Vượt Qua Dấu Bằng: ORDER BY, Range Scans, ICP & Deferred Joins](/technical-knowledge/database/mysql-indexing-beyond-equality)
+- [PostgreSQL BRIN Index (Block Range Index): 99% Smaller Than B-Tree](/technical-knowledge/database/postgresql-brin-index-guide)
+- [After Indexing is Correct: Hash Join Spills, Splitting Joins Without N+1 & 4 UPSERT Traps](/technical-knowledge/database/query-optimization-beyond-indexes-upsert-traps)
+- [Query Planner & Optimizer](/technical-knowledge/database/query-planner-optimizer)

@@ -1125,3 +1125,17 @@ record.headers()
 - [Distributed Transactions](./distributed-transactions.md) — Deeper design patterns for reversible operations
 - [Event-Driven Microservices](./event-driven-microservices.md) — Natural complement to saga orchestration
 - [CQRS Pattern](./cqrs.md) — Read model design for eventually consistent saga state
+
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [Database Patterns for Microservices](/technical-knowledge/database/database-patterns-microservices)
+- [Data-Driven vs Event-Driven Architecture: Deep Dive & Decision Framework](/technical-knowledge/system-design/data-driven-vs-event-driven)
+- [Distributed Transactions: 2PC vs. Saga Pattern](/technical-knowledge/system-design/distributed-transactions)
+- [Managing Long-Running Tasks](/technical-knowledge/system-design/long-running-tasks)
+- [Transactional Outbox Pattern](/technical-knowledge/system-design/outbox-pattern)
+- [Temporal & Durable Execution in System Design Interviews](/technical-knowledge/system-design/temporal-durable-execution)
+- [Two-Phase Commit (2PC) & Three-Phase Commit (3PC)](/technical-knowledge/system-design/two-phase-commit)

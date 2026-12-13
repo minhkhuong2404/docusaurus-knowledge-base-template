@@ -427,7 +427,7 @@ export default function CareerHubPage(): React.JSX.Element {
       const tabParam = params.get('tab');
       if (tabParam === 'mock-interview' || tabParam === 'mock') {
         setActiveMainTab('mock-interview');
-      } else if (tabParam === 'interview5120' || tabParam === '5120' || tabParam === '128' || tabParam === 'interview128' || tabParam === '160' || tabParam === '200') {
+      } else if (tabParam === 'interview5120' || tabParam === '5120' || tabParam === '128' || tabParam === 'interview128' || tabParam === '160' || tabParam === '200' || tabParam === '240' || tabParam === '280') {
         setActiveMainTab('interview');
         setInterviewSubMode('scenarios');
       } else if (tabParam === 'lessons' || tabParam === 'interview' || tabParam === 'tips50' || tabParam === 'battles' || tabParam === 'cv' || tabParam === 'probation') {
@@ -561,7 +561,7 @@ export default function CareerHubPage(): React.JSX.Element {
             }}>
               {[
                 { label: `${KNOWLEDGE_MODULES.length} Khối Kiến Thức (${totalTopicsCount} Chuyên Đề)`, desc: 'Java • Spring • JPA • Test • Clean Code • Redis • Kafka • Security • Observability', color: '#38bdf8' },
-                { label: `${INTERVIEW_QUESTIONS.length + 200} Câu Hỏi Phỏng Vấn Senior`, desc: '200 Tình Huống Sự Cố (kèm Pros & Cons) + 165 Nền Tảng → Middle Trúng Tủ', color: '#8b5cf6' },
+                { label: `${INTERVIEW_QUESTIONS.length + 280} Câu Hỏi Phỏng Vấn Senior`, desc: '280 Tình Huống Thực Chiến & Điều Tra Sự Cố (kèm Pros & Cons) + 165 Nền Tảng → Middle Trúng Tủ', color: '#8b5cf6' },
                 { label: `${FIFTY_PRACTICAL_TIPS.length} Bí Quyết Thực Chiến`, desc: 'Quy tắc vàng sống còn khi đi làm', color: '#ec4899' },
                 { label: `${CODE_BATTLES.length} Trận So Kèo Code`, desc: 'So sánh trực diện code Junior vs chuẩn Senior Production', color: '#fbbf24' }
               ].map((chip, i) => (
@@ -609,7 +609,7 @@ export default function CareerHubPage(): React.JSX.Element {
             {[
               { id: 'lessons', label: '📘 Kho Tri Thức Thực Chiến', color: '#38bdf8' },
               { id: 'mock-interview', label: '🎙️ Phỏng Vấn Thử (AI Evaluator)', color: '#0ea5e9' },
-              { id: 'interview', label: `🎯 Ngân Hàng Phỏng Vấn Senior (${INTERVIEW_QUESTIONS.length + 200} Câu)`, color: '#34d399' },
+              { id: 'interview', label: `🎯 Ngân Hàng Phỏng Vấn Senior (${INTERVIEW_QUESTIONS.length + 280} Câu)`, color: '#34d399' },
               { id: 'tips50', label: `⚡ ${FIFTY_PRACTICAL_TIPS.length} Bí Quyết Đi Làm`, color: '#ec4899' },
               { id: 'battles', label: `⚔️ So Kèo Code (${CODE_BATTLES.length} Trận)`, color: '#fbbf24' },
               { id: 'cv', label: `📄 Bác Sĩ Sửa CV & Khung Lương`, color: '#a78bfa' }
@@ -1612,7 +1612,7 @@ export default function CareerHubPage(): React.JSX.Element {
                       transition: 'all 0.2s ease'
                     }}
                   >
-                    🔥 Tình Huống Senior &amp; Điều Tra Sự Cố (200 Câu)
+                    🔥 Tình Huống Senior &amp; Điều Tra Sự Cố (280 Câu)
                   </button>
                   <button
                     type="button"

@@ -317,3 +317,14 @@ service:
 3. **Giai đoạn 3 (Policy Tuning):**
    - Thiết lập bộ lọc: 100% Error, 100% Latency > 2s, 100% VIP Tenants, và 0.5% - 1% baseline HTTP 200 OK.
    - Kết nối với Grafana Tempo / Jaeger và đo lường ROI chi phí lưu trữ hàng tháng.
+
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [Observability Stack](/technical-knowledge/devops/devops-observability)
+- [Splunk Architecture & SPL Fundamentals](/technical-knowledge/splunk/splunk-fundamentals)
+- [Log Aggregation](/technical-knowledge/system-design/log-aggregation)
+- [Observability & Monitoring](/technical-knowledge/system-design/observability)

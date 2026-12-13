@@ -42,7 +42,6 @@ Use this decision tree to match your workload characteristics to the appropriate
 
 <RateLimiterDecisionTreeDiagram />
 
-
 ---
 
 ## 1. Token Bucket
@@ -50,7 +49,6 @@ Use this decision tree to match your workload characteristics to the appropriate
 The **Token Bucket** algorithm is the most widely adopted general-purpose rate-limiting algorithm. It maintains a centralized bucket of capacity $C$ that is continuously refilled with tokens at a constant rate $r$ per second.
 
 <TokenBucketDiagram />
-
 
 ### Working Mechanics
 Instead of running a background thread to add tokens (which is highly inefficient at scale), the refill logic is calculated **lazily** upon each request arrival:
@@ -108,7 +106,6 @@ The **Leaky Bucket** algorithm smooths out traffic surges by queuing incoming re
 
 <LeakyBucketDiagram />
 
-
 ### Working Mechanics
 1. Incoming requests enter a bounded queue of size $Q$.
 2. If the queue is full, incoming requests are instantly rejected (dropped).
@@ -156,12 +153,10 @@ The **Fixed Window Counter** partition time into static windows (e.g., 1-minute 
 
 <FixedWindowCounterDiagram />
 
-
 ### The Boundary Spike (2x Limit) Problem
 The main weakness of Fixed Window is that it can allow up to **twice the defined limit** at window boundaries:
 
 <FixedWindowSpikeDiagram />
-
 
 ### Java Implementation
 
@@ -208,7 +203,6 @@ public class FixedWindowCounter {
 The **Sliding Window Log** algorithm prevents boundary spikes by maintaining a sorted timeline log of all request timestamps for each client.
 
 <SlidingWindowLogDiagram />
-
 
 ### Working Mechanics
 1. Upon a new request, delete all logged timestamps older than $(\text{now} - \text{window size})$.
@@ -268,7 +262,6 @@ public class RedisSlidingWindowLog {
 The **Sliding Window Counter** combines Fixed Window's memory efficiency with Sliding Log's accuracy. Instead of storing every timestamp, it aggregates request rates by dynamically interpolating counts from the **previous window** and the **current window**.
 
 <SlidingWindowCounterDiagram />
-
 
 ### Mathematical Model
 For a window size of 1 minute, the estimated count is calculated as:
@@ -470,3 +463,14 @@ When an interviewer asks *"Design a distributed rate limiter handling 1 million 
 * **[Scaling Writes](./scaling-writes.md)**: Applying rate limiting and backpressure controls on database ingestion.
 * **[API Gateway Guide](./reverse-proxy-load-balancer-api-gateway.md)**: Implementing rate limiting at the API gateway layer.
 * **[LLD Rate Limiter Problem Description](../low-level-design/problem/rate-limiter.md)**: Strategy pattern class models and thread-safety interview guidelines.
+
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [Bulkhead Pattern](/technical-knowledge/system-design/bulkhead-pattern)
+- [Circuit Breaker Pattern](/technical-knowledge/system-design/circuit-breaker-pattern)
+- [Resilience Patterns for Mission-Critical Distributed Systems: Payments & Ticket Booking](/technical-knowledge/system-design/resilience-patterns-payments-ticketing)
+- [Retry Pattern](/technical-knowledge/system-design/retry-pattern)

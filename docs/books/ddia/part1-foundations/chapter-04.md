@@ -184,3 +184,16 @@ Message brokers (Kafka, RabbitMQ, ActiveMQ) sit between producer and consumer:
 - Never remove required fields
 - Never repurpose existing field numbers/names
 - Always think about what happens when old code reads new data, and vice versa
+
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [Designing Data-Intensive Applications](/books/ddia/intro)
+- [Chapter 1: Reliable, Scalable, and Maintainable Applications](/books/ddia/part1-foundations/chapter-01)
+- [Chapter 3: Storage and Retrieval](/books/ddia/part1-foundations/chapter-03)
+- [Chapter 7: Transactions](/books/ddia/part2-distributed-data/chapter-07)
+- [Storage Engines & Data Structures](/technical-knowledge/database/storage-engines-data-structures)
+- [11 Core System Design Lessons (DDIA Masterclass)](/technical-knowledge/system-design/ddia-11-system-design-lessons)

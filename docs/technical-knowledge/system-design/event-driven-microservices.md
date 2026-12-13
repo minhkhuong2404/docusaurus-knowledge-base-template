@@ -414,3 +414,16 @@ If `PaymentCaptured(orderId=99)` arrives at a projection service before `OrderCr
 | **Distributed Transactions** | *"Use Two-Phase Commit (2PC) or just publish events between services."* | *"Use Orchestrated Sagas for complex multi-step mutations with semantic locks, idempotent forward retries, and commutative compensating transactions that handle out-of-order cancellation races."* |
 | **Out-of-Order Events** | *"Kafka guarantees order so events never arrive out of order."* | *"Cross-topic streams and multi-source retries violate ordering; guard all downstream state projections with monotonic `entity_version` comparisons (`WHERE version < incoming_version`)."* |
 | **Eventual Consistency UX** | *"The user refreshes the page after a few seconds to see the update."* | *"Return `202 Accepted` with a correlation token, optimistically update client state, or bind a `last_write_lsn` / session sticky cache to provide Read-Your-Own-Writes consistency."* |
+
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [Deduplication in Distributed Messaging — Kafka, Kafka Streams, RabbitMQ, SQS, Redis](/technical-knowledge/kafka/advanced/exactly-once-vs-dedup)
+- [Apache Kafka Architecture & Core Fundamentals](/technical-knowledge/kafka/core/kafka-overview)
+- [Kafka vs Traditional Queues (RabbitMQ & AWS SQS) — System Design Guide](/technical-knowledge/kafka/core/kafka-vs-rabbitmq)
+- [Apache Kafka Knowledge Base](/technical-knowledge/kafka/intro)
+- [Dead Letter Queue (DLQ) Pattern](/technical-knowledge/system-design/dead-letter-queue)
+- [Message Queues & Streaming](/technical-knowledge/system-design/message-queues)

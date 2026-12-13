@@ -466,3 +466,16 @@ In the first 60 seconds, frame OpenSearch around **Four Physical & Economic Laws
 - **[Search Systems & Inverted Indexes](./search-systems.md)** — Full-text search, BM25 relevance scoring, autocomplete edge N-grams, and CDC indexing.
 - **[SLF4J, Log Levels & Error Stacktrace Printout Internals](../java/java-logging-slf4j-stacktrace.md)** — How JVM stack traces and `ShortenedThrowableConverter` (`rootCauseFirst`) feed into log aggregation pipelines.
 - **[Observability & Monitoring](./observability.md)** — Correlating Logs, Metrics (Prometheus/Micrometer), and Distributed Traces (OpenTelemetry).
+
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [Full-Text Search](/technical-knowledge/database/full-text-search)
+- [Elasticsearch Internals: Inverted Index & Cluster Architecture](/technical-knowledge/elasticsearch/elasticsearch-internals)
+- [Elasticsearch & The ELK Stack Overview](/technical-knowledge/elasticsearch/elasticsearch-overview)
+- [Elasticsearch Senior Deep Dive: Performance & Scaling](/technical-knowledge/elasticsearch/elasticsearch-senior-deep-dive)
+- [Splunk Architecture & SPL Fundamentals](/technical-knowledge/splunk/splunk-fundamentals)
+- [Search Systems](/technical-knowledge/system-design/search-systems)

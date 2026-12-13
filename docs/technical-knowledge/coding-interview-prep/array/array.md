@@ -6,7 +6,6 @@ description: Master array manipulation patterns used in coding interviews
 ---
 import InteractiveFlowDiagram from '@site/src/components/InteractiveFlowDiagram';
 
-
 # 📦 Array
 
 ## Concept
@@ -265,3 +264,14 @@ public int findDuplicate(int[] nums) {
 | 41 | [First Missing Positive](https://leetcode.com/problems/first-missing-positive/) | Cyclic sort / swap to correct index |
 | 84 | [Largest Rectangle in Histogram](https://leetcode.com/problems/largest-rectangle-in-histogram/) | Monotonic stack |
 | 85 | [Maximal Rectangle](https://leetcode.com/problems/maximal-rectangle/) | Build histogram row by row |
+
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [Matrices (2D Arrays)](/technical-knowledge/coding-interview-prep/matrices/)
+- [Prefix Sum](/technical-knowledge/coding-interview-prep/prefix-sum/)
+- [Sorting](/technical-knowledge/coding-interview-prep/sorting/)
+- [Week 1: Arrays, Strings & Prefix Sums](/technical-knowledge/dsa/week-1-arrays-strings-prefix-sums)

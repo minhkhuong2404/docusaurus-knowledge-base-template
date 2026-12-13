@@ -371,3 +371,12 @@ kafka-reassign-partitions.sh --bootstrap-server localhost:9092 \
 2. [KIP-480: Sticky Partitioner](https://cwiki.apache.org/confluence/display/KAFKA/KIP-480%3A+Sticky+Partitioner)
 3. [Conduktor Glossary: Kafka Partitioning Strategies](https://www.conduktor.io/glossary/kafka-partitioning-strategies-and-best-practices)
 4. Narkhede, N., Shapira, G., & Palino, T. — *Kafka: The Definitive Guide* (O'Reilly)
+
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [Message Ordering with Partition Keys](/technical-knowledge/kafka/advanced/order-messages)
+- [Processing and Ordering](/technical-knowledge/kafka/advanced/processing-and-ordering)

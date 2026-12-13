@@ -35,7 +35,6 @@ In backend engineering, when a distributed system performs a heavy database quer
 
 <DsaWeek13Dp1dDiagram />
 
-
 ### 2.1 Mental Model: DP as a Smart Cache
 
 The best way to understand DP is to compare it to a backend caching pattern you already know:
@@ -1136,3 +1135,12 @@ for (int i = 1; i < n; i++) {
 return dp[target] >= INF ? -1 : dp[target];
 return dp[n] == Integer.MIN_VALUE ? -1 : dp[n];
 ```
+
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [Dynamic Programming](/technical-knowledge/coding-interview-prep/dynamic-programming/)
+- [Week 14: Dynamic Programming II (2D)](/technical-knowledge/dsa/week-14-dynamic-programming-2d)

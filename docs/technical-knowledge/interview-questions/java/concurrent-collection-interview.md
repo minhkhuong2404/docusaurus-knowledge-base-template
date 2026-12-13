@@ -7,7 +7,6 @@ tags: [java, interview, concurrency, collections]
 ---
 import InteractiveFlowDiagram from '@site/src/components/InteractiveFlowDiagram';
 
-
 # Concurrent Collections Interview Questions & Answers
 
 This guide explains why Java 1.5 introduced concurrent collections and dives deep into the internal working of `ConcurrentHashMap`, including the critical Java 8 architectural overhaul.
@@ -214,3 +213,14 @@ The same concept applies to other concurrent structures:
 - Database engines use **row-level locking** instead of table-level locking (same principle)
 
 ---
+
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [40+ Java Multithreading & Concurrency Interview Questions](/technical-knowledge/interview-questions/genz-career/java-multithreading-interview-guide)
+- [Concurrent Collections (Part 2)](/technical-knowledge/interview-questions/java/concurrent-collections-tricky)
+- [Java Multithreading Interview Questions](/technical-knowledge/interview-questions/java/java-multithreading-interview)
+- [Java Concurrency & Utilities](/technical-knowledge/java/java-concurrency)

@@ -6,7 +6,6 @@ description: Make the locally optimal choice at each step for globally optimal r
 ---
 import InteractiveFlowDiagram from '@site/src/components/InteractiveFlowDiagram';
 
-
 # 🤑 Greedy
 
 ## Concept
@@ -169,3 +168,12 @@ public int canCompleteCircuit(int[] gas, int[] cost) {
 | 135 | [Candy](https://leetcode.com/problems/candy/) | Two-pass distribution |
 | 330 | [Patching Array](https://leetcode.com/problems/patching-array/) | Extend reachable range |
 | 502 | [IPO](https://leetcode.com/problems/ipo/) | Max-heap on profits |
+
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [Heap (Priority Queue)](/technical-knowledge/coding-interview-prep/heap/)
+- [Week 12: Heaps (Priority Queues) & Greedy Algorithms](/technical-knowledge/dsa/week-12-heaps-greedy)

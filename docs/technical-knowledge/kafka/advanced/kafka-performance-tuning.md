@@ -11,7 +11,7 @@ tags:
 - tuning
 ---
 
-# Kafka Performance Tuning Guide
+> **Canonical Cross-Reference:** Pair this tuning guide with **[Kafka Throughput Optimization](/technical-knowledge/kafka/advanced/kafka-throughput-optimization)** and **[Zero-Copy & OS Page Cache](/technical-knowledge/kafka/core/kafka-zero-copy-page-cache)**.
 
 Kafka's default configuration is deliberately conservative — optimized for correctness and compatibility, not peak throughput. In production, the difference between default settings and a tuned cluster can be **5–10×** in throughput and **50–80%** in latency.
 
@@ -441,3 +441,11 @@ retention.ms=604800000         # Total retention: 7 days
 2. [Conduktor Glossary: Kafka Performance Tuning](https://www.conduktor.io/glossary/kafka-performance-tuning-guide)
 3. [LinkedIn Engineering: Kafka Performance](https://engineering.linkedin.com/kafka/kafka-linkedin-our-journey)
 4. Narkhede, N., Shapira, G., & Palino, T. — *Kafka: The Definitive Guide* (O'Reilly), Chapter 4
+
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [Kafka Throughput Optimization & Zero-Copy Architecture](/technical-knowledge/kafka/advanced/kafka-throughput-optimization)

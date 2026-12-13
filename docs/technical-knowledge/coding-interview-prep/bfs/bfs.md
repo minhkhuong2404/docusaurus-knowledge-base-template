@@ -203,3 +203,15 @@ public int ladderLength(String beginWord, String endWord, List<String> wordList)
 | 126 | [Word Ladder II](https://leetcode.com/problems/word-ladder-ii/) | BFS + backtrack all paths |
 | 317 | [Shortest Distance from All Buildings](https://leetcode.com/problems/shortest-distance-from-all-buildings/) | Multi-source + sum |
 | 847 | [Shortest Path Visiting All Nodes](https://leetcode.com/problems/shortest-path-visiting-all-nodes/) | BFS + bitmask state |
+
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [DFS (Depth-First Search)](/technical-knowledge/coding-interview-prep/dfs/)
+- [Graph](/technical-knowledge/coding-interview-prep/graph/)
+- [Week 17: Shortest Paths & MST](/technical-knowledge/dsa/week-17-shortest-paths-mst)
+- [Week 7: Graph Foundations](/technical-knowledge/dsa/week-7-graph-foundations)
+- [Week 8: Advanced Graph Concepts](/technical-knowledge/dsa/week-8-advanced-graph-concepts)

@@ -1532,3 +1532,16 @@ One of REST's strongest architectural advantages over gRPC and GraphQL (which tu
 | **Idempotency** | *"Check if the key exists in Redis before running the POST method."* | *"Enforce an atomic state machine (`IN_PROGRESS` lock $\rightarrow$ SHA-256 payload fingerprint verification $\rightarrow$ transactional recovery point $\rightarrow$ cached HTTP response replay)."* |
 | **Timeouts & Retries** | *"Set a 30-second HTTP timeout and retry 3 times on failure."* | *"Propagate remaining deadline budgets (`grpc-timeout`) + cancellation signals (`RST_STREAM`) across every hop, and pair retries with jittered exponential backoff and retry budgets (max 10% extra traffic) to prevent retry storms."* |
 
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [API Security Checklist (OWASP API Top 10 2023)](/technical-knowledge/api-design/api-security-owasp-checklist)
+- [API Design, OpenAPI & Swagger Deep Dive](/technical-knowledge/api-design/intro)
+- [OpenAPI & Swagger Fundamentals](/technical-knowledge/api-design/openapi-swagger-fundamentals)
+- [API Reliability - Idempotency, Concurrency, Retries & Webhooks](/technical-knowledge/api-design/reliability-idempotency-webhooks)
+- [Resource Modeling & HTTP Semantics](/technical-knowledge/api-design/resource-modeling-http-semantics)
+- [API Versioning, Breaking Changes & Deprecation](/technical-knowledge/api-design/versioning-evolution)
+- [API Authentication & Authorization](/technical-knowledge/networking/api-authentication-security)

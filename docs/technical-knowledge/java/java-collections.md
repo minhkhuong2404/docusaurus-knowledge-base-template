@@ -135,7 +135,6 @@ private static final Map<Driver, ConnectionPoolMetadata> cache =
 ```
 If a dynamic database driver is unloaded (removing its strong references), the cache automatically drops its metadata entry, preventing classloader memory leaks.
 
-
 ### LinkedHashMap
 
 Extends `HashMap` with a **doubly-linked list** connecting all entries, preserving either:
@@ -555,3 +554,14 @@ Short answer guide:
 - Reduce contention via sharding, key distribution, and workload-aware data structures.
 - Use profiling and allocation analysis to surface algorithmic hotspots.
 - Require immutable keys and correct `equals/hashCode` implementations.
+
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [50+ Real & Tricky Java Collection Framework Interview Questions](/technical-knowledge/interview-questions/genz-career/java-collections-interview-questions)
+- [Array vs. ArrayList vs. Vector vs. LinkedList](/technical-knowledge/interview-questions/java/java-collections-differences)
+- [Java Collections Interview Q&A (Part 2)](/technical-knowledge/interview-questions/java/java-collections-interview-p2)
+- [Java Collections Framework Interview Questions](/technical-knowledge/interview-questions/java/java-collections-interview)

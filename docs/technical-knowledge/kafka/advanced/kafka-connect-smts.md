@@ -12,7 +12,6 @@ tags:
 ---
 import InteractiveFlowDiagram from '@site/src/components/InteractiveFlowDiagram';
 
-
 # Kafka Connect: Single Message Transforms (SMTs)
 
 When building data pipelines with Kafka Connect, you often need to modify data as it flows between systems. **Single Message Transforms (SMTs)** provide a lightweight mechanism to transform records within the connector itself — without requiring separate stream processing applications.
@@ -389,3 +388,11 @@ echo "get -b kafka.connect:type=connector-task-metrics,connector=my-connector,ta
 1. [Apache Kafka Documentation — Connect Transforms](https://kafka.apache.org/documentation/#connect_transforms)
 2. [Confluent SMT Reference](https://docs.confluent.io/platform/current/connect/transforms/overview.html)
 3. [Kafka Connect GitHub — SMT Source](https://github.com/apache/kafka/tree/trunk/connect/transforms)
+
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [Kafka Connect](/technical-knowledge/kafka/advanced/kafka-connect)

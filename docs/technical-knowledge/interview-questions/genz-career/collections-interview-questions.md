@@ -411,3 +411,14 @@ stack.push(1);    // addFirst
 stack.pop();      // removeFirst
 stack.peek();     // peekFirst
 ```
+
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [Array vs. ArrayList vs. Vector vs. LinkedList](/technical-knowledge/interview-questions/java/java-collections-differences)
+- [Java Collections Interview Q&A (Part 2)](/technical-knowledge/interview-questions/java/java-collections-interview-p2)
+- [Java Collections Framework Interview Questions](/technical-knowledge/interview-questions/java/java-collections-interview)
+- [Java Collections Framework: Deep Dive](/technical-knowledge/java/java-collections)

@@ -193,3 +193,16 @@ In modern enterprise architectures, Apache Kafka is rarely used in isolation. It
 - [Partitions Deep Dive](./partition.md)
 - [Kafka Throughput Optimization & Zero-Copy](../advanced/kafka-throughput-optimization.md)
 - [Consumer Lag, Poison Messages & Retry Topics](../consumer/consumer-lag.md)
+
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [Deduplication in Distributed Messaging — Kafka, Kafka Streams, RabbitMQ, SQS, Redis](/technical-knowledge/kafka/advanced/exactly-once-vs-dedup)
+- [Kafka vs Traditional Queues (RabbitMQ & AWS SQS) — System Design Guide](/technical-knowledge/kafka/core/kafka-vs-rabbitmq)
+- [Apache Kafka Knowledge Base](/technical-knowledge/kafka/intro)
+- [Dead Letter Queue (DLQ) Pattern](/technical-knowledge/system-design/dead-letter-queue)
+- [Event-Driven Microservices](/technical-knowledge/system-design/event-driven-microservices)
+- [Message Queues & Streaming](/technical-knowledge/system-design/message-queues)

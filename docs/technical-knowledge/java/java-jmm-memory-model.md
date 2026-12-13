@@ -369,3 +369,20 @@ When an interviewer asks *"Why does a thread loop forever without `volatile`?"* 
 | **Safe Publication of Immutable Objects** | "Immutable objects never need synchronization." | "JLS §17.5 guarantees visibility of **`final` fields** via a constructor freeze barrier, **only if `this` does not escape during construction**." |
 | **Stateful Static Singletons** | "`SimpleDateFormat` throws exceptions in threads." | "Sharing `static final SimpleDateFormat` or `Matcher` causes silent data corruption (~80% wrong dates / ~25% missed regex matches); use `DateTimeFormatter` and per-call `pattern.matcher()`." |
 | **Fixing Multi-Field Race Conditions** | "Make both fields `AtomicInteger`." | "Combine coupled fields into an immutable `record` inside `AtomicReference<State>` with CAS, or guard **both** reads and writes with the same lock." |
+
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [Java Concurrency & Utilities](/technical-knowledge/java/java-concurrency)
+- [Java Locks & Synchronization](/technical-knowledge/java/java-locks)
+- [Virtual Threads (Project Loom)](/technical-knowledge/java/java-virtual-threads)
+- [Concurrency: Coordination](/technical-knowledge/low-level-design/concurrency/coordination)
+- [Concurrency: Correctness](/technical-knowledge/low-level-design/concurrency/correctness)
+- [Concurrency: Scarcity](/technical-knowledge/low-level-design/concurrency/scarcity)
+- [Processes & Threads — Complete Guide](/technical-knowledge/operating-systems/processes-and-threads)
+- [Synchronization & Deadlocks](/technical-knowledge/operating-systems/synchronization-and-deadlocks)
+- [Concurrency Was HARD Until I Learned These 16 Concepts: From Hardware & Threads to Distributed Systems](/technical-knowledge/system-design/16-concurrency-concepts-master-guide)
+- [Concurrency, Asynchrony, Blocking & Threading Models — The Master Guide](/technical-knowledge/system-design/concurrency-async-threading-models)

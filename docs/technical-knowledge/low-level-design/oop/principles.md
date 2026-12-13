@@ -4,7 +4,7 @@ title: Design Principles (SOLID + More)
 sidebar_label: Design Principles
 ---
 
-# Design Principles
+> **Canonical Cross-Reference:** For dedicated single-principle deep dives with Java implementations and anti-patterns, explore the full **[SOLID Design Principles Pillar](/technical-knowledge/solid)**.
 
 > Principles are **heuristics**, not laws. Know them deeply enough to know when to break them — and be able to explain why.
 
@@ -529,3 +529,15 @@ flowchart LR
 
 **Next →** [Design Patterns Overview](../design-patterns/overview)
 
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [Dependency Inversion Principle](/technical-knowledge/solid/dependency-inversion)
+- [Interface Segregation Principle](/technical-knowledge/solid/interface-segregation)
+- [Introduction to SOLID Principles](/technical-knowledge/solid)
+- [Liskov Substitution Principle](/technical-knowledge/solid/liskov-substitution)
+- [Open/Closed Principle](/technical-knowledge/solid/open-closed)
+- [Single Responsibility Principle](/technical-knowledge/solid/single-responsibility)

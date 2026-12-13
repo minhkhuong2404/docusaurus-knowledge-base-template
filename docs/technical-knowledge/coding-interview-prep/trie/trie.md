@@ -190,3 +190,11 @@ public String replaceWords(List<String> dictionary, String sentence) {
 | 212 | [Word Search II](https://leetcode.com/problems/word-search-ii/) | Trie + board backtrack |
 | 336 | [Palindrome Pairs](https://leetcode.com/problems/palindrome-pairs/) | Trie + palindrome check |
 | 745 | [Prefix and Suffix Search](https://leetcode.com/problems/prefix-and-suffix-search/) | Double Trie |
+
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [Week 16: Tries (Prefix Trees)](/technical-knowledge/dsa/week-16-tries-prefix-trees)

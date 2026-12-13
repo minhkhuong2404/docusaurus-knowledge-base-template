@@ -26,7 +26,6 @@ The most important decision in retry configuration is **which errors to retry**.
 
 <TransientErrorClassifierDiagram />
 
-
 **The critical rule**: only retry errors that *could* succeed on a subsequent attempt. `HTTP 400` will return `HTTP 400` on every retry — retrying it wastes time and resources. `HTTP 503` (service temporarily unavailable) may succeed after a brief pause — retrying it is exactly the right response.
 
 ### Error Classification Table
@@ -55,7 +54,6 @@ When a failure occurs and a retry is warranted, the caller must wait before retr
 
 <BackoffStrategiesDiagram />
 
-
 ---
 
 ## 3. The Thundering Herd Problem
@@ -63,7 +61,6 @@ When a failure occurs and a retry is warranted, the caller must wait before retr
 When a downstream service becomes unavailable and recovers, **every caller that was failing will retry simultaneously** — generating a traffic spike that can overwhelm the service the moment it comes back up, pushing it back into failure. This cycle can repeat indefinitely: service recovers → retry storm → service fails again.
 
 <ThunderingHerdDiagram />
-
 
 Jitter is not just an optimization — it is the mechanism that allows a service to recover from an incident without being immediately overwhelmed by its own backlog.
 
@@ -76,7 +73,6 @@ Jitter is not just an optimization — it is the mechanism that allows a service
 An operation is **idempotent** if executing it multiple times produces the same result as executing it once. `GET`, `PUT`, and `DELETE` are idempotent by definition. `POST` is typically not — `POST /payments` called twice creates two payments.
 
 <IdempotencyGateDiagram />
-
 
 ### Implementing Idempotency Keys
 
@@ -399,7 +395,6 @@ Retry and Circuit Breaker are complementary — they operate at different timesc
 
 <RetryCircuitBreakerInteractionDiagram />
 
-
 **Order matters**: the retry should be **inside** (closer to the call) and the circuit breaker **outside**. If you reverse the order, a tripped circuit breaker will reject the call before the retry can fire — defeating the purpose of retry for transient errors.
 
 ```java
@@ -564,7 +559,6 @@ Ribbon) that re-selects an instance on each retry attempt.
 
 <RetryDecisionTreeDiagram />
 
-
 ---
 
 ## 🔗 Related Concepts
@@ -573,3 +567,14 @@ Ribbon) that re-selects an instance on each retry attempt.
 - [Bulkhead Pattern](./bulkhead-pattern.md)
 - [Idempotency in Distributed Systems](../banking/idempotency.md)
 - [Rate Limiting Algorithms](./rate-limiting-algorithms.md)
+
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [Bulkhead Pattern](/technical-knowledge/system-design/bulkhead-pattern)
+- [Circuit Breaker Pattern](/technical-knowledge/system-design/circuit-breaker-pattern)
+- [Rate Limiting Algorithms](/technical-knowledge/system-design/rate-limiting-algorithms)
+- [Resilience Patterns for Mission-Critical Distributed Systems: Payments & Ticket Booking](/technical-knowledge/system-design/resilience-patterns-payments-ticketing)

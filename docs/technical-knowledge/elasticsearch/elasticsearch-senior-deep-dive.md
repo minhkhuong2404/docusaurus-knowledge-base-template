@@ -239,3 +239,16 @@ curl -X POST "http://localhost:9200/_cluster/allocation/explain?pretty" -H 'Cont
 }'
 ```
 *   **Interpretation**: The `allocation/explain` API provides a detailed reason (e.g., disk watermark exceeded, node attribute routing mismatch, too many shards on node) explaining why the cluster cannot assign the shard.
+
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [Full-Text Search](/technical-knowledge/database/full-text-search)
+- [Elasticsearch Internals: Inverted Index & Cluster Architecture](/technical-knowledge/elasticsearch/elasticsearch-internals)
+- [Elasticsearch & The ELK Stack Overview](/technical-knowledge/elasticsearch/elasticsearch-overview)
+- [Splunk Architecture & SPL Fundamentals](/technical-knowledge/splunk/splunk-fundamentals)
+- [OpenSearch Architecture Deep Dive & Splunk-to-OpenSearch Migration Guide](/technical-knowledge/system-design/opensearch-splunk-migration-guide)
+- [Search Systems](/technical-knowledge/system-design/search-systems)

@@ -125,3 +125,16 @@ public class OrderEventConsumer {
 - [Kafka Architecture Overview](./core/kafka-overview.md)
 - [Broker Storage Mechanics](./core/broker.md)
 - [KRaft Consensus vs ZooKeeper](./core/kraft-vs-zookeeper.md)
+
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [Deduplication in Distributed Messaging — Kafka, Kafka Streams, RabbitMQ, SQS, Redis](/technical-knowledge/kafka/advanced/exactly-once-vs-dedup)
+- [Apache Kafka Architecture & Core Fundamentals](/technical-knowledge/kafka/core/kafka-overview)
+- [Kafka vs Traditional Queues (RabbitMQ & AWS SQS) — System Design Guide](/technical-knowledge/kafka/core/kafka-vs-rabbitmq)
+- [Dead Letter Queue (DLQ) Pattern](/technical-knowledge/system-design/dead-letter-queue)
+- [Event-Driven Microservices](/technical-knowledge/system-design/event-driven-microservices)
+- [Message Queues & Streaming](/technical-knowledge/system-design/message-queues)

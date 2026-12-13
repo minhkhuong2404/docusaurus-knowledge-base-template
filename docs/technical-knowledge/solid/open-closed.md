@@ -516,3 +516,16 @@ Next up: [Liskov Substitution Principle →](./liskov-substitution)
 
 ### Q: Give a production scenario where OCP paid off.
 **A:** Swapping a notification channel or pricing rule by adding a new implementation without touching order workflow logic.
+
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [Design Principles (SOLID + More)](/technical-knowledge/low-level-design/oop/principles)
+- [Dependency Inversion Principle](/technical-knowledge/solid/dependency-inversion)
+- [Interface Segregation Principle](/technical-knowledge/solid/interface-segregation)
+- [Introduction to SOLID Principles](/technical-knowledge/solid)
+- [Liskov Substitution Principle](/technical-knowledge/solid/liskov-substitution)
+- [Single Responsibility Principle](/technical-knowledge/solid/single-responsibility)

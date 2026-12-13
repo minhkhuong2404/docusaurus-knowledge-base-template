@@ -421,18 +421,8 @@
               "sidebar": "tutorialSidebar"
             },
             {
-              "id": "company/accenture-java-developer-interview-16lpa",
-              "path": "/company/accenture-java-developer-interview-16lpa",
-              "sidebar": "tutorialSidebar"
-            },
-            {
               "id": "company/accenture-java-developer-interview-questions",
               "path": "/company/accenture-java-developer-interview-questions",
-              "sidebar": "tutorialSidebar"
-            },
-            {
-              "id": "company/accenture-java-interview",
-              "path": "/company/accenture-java-interview",
               "sidebar": "tutorialSidebar"
             },
             {
@@ -453,11 +443,6 @@
             {
               "id": "company/cognizant-fresher-java-developer-interview",
               "path": "/company/cognizant-fresher-java-developer-interview",
-              "sidebar": "tutorialSidebar"
-            },
-            {
-              "id": "company/deloitte-java-developer-interview-17lpa",
-              "path": "/company/deloitte-java-developer-interview-17lpa",
               "sidebar": "tutorialSidebar"
             },
             {
@@ -543,11 +528,6 @@
             {
               "id": "company/wipro-fullstack-java-developer-interview",
               "path": "/company/wipro-fullstack-java-developer-interview",
-              "sidebar": "tutorialSidebar"
-            },
-            {
-              "id": "company/wipro-java-developer-interview-questions",
-              "path": "/company/wipro-java-developer-interview-questions",
               "sidebar": "tutorialSidebar"
             },
             {
@@ -5601,21 +5581,6 @@
               "sidebar": "tutorialSidebar"
             },
             {
-              "id": "technical-knowledge/interview-questions/genz-career/spring-boot/spring-boot-tricky-interview-questions-2",
-              "path": "/technical-knowledge/interview-questions/genz-career/spring-boot/spring-boot-tricky-interview-questions-2",
-              "sidebar": "tutorialSidebar"
-            },
-            {
-              "id": "technical-knowledge/interview-questions/genz-career/spring-boot/spring-boot-tricky-interview-questions-3",
-              "path": "/technical-knowledge/interview-questions/genz-career/spring-boot/spring-boot-tricky-interview-questions-3",
-              "sidebar": "tutorialSidebar"
-            },
-            {
-              "id": "technical-knowledge/interview-questions/genz-career/spring-boot/spring-boot-tricky-interview-questions-4",
-              "path": "/technical-knowledge/interview-questions/genz-career/spring-boot/spring-boot-tricky-interview-questions-4",
-              "sidebar": "tutorialSidebar"
-            },
-            {
               "id": "technical-knowledge/interview-questions/genz-career/spring-boot/top-spring-security-interview-questions",
               "path": "/technical-knowledge/interview-questions/genz-career/spring-boot/top-spring-security-interview-questions",
               "sidebar": "tutorialSidebar"
@@ -5962,11 +5927,13 @@
             },
             {
               "id": "technical-knowledge/kafka/advanced/kafka-connect-smts",
-              "path": "/technical-knowledge/kafka/advanced/kafka-connect-smts"
+              "path": "/technical-knowledge/kafka/advanced/kafka-connect-smts",
+              "sidebar": "tutorialSidebar"
             },
             {
               "id": "technical-knowledge/kafka/advanced/kafka-data-governance",
-              "path": "/technical-knowledge/kafka/advanced/kafka-data-governance"
+              "path": "/technical-knowledge/kafka/advanced/kafka-data-governance",
+              "sidebar": "tutorialSidebar"
             },
             {
               "id": "technical-knowledge/kafka/advanced/kafka-exactly-once",
@@ -5980,23 +5947,28 @@
             },
             {
               "id": "technical-knowledge/kafka/advanced/kafka-mirrormaker2",
-              "path": "/technical-knowledge/kafka/advanced/kafka-mirrormaker2"
+              "path": "/technical-knowledge/kafka/advanced/kafka-mirrormaker2",
+              "sidebar": "tutorialSidebar"
             },
             {
               "id": "technical-knowledge/kafka/advanced/kafka-performance-tuning",
-              "path": "/technical-knowledge/kafka/advanced/kafka-performance-tuning"
+              "path": "/technical-knowledge/kafka/advanced/kafka-performance-tuning",
+              "sidebar": "tutorialSidebar"
             },
             {
               "id": "technical-knowledge/kafka/advanced/kafka-security-acls",
-              "path": "/technical-knowledge/kafka/advanced/kafka-security-acls"
+              "path": "/technical-knowledge/kafka/advanced/kafka-security-acls",
+              "sidebar": "tutorialSidebar"
             },
             {
               "id": "technical-knowledge/kafka/advanced/kafka-security-authentication",
-              "path": "/technical-knowledge/kafka/advanced/kafka-security-authentication"
+              "path": "/technical-knowledge/kafka/advanced/kafka-security-authentication",
+              "sidebar": "tutorialSidebar"
             },
             {
               "id": "technical-knowledge/kafka/advanced/kafka-security-best-practices",
-              "path": "/technical-knowledge/kafka/advanced/kafka-security-best-practices"
+              "path": "/technical-knowledge/kafka/advanced/kafka-security-best-practices",
+              "sidebar": "tutorialSidebar"
             },
             {
               "id": "technical-knowledge/kafka/advanced/kafka-streams-deep-dive",
@@ -6070,7 +6042,8 @@
             },
             {
               "id": "technical-knowledge/kafka/core/kafka-producers-consumers",
-              "path": "/technical-knowledge/kafka/core/kafka-producers-consumers"
+              "path": "/technical-knowledge/kafka/core/kafka-producers-consumers",
+              "sidebar": "tutorialSidebar"
             },
             {
               "id": "technical-knowledge/kafka/core/kafka-vs-rabbitmq",
@@ -6918,6 +6891,11 @@
               "sidebar": "tutorialSidebar"
             },
             {
+              "id": "technical-knowledge/system-design/ddia-11-system-design-lessons",
+              "path": "/technical-knowledge/system-design/ddia-11-system-design-lessons",
+              "sidebar": "tutorialSidebar"
+            },
+            {
               "id": "technical-knowledge/system-design/dead-letter-queue",
               "path": "/technical-knowledge/system-design/dead-letter-queue",
               "sidebar": "tutorialSidebar"
@@ -7428,6 +7406,11 @@
               "sidebar": "tutorialSidebar"
             },
             {
+              "id": "technical-knowledge/system-design/temporal-durable-execution",
+              "path": "/technical-knowledge/system-design/temporal-durable-execution",
+              "sidebar": "tutorialSidebar"
+            },
+            {
               "id": "technical-knowledge/system-design/time-and-ordering-and-unique-ids",
               "path": "/technical-knowledge/system-design/time-and-ordering-and-unique-ids",
               "sidebar": "tutorialSidebar"
@@ -7615,6 +7598,15 @@
         }
       ],
       "breadcrumbs": true
+    }
+  },
+  "docusaurus-plugin-google-gtag": {
+    "default": {
+      "trackingID": [
+        "G-79SQQZQMCX"
+      ],
+      "anonymizeIP": true,
+      "id": "default"
     }
   }
 }

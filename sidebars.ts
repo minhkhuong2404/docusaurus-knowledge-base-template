@@ -366,6 +366,7 @@ const sidebars: SidebarsConfig = {
 								'technical-knowledge/system-design/full-system-design-course',
 								'technical-knowledge/system-design/senior-engineer-design-course',
 								'technical-knowledge/system-design/architecture-fundamentals',
+								'technical-knowledge/system-design/ddia-11-system-design-lessons',
 								'technical-knowledge/system-design/what-breaks-at-scale',
 								'technical-knowledge/system-design/capacity-planning',
 								'technical-knowledge/system-design/time-and-ordering-and-unique-ids',
@@ -415,6 +416,7 @@ const sidebars: SidebarsConfig = {
 								'technical-knowledge/system-design/data-driven-vs-event-driven',
 								'technical-knowledge/system-design/dead-letter-queue',
 								'technical-knowledge/system-design/long-running-tasks',
+								'technical-knowledge/system-design/temporal-durable-execution',
 								'technical-knowledge/system-design/handling-contention',
 								'technical-knowledge/system-design/inventory-reservation-system',
 								'technical-knowledge/system-design/resilience-patterns-payments-ticketing',
@@ -796,7 +798,8 @@ const sidebars: SidebarsConfig = {
 								'technical-knowledge/kafka/core/kafka-zero-copy-page-cache',
 								'technical-knowledge/kafka/core/replication',
 								'technical-knowledge/kafka/core/kraft-vs-zookeeper',
-								'technical-knowledge/kafka/core/raft-consensus'
+								'technical-knowledge/kafka/core/raft-consensus',
+								'technical-knowledge/kafka/core/kafka-producers-consumers'
 							]
 						},
 						{
@@ -828,7 +831,10 @@ const sidebars: SidebarsConfig = {
 							collapsed: true,
 							items: [
 								'technical-knowledge/kafka/advanced/kafka-connect',
+								'technical-knowledge/kafka/advanced/kafka-connect-smts',
 								'technical-knowledge/kafka/advanced/schema-registry',
+								'technical-knowledge/kafka/advanced/kafka-data-governance',
+								'technical-knowledge/kafka/advanced/kafka-mirrormaker2',
 								'technical-knowledge/kafka/advanced/exactly-once-vs-dedup'
 							]
 						},
@@ -843,7 +849,18 @@ const sidebars: SidebarsConfig = {
 								'technical-knowledge/kafka/advanced/rebalance-storms',
 								'technical-knowledge/kafka/advanced/kafka-log-compaction',
 								'technical-knowledge/kafka/advanced/kafka-throughput-optimization',
+								'technical-knowledge/kafka/advanced/kafka-performance-tuning',
 								'technical-knowledge/kafka/advanced/monitoring-operations',
+							]
+						},
+						{
+							type: 'category',
+							label: '🔐 Security & Governance',
+							collapsed: true,
+							items: [
+								'technical-knowledge/kafka/advanced/kafka-security-authentication',
+								'technical-knowledge/kafka/advanced/kafka-security-acls',
+								'technical-knowledge/kafka/advanced/kafka-security-best-practices',
 							]
 						},
 						{
@@ -1537,9 +1554,6 @@ const sidebars: SidebarsConfig = {
 										'technical-knowledge/interview-questions/genz-career/spring-boot/real-time-spring-boot-interview-questions',
 										'technical-knowledge/interview-questions/genz-career/spring-boot/scenario-based-springboot-interview-questions',
 										'technical-knowledge/interview-questions/genz-career/spring-boot/spring-boot-tricky-interview-questions',
-										'technical-knowledge/interview-questions/genz-career/spring-boot/spring-boot-tricky-interview-questions-2',
-										'technical-knowledge/interview-questions/genz-career/spring-boot/spring-boot-tricky-interview-questions-3',
-										'technical-knowledge/interview-questions/genz-career/spring-boot/spring-boot-tricky-interview-questions-4',
 										'technical-knowledge/interview-questions/genz-career/spring-boot/top-spring-security-interview-questions'
 									]
 								}
@@ -1550,15 +1564,12 @@ const sidebars: SidebarsConfig = {
 							label: '🏢 Company (👑 Premium)',
 							collapsed: true,
 							items: [
-								'company/accenture-java-interview',
 								'company/accenture-java-developer-interview-questions',
-								'company/accenture-java-developer-interview-16lpa',
 								'company/airtel-java-developer-interview-questions',
 								'company/capgemini-java-developer-interview-questions',
 								'company/coforge-java-developer-interview-22lpa',
 								'company/cognizant-fresher-java-developer-interview',
 								'company/deloitte-java-developer-interview-questions',
-								'company/deloitte-java-developer-interview-17lpa',
 								'company/epam-java-developer-interview-22lpa',
 								'company/hashedin-java-developer-interview-questions',
 								'company/hcl-java-fullstack-developer-interview',
@@ -1574,8 +1585,7 @@ const sidebars: SidebarsConfig = {
 								'company/tcs-java-developer-interview-13lpa',
 								'company/tech-mahindra-java-developer-interview',
 								'company/walmart-java-developer-interview-30lpa',
-								'company/wipro-fullstack-java-developer-interview',
-								'company/wipro-java-developer-interview-questions'
+								'company/wipro-fullstack-java-developer-interview'
 							]
 						},
 					]

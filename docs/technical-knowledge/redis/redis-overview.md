@@ -115,3 +115,17 @@ $$\text{Slot Index} = \text{CRC16}(\text{key}) \pmod{16384}$$
 - [Redis Eviction Policies & Memory Management](./redis-eviction-policies.md)
 - [Redis Clustering & Replication](./redis-clustering-replication.md)
 - [Redis Distributed Cache Patterns](./redis-distributed-cache.md)
+
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [Redis Clustering, Replication & High Availability](/technical-knowledge/redis/redis-clustering-replication)
+- [Redis as Distributed Cache](/technical-knowledge/redis/redis-distributed-cache)
+- [Distributed Lock](/technical-knowledge/redis/redis-distributed-lock)
+- [Redis Eviction Policies](/technical-knowledge/redis/redis-eviction-policies)
+- [Rate Limiting](/technical-knowledge/redis/redis-rate-limiting)
+- [Caching Strategies](/technical-knowledge/system-design/caching-strategies)
+- [Design a Distributed In-Memory Cache Like Redis](/technical-knowledge/system-design/problem-breakdowns/distributed-cache)

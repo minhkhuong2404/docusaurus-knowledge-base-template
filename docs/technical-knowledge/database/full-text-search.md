@@ -423,3 +423,16 @@ public class SearchService {
 - [Advanced SQL](./advanced-sql.md)
 - [NoSQL & Distributed Databases](./nosql-distributed.md)
 - [Performance & Monitoring](./performance-monitoring.md)
+
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [Elasticsearch Internals: Inverted Index & Cluster Architecture](/technical-knowledge/elasticsearch/elasticsearch-internals)
+- [Elasticsearch & The ELK Stack Overview](/technical-knowledge/elasticsearch/elasticsearch-overview)
+- [Elasticsearch Senior Deep Dive: Performance & Scaling](/technical-knowledge/elasticsearch/elasticsearch-senior-deep-dive)
+- [Splunk Architecture & SPL Fundamentals](/technical-knowledge/splunk/splunk-fundamentals)
+- [OpenSearch Architecture Deep Dive & Splunk-to-OpenSearch Migration Guide](/technical-knowledge/system-design/opensearch-splunk-migration-guide)
+- [Search Systems](/technical-knowledge/system-design/search-systems)

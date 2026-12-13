@@ -70,11 +70,9 @@ public class ProductService {
 
 ```
 
-
 * **13. What is the difference between Cache Eviction and Cache Expiration?**
 * **Eviction:** Removes data to free up space (e.g., Least Recently Used policy).
 * **Expiration:** Removes data because it reached a set Time-To-Live (TTL) and is considered stale.
-
 
 * **14. Your application is experiencing performance issues under high load. What steps would you take?**
 Analyze logs and metrics using Actuator and Splunk. Run performance tests with a profiler. Optimize database queries, implement caching, and scale horizontally.
@@ -90,7 +88,6 @@ Implement caching, optimize DB queries, use `@Async` for non-blocking operations
 * **Header Versioning:** Custom headers (e.g., `X-API-Version: 1`)
 * **Media Type Versioning:** `Accept: application/vnd.company.v1+json`
 * **Parameter Versioning:** `/api/products?version=1`
-
 
 * **17. How does Spring Boot simplify the data access layer?**
 It auto-configures `DataSource` and JPA settings. It provides `JpaRepository` for instant CRUD operations without boilerplate code and translates SQL exceptions into consistent Spring data access exceptions.
@@ -138,8 +135,6 @@ Pageable pageable = PageRequest.of(0, 10, Sort.by("name"));
 Page<User> users = userRepository.findAll(pageable);
 
 ```
-
-
 
 ---
 
@@ -193,8 +188,6 @@ public class EmailService {
 
 ```
 
-
-
 ---
 
 ## 🛡️ Security
@@ -202,7 +195,6 @@ public class EmailService {
 * **39. What is the difference between Authentication and Authorization?**
 * **Authentication:** Verifying *who* you are (login credentials).
 * **Authorization:** Verifying *what* you are allowed to do (roles/permissions).
-
 
 * **40. Describe how you would secure sensitive data accessed by users with different roles.**
 Implement authentication, Role-Based Access Control (RBAC), encrypt sensitive data, enforce HTTPS, and externalize database credentials out of the source code.
@@ -236,7 +228,6 @@ Use Unit Testing (with Mockito) to test methods in isolation, and Integration Te
 * `@SpringBootTest`: Loads the full application context for integration tests.
 * `@MockBean`: Replaces a real bean in the Spring context with a Mockito mock (useful for mocking databases or external APIs during tests).
 
-
 * **50. How can you mock external services in a test?**
 Use `@MockBean` on the FeignClient or RestTemplate wrapper, and use `Mockito.when()` to return predefined responses.
 * **51. How do you mock microservices during testing?**
@@ -264,7 +255,6 @@ It significantly speeds up local development by automatically restarting the app
 * **JAR:** The default. Contains the embedded server. Run via `java -jar`.
 * **WAR:** Change packaging in Maven/Gradle, extend `SpringBootServletInitializer`, and deploy to a standalone external server (like enterprise Tomcat).
 
-
 * **60. Discuss integration with CI/CD pipelines.**
 Automate building, running tests (`mvn clean test`), and deploying the application using platforms like Jenkins, GitLab CI, or GitHub Actions on every code push.
 * **61. How to resolve the "White Label Error Page"?**
@@ -285,3 +275,14 @@ Create a `Dockerfile` using a base Java image (e.g., `eclipse-temurin:17-jre`), 
 Use Resilience4j to wrap your `RestTemplate`/`WebClient` calls in Circuit Breakers and Retry configurations so your app doesn't crash when the external API goes down.
 * **69. Securing an application to ensure only authenticated users access certain endpoints.**
 In your Security Configuration, use `http.authorizeHttpRequests(auth -> auth.requestMatchers("/public/**").permitAll().anyRequest().authenticated())`.
+
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [Spring Boot Tricky Interview Questions — Consolidated Master Guide](/technical-knowledge/interview-questions/genz-career/spring-boot/spring-boot-tricky-interview-questions)
+- [Spring Boot Interview Questions](/technical-knowledge/interview-questions/java/spring-boot-interview)
+- [Spring Boot: Interview Questions](/technical-knowledge/spring/spring-boot-interview-questions)
+- [Spring Boot — Overview & Why It Matters](/technical-knowledge/spring/spring-boot)

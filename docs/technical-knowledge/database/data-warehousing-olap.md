@@ -330,3 +330,12 @@ GROUP BY GROUPING SETS (
 - [Advanced SQL](./advanced-sql.md)
 - [Performance & Monitoring](./performance-monitoring.md)
 - [Database Patterns for Microservices](./database-patterns-microservices.md)
+
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [Time-Series Databases](/technical-knowledge/database/time-series-databases)
+- [11 Core System Design Lessons (DDIA Masterclass)](/technical-knowledge/system-design/ddia-11-system-design-lessons)

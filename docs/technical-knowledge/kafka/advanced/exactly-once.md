@@ -282,3 +282,13 @@ public class OrderEnrichmentService {
 - [Consumer Offset Management](../consumer/consumer-overview.md)
 - [Kafka Streams Deep Dive](./kafka-streams-deep-dive.md)
 - [Deduplication in Distributed Messaging (State Store vs Redis)](./exactly-once-vs-dedup.md) — what to do once your pipeline steps outside Kafka's transaction boundary.
+
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [Deduplication in Distributed Messaging — Kafka, Kafka Streams, RabbitMQ, SQS, Redis](/technical-knowledge/kafka/advanced/exactly-once-vs-dedup)
+- [Idempotent Producer](/technical-knowledge/kafka/producer/producer-idempotency)
+- [Producer Transactions](/technical-knowledge/kafka/producer/producer-transactions)

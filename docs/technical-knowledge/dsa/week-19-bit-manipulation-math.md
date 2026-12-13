@@ -45,7 +45,6 @@ Bit manipulation appears in:
 
 <DsaWeek19BitManipulationDiagram />
 
-
 ### 2.1 Two's Complement — Java's Integer Representation
 
 Java uses **32-bit two's complement** for `int`. Every number is stored as 32 bits:
@@ -1142,3 +1141,11 @@ Week 19 (Bit Math) → System Design:
 - **Suffix arrays:** $O(N \log N)$ string indexing for pattern matching.
 
 **The meta-skill bit manipulation teaches:** Before reaching for a data structure, ask "can I represent this state as a number?" A set of 20 boolean flags = one 20-bit integer. A state machine with 4 states = two bits. Subset membership = one bit per element. Collapsing rich state into raw numbers — and operating on them with single CPU instructions — is the lowest-level, highest-leverage optimization in competitive programming and systems engineering.
+
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [Bit Manipulation](/technical-knowledge/coding-interview-prep/bit-manipulation/)

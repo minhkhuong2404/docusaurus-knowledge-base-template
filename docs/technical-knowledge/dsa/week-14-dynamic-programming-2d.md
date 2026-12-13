@@ -46,7 +46,6 @@ In 1D DP, your decision at step `i` only depended on previous steps in a **singl
 
 <DsaWeek14Dp2dDiagram />
 
-
 ### 2.1 The 2D DP Table — "The Spreadsheet"
 
 Think of a 2D DP table as a spreadsheet. Each cell `dp[i][j]` holds the **best answer to a sub-problem** defined by two coordinates. To fill any cell, you look at already-computed neighbors.
@@ -711,3 +710,12 @@ Week 9 (Binary Search) + Week 14 (2D DP):
 - But Floyd-Warshall (all-pairs shortest path) IS a 2D DP: `dp[i][j][k]` = shortest path from `i` to `j` using only vertices `0..k`. Space-compress the third dimension → standard 2D matrix updated in-place.
 
 **The meta-skill 2D DP teaches:** When a problem has two independent dimensions of choice (position in two strings, row and column in a grid, item and capacity), resist the urge to nest loops naively. Define what `dp[i][j]` means precisely, identify base cases, write the transition by asking "what smaller subproblems does this depend on?" — and the code follows mechanically from the math.
+
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [Dynamic Programming](/technical-knowledge/coding-interview-prep/dynamic-programming/)
+- [Week 13: Dynamic Programming I (1D)](/technical-knowledge/dsa/week-13-dynamic-programming-1d)

@@ -523,3 +523,11 @@ When an interviewer asks you to design or debug a Kafka consumer architecture, i
 | **Rebalance Protocol** | *"Rebalances are normal and happen whenever a pod restarts."* | *"Eager rebalances pause consumption globally. We enforce `CooperativeStickyAssignor` for incremental partition handoffs and configure `group.instance.id` for static membership to eliminate rebalances during rolling deployments."* |
 | **Offset Commits** | *"We use `enable.auto.commit = true` to save boilerplate code."* | *"Auto-commit creates at-most-once data loss risk if the JVM dies mid-batch. We use `AckMode.MANUAL_IMMEDIATE` with idempotent DB transactions, committing offsets only after successful business persistence."* |
 
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [Kafka Producers & Consumers](/technical-knowledge/kafka/core/kafka-producers-consumers)
+- [Kafka Producer](/technical-knowledge/kafka/producer/producer-overview)

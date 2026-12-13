@@ -5,7 +5,6 @@ tags: [java, oop, object-oriented-programming, solid]
 ---
 import InteractiveFlowDiagram from '@site/src/components/InteractiveFlowDiagram';
 
-
 # Object-Oriented Programming in Java
 
 Object-Oriented Programming (OOP) is the foundation of Java. Everything in Java revolves around **objects** and **classes**, making it one of the most naturally OOP-friendly languages available.
@@ -1392,3 +1391,12 @@ public class OrderService {
 
 ### Q: How would you refactor a god service using OOP principles?
 **A:** Split responsibilities (SRP), extract domain behaviors into rich objects (encapsulation), introduce interfaces for dependencies (abstraction + DIP), and use polymorphism to eliminate type-switching code.
+
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [Introduction to LLD Interviews](/intro)
+- [OOP Concepts](/technical-knowledge/low-level-design/oop/concepts)

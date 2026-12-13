@@ -278,3 +278,11 @@ class LRUCache {
 |---|---|---|
 | 23 | [Merge K Sorted Lists](https://leetcode.com/problems/merge-k-lists/) | Min-heap |
 | 25 | [Reverse Nodes in k-Group](https://leetcode.com/problems/reverse-nodes-in-k-group/) | Group reversal |
+
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [Week 3: Linked Lists & Fast/Slow Pointers](/technical-knowledge/dsa/week-3-linked-lists-pointers)

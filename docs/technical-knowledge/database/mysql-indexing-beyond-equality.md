@@ -430,3 +430,13 @@ When an interviewer presents a slow SQL query with multiple `WHERE` predicates a
 | **Slow `SELECT * ... LIMIT 100 OFFSET 50000`** | "Add more columns to the index to make it a Covering Index." | "Use **Deferred Join**: `SELECT c.* FROM tbl c JOIN (SELECT id FROM tbl WHERE ... LIMIT 100 OFFSET 50000) t ON c.id = t.id` so the 50,000-row scan stays 100% inside the compact secondary index." |
 | **Redundant Indexes** | "Add `(shop_id)` and `(shop_id, created_at)`." | "Drop `(shop_id)`—it is a leftmost prefix of `(shop_id, created_at)` and only wastes InnoDB write I/O and Buffer Pool RAM." |
 
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [Indexing & Query Optimization](/technical-knowledge/database/indexing-query-optimization)
+- [PostgreSQL BRIN Index (Block Range Index): 99% Smaller Than B-Tree](/technical-knowledge/database/postgresql-brin-index-guide)
+- [After Indexing is Correct: Hash Join Spills, Splitting Joins Without N+1 & 4 UPSERT Traps](/technical-knowledge/database/query-optimization-beyond-indexes-upsert-traps)
+- [Query Planner & Optimizer](/technical-knowledge/database/query-planner-optimizer)

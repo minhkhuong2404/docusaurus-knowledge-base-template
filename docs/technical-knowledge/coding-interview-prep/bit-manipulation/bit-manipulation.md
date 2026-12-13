@@ -181,3 +181,11 @@ for (int sub = mask; sub > 0; sub = (sub - 1) & mask) {
 |---|---|---|
 | 847 | [Shortest Path Visiting All Nodes](https://leetcode.com/problems/shortest-path-visiting-all-nodes/) | BFS + bitmask state |
 | 1178 | [Number of Valid Words for Each Puzzle](https://leetcode.com/problems/number-of-valid-words-for-each-puzzle/) | Bitmask frequency |
+
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [Week 19: Bit Manipulation & Math](/technical-knowledge/dsa/week-19-bit-manipulation-math)

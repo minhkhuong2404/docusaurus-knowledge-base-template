@@ -771,3 +771,16 @@ You've completed all 5 SOLID principles! [See the full summary →](./summary)
 
 ### Q: What does good DIP look like in incident response?
 **A:** You can quickly replace failing adapters (for example, switch to fallback provider) without changing core business services.
+
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [Design Principles (SOLID + More)](/technical-knowledge/low-level-design/oop/principles)
+- [Interface Segregation Principle](/technical-knowledge/solid/interface-segregation)
+- [Introduction to SOLID Principles](/technical-knowledge/solid)
+- [Liskov Substitution Principle](/technical-knowledge/solid/liskov-substitution)
+- [Open/Closed Principle](/technical-knowledge/solid/open-closed)
+- [Single Responsibility Principle](/technical-knowledge/solid/single-responsibility)

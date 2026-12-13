@@ -114,3 +114,12 @@ All code examples use **Java 17+** with standard library (no frameworks, unless 
 ```
 
 Let's go! Start with [OOP Concepts →](/technical-knowledge/low-level-design/oop/concepts)
+
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [Object-Oriented Programming in Java](/technical-knowledge/java/java-oop)
+- [OOP Concepts](/technical-knowledge/low-level-design/oop/concepts)

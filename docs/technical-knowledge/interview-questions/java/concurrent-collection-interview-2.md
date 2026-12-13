@@ -221,3 +221,14 @@ Arrays.sort(arr); // Uses Dual-Pivot Quicksort
 ```
 
 ---
+
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [40+ Java Multithreading & Concurrency Interview Questions](/technical-knowledge/interview-questions/genz-career/java-multithreading-interview-guide)
+- [Concurrent Collections (Part 1)](/technical-knowledge/interview-questions/java/concurrent-collections-interview)
+- [Java Multithreading Interview Questions](/technical-knowledge/interview-questions/java/java-multithreading-interview)
+- [Java Concurrency & Utilities](/technical-knowledge/java/java-concurrency)

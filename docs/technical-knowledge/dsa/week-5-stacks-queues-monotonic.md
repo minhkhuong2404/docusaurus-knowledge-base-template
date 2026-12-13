@@ -45,7 +45,6 @@ In interviews, stacks appear in roughly 15–20% of problems, and the **Monotoni
 
 <DsaWeek5MonotonicStackDiagram />
 
-
 ### 2.1 Stack (LIFO) — The "Plate Stack"
 
 Imagine a stack of plates in a cafeteria. You can only add a plate to the top or remove the top plate. You **cannot** reach into the middle.
@@ -812,3 +811,12 @@ Week 5 (Monotonic Stack) + Later (Dynamic Programming):
 - Detecting cycles (stack for recursion-based DFS)
 
 The pattern: **Stacks and queues are the engines that power graph and tree algorithms.** Everything from here builds on this week. Mastering these data structures now will make future topics much easier!
+
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [Monotonic Stack](/technical-knowledge/coding-interview-prep/monotonic-stack/)
+- [Stack](/technical-knowledge/coding-interview-prep/stack/)

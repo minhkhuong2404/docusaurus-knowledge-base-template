@@ -1188,3 +1188,10 @@ class UserControllerExceptionTest {
 - [Spring Security](./spring-security.md)
 - [Microservices Patterns](../system-design/microservices-patterns.md)
 
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [Advanced Exception Handling](/technical-knowledge/interview-questions/java/exception-handling-advanced)

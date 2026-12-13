@@ -24,7 +24,6 @@ In a typical microservice without resource isolation, all outbound service calls
 
 <BulkheadIsolationDiagram />
 
-
 ---
 
 ## 2. Thread Pool vs Semaphore Bulkheads — Choosing the Right Model
@@ -32,7 +31,6 @@ In a typical microservice without resource isolation, all outbound service calls
 These are two fundamentally different isolation mechanisms. The correct choice depends on whether your execution model is blocking or non-blocking.
 
 <BulkheadTypesDiagram />
-
 
 ---
 
@@ -243,7 +241,6 @@ Bulkhead, Circuit Breaker, and Retry are complementary and most effective when c
 
 <BulkheadCombinationDiagram />
 
-
 ```java
 // Combined: Retry (inner) + CircuitBreaker (middle) + Bulkhead (outer)
 // Order matters: Bulkhead rejection should NOT trigger retry
@@ -299,7 +296,6 @@ resilience4j:
 Incorrectly sized pools are the primary cause of bulkhead misconfiguration in production. Too small → unnecessary rejections that hurt availability. Too large → resource waste and context-switch overhead that defeats the purpose.
 
 <BulkheadPoolSizingDiagram />
-
 
 ### Sizing Heuristics by Dependency Criticality
 
@@ -704,3 +700,14 @@ They protect against different failure dimensions:
 - [Retry Pattern](./retry-pattern.md)
 - [Rate Limiting Algorithms](./rate-limiting-algorithms.md)
 - [Database Connection Pooling](../database/connection-pooling.md)
+
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [Circuit Breaker Pattern](/technical-knowledge/system-design/circuit-breaker-pattern)
+- [Rate Limiting Algorithms](/technical-knowledge/system-design/rate-limiting-algorithms)
+- [Resilience Patterns for Mission-Critical Distributed Systems: Payments & Ticket Booking](/technical-knowledge/system-design/resilience-patterns-payments-ticketing)
+- [Retry Pattern](/technical-knowledge/system-design/retry-pattern)

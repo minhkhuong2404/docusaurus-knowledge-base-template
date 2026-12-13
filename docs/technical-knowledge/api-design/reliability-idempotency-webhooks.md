@@ -244,3 +244,17 @@ Pair with a schema registry and compatibility modes (see [Schema Registry](../ka
 - [ ] Event ids unique; consumers documented as at-least-once
 
 Next: [Contract Governance & Testing](./contract-governance-testing.md).
+
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [API Security Checklist (OWASP API Top 10 2023)](/technical-knowledge/api-design/api-security-owasp-checklist)
+- [API Design, OpenAPI & Swagger Deep Dive](/technical-knowledge/api-design/intro)
+- [OpenAPI & Swagger Fundamentals](/technical-knowledge/api-design/openapi-swagger-fundamentals)
+- [Resource Modeling & HTTP Semantics](/technical-knowledge/api-design/resource-modeling-http-semantics)
+- [API Versioning, Breaking Changes & Deprecation](/technical-knowledge/api-design/versioning-evolution)
+- [API Authentication & Authorization](/technical-knowledge/networking/api-authentication-security)
+- [API Design — REST, gRPC & GraphQL](/technical-knowledge/system-design/api-design)

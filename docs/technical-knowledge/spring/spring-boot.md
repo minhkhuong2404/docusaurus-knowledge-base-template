@@ -10,8 +10,6 @@ import SpringBootHexagonalArchitectureDiagram from '@site/src/components/SpringB
 import SpringProjectsRelationshipDiagram from '@site/src/components/SpringProjectsRelationshipDiagram';
 import SpringBootPackageStructureDiagram from '@site/src/components/SpringBootPackageStructureDiagram';
 
-
-
 # Spring Boot — Overview & Why It Matters
 
 Spring Boot makes it easy to create stand-alone, production-grade Spring-based applications with minimal configuration. It is the de-facto standard for building Java microservices and web applications.
@@ -803,3 +801,14 @@ It is the foundation for modern Java application development, from monoliths to 
 
 ### Q: How does Spring Boot support 12-Factor App methodology?
 **A:** Externalized config (env vars, profiles) → Factor III. Fat JAR deployment → Factor V (build, release, run). Stateless services → Factor VI. Port binding (embedded server) → Factor VII. Actuator health checks → Factor VIII (telemetry). Graceful shutdown → Factor IX (disposability).
+
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [Spring Boot Tricky Interview Questions — Consolidated Master Guide](/technical-knowledge/interview-questions/genz-career/spring-boot/spring-boot-tricky-interview-questions)
+- [Spring Boot Interview Questions](/technical-knowledge/interview-questions/java/spring-boot-interview)
+- [69 Real-Time Spring Boot Interview Questions](/technical-knowledge/interview-questions/java/spring-boot-real-time-questions)
+- [Spring Boot: Interview Questions](/technical-knowledge/spring/spring-boot-interview-questions)

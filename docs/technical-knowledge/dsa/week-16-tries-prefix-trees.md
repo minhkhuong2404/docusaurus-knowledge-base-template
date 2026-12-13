@@ -35,7 +35,6 @@ A Trie, or Prefix Tree, is an $N$-ary tree designed specifically for string stor
 
 <DsaWeek16TrieDiagram />
 
-
 ### 2.1 Mental Model: Why Tries Exist
 
 Consider searching a dictionary of 100,000 words for all words starting with "pre". With a HashMap, you must check all 100,000 keys — $O(N)$. With a sorted array + binary search, you find the range in $O(\log N)$ but then must scan. With a **Trie**, you jump directly to the "pre" node in $O(3)$ — constant in the prefix length, independent of dictionary size.
@@ -1283,3 +1282,11 @@ void collectAll(TrieNode node, StringBuilder sb, List<String> results) {
     }
 }
 ```
+
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [Trie (Prefix Tree)](/technical-knowledge/coding-interview-prep/trie/)

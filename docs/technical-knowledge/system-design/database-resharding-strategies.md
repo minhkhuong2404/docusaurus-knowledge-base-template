@@ -206,3 +206,15 @@ Before approving a production re-sharding migration:
 - [CockroachDB Distributed Architecture](./cockroachdb-architecture.md) — 64 MB Range splits, Multi-Raft consensus, and Leaseholder mechanics.
 - [Split-Brain: Dual Primary & Multi-Leader Divergence](./split-brain-multi-leader-divergence.md) — Fencing tokens, STONITH, and network partition hazards.
 - [Data Consistency & Transactions Deep Dive](./data-consistency.md) — Linearizability and distributed ACID consistency models.
+
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [Database Design & Normalization](/technical-knowledge/database/database-design)
+- [Replication & Partitioning](/technical-knowledge/database/replication-partitioning)
+- [Consistent Hashing: An Advanced Architectural Guide](/technical-knowledge/system-design/consistent-hashing-deep-dive)
+- [Scaling Writes](/technical-knowledge/system-design/scaling-writes)
+- [Database Sharding & Partitioning](/technical-knowledge/system-design/sharding-partitioning)

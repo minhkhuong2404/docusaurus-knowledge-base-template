@@ -1,7 +1,7 @@
 /**
- * 200 Senior Interview Questions Bank (Curated High-Impact Edition)
- * Distributed across 8 Core Engineering Domains (25 Qs each)
- * Exactly 100 Thực Hành & Áp Dụng + 100 Phân Tích & Điều Tra Sự Cố
+ * 280 Senior Interview Questions Bank (Curated High-Impact Edition)
+ * Distributed across 8 Core Engineering Domains (35 Qs each)
+ * Exactly 140 Thực Hành & Áp Dụng + 140 Phân Tích & Điều Tra Sự Cố
  * Handcrafted for Senior, Staff & Principal Engineer Interviews with Pros & Cons & Zero Duplication
  */
 
@@ -39,9 +39,9 @@ export const DOMAINS_META: DomainMeta[] = [
     icon: '☕',
     accentColor: '#38bdf8',
     description: 'JVM Internals, Bộ nhớ (Heap/Metaspace), ThreadPool, Virtual Threads, AQS & Race Conditions',
-    applyingCount: 13,
-    analyzingCount: 12,
-    totalCount: 25
+    applyingCount: 18,
+analyzingCount: 17,
+totalCount: 35
   },
   {
     domain: 'Spring Boot Ecosystem',
@@ -49,9 +49,9 @@ export const DOMAINS_META: DomainMeta[] = [
     icon: '🍃',
     accentColor: '#34d399',
     description: 'IoC Container, @Transactional Proxy, Spring Security 6 JWT, JPA N+1, Resilience4j & Outbox',
-    applyingCount: 13,
-    analyzingCount: 12,
-    totalCount: 25
+    applyingCount: 18,
+analyzingCount: 17,
+totalCount: 35
   },
   {
     domain: 'Git & Repository Engineering',
@@ -59,9 +59,9 @@ export const DOMAINS_META: DomainMeta[] = [
     icon: '🌿',
     accentColor: '#f97316',
     description: 'Interactive Rebase, Merge Conflicts, Cherry-Pick, Bisect Debugging, Git LFS & Reflog Recovery',
-    applyingCount: 13,
-    analyzingCount: 12,
-    totalCount: 25
+    applyingCount: 18,
+analyzingCount: 17,
+totalCount: 35
   },
   {
     domain: 'Docker & Containerization',
@@ -69,9 +69,9 @@ export const DOMAINS_META: DomainMeta[] = [
     icon: '🐳',
     accentColor: '#0ea5e9',
     description: 'Multi-stage Dockerfiles, cgroups v2 Memory Limits, Non-root Hardening, Zombie PID 1 & Layer Caching',
-    applyingCount: 13,
-    analyzingCount: 12,
-    totalCount: 25
+    applyingCount: 18,
+analyzingCount: 17,
+totalCount: 35
   },
   {
     domain: 'SQL & Database Performance',
@@ -79,9 +79,9 @@ export const DOMAINS_META: DomainMeta[] = [
     icon: '🗄️',
     accentColor: '#fbbf24',
     description: 'B-Tree Leftmost Prefix, EXPLAIN ANALYZE, ACID Isolation Levels, Deadlocks & HikariCP Pool Sizing',
-    applyingCount: 12,
-    analyzingCount: 13,
-    totalCount: 25
+    applyingCount: 17,
+analyzingCount: 18,
+totalCount: 35
   },
   {
     domain: 'Redis & Caching Architecture',
@@ -89,9 +89,9 @@ export const DOMAINS_META: DomainMeta[] = [
     icon: '⚡',
     accentColor: '#ec4899',
     description: 'Distributed Redlock, Cache Stampede (XFetch), Eviction Policies, Lua Scripting & Sliding Window Rate Limiting',
-    applyingCount: 12,
-    analyzingCount: 13,
-    totalCount: 25
+    applyingCount: 17,
+analyzingCount: 18,
+totalCount: 35
   },
   {
     domain: 'Apache Kafka & Event Streaming',
@@ -99,9 +99,9 @@ export const DOMAINS_META: DomainMeta[] = [
     icon: '📬',
     accentColor: '#a78bfa',
     description: 'Partition Rebalance Storms, Idempotent Producers, Zero-Copy Sendfile, Dead Letter Queues & EOS',
-    applyingCount: 12,
-    analyzingCount: 13,
-    totalCount: 25
+    applyingCount: 17,
+analyzingCount: 18,
+totalCount: 35
   },
   {
     domain: 'System Design & Troubleshooting',
@@ -109,9 +109,9 @@ export const DOMAINS_META: DomainMeta[] = [
     icon: '🛠️',
     accentColor: '#f43f5e',
     description: 'High CPU 100% Thread Tracing, OOM Heap Dump Analysis, TCP TIME_WAIT Exhaustion, Distributed Sagas',
-    applyingCount: 12,
-    analyzingCount: 13,
-    totalCount: 25
+    applyingCount: 17,
+analyzingCount: 18,
+totalCount: 35
   }
 ];
 
@@ -769,7 +769,7 @@ export const RAW_QUESTIONS_128: InterviewQuestionItem[] = [
     "question": "Điều tra nguyên nhân bản ghi Outbox bị publish lặp lại hàng chục lần sang Kafka khiến consumer xử lý trùng lặp.",
     "scenarioContext": "Dual-Write Bug: Đơn hàng đã lưu vào MySQL nhưng tiến trình gửi Kafka bị đứt mạng giữa chừng, khiến hệ thống kho và giao vận không nhận được đơn.",
     "juniorTrap": "Khẳng định Kafka broker bị lỗi hoặc mạng bị chập chờn.",
-    "seniorSolution": "Do Outbox publisher gửi Kafka thành công nhưng quá trình cập nhật trạng thái 'PROCESSED' vào database bị timeout hoặc crash. Consumer BẮT BUỘC phải là idempotent dựa trên Event UUID hoặc Message Deduplication key!",
+    "seniorSolution": "Bản ghi Outbox bị phát hành lặp hàng chục lần thường xảy ra khi: (1) Relay Worker dùng `SELECT * FROM outbox WHERE status = 'NEW'` mà KHÔNG dùng **`FOR UPDATE SKIP LOCKED`**, khiến nhiều Pod đồng thời bốc trùng 1 bản ghi; (2) Relay gửi Kafka xong nhưng crash trước lúc `UPDATE status = 'SENT'` (At-Least-Once delivery); hoặc (3) Debezium CDC snapshot lại toàn bộ bảng Outbox khi replication slot bị reset. Giải pháp gốc: dùng **Debezium Outbox Event Router SMT** (hoặc `FOR UPDATE SKIP LOCKED` với batch nhỏ), đẩy `event_id` vào Kafka header và ép Consumer kiểm tra Idempotency Table / `ON CONFLICT DO NOTHING`.",
     "pros": [
       "Đảm bảo tính nguyên tử cục bộ (ACID) giữa việc lưu nghiệp vụ và ghi nhận sự kiện Outbox mà không cần 2PC phân tán nặng nề.",
       "Kết hợp Debezium CDC hoặc polling kèm FOR UPDATE SKIP LOCKED giúp đạt đảm bảo At-Least-Once đáng tin cậy."
@@ -796,7 +796,7 @@ export const RAW_QUESTIONS_128: InterviewQuestionItem[] = [
     "question": "Chẩn đoán nguyên nhân ứng dụng WebFlux bị treo cứng hoàn toàn (Server Hang) sau khi chịu tải vài ngàn concurrent requests.",
     "scenarioContext": "Reactive Antipattern: Toàn bộ Netty event loop threads bị khóa cứng vì lập trình viên vô tình gọi phương thức blocking JDBC bên trong chuỗi phản ứng.",
     "juniorTrap": "Tăng kích thước Netty EventLoop thread pool lên 500 threads.",
-    "seniorSolution": "Thread dump cho thấy tất cả Netty worker threads (reactor-http-nio-X) đều ở trạng thái BLOCKED hoặc WAITING trên socket read của một thư viện client blocking bên thứ ba. Nguyên tắc vàng: Tuyệt đối không block EventLoop!",
+    "seniorSolution": "Spring WebFlux chạy trên **Netty Event Loop** với số luồng rất ít (mặc định bằng số CPU cores, ví dụ 4–8 threads) để phục vụ hàng chục nghìn kết nối non-blocking. Chỉ cần **MỘT lời gọi blocking I/O** nằm trên Event Loop thread — như JPA/JDBC (`JdbcTemplate`, Hibernate), `RestTemplate`, `Thread.sleep()`, hay đồng bộ file nặng — toàn bộ 8 thread sẽ bị khóa cứng chờ đợi nối đuôi nhau, làm server đứng hình (Server Hang) ngay ở vài nghìn requests! Điều tra ngay bằng **BlockHound** (`BlockHound.install()`) trong CI/Staging để bắt chính xác stack trace lệnh blocking, và cô lập các thư viện blocking sang `.subscribeOn(Schedulers.boundedElastic())` hoặc chuyển hẳn sang R2DBC / WebClient / Virtual Threads.",
     "pros": [
       "Xử lý hàng chục nghìn kết nối I/O đồng thời với số lượng thread cực nhỏ (Event Loop bằng số CPU core), tiết kiệm RAM stack.",
       "Hỗ trợ backpressure chuẩn Reactive Streams giữa producer và consumer."
@@ -823,7 +823,7 @@ export const RAW_QUESTIONS_128: InterviewQuestionItem[] = [
     "question": "Mổ xẻ thông báo lỗi 'Connection leak detection triggered for ... on thread ...' trong production logs.",
     "scenarioContext": "Connection Pool Exhaustion: Sau 2 giờ chạy tải cao, API bắt đầu trả về lỗi `Connection is not available, request timed out after 30000ms`.",
     "juniorTrap": "Tăng leakDetectionThreshold lên 60 giây để che giấu log lỗi.",
-    "seniorSolution": "Do code mở Connection / EntityManager thủ công mà quên close() trong finally block, hoặc do transaction thực hiện một HTTP REST call chậm chạp trong khi vẫn đang giữ chặt kết nối JDBC, làm cạn kiệt pool!",
+    "seniorSolution": "Thông báo `Connection leak detection triggered` chứng tỏ một luồng ứng dụng đã mượn kết nối từ **HikariCP** nhưng giữ quá ngưỡng `leakDetectionThreshold` (ví dụ > 5s) mà chưa đóng trả về Pool. Nguyên nhân phổ biến: (1) Gọi HTTP API bên thứ 3 chậm (20–30 giây) **ngay bên trong hàm `@Transactional`**, ghim chặt DB connection suốt thời gian chờ mạng; (2) Mở `Connection`/`EntityManager` thủ công bằng `DataSource.getConnection()` mà quên bọc `try-with-resources`; (3) Chạy câu query bị khóa dòng / `Seq Scan` hàng phút. HikariCP đã in kèm đầy đủ Stack Trace tại thời điểm *mượn* connection trong log — hãy tách lời gọi HTTP ra ngoài ranh giới `@Transactional` (dùng `TransactionTemplate`) và xử lý triệt để rò rỉ tài nguyên.",
     "pros": [
       "Cơ chế leakDetectionThreshold ghi lại chính xác stack trace nơi mượn connection nhưng không trả, rút ngắn thời gian khoanh vùng sự cố.",
       "Giữ kích thước pool tối ưu giúp ổn định latency DB thay vì mở hàng trăm connection vô ích."
@@ -850,7 +850,7 @@ export const RAW_QUESTIONS_128: InterviewQuestionItem[] = [
     "question": "Chẩn đoán nguyên nhân TraceId bị mất (trở thành mới hoàn toàn) khi request đi qua một @Async thread trong service.",
     "scenarioContext": "Tracing Blindspot: Nhật ký log trên Grafana Loki bị đứt đoạn, mất TraceId khi request chuyển qua luồng bất đồng bộ (@Async) hoặc Kafka consumer.",
     "juniorTrap": "Đổ lỗi cho OpenTelemetry collector không nhận được logs.",
-    "seniorSolution": "ThreadLocal của Tracing Context không tự động truyền sang các worker threads mới. Cần cấu hình ContextSnapshot / TaskDecorator cho ThreadPoolTaskExecutor để snapshot và restore tracing context sang worker thread.",
+    "seniorSolution": "Ngữ cảnh Tracing (`traceId`, `spanId`) của Micrometer Tracing / OpenTelemetry được lưu theo từng luồng qua `ThreadLocal` (hoặc SLF4J MDC). Khi phương thức gọi qua `@Async` hoặc `CompletableFuture.supplyAsync()`, tác vụ chuyển sang một worker thread khác hoàn toàn trong ThreadPool nên mất `ThreadLocal` gốc — khiến hệ thống logging/tracing tưởng đó là một request mới tinh và sinh ra `traceId` mới! Khắc phục chuẩn trong Spring Boot 3: sử dụng **`ContextPropagatingTaskDecorator`** (hoặc `TaskDecorator` bọc `ContextSnapshotFactory.captureAll().wrap(runnable)`) trên mọi `ThreadPoolTaskExecutor`, đồng thời truyền `ContextExecutorService.wrap(executor)` cho `CompletableFuture` để đảm bảo ngữ cảnh traceId nối liền mạch và tự dọn dẹp sạch trong `finally`.",
     "pros": [
       "Tái lập toàn bộ đường đi request xuyên suốt các thread bất đồng bộ và microservices nhờ ContextPropagation / TaskDecorator.",
       "Tích hợp chuẩn W3C TraceContext (Micrometer + OpenTelemetry) giúp liên kết log, metric và trace tại một nơi."
@@ -1226,7 +1226,7 @@ export const RAW_QUESTIONS_128: InterviewQuestionItem[] = [
     "question": "Phân tích tình huống `git revert <merge-commit-hash>` ném lỗi 'fatal: commit ... is a merge but no -m option was given'.",
     "scenarioContext": "Spaghetti History: Nhánh `main` có đồ thị commit rối như tơ vò (Diamond graph) khiến việc audit hoặc rollback một phiên bản trở nên bất khả thi.",
     "juniorTrap": "Gõ bừa -m 1 mà không hiểu parent number 1 và parent number 2 trỏ về nhánh nào.",
-    "seniorSolution": "Merge commit có từ 2 parent trở lên. Khi revert, Git cần biết nhánh nào được giữ lại làm mainline baseline. `-m 1` giữ lại nhánh đích (thường là main), loại bỏ các thay đổi của nhánh feature đã merge vào.",
+    "seniorSolution": "Một **Merge Commit** khác với commit thường ở chỗ nó có **từ 2 cha (parents) trở lên**: Parent #1 (`-m 1`) là nhánh đích bạn đứng khi chạy merge (thường là `main`), còn Parent #2 (`-m 2`) là nhánh feature được ghép vào. Lệnh `git revert <merge-sha>` không tự đoán bạn muốn quay về trạng thái trước của nhánh nào nên báo lỗi `no -m option was given`. Giải pháp: chạy **`git revert -m 1 <merge-sha>`** để tạo một commit mới đảo ngược hoàn toàn các thay đổi do nhánh feature mang vào, giữ nguyên lịch sử an toàn trên nhánh chia sẻ `main`. Lưu ý cực kỳ quan trọng: nếu sau này sửa bug và muốn merge lại nhánh feature đó vào `main`, Git sẽ thấy các commit cũ đã nằm trong lịch sử nên bỏ qua — bạn phải revert chính commit revert vừa tạo trước khi merge lại!",
     "pros": [
       "Lệnh `git revert -m 1 <merge-hash>` hoàn tác an toàn một merge commit trên nhánh chia sẻ mà không cần viết lại lịch sử (force-push).",
       "Giữ nguyên dấu vết kiểm toán (audit trail) đầy đủ về việc merge và hoàn tác trên Production."
@@ -1280,7 +1280,7 @@ export const RAW_QUESTIONS_128: InterviewQuestionItem[] = [
     "question": "Giải quyết tình huống `git stash pop` báo xung đột (conflict) và xóa mất stash index hay stash vẫn còn nguyên?",
     "scenarioContext": "Stash Collision: Chạy `git stash pop` bị xung đột dữ liệu nghiêm trọng, và stash cũ bị xóa mất khiến lập trình viên bối rối không thể hoàn tác.",
     "juniorTrap": "Nghĩ rằng stash đã bị xóa mất khỏi stash list khi có conflict.",
-    "seniorSolution": "Khi `git stash pop` gặp merge conflict, Git cố ý GIỮ LẠI stash trong stash list (không xóa tự động) để bảo vệ dữ liệu developer. Sau khi giải quyết conflict xong, developer phải tự tay chạy `git stash drop` để dọn dẹp.",
+    "seniorSolution": "Theo thiết kế an toàn dữ liệu của Git, lệnh **`git stash pop`** thực hiện 2 bước tuần tự: đầu tiên là `git stash apply`, sau đó NẾU VÀ CHỈ NẾU apply thành công sạch sẽ thì mới chạy `git stash drop`. Khi `git stash pop` gặp xung đột (conflict), Git **CHỦ ĐỘNG DỪNG BƯỚC `drop` -> Stash của bạn VẪN CÒN NGUYÊN trong danh sách `git stash list`** (nhưng không tự xóa!). Nếu giải quyết xong conflict trên working tree, bạn phải tự dọn bằng `git stash drop stash@{0}` để tránh rác stash về sau; hoặc sạch hơn nữa nếu conflict quá rối, hãy chạy `git reset --hard` rồi dùng **`git stash branch <ten-nhanh-moi> stash@{0}`** để áp stash nguyên vẹn lên nhánh tách từ đúng commit gốc rồi merge/rebase an toàn.",
     "pros": [
       "Khi `git stash pop` gặp xung đột, Git tự động giữ nguyên mục stash trong danh sách thay vì xóa mất, giúp bảo toàn dữ liệu an toàn.",
       "Dùng `git stash branch <ten-nhanh>` tạo nhánh mới ngay từ commit gốc của stash giúp loại bỏ hoàn toàn xung đột khi áp dụng lại."
@@ -1361,7 +1361,7 @@ export const RAW_QUESTIONS_128: InterviewQuestionItem[] = [
     "question": "Mổ xẻ nguyên nhân lệnh `git gc` thất bại với thông báo 'fatal: bad object ...' hoặc 'corrupt loose object'.",
     "scenarioContext": "Disk Exhaustion: Server Git nội bộ hết dung lượng ổ đĩa do lưu trữ hàng ngàn commit rác và nhánh đã bị xóa trong suốt 5 năm không dọn dẹp.",
     "juniorTrap": "Xóa toàn bộ thư mục .git và clone lại mà không điều tra nguyên nhân ổ cứng hoặc filesystem lỗi.",
-    "seniorSolution": "Do đĩa cứng bị bad sector hoặc máy bị tắt đột ngột trong khi Git đang ghi file vào .git/objects. Dùng `git fsck --full` để xác định object bị hỏng. Có thể khôi phục object bị hỏng từ remote repo hoặc máy đồng nghiệp.",
+    "seniorSolution": "Thông báo `fatal: bad object` / `corrupt loose object` khi chạy `git gc` báo hiệu **hỏng dữ liệu vật lý ở tầng object store (`.git/objects`)** — thường do mất điện đột ngột khi ghi đĩa, lỗi SSD bad sector, hoặc công cụ sync cloud (OneDrive/Dropbox/iCloud) ghi đè một phần thư mục `.git` làm sai lệch checksum SHA-1/SHA-256! Quy trình phục hồi chuẩn: (1) Backup ngay toàn bộ thư mục `.git` lỗi; (2) Chạy **`git fsck --full`** để liệt kê toàn bộ hash object bị hỏng/thiếu; (3) Nếu object đó đã từng đẩy lên remote (hoặc nằm ở máy đồng đội), thay thế file hỏng từ bản sao sạch hoặc clone mới từ remote rồi chép lại các patch chưa push (`git format-patch` / file working tree).",
     "pros": [
       "Nén loose objects thành packfile giúp giảm dung lượng đĩa và tăng tốc độ thao tác Git trên kho lớn.",
       "Kết hợp `git fsck --full` giúp phát hiện sớm object bị hỏng (corrupt) do lỗi ổ đĩa/sập nguồn để khôi phục từ bản sao khỏe mạnh trên remote."
@@ -1388,7 +1388,7 @@ export const RAW_QUESTIONS_128: InterviewQuestionItem[] = [
     "question": "Phân tích rủi ro trong chuỗi cung ứng phần mềm khi một open-source repository chấp nhận commit không có chữ ký số.",
     "scenarioContext": "Impersonation Attack: Kẻ xấu cấu hình `git config user.name 'CTO'` và push mã độc vào repository mà không bị hệ thống CI/CD phát hiện.",
     "juniorTrap": "Cho rằng chỉ cần tài khoản GitHub có 2FA là commit đã an toàn tuyệt đối.",
-    "seniorSolution": "Kẻ tấn công có thể tạo Pull Request giả mạo author của một maintainer nổi tiếng. Nếu CI/CD hoặc reviewer chỉ nhìn vào avatar/tên mà không kiểm tra chữ ký PGP/SSH, mã độc có thể được merge vào mainline âm thầm!",
+    "seniorSolution": "Trong Git, hai trường `user.name` và `user.email` của mỗi commit hoàn toàn có thể bị giả mạo bằng một cờ `--author=\"Linus Torvalds <...>\"` mà không cần bất kỳ xác thực danh tính nào! Với một repository quan trọng hoặc mã nguồn mở, chấp nhận commit không có chữ ký mật mã học (**Unverified Commits**) mở ra lỗ hổng **Supply Chain Attack**: kẻ xấu (hoặc tài khoản CI bị lộ token) có thể giả mạo tên Maintainer uy tín để chèn backdoor vào mã nguồn và đánh lừa người review. Giải pháp chuẩn SLSA: bắt buộc bật **GPG hoặc SSH Commit Signing (`git commit -S` / `gpg.format=ssh`)**, kết hợp bật luật Branch Protection **`Require signed commits`** trên GitHub/GitLab để server từ chối mọi commit giả mạo danh tính không xác minh được chữ ký.",
     "pros": [
       "Xác thực mật mã học danh tính tác giả (GPG/SSH Signing), ngăn chặn triệt để giả mạo `user.name`/`user.email` trong chuỗi cung ứng phần mềm.",
       "Đáp ứng yêu cầu tuân thủ bảo mật (SOC2, ISO 27001, SLSA) khi bắt buộc Verified Commits trên nhánh chính."
@@ -1630,7 +1630,7 @@ export const RAW_QUESTIONS_128: InterviewQuestionItem[] = [
     "question": "Chẩn đoán lỗi 'Permission Denied' khi container ghi file vào thư mục mount từ host (Bind Mount).",
     "scenarioContext": "Permission Denied: Ứng dụng ném lỗi `java.io.IOException: Access is denied` khi ghi file vào mounted volume do lệch quyền UID giữa container và host OS.",
     "juniorTrap": "Chạy lệnh nguy hiểm `chmod -R 777` trên toàn bộ thư mục của host.",
-    "seniorSolution": "Xảy ra do sự bất đối xứng giữa UID của user chạy bên trong container (e.g. UID 1001) và UID sở hữu thư mục trên host (e.g. root UID 0). Cần truyền flag `--user $(id -u):$(id -g)` khi chạy container để đồng bộ UID/GID.",
+    "seniorSolution": "Khi dùng **Bind Mount** (`-v /host/data:/app/data`), Linux Kernel kiểm tra quyền truy cập tệp dựa trên **numeric UID/GID** chứ KHÔNG dựa theo tên user! Nếu tiến trình trong container chạy dưới non-root UID `10001` nhưng thư mục `/host/data` trên máy chủ lại thuộc quyền sở hữu của `root` (`UID 0`) hoặc UID `1000` với quyền `755` (`rwxr-xr-x`), mọi thao tác ghi của container đều bị Kernel từ chối thẳng với `Permission Denied`! Khắc phục chuẩn Production: (1) Đồng bộ UID/GID giữa user tạo trong Dockerfile với chủ sở hữu thư mục host hoặc chạy `docker run --user $(id -u):$(id -g)`; (2) Trên Kubernetes, khai báo **`securityContext.fsGroup`** để Kubelet tự động gán quyền sở hữu nhóm đọc/ghi cho Volume được mount; (3) Ưu tiên **Named Volume** thay cho Bind Mount khi không cần truy cập file trực tiếp từ host.",
     "pros": [
       "Đồng bộ UID/GID giữa container user và thư mục host (hoặc dùng Named Volume / Kubernetes `fsGroup`) khắc phục triệt để lỗi Permission Denied mà vẫn giữ bảo mật non-root.",
       "Đảm bảo dữ liệu bền vững tách biệt khỏi vòng đời tạm thời của container."
@@ -1868,7 +1868,7 @@ export const RAW_QUESTIONS_128: InterviewQuestionItem[] = [
     "domainCode": "SQL",
     "category": "Thực Hành & Áp Dụng",
     "theme": "EXPLAIN ANALYZE Execution Plans: Index Scan vs Seq Scan",
-    "question": "Phân tích và tối ưu hóa câu truy vấn chậm bằng EXPLAIN (ANALYZE, BUFFERS) trong PostgreSQL để giảm I/O Shared Hit Buffers.",
+    "question": "Áp dụng EXPLAIN (ANALYZE, BUFFERS) trong PostgreSQL để chẩn đoán và tái cấu trúc câu truy vấn chậm nhằm giảm mạnh I/O Shared Hit/Read Buffers.",
     "scenarioContext": "Đọc hiểu kế hoạch thực thi: Sử dụng `EXPLAIN (ANALYZE, BUFFERS)` để đo lường chi phí I/O thực tế và phát hiện nút thắt cổ chai của câu SQL chậm.",
     "juniorTrap": "Chỉ nhìn vào 'Total Cost' ước lượng trong EXPLAIN mà không chạy ANALYZE để đo thời gian thực thi thực tế (Actual Time).",
     "seniorSolution": "EXPLAIN ANALYZE thực thi câu query thực sự và trả về số row thực tế so với estimate của Planner. Cờ BUFFERS cho biết số block đọc từ Shared Buffer Cache hoặc disk read. Nếu actual rows chênh lệch quá lớn so với planner estimate, cần chạy ANALYZE cập nhật thống kê thống kê.",
@@ -5499,6 +5499,2163 @@ export const RAW_QUESTIONS_128: InterviewQuestionItem[] = [
       "DataIntegrity",
       "SystemDesign"
     ]
+  },
+  {
+    "id": "Q-JAVA-APP-26",
+    "domain": "Core Java & Concurrency",
+    "domainCode": "JAVA",
+    "category": "Thực Hành & Áp Dụng",
+    "theme": "Virtual Threads + Semaphore Concurrency Limiting Chống Bão Downstream",
+    "question": "Ứng dụng Java 21 bật Virtual Threads xử lý 20,000 request/giây. Khi gọi sang một Payment Gateway cũ chỉ chịu được tối đa 50 kết nối đồng thời, làm sao giới hạn độ đồng thời (concurrency) chuẩn xác mà KHÔNG dùng FixedThreadPool?",
+    "scenarioContext": "Dịch vụ thanh toán chuyển sang `Executors.newVirtualThreadPerTaskExecutor()`. Sau khi go-live, Virtual Threads mở hàng nghìn socket đồng thời khiến DB và Payment Gateway sập dây chuyền.",
+    "juniorTrap": "Nhét thêm `Executors.newFixedThreadPool(50)` để bọc Virtual Threads — đi ngược hoàn toàn thiết kế Virtual Threads (Java khuyến cáo KHÔNG bao giờ pool Virtual Threads).",
+    "seniorSolution": "Giữ nguyên Virtual Threads cho khả năng mở rộng luồng rẻ và điều phối giới hạn truy cập tài nguyên bằng **`java.util.concurrent.Semaphore(50)`** (hoặc Resilience4j Bulkhead). Trước khi gọi Gateway, mỗi Virtual Thread gọi `semaphore.acquire()` — khi bị chặn, Virtual Thread tự unmount khỏi Carrier Thread (zero OS thread bị giữ), bảo vệ Gateway tối đa 50 request đồng thời mà không cần thread pool cồng kềnh.",
+    "pros": [
+      "Bảo vệ tuyệt đối tài nguyên downstream có giới hạn kết nối (DB pool, đối tác ngân hàng) mà không lãng phí OS Platform Threads.",
+      "Giải phóng Carrier Thread ngay lập tức trong lúc Virtual Thread chờ permit trên Semaphore."
+    ],
+    "cons": [
+      "Quên `semaphore.release()` trong khối `finally` khi xảy ra exception sẽ làm rò rỉ permit và treo toàn bộ traffic vĩnh viễn.",
+      "Cần kết hợp `tryAcquire(timeout)` để fail-fast trả về 503/429 khi hàng đợi chờ permit vượt SLA."
+    ],
+    "practicalProof": "private final Semaphore gatewayLimiter = new Semaphore(50);\ngatewayLimiter.acquire();\ntry {\n  return paymentClient.charge(req);\n} finally {\n  gatewayLimiter.release();\n}",
+    "tags": [
+      "Java21",
+      "VirtualThreads",
+      "Semaphore",
+      "Concurrency",
+      "Bulkhead"
+    ]
+  },
+  {
+    "id": "Q-JAVA-APP-27",
+    "domain": "Core Java & Concurrency",
+    "domainCode": "JAVA",
+    "category": "Thực Hành & Áp Dụng",
+    "theme": "Sealed Interfaces + Switch Pattern Matching Cho State Machine An Toàn Compile-Time",
+    "question": "Thiết kế mô hình kết quả thanh toán (Paid, PendingVerification, Declined, Refunded) sao cho nếu lập trình viên mới thêm 1 trạng thái mới trong tương lai mà quên xử lý ở tầng Webhook/Accounting, trình biên dịch Java 21 lập tức báo lỗi compile?",
+    "scenarioContext": "Trong hệ thống ví điện tử, việc dùng `if/else instanceof` rời rạc hoặc `enum` thiếu dữ liệu đính kèm khiến một trạng thái giao dịch mới bị rơi vào nhánh `default` và ghi sai sổ cái.",
+    "juniorTrap": "Dùng `interface PaymentOutcome` mở kết hợp `if (res instanceof Paid) ... else { return null; }` làm nuốt mất trạng thái mới lúc runtime.",
+    "seniorSolution": "Áp dụng **Algebraic Data Types (ADT)** trong Java 21 bằng **`sealed interface PaymentOutcome permits Paid, PendingVerification, Declined, Refunded`** kết hợp các `record` mang dữ liệu riêng cho từng trạng thái. Ở các điểm rẽ nhánh, dùng **Switch Expression Pattern Matching** (`switch (outcome)`) KHÔNG viết nhánh `default` — trình biên dịch bắt buộc kiểm tra tính đầy đủ (exhaustiveness check) mọi biến thể.",
+    "pros": [
+      "Biến lỗi thiếu xử lý nghiệp vụ ở runtime thành lỗi biên dịch tức thì (compile-time safety) trên toàn codebase.",
+      "Mỗi nhánh `record` chỉ chứa đúng trường dữ liệu hợp lệ cho trạng thái đó (giảm lỗi null field chéo)."
+    ],
+    "cons": [
+      "Mọi lớp `permits` phải nằm cùng package hoặc cùng module với `sealed interface`, hạn chế mở rộng bởi plugin bên ngoài.",
+      "Jackson/JPA cũ cần cấu hình `@JsonTypeInfo` hoặc mapper tường minh khi serialize đa hình."
+    ],
+    "practicalProof": "sealed interface PaymentOutcome permits Paid, Declined, Pending {}\nrecord Paid(String txId, long amount) implements PaymentOutcome {}\nString msg = switch (outcome) {\n  case Paid(var tx, var amt) -> \"OK:\" + tx;\n  case Declined d -> \"FAIL\";\n  case Pending p -> \"WAIT\";\n};",
+    "tags": [
+      "Java21",
+      "SealedClasses",
+      "PatternMatching",
+      "Records",
+      "DomainModeling"
+    ]
+  },
+  {
+    "id": "Q-JAVA-APP-28",
+    "domain": "Core Java & Concurrency",
+    "domainCode": "JAVA",
+    "category": "Thực Hành & Áp Dụng",
+    "theme": "Phaser Cho Multi-Phase ETL Pipeline Với Số Worker Thay Đổi Động",
+    "question": "Xây dựng pipeline đồng bộ dữ liệu 3 giai đoạn (Extract -> Validate -> Load) trong đó ở giai đoạn Validate có một số worker phát hiện thêm sub-task cần đăng ký động tham gia chung hàng rào đồng bộ với các worker khác?",
+    "scenarioContext": "Batch ETL ban đầu khởi tạo 4 luồng Extract, nhưng khi bung nén các file zip lớn cần tạo thêm luồng xử lý động trước khi tất cả đồng loạt bước sang pha Load vào Database.",
+    "juniorTrap": "Dùng `CountDownLatch` (chỉ dùng 1 lần, không đổi số parties) hoặc `CyclicBarrier` (cố định số luồng khi khởi tạo, không cho phép worker đăng ký thêm giữa chừng).",
+    "seniorSolution": "Áp dụng **`java.util.concurrent.Phaser`**: hỗ trợ nhiều pha nối tiếp và cho phép điều chỉnh động số lượng `registeredParties` tại runtime qua `phaser.register()` (khi spawn sub-task) và `phaser.arriveAndDeregister()` (khi nhánh phụ hoàn tất sớm). Override `onAdvance(int phase, int registeredParties)` để chèn hook kiểm tra/log chuyển giao giữa mỗi pha.",
+    "pros": [
+      "Linh hoạt hơn hẳn `CountDownLatch` và `CyclicBarrier` khi số lượng tác vụ song song thay đổi động qua từng pha.",
+      "Hỗ trợ cơ chế phân cấp cây (`new Phaser(parentPhaser)`) để tránh tranh chấp CAS nếu có hàng nghìn luồng đăng ký."
+    ],
+    "cons": [
+      "API phức tạp hơn; quên gọi `arriveAndDeregister()` ở nhánh exception sẽ làm các luồng khác treo vĩnh viễn tại điểm đồng bộ.",
+      "Chi phí đồng bộ hóa cao hơn `CompletableFuture` cho luồng DAG bất đồng bộ thông thường."
+    ],
+    "practicalProof": "Phaser phaser = new Phaser(1); // register main\nfor (var t : tasks) { phaser.register(); executor.submit(() -> { try { t.run(); } finally { phaser.arriveAndDeregister(); } }); }\nphaser.arriveAndAwaitAdvance();",
+    "tags": [
+      "JavaConcurrency",
+      "Phaser",
+      "ETL",
+      "Barriers",
+      "Multithreading"
+    ]
+  },
+  {
+    "id": "Q-JAVA-APP-29",
+    "domain": "Core Java & Concurrency",
+    "domainCode": "JAVA",
+    "category": "Thực Hành & Áp Dụng",
+    "theme": "Thay Thế Unbounded ConcurrentHashMap Bằng Caffeine Bounded Cache + Stampede Protection",
+    "question": "Dịch vụ lưu cache cấu hình sản phẩm bằng `static final ConcurrentHashMap<String, Product> cache = new ConcurrentHashMap<>()`. Sau 2 tuần chạy, Heap tăng đều tới OOM. Áp dụng giải pháp chuẩn Production thay thế như thế nào?",
+    "scenarioContext": "Catalog có 15 triệu SKU nhưng tại một thời điểm chỉ ~50,000 SKU thực sự nóng. Do dùng `ConcurrentHashMap` không có eviction/TTL, mọi truy vấn đều ghim vĩnh viễn object trong Old Gen.",
+    "juniorTrap": "Dùng `Collections.synchronizedMap(new LinkedHashMap<>(..., true))` để làm LRU cache — gây tranh chấp khóa toàn cục (global lock) trên mỗi thao tác đọc!",
+    "seniorSolution": "Thay thế bằng **Caffeine Cache** (`Caffeine.newBuilder()`) với giới hạn dung lượng cứng `.maximumSize(50_000)` (hoặc `.maximumWeight()`), thời hạn `.expireAfterWrite(Duration.ofMinutes(15))` và `.refreshAfterWrite(...)`. Caffeine sử dụng thuật toán **W-TinyLFU** (tỷ lệ cache hit cao hơn LRU thuần) kết hợp Ring Buffer bất đồng bộ giúp thao tác đọc hầu như lock-free và `cache.get(key, loader)` tự động chống thundering herd (single-flight per key).",
+    "pros": [
+      "Giới hạn RAM Heap có thể dự đoán tuyệt đối nhờ `maximumSize`/`maximumWeight`, triệt tiêu OOM từ cache.",
+      "W-TinyLFU đạt tỷ lệ hit vượt trội LRU trong thực tế và `get(key, fn)` ngăn tải lặp xuống DB cho cùng key."
+    ],
+    "cons": [
+      "Là Local L1 Cache trên từng Pod — dữ liệu có thể lệch tạm thời giữa các Pod trong khoảng TTL nếu không gắn Pub/Sub invalidation.",
+      "Cấu hình `refreshAfterWrite` chạy nạp lại bất đồng bộ trên executor mặc định nếu không chỉ định pool riêng."
+    ],
+    "practicalProof": "LoadingCache<String, Product> cache = Caffeine.newBuilder()\n  .maximumSize(50_000)\n  .expireAfterWrite(Duration.ofMinutes(15))\n  .recordStats()\n  .build(key -> productRepo.findById(key));",
+    "tags": [
+      "Caffeine",
+      "Caching",
+      "OOMPrevention",
+      "TinyLFU",
+      "JavaPerformance"
+    ]
+  },
+  {
+    "id": "Q-JAVA-APP-30",
+    "domain": "Core Java & Concurrency",
+    "domainCode": "JAVA",
+    "category": "Thực Hành & Áp Dụng",
+    "theme": "VarHandle CAS & AtomicStampedReference Ngăn Chặn Lỗi ABA Trong Cấu Trúc Lock-Free",
+    "question": "Khi tự cài đặt cấu trúc hàng đợi/ngăn xếp Lock-Free (Treiber Stack) bằng CAS (`compareAndSet`), làm sao áp dụng cơ chế chống lại lỗi **ABA Problem** khi node `A` bị pop ra, tái sử dụng và đẩy lại vào đỉnh stack?",
+    "scenarioContext": "Thread 1 đọc đỉnh stack là `A` (kế tiếp là `B`) rồi bị tạm dừng (preempt). Thread 2 pop `A`, pop `B`, rồi đẩy lại đúng reference `A` lên đỉnh. Thread 1 tỉnh dậy gọi `compareAndSet(A, B)` thấy đỉnh vẫn là `A` nên ghi thành công — làm trỏ nhầm vào `B` đã bị xóa!",
+    "juniorTrap": "Dùng `AtomicReference<Node>` thuần túy vì nghĩ chỉ cần so sánh tham chiếu (`==`) là đủ an toàn trong mọi thuật toán lock-free.",
+    "seniorSolution": "Áp dụng **`AtomicStampedReference<Node>`** (hoặc nhúng 1 `int stamp`/`version` đơn điệu tăng thông qua `VarHandle` trong Java 9+) để thực hiện CAS trên **cặp giá trị `(reference, stamp)`**. Mỗi lần thay đổi con trỏ (kể cả quay lại node cũ `A`), version tăng từ `stamp` lên `stamp + 1`. Khi Thread 1 gọi `compareAndSet(A, B, oldStamp, oldStamp + 1)`, dù con trỏ vẫn là `A` nhưng `stamp` không khớp nên CAS thất bại an toàn.",
+    "pros": [
+      "Loại bỏ hoàn toàn lỗi ABA trong các thuật toán lock-free tái sử dụng node hoặc so sánh giá trị trạng thái.",
+      "`VarHandle` (Java 9+) thao tác trực tiếp trên field thường mà không tốn chi phí bọc thêm object wrapper như `Atomic*`."
+    ],
+    "cons": [
+      "`AtomicStampedReference` cấp phát object `Pair` bên trong mỗi lần cập nhật nên tạo áp lực rác Young Gen ở tần suất cực cao.",
+      "Nếu không cần tái sử dụng bộ nhớ thủ công (như Stack bình thường chỉ tạo Node mới nhờ JVM GC), hầu hết bài toán thực tế ít gặp ABA với Node mới."
+    ],
+    "practicalProof": "AtomicStampedReference<Node> head = new AtomicStampedReference<>(init, 0);\nint[] stampHolder = new int[1];\nNode curr = head.get(stampHolder);\nboolean ok = head.compareAndSet(curr, next, stampHolder[0], stampHolder[0] + 1);",
+    "tags": [
+      "ABAProblem",
+      "LockFree",
+      "CAS",
+      "VarHandle",
+      "JavaConcurrency"
+    ]
+  },
+  {
+    "id": "Q-SPRING-APP-26",
+    "domain": "Spring Boot Ecosystem",
+    "domainCode": "SPRING",
+    "category": "Thực Hành & Áp Dụng",
+    "theme": "Type-Safe `@ConfigurationProperties` Với Java Record & `@Validated` Fail-Fast",
+    "question": "Áp dụng cấu hình đọc thông số Payment Gateway (API URL, timeout, retry count, secret key) trong Spring Boot 3 sao cho nếu file YAML Production thiếu hoặc sai định dạng URL/âm số retry, Pod lập tức từ chối khởi động (fail-fast) thay vì nổ `NullPointerException` lúc có khách hàng thanh toán?",
+    "scenarioContext": "Trước đây team dùng `@Value(\"${payment.timeout:5000}\")` rải rác 20 chỗ; một lần đổi tên biến YAML ở Prod khiến hệ thống khởi động thành công nhưng sập toàn bộ API checkout lúc nửa đêm.",
+    "juniorTrap": "Tiếp tục dùng `@Value` rời rạc hoặc POJO mutable có setter nhưng không gắn `@Validated` và Bean Validation.",
+    "seniorSolution": "Áp dụng **Immutable Java Record** kết hợp **`@ConfigurationProperties(prefix = \"app.payment\")` + `@Validated`** (JSR-380). Gắn trực tiếp các ràng buộc `@NotBlank`, `@URL`/`@Pattern`, `@Min(1)`, `@DurationMin` lên các component của Record và kích hoạt qua `@ConfigurationPropertiesScan`. Khi thiếu hoặc sai giá trị, Spring Boot ném `BindValidationException` kèm báo cáo chi tiết ngay pha bootstrap trước khi Kubernetes Readiness Probe chuyển sang Ready.",
+    "pros": [
+      "Fail-fast 100% lúc khởi động, ngăn chặn Pod lỗi cấu hình lọt vào Load Balancer Production.",
+      "Bất biến (immutable via Record), hỗ trợ IDE autocomplete (`spring-boot-configuration-processor`) và dễ unit test không cần reflection."
+    ],
+    "cons": [
+      "Record không thể làm `@RefreshScope` mutable bean khi cần reload động từ Spring Cloud Config (trường hợp đó phải dùng class thường hoặc tái tạo bean).",
+      "Cần thêm dependency `spring-boot-starter-validation` để kích hoạt JSR-380."
+    ],
+    "practicalProof": "@Validated\n@ConfigurationProperties(prefix = \"app.payment\")\npublic record PaymentProperties(\n  @NotBlank String baseUrl,\n  @NotNull @DurationMin(millis = 500) Duration readTimeout,\n  @Min(1) @Max(5) int maxRetries\n) {}",
+    "tags": [
+      "SpringBoot3",
+      "ConfigurationProperties",
+      "Validation",
+      "FailFast",
+      "JavaRecords"
+    ]
+  },
+  {
+    "id": "Q-SPRING-APP-27",
+    "domain": "Spring Boot Ecosystem",
+    "domainCode": "SPRING",
+    "category": "Thực Hành & Áp Dụng",
+    "theme": "Bulk Update An Toàn Với `@Modifying(clearAutomatically = true, flushAutomatically = true)`",
+    "question": "Cần đánh dấu hết hạn 500,000 voucher quá hạn trong một nightly job bằng Spring Data JPA mà không tải 500k Entity lên JVM Heap và không bị lỗi đọc dữ liệu cũ từ Persistence Context L1 Cache?",
+    "scenarioContext": "Dev gọi `findAllByExpiredBefore(...)` rồi lặp `setStatus(EXPIRED)` và `saveAll()` khiến JVM OutOfMemoryError. Dev khác chuyển sang JPQL `@Query(\"UPDATE ...\")` nhưng các query đọc tiếp theo trong cùng transaction vẫn thấy status cũ là `ACTIVE`!",
+    "juniorTrap": "Viết `@Modifying @Query(\"UPDATE Voucher v SET v.status = 'EXPIRED' ...\")` mà quên `clearAutomatically = true` và `flushAutomatically = true`.",
+    "seniorSolution": "Sử dụng bulk JPQL/Native update kết hợp **`@Modifying(clearAutomatically = true, flushAutomatically = true)`**: `flushAutomatically = true` đẩy mọi thay đổi đang chờ trong EntityManager xuống DB trước câu UPDATE bulk (tránh mất dữ liệu chưa flush); `clearAutomatically = true` xóa sạch Persistence Context (L1 Cache) sau UPDATE để các lần đọc tiếp theo trong cùng transaction nạp lại trạng thái mới từ DB. Với 500k dòng thực tế trên Prod, phân lô cập nhật theo batch nhỏ (`LIMIT 5000`) qua các transaction ngắn để tránh khóa bảng và Undo/WAL bloat.",
+    "pros": [
+      "Giảm tiêu thụ RAM JVM từ hàng GB (hydrating 500k Entity) xuống gần bằng 0 với một câu SQL bulk.",
+      "Giữ nhất quán tuyệt đối giữa L1 Cache (Persistence Context) và trạng thái thực dưới Database trong cùng transaction."
+    ],
+    "cons": [
+      "`clearAutomatically = true` sẽ detach mọi Entity khác đang được quản lý trong Persistence Context — các thay đổi chưa lưu hoặc lazy getter sau đó cần lưu ý.",
+      "Bulk JPQL UPDATE bỏ qua JPA `@Version` optimistic locking và các callback `@PreUpdate` / Hibernate Envers auditing."
+    ],
+    "practicalProof": "@Modifying(clearAutomatically = true, flushAutomatically = true)\n@Query(\"UPDATE Voucher v SET v.status = 'EXPIRED' WHERE v.expiresAt < :now AND v.status = 'ACTIVE'\")\nint expireBatch(@Param(\"now\") Instant now);",
+    "tags": [
+      "SpringDataJPA",
+      "Hibernate",
+      "BulkUpdate",
+      "Modifying",
+      "L1Cache"
+    ]
+  },
+  {
+    "id": "Q-SPRING-APP-28",
+    "domain": "Spring Boot Ecosystem",
+    "domainCode": "SPRING",
+    "category": "Thực Hành & Áp Dụng",
+    "theme": "Chuẩn Hóa API Error Response Theo RFC 7807/9457 `ProblemDetail` Trong Spring 6",
+    "question": "Triển khai hệ thống xử lý ngoại lệ toàn cục (Global Exception Handling) chuẩn hóa cho 15 microservices sao cho mọi lỗi (validation 400, business rule 422, upstream timeout 504) đều trả về JSON theo chuẩn RFC 9457 kèm `traceId` và không bao giờ lộ stack trace nội bộ?",
+    "scenarioContext": "Hiện tại mỗi service tự trả JSON lỗi một kiểu (`{error}`, `{message, code}`, hoặc HTML 500 mặc định của Tomcat khi lỗi parsing), khiến Frontend và Mobile app phải viết hàng chục parser riêng.",
+    "juniorTrap": "Tự tạo class `ErrorResponse` tùy biến mỗi team một kiểu hoặc in `ex.getMessage()` (có thể chứa câu SQL nhạy cảm) trực tiếp ra response Production.",
+    "seniorSolution": "Tận dụng hỗ trợ gốc của Spring Boot 3 / Spring Framework 6: kế thừa `ResponseEntityExceptionHandler` trong `@RestControllerAdvice` (bật `spring.mvc.problemdetails.enabled=true`) và trả về **`org.springframework.http.ProblemDetail`**. Tùy biến `type` (URI mã lỗi), `title`, `status`, `detail` an toàn, và gắn thuộc tính mở rộng (`problemDetail.setProperty(\"traceId\", tracer.currentSpan().context().traceId())` + `errors` map cho `MethodArgumentNotValidException`).",
+    "pros": [
+      "Tuân thủ chuẩn công nghiệp RFC 9457 (`application/problem+json`), thống nhất giữa Gateway, MVC và WebFlux.",
+      "Kế thừa `ResponseEntityExceptionHandler` tự động chuẩn hóa luôn các lỗi Spring lõi (400 malformed JSON, 405 Method Not Allowed, 415 Unsupported Media Type)."
+    ],
+    "cons": [
+      "Thay đổi schema JSON lỗi cũ (nếu client legacy đang phụ thuộc format cũ cần giai đoạn migration hoặc adapter header).",
+      "Cần rà soát kỹ để tránh map nhầm `DataAccessException` có thông tin tên bảng/cột DB vào trường `detail`."
+    ],
+    "practicalProof": "@ExceptionHandler(InsufficientBalanceException.class)\nProblemDetail handleBalance(InsufficientBalanceException ex) {\n  ProblemDetail pd = ProblemDetail.forStatusAndDetail(HttpStatus.UNPROCESSABLE_ENTITY, \"Insufficient funds\");\n  pd.setType(URI.create(\"https://errors.example.com/insufficient-balance\"));\n  pd.setProperty(\"traceId\", MDC.get(\"traceId\"));\n  return pd;\n}",
+    "tags": [
+      "SpringBoot3",
+      "ProblemDetail",
+      "RFC9457",
+      "ExceptionHandling",
+      "APIDesign"
+    ]
+  },
+  {
+    "id": "Q-SPRING-APP-29",
+    "domain": "Spring Boot Ecosystem",
+    "domainCode": "SPRING",
+    "category": "Thực Hành & Áp Dụng",
+    "theme": "Read/Write DataSource Routing Với `AbstractRoutingDataSource` & `LazyConnectionDataSourceProxy`",
+    "question": "Tách tải đọc/ghi tự động trong Spring Boot: mọi phương thức gắn `@Transactional(readOnly = true)` tự động định tuyến sang **PostgreSQL Read Replica**, còn `@Transactional` (ghi) đi vào **Primary**. Tại sao chỉ cấu hình `AbstractRoutingDataSource` thôi vẫn có thể gửi nhầm query sang Primary?",
+    "scenarioContext": "Primary DB đang gánh 85% query SELECT từ màn hình báo cáo. Bạn muốn tận dụng 2 Read Replicas sẵn có bằng cách định tuyến theo cờ `readOnly` của `@Transactional`.",
+    "juniorTrap": "Bọc thẳng `RoutingDataSource` mà quên **`LazyConnectionDataSourceProxy`** — Hibernate lấy DB connection ngay lúc bắt đầu Transaction *trước* khi `TransactionSynchronizationManager.isCurrentTransactionReadOnly()` được Spring thiết lập chính xác hoặc ngay cả khi query chưa chạy!",
+    "seniorSolution": "Kết hợp 3 mảnh ghép chuẩn xác: (1) Tạo lớp kế thừa `AbstractRoutingDataSource` ghi đè `determineCurrentLookupKey()` dựa vào `TransactionSynchronizationManager.isCurrentTransactionReadOnly()`. (2) Khai báo Bean `@Primary DataSource` bọc `RoutingDataSource` bên trong **`LazyConnectionDataSourceProxy`** để trì hoãn việc mượn connection vật lý từ HikariCP cho tới tận câu SQL đầu tiên (sau khi ngữ cảnh `@Transactional(readOnly=true)` đã sẵn sàng hoàn toàn). (3) Đánh dấu luồng Read-After-Write quan trọng (vừa đổi mật khẩu xong đăng nhập ngay) bằng `@Transactional(readOnly = false)` hoặc ép tuyến Primary.",
+    "pros": [
+      "Giảm tải đọc trên Primary DB gần như minh bạch ở tầng code nghiệp vụ chỉ qua `@Transactional(readOnly = true)`.",
+      "`LazyConnectionDataSourceProxy` còn ngăn việc chiếm dụng connection cho những method có `@Transactional` nhưng thoát sớm (ví dụ: hit Redis cache trước khi gọi DB)."
+    ],
+    "cons": [
+      "Replication Lag ở Read Replica dễ gây lỗi Read-After-Write inconsistency nếu áp dụng máy móc cho luồng vừa ghi vừa đọc.",
+      "Cần duy trì 2 HikariCP pool riêng (Primary Pool + Replica Pool), tăng tổng số connection mở tới cụm Postgres."
+    ],
+    "practicalProof": "@Bean @Primary\nDataSource dataSource(RoutingDataSource routing) {\n  return new LazyConnectionDataSourceProxy(routing); // Delay physical connection fetch until first statement\n}",
+    "tags": [
+      "SpringTransactions",
+      "ReadReplica",
+      "AbstractRoutingDataSource",
+      "HikariCP",
+      "PostgreSQL"
+    ]
+  },
+  {
+    "id": "Q-SPRING-APP-30",
+    "domain": "Spring Boot Ecosystem",
+    "domainCode": "SPRING",
+    "category": "Thực Hành & Áp Dụng",
+    "theme": "Lan Truyền MDC & Trace Context Sang `@Async` ThreadPool Bằng `TaskDecorator`",
+    "question": "Làm sao áp dụng cơ chế truyền `traceId`, `tenantId`, và `SecurityContext` từ HTTP Request Thread sang các worker thread chạy `@Async` mà không làm rò rỉ dữ liệu sang request kế tiếp khi thread được tái sử dụng trong Pool?",
+    "scenarioContext": "Mỗi khi luồng gửi thông báo/audit chuyển sang `@Async`, log Kibana/Grafana mất sạch `traceId` và thỉnh thoảng log của User A lại hiển thị `tenantId` cũ của User B từ tiếng trước!",
+    "juniorTrap": "Dùng `InheritableThreadLocal` — cơ chế này CHỈ copy context lúc tạo mới thread lần đầu, hoàn toàn vô tác dụng (và gây leak) khi dùng `ThreadPoolTaskExecutor` tái sử dụng thread!",
+    "seniorSolution": "Triển khai **`org.springframework.core.task.TaskDecorator`** gắn vào `ThreadPoolTaskExecutor.setTaskDecorator(...)` (hoặc bật Micrometer `ContextSnapshotFactory` trong Spring Boot 3): ở lớp bọc bên ngoài (chạy trên caller thread), chụp bản sao `MDC.getCopyOfContextMap()` và Tenant/Security context; bên trong lambda `Runnable` (chạy trên worker thread), nạp context vào `try` và **bắt buộc khôi phục/gọi `MDC.clear()` trong `finally`** trước khi trả thread về pool.",
+    "pros": [
+      "Bảo toàn 100% đường dây `traceId` / `tenantId` trong log tập trung và phân quyền xuyên suốt tác vụ bất đồng bộ.",
+      "Khối `finally` dọn dẹp triệt để ngữ cảnh, loại bỏ hoàn toàn lỗi Cross-Tenant Context Leak trên ThreadPool."
+    ],
+    "cons": [
+      "Nếu tạo `CompletableFuture.supplyAsync(..., customPool)` trực tiếp ngoài `@Async`, vẫn phải truyền cùng executor đã cấu hình `TaskDecorator` (tránh gọi bản default `commonPool()`).",
+      "Phát sinh chi phí cấp phát nhẹ một bản sao `Map` MDC cho mỗi tác vụ bất đồng bộ."
+    ],
+    "practicalProof": "executor.setTaskDecorator(runnable -> {\n  Map<String, String> mdc = MDC.getCopyOfContextMap();\n  return () -> { try { if (mdc != null) MDC.setContextMap(mdc); runnable.run(); } finally { MDC.clear(); } };\n});",
+    "tags": [
+      "SpringAsync",
+      "TaskDecorator",
+      "MDC",
+      "Observability",
+      "ThreadPool"
+    ]
+  },
+  {
+    "id": "Q-GIT-APP-26",
+    "domain": "Git & Repository Engineering",
+    "domainCode": "GIT",
+    "category": "Thực Hành & Áp Dụng",
+    "theme": "`git rebase --onto` Bứng Chuỗi Commit Sang Nhánh Mới Khi Nhánh Cha Bị Dơ",
+    "question": "Bạn vô tình tách nhánh `feature/payment` từ `feature/auth` (chưa merge) thay vì `main`, khiến PR của `feature/payment` dính thêm 15 commit rác của team Auth. Làm sao bứng riêng 3 commit của bạn sang `main` chỉ bằng 1 câu lệnh?",
+    "scenarioContext": "Team Auth vừa sửa đổi lớn lịch sử nhánh `feature/auth` hoặc bạn muốn tạo PR sạch chỉ chứa đúng 3 commit thanh toán để merge gấp vào `main`.",
+    "juniorTrap": "Tạo nhánh mới rồi `git cherry-pick` thủ công từng hash một (dễ thiếu commit nếu có 10+ commits) hoặc mở PR kèm hàng chục file thừa của nhánh `feature/auth`.",
+    "seniorSolution": "Dùng cú pháp 3 tham số của **`git rebase --onto <newbase> <upstream> <branch>`**: `git rebase --onto origin/main feature/auth feature/payment`. Git sẽ lấy chính xác các commit nằm trên `feature/payment` tính từ sau điểm chung với `feature/auth` (`feature/auth..feature/payment`) và ghép nối tiếp thẳng lên ngọn `origin/main`, loại bỏ hoàn toàn 15 commit của `feature/auth`.",
+    "pros": [
+      "Cấy ghép hàng chục commit sang đúng nhánh gốc trong một thao tác nguyên tử duy nhất, giữ nguyên author/timestamp/message.",
+      "Giúp PR sạch sẽ gọn gàng đúng phạm vi thay đổi cần review."
+    ],
+    "cons": [
+      "Thay đổi SHA commit của `feature/payment` — cần đẩy bằng `--force-with-lease` nếu đã từng push nhánh lên remote.",
+      "Xác định nhầm mốc `<upstream>` sẽ cắt thiếu hoặc dư commit (nên kiểm tra trước bằng `git log --oneline feature/auth..feature/payment`)."
+    ],
+    "practicalProof": "git fetch origin\ngit rebase --onto origin/main feature/auth feature/payment",
+    "tags": [
+      "GitRebase",
+      "RebaseOnto",
+      "CleanPR",
+      "GitWorkflow"
+    ]
+  },
+  {
+    "id": "Q-GIT-APP-27",
+    "domain": "Git & Repository Engineering",
+    "domainCode": "GIT",
+    "category": "Thực Hành & Áp Dụng",
+    "theme": "`git rerere` Ghi Nhớ Cách Giải Quyết Conflict Khi Rebase/Merge Nhánh Dài",
+    "question": "Khi phải lặp đi lặp lại việc giải quyết cùng một merge conflict qua 8 commit liên tiếp trong lúc `git rebase` (hoặc duy trì song song nhánh `release-v2` và `main`), áp dụng tính năng nào của Git để chỉ phải sửa conflict ĐÚNG 1 LẦN duy nhất?",
+    "scenarioContext": "Nhánh tính năng có 10 commit sửa file `pom.xml` / `routes.ts`. Khi rebase lên `main`, cứ qua mỗi commit Git lại bắt bạn sửa tay đúng một đoạn conflict y hệt nhau.",
+    "juniorTrap": "Nhẫn nhịn sửa tay lại đúng đoạn conflict đó 10 lần liên tiếp (dễ bấm nhầm ở lần thứ 7 gây mất code) hoặc dùng `merge -X ours` mù quáng.",
+    "seniorSolution": "Bật tính năng **Reuse Recorded Resolution (`git config --global rerere.enabled true`)**. Ngay lần đầu tiên bạn giải quyết xong xung đột trên một cặp hunk cụ thể, Git lưu dấu vân tay (pre-image & post-image) vào `.git/rr-cache`. Ở 9 commit rebase sau (hoặc khi test merge thử rồi hủy bỏ), hễ gặp đúng cặp conflict đó, Git tự động áp dụng lại bản vá đã ghi nhớ.",
+    "pros": [
+      "Tiết kiệm hàng giờ sửa conflict lặp lại khi rebase nhánh dài hoặc test merge nhiều lần trên nhánh tích hợp.",
+      "Hoạt động an toàn dựa trên mã băm ngữ cảnh xung đột; Git vẫn dừng lại để bạn kiểm tra `git diff` trước khi `git rebase --continue`."
+    ],
+    "cons": [
+      "`rr-cache` chỉ lưu cục bộ trên máy cá nhân (không tự đồng bộ sang máy đồng đội qua push/pull).",
+      "Nếu lần đầu bạn giải quyết conflict sai, `rerere` sẽ lặp lại cách giải quyết sai đó ở các lần sau cho đến khi chạy `git rerere forget <file>`."
+    ],
+    "practicalProof": "git config --global rerere.enabled true\n# Nếu lỡ resolve sai một file cần xóa cache học lại:\ngit rerere forget path/to/file.java",
+    "tags": [
+      "GitRerere",
+      "MergeConflict",
+      "Rebase",
+      "DeveloperProductivity"
+    ]
+  },
+  {
+    "id": "Q-GIT-APP-28",
+    "domain": "Git & Repository Engineering",
+    "domainCode": "GIT",
+    "category": "Thực Hành & Áp Dụng",
+    "theme": "Chuyển Giao Repository & Lịch Sử Commit Qua Môi Trường Air-Gapped Bằng `git bundle`",
+    "question": "Hệ thống ngân hàng yêu cầu triển khai hotfix và đồng bộ lịch sử 200 commit mới từ môi trường Dev có Internet sang cụm Staging nội bộ bị ngắt mạng hoàn toàn (Air-Gapped) thông qua USB/Gateway truyền file. Làm sao đóng gói chuẩn xác?",
+    "scenarioContext": "Không có kết nối SSH/HTTPS giữa 2 mạng, nhưng cụm đích vẫn cần giữ nguyên 100% commit SHA, nhánh, tag và lịch sử để có thể `git pull`/`git fetch` như một remote thật.",
+    "juniorTrap": "Nén toàn bộ thư mục `.git` thành file `.zip` chép đè (làm mất nhánh cục bộ ở máy đích) hoặc tạo hàng trăm file `git format-patch` rời rạc dễ mất tag/cấu trúc merge.",
+    "seniorSolution": "Dùng **`git bundle`**: đóng gói toàn bộ đồ thị đối tượng (commits, trees, blobs, refs, tags) của một nhánh hoặc khoảng commit tăng dần (`v1.0..main`) thành một **file nhị phân duy nhất (`release.bundle`)**. Ở vùng Air-Gapped, lập trình viên kiểm chứng toàn vẹn bằng `git bundle verify release.bundle`, rồi coi file bundle như một Git Remote thực thụ để `git pull` hoặc `git fetch` trực tiếp.",
+    "pros": [
+      "Bảo toàn tuyệt đối SHA commit, nhánh, annotated tags và merge topology giống hệt `git push`/`git fetch` qua mạng.",
+      "Hỗ trợ đóng gói tăng dần (incremental bundle: `last-synced-tag..HEAD`) giúp file cực nhẹ khi đồng bộ định kỳ."
+    ],
+    "cons": [
+      "Incremental bundle đòi hỏi máy đích BẮT BUỘC phải có sẵn các prerequisite commit làm gốc, nếu không `git bundle verify` sẽ báo thiếu đối tượng.",
+      "Không phù hợp cho thao tác review code trực tiếp từng dòng bằng mắt thường như `git format-patch`."
+    ],
+    "practicalProof": "# Trên máy nguồn:\ngit bundle create release-delta.bundle v1.2.0..HEAD\n# Trên máy Air-Gapped:\ngit bundle verify release-delta.bundle && git pull ./release-delta.bundle main",
+    "tags": [
+      "GitBundle",
+      "AirGapped",
+      "FinTech",
+      "Deployment",
+      "GitPlumbing"
+    ]
+  },
+  {
+    "id": "Q-GIT-APP-29",
+    "domain": "Git & Repository Engineering",
+    "domainCode": "GIT",
+    "category": "Thực Hành & Áp Dụng",
+    "theme": "`git push --force-with-lease --force-if-includes` Bảo Vệ Đồng Đội Khi Force Push",
+    "question": "Sau khi `git rebase -i` làm sạch commit trên nhánh PR chung với 1 đồng đội khác, lệnh nào giúp bạn đẩy code lên mà TUYỆT ĐỐI không vô tình ghi đè mất commit đồng đội vừa push lên 2 phút trước?",
+    "scenarioContext": "Nhiều developer dùng VSCode auto-fetch chạy ngầm; nếu chỉ dùng `--force`, code của đồng đội vừa push lên remote có thể bị xóa sạch không dấu vết.",
+    "juniorTrap": "Chạy `git push --force` (hoặc `git push -f`) mù quáng, hoặc tin rằng `--force-with-lease` một mình luôn an toàn kể cả khi IDE bật `git fetch` nền.",
+    "seniorSolution": "Áp dụng kết hợp **`git push --force-with-lease --force-if-includes`** (từ Git 2.30+). `--force-with-lease` từ chối push nếu nhánh trên server không khớp với remote-tracking ref (`origin/<branch>`) trên máy bạn. Thêm **`--force-if-includes`** bảo vệ chặt hơn nữa trước bẫy IDE auto-fetch nền: nó bắt buộc xác minh rằng commit đầu của `origin/<branch>` thực sự đã từng được tích hợp vào lịch sử reflog nhánh cục bộ của bạn trước khi cho phép ghi đè.",
+    "pros": [
+      "Ngăn chặn 100% sự cố ghi đè mất commit của đồng nghiệp trên nhánh làm việc chung, kể cả khi IDE chạy background fetch.",
+      "Tạo thói quen an toàn tuyệt đối (có thể đặt alias `pushf = push --force-with-lease --force-if-includes`)."
+    ],
+    "cons": [
+      "Vẫn tuyệt đối không dùng trên nhánh bảo vệ dùng chung (`main`/`develop`); chỉ dùng trên feature/PR branch.",
+      "Đòi hỏi phiên bản Git >= 2.30 trên máy lập trình viên để hỗ trợ cờ `--force-if-includes`."
+    ],
+    "practicalProof": "git push --force-with-lease --force-if-includes origin feature/checkout-refactor",
+    "tags": [
+      "ForceWithLease",
+      "ForceIfIncludes",
+      "GitSafety",
+      "Collaboration"
+    ]
+  },
+  {
+    "id": "Q-GIT-APP-30",
+    "domain": "Git & Repository Engineering",
+    "domainCode": "GIT",
+    "category": "Thực Hành & Áp Dụng",
+    "theme": "Release Governance Với Signed Annotated Tag (`git tag -s`) & `git notes`",
+    "question": "Áp dụng quy trình gắn nhãn phát hành (Release Tagging) đạt chuẩn kiểm toán (Audit Compliance) cho dịch vụ lõi ngân hàng sao cho xác minh được đúng Release Manager ký phát hành và gắn thêm metadata ticket Jira/mã build mà không làm thay đổi Commit SHA đã qua test?",
+    "scenarioContext": "Bộ phận Audit yêu cầu sau khi QA chốt Commit SHA `a1b2c3d` thì tuyệt đối không được `git commit --amend` thay đổi SHA, nhưng vẫn phải đính kèm bằng chứng QA Sign-off và biên bản deploy vào commit đó.",
+    "juniorTrap": "Dùng Lightweight Tag (`git tag v1.4.0` — chỉ là con trỏ trơn không có người tạo/ngày/chữ ký) hoặc chạy `git commit --amend` thêm Jira ID làm đổi SHA khiến toàn bộ kết quả test QA mất hiệu lực.",
+    "seniorSolution": "Dùng **Signed Annotated Tag (`git tag -s v1.4.0 -m \"Release 1.4.0\"`)** để tạo một Git Tag Object độc lập chứa tên người phát hành, timestamp và chữ ký số GPG/SSH. Kết hợp **`git notes add -m \"QA-Ticket: JIRA-8821; ApprovedBy: Alice\" <sha>`** để lưu metadata kiểm toán nằm trong ref riêng (`refs/notes/commits`) trỏ vào Commit SHA mà **giữ nguyên vẹn 100% mã SHA gốc**.",
+    "pros": [
+      "Xác minh mật mã học danh tính người phát hành (`git tag -v v1.4.0`) trong pipeline CD trước khi triển khai lên Production.",
+      "`git notes` đính kèm dữ liệu kiểm toán bổ sung sau khi build/test xong mà không hề viết lại lịch sử hay đổi Commit SHA."
+    ],
+    "cons": [
+      "`refs/notes/*` không tự động được push/fetch theo mặc định — CI/CD phải chạy rõ `git push origin refs/notes/*` và `git fetch origin refs/notes/*:refs/notes/*`.",
+      "Cần quản lý vòng đời khóa GPG/SSH signing key của đội ngũ Release Engineers."
+    ],
+    "practicalProof": "git tag -s v1.4.0 -m \"Prod Release v1.4.0\" a1b2c3d\ngit notes add -m \"QA-Signoff: JIRA-8821\" a1b2c3d\ngit push origin v1.4.0 refs/notes/*",
+    "tags": [
+      "GitTag",
+      "GitNotes",
+      "SupplyChainSecurity",
+      "ReleaseEngineering",
+      "Audit"
+    ]
+  },
+  {
+    "id": "Q-DOCKER-APP-26",
+    "domain": "Docker & Containerization",
+    "domainCode": "DOCKER",
+    "category": "Thực Hành & Áp Dụng",
+    "theme": "Docker Buildx Multi-Architecture (`linux/amd64`, `linux/arm64`) & Registry Cache",
+    "question": "Team Dev dùng MacBook Apple Silicon (`arm64`), trong khi Kubernetes Staging chạy `arm64` (AWS Graviton) còn Production chạy `amd64` (Intel/AMD). Thiết lập pipeline Docker Buildx build image đa kiến trúc nhanh và không bị lỗi `exec format error` như thế nào?",
+    "scenarioContext": "Dev build image trên Mac M3 rồi đẩy thẳng lên registry khiến Pod Production crash ngay lập tức với lỗi `exec /app/start: exec format error`.",
+    "juniorTrap": "Build bằng QEMU emulation trên 1 máy cho cả `amd64` và `arm64` chạy Maven/Gradle compile Java (làm thời gian build kéo dài từ 2 phút lên 25 phút!).",
+    "seniorSolution": "Áp dụng **Docker Buildx Multi-Arch Manifest List** kết hợp chiến lược biên dịch chéo thông minh: (1) Nếu là Java bytecode độc lập nền tảng (`.jar`), compile JAR một lần trên runner gốc (hoặc `--platform=$BUILDPLATFORM` trong Dockerfile stage build), sau đó chỉ copy JAR vào runtime image đa kiến trúc (`FROM --platform=$TARGETPLATFORM gcr.io/distroless/java21-debian12`). (2) Dùng `--cache-from=type=registry` & `--cache-to=type=registry,mode=max` để lưu cache ngay trên container registry cho CI runner stateless.",
+    "pros": [
+      "Một thẻ image duy nhất (`myapp:v1.2`) chạy mượt cả trên laptop M-series, AWS Graviton ARM64 lẫn Intel AMD64.",
+      "Tận dụng `$BUILDPLATFORM` biên dịch JAR ở tốc độ native thay vì chạy JVM qua QEMU cực chậm."
+    ],
+    "cons": [
+      "Nếu ứng dụng phụ thuộc thư viện JNI native C/C++ (như RocksDB, Netty epoll native), cần cung cấp cả hai thư viện `.so` hoặc build trên native runner `arm64` + `amd64` song song rồi gộp manifest (`docker buildx imagetools create`).",
+      "Registry cache `mode=max` tốn thêm dung lượng lưu trữ layer trung gian trên Registry."
+    ],
+    "practicalProof": "docker buildx build --platform linux/amd64,linux/arm64 \\\n  --cache-from=type=registry,ref=ghcr.io/org/app:buildcache \\\n  --cache-to=type=registry,ref=ghcr.io/org/app:buildcache,mode=max --push -t ghcr.io/org/app:v1.2 .",
+    "tags": [
+      "DockerBuildx",
+      "MultiArch",
+      "ARM64",
+      "CICD",
+      "Containers"
+    ]
+  },
+  {
+    "id": "Q-DOCKER-APP-27",
+    "domain": "Docker & Containerization",
+    "domainCode": "DOCKER",
+    "category": "Thực Hành & Áp Dụng",
+    "theme": "Zero-Downtime Pod Upgrades Với `preStop` Hook, PDB & `topologySpreadConstraints`",
+    "question": "Mỗi lần Kubernetes nâng cấp Node (Cluster Autoscaler drain node) hoặc Rolling Update, khoảng 0.5% request đang bay vẫn nhận lỗi `502 Bad Gateway` dù bạn đã bật Spring Boot `server.shutdown=graceful`. Cấu hình đầy đủ phía Kubernetes như thế nào để đạt 0% lỗi?",
+    "scenarioContext": "Tín hiệu `SIGTERM` được gửi tới Pod song song với quá trình kube-proxy/AWS ALB cập nhật iptables/TargetGroup (bất đồng bộ), nên traffic mới vẫn dội vào Pod vừa đóng cổng!",
+    "juniorTrap": "Nghĩ chỉ cần bật `server.shutdown=graceful` trong Spring Boot là đủ, không cấu hình `preStop` hook và PodDisruptionBudget (PDB).",
+    "seniorSolution": "Kết hợp bộ ba cơ chế phía Kubernetes: (1) **`lifecycle.preStop`** chạy `[\"sh\", \"-c\", \"sleep 5\"]` (hoặc binary wait nếu dùng Distroless, hoặc tăng readiness grace) để trì hoãn `SIGTERM` vài giây cho Ingress/kube-proxy hoàn tất gỡ IP khỏi EndpointSlice trước khi ứng dụng ngừng nhận request mới. (2) Khai báo **`PodDisruptionBudget` (`minAvailable: 2` hoặc `maxUnavailable: 1`)** ngăn Node Drain đánh sập tất cả replicas cùng lúc. (3) Gắn **`topologySpreadConstraints`** rải Pod đều qua nhiều Availability Zone.",
+    "pros": [
+      "Triệt tiêu hoàn toàn race condition `502 Bad Gateway` giữa EndpointSlice propagation và ứng dụng đóng cổng.",
+      "Bảo vệ tính sẵn sàng cao trong các đợt nâng cấp EKS/GKE Node hoặc sự cố mất một Availability Zone."
+    ],
+    "cons": [
+      "Mỗi Pod cần tắt sẽ cộng thêm `sleep 5` giây vào tổng thời gian hoàn thành một đợt Rolling Update lớn.",
+      "Image Distroless không có `sh` để chạy `sleep` — cần dùng binary `preStop` nhỏ (như `grpc_health_probe`/Go shim) hoặc giữ `preStop` qua sidecar/exec."
+    ],
+    "practicalProof": "lifecycle:\n  preStop:\n    exec: { command: [\"/bin/sleep\", \"5\"] }\nterminationGracePeriodSeconds: 45",
+    "tags": [
+      "Kubernetes",
+      "GracefulShutdown",
+      "PDB",
+      "ZeroDowntime",
+      "Production"
+    ]
+  },
+  {
+    "id": "Q-DOCKER-APP-28",
+    "domain": "Docker & Containerization",
+    "domainCode": "DOCKER",
+    "category": "Thực Hành & Áp Dụng",
+    "theme": "Container Bảo Mật Tối Đa Với `readOnlyRootFilesystem`, `tmpfs` & `no-new-privileges`",
+    "question": "Cấu hình chạy một Spring Boot container chế độ `readOnlyRootFilesystem: true` trên Kubernetes mà Tomcat/Netty/Spring Boot vẫn cần ghi file tạm (upload multipart, Unix domain socket, log buffer) vào `/tmp` mà không bị lỗi `Read-only file system` và không làm phình disk node?",
+    "scenarioContext": "Khi siết bảo mật Pod (`readOnlyRootFilesystem: true`), Tomcat ném `java.io.IOException: Unable to create temp directory /tmp` ngay lúc khởi động.",
+    "juniorTrap": "Bỏ `readOnlyRootFilesystem: true` quay lại `false` để chạy cho xong, mở toang khả năng kẻ tấn công tải và thực thi binary độc hại lên rootfs nếu gặp lỗ hổng RCE.",
+    "seniorSolution": "Giữ nguyên **`readOnlyRootFilesystem: true`**, `allowPrivilegeEscalation: false`, `capabilities.drop: [\"ALL\"]`, và gắn một **`emptyDir: { medium: Memory, sizeLimit: 128Mi }`** (trên Docker dùng `--tmpfs /tmp:rw,noexec,nosuid,size=128m`) tại `/tmp`. Lưu ý gắn cờ `noexec` (trên Docker/mount option) hoặc giới hạn `sizeLimit` chặt để dữ liệu tạm nằm trên RAM có trần và không bao giờ cho phép thực thi binary tải lén vào `/tmp`.",
+    "pros": [
+      "Khóa chặt khả năng kẻ tấn công ghi đè thư viện/file cấu hình hoặc tạo backdoor bền vững trong container.",
+      "`sizeLimit` trên `emptyDir` bảo vệ Node khỏi bị cạn kiệt dung lượng đĩa/RAM nếu một bug tạo file tạm vô hạn (Kubernetes tự evict Pod vi phạm)."
+    ],
+    "cons": [
+      "Nếu dùng `medium: Memory` (tmpfs), dung lượng file ghi vào `/tmp` được tính gộp trực tiếp vào `limits.memory` của Container (dễ gây `OOMKilled` nếu không cộng vào Memory budget).",
+      "Mọi thư viện (như snappy-java giải nén `.so` vào `/tmp`) phải cấu hình đặt thư mục tạm sang đường dẫn phù hợp."
+    ],
+    "practicalProof": "securityContext:\n  readOnlyRootFilesystem: true\n  allowPrivilegeEscalation: false\n  capabilities: { drop: [\"ALL\"] }\nvolumeMounts:\n  - { name: tmp-vol, mountPath: /tmp }",
+    "tags": [
+      "ContainerSecurity",
+      "ReadOnlyRootFS",
+      "Kubernetes",
+      "Hardening",
+      "DevSecOps"
+    ]
+  },
+  {
+    "id": "Q-DOCKER-APP-29",
+    "domain": "Docker & Containerization",
+    "domainCode": "DOCKER",
+    "category": "Thực Hành & Áp Dụng",
+    "theme": "Sử Dụng `initContainers` Chuẩn Hóa Khởi Tạo Môi Trường & Nạp Chứng Chỉ Trước Khi App Chạy",
+    "question": "Ứng dụng Java Distroless cần tải bộ chứng chỉ mTLS/CA nội bộ từ Vault hoặc chờ DB migration schema hoàn tất trước khi container chính khởi động, nhưng bạn KHÔNG muốn nhồi công cụ `vault`/`flyway` CLI vào image Runtime của ứng dụng chính. Thiết kế bằng Kubernetes như thế nào?",
+    "scenarioContext": "Nếu gắn Flyway/Vault CLI thẳng vào image ứng dụng chính, image phình to thêm 300MB và làm tăng bề mặt lỗ hổng CVE trong container đang mở cổng internet.",
+    "juniorTrap": "Cài đặt `curl`, `bash`, `vault-cli` trực tiếp vào Dockerfile sản phẩm cuối hoặc chạy migration song song trong code Spring khiến 10 Pod cùng đua chạy DDL lúc scale out!",
+    "seniorSolution": "Áp dụng mẫu **`initContainers` + `emptyDir` chia sẻ** trong Kubernetes Pod: chạy một `initContainer` chuyên biệt (chứa sẵn `flyway` hoặc Vault agent) thực hiện khóa advisory lock để migrate DB/lấy chứng chỉ ngắn hạn ghi vào volume chung `/certs`, rồi kết thúc hoàn toàn trước khi Container chính (image Distroless siêu nhẹ) khởi động và đọc chứng chỉ ở chế độ read-only. (Với Flyway ở cụm lớn, có thể tách hẳn thành Helm pre-upgrade Kubernetes `Job`).",
+    "pros": [
+      "Giữ image Production cực kỳ tối giản (Distroless, không shell/CLI dư thừa) và tách biệt rạch ròi quyền hạn RBAC/Vault giữa pha khởi tạo và pha phục vụ traffic.",
+      "`initContainers` chạy tuần tự và bảo đảm hoàn tất 100% trước khi container ứng dụng bắt đầu."
+    ],
+    "cons": [
+      "Làm tăng thời gian khởi động Pod (cold start khi HPA scale-out) nếu `initContainer` chạy tác vụ chậm.",
+      "Nếu nhiều Pod cùng scale lên song song mà `initContainer` chạy DB migration không dùng lock (hoặc không chuyển sang K8s Job riêng), vẫn tốn thời gian chờ lock giữa các Pod."
+    ],
+    "practicalProof": "initContainers:\n  - name: fetch-certs\n    image: internal/cert-fetcher:1.4\n    volumeMounts: [{ name: shared-certs, mountPath: /certs }]\ncontainers:\n  - name: app\n    image: internal/payment-app:distroless\n    volumeMounts: [{ name: shared-certs, mountPath: /certs, readOnly: true }]",
+    "tags": [
+      "InitContainers",
+      "Kubernetes",
+      "Distroless",
+      "mTLS",
+      "CleanArchitecture"
+    ]
+  },
+  {
+    "id": "Q-DOCKER-APP-30",
+    "domain": "Docker & Containerization",
+    "domainCode": "DOCKER",
+    "category": "Thực Hành & Áp Dụng",
+    "theme": "Tăng Tốc Cold-Start Pod Java Container Cho HPA Burst Bằng Spring Boot AOT + AppCDS",
+    "question": "Mỗi đợt Flash Sale, HPA kích hoạt tạo mới 30 Pod Spring Boot nhưng mất tới 22 giây mỗi Pod mới vượt qua Readiness Probe (làm trễ tự động co giãn). Làm sao giảm thời gian khởi động JVM container xuống dưới 5–7 giây mà KHÔNG phải đánh đổi hiệu năng JIT hay rắc rối reflection của GraalVM Native Image?",
+    "scenarioContext": "Native Image giúp boot <1s nhưng gặp nhiều lỗi thư viện reflection phức tạp và peak throughput dài hạn thấp hơn JVM C2 JIT.",
+    "juniorTrap": "Chấp nhận thời gian boot 22s rồi cấu hình HPA scale sớm một cách lãng phí ở ngưỡng CPU 25% suốt cả ngày.",
+    "seniorSolution": "Áp dụng **Spring Boot 3.3+ CDS (Class Data Sharing / AppCDS) kết hợp Spring AOT Processing** ngay trong Dockerfile build stage: (1) Dùng `spring-boot-jarmode-tools` giải nén ứng dụng. (2) Chạy training run `-Dspring.context.exit=onRefresh -XX:ArchiveClassesAtExit=application.jsa` trong lúc build Docker image để lưu sẵn cấu trúc class metadata đã phân tích vào file `.jsa`. (3) Khi container Production khởi động với `-XX:SharedArchiveFile=application.jsa -Dspring.aot.enabled=true`, JVM mmap trực tiếp các class đã nạp, rút ngắn cold start 40–60% mà vẫn giữ nguyên 100% sức mạnh HotSpot C2 JIT.",
+    "pros": [
+      "Cắt giảm mạnh 40–60% thời gian khởi động Pod và giảm nhẹ RAM chia sẻ mà giữ nguyên hoàn toàn tương thích JVM chuẩn (không lỗi reflection như Native Image).",
+      "Tận dụng tối đa HotSpot C2 JIT cho peak throughput lâu dài."
+    ],
+    "cons": [
+      "File `.jsa` gắn chặt với chính xác phiên bản JVM và classpath đã tạo ra nó — bắt buộc phải generate lại trong cùng Dockerfile multi-stage build.",
+      "Giai đoạn `docker build` tăng thêm khoảng 10–15 giây để chạy training pass `-Dspring.context.exit=onRefresh`."
+    ],
+    "practicalProof": "# Build stage:\nRUN java -XX:ArchiveClassesAtExit=app.jsa -Dspring.context.exit=onRefresh -jar app.jar\n# Runtime ENTRYPOINT:\nENTRYPOINT [\"java\", \"-XX:SharedArchiveFile=app.jsa\", \"-Dspring.aot.enabled=true\", \"-jar\", \"app.jar\"]",
+    "tags": [
+      "AppCDS",
+      "SpringBootAOT",
+      "DockerOptimization",
+      "ColdStart",
+      "HPA"
+    ]
+  },
+  {
+    "id": "Q-SQL-APP-26",
+    "domain": "SQL & Database Performance",
+    "domainCode": "SQL",
+    "category": "Thực Hành & Áp Dụng",
+    "theme": "Zero-Downtime Index Creation (`CREATE INDEX CONCURRENTLY`) & Expand-Contract DDL",
+    "question": "Bảng `transactions` Production đang chứa 120 triệu dòng và nhận 3,000 TPS liên tục. Cần bổ sung một Composite Index mới và đổi tên cột `meta` sang `metadata` mà TUYỆT ĐỐI không khóa ghi API dù chỉ 5 giây. Thực hiện quy trình DDL như thế nào?",
+    "scenarioContext": "Tháng trước, một lập trình viên chạy `CREATE INDEX idx_tx_user ON transactions(user_id);` thường trên Production khiến toàn bộ hệ thống thanh toán treo cứng 4 phút do `SHARE LOCK` chặn sạch `INSERT/UPDATE`!",
+    "juniorTrap": "Chạy `CREATE INDEX ...` thông thường hoặc `ALTER TABLE RENAME COLUMN` trực tiếp trong 1 đợt deploy duy nhất.",
+    "seniorSolution": "Áp dụng đồng thời 2 kỹ thuật chuẩn SRE: (1) Với tạo index trên PostgreSQL, BẮT BUỘC dùng **`CREATE INDEX CONCURRENTLY idx_tx_user ON transactions(user_id)`** (ngoài khối Transaction) — đọc 2 lượt bảng không chặn ghi; đồng thời đặt `SET lock_timeout = '2s'` để tránh kẹt hàng đợi Metadata Lock (trên MySQL dùng `ALGORITHM=INPLACE, LOCK=NONE` hoặc `gh-ost`). (2) Với đổi/tách cột, áp dụng mẫu **Expand-Contract (3 bước deploy)**: Expand (thêm cột mới nullable + dual-write) -> Backfill theo lô nhỏ 5,000 dòng -> Chuyển read -> Contract (gỡ cột cũ sau khi chắc chắn không còn pod cũ chạy).",
+    "pros": [
+      "Duy trì 100% uptime API và TPS bình thường ngay cả khi đánh index trên bảng hàng trăm triệu dòng.",
+      "Đặt `lock_timeout = '2s'` ngăn thảm họa hàng đợi lock dây chuyền làm treo toàn bộ kết nối khác."
+    ],
+    "cons": [
+      "`CREATE INDEX CONCURRENTLY` mất thời gian gấp ~2x và tốn nhiều CPU/IOPS hơn; nếu bị hủy giữa chừng sẽ để lại Index ở trạng thái `INVALID` cần kiểm tra & drop tạo lại.",
+      "Expand-Contract đòi hỏi kỷ luật chia thành 2–3 PR/đợt phát hành tuần tự thay vì sửa 1 lần cho gọn."
+    ],
+    "practicalProof": "SET lock_timeout = '2s';\nSET statement_timeout = '0';\nCREATE INDEX CONCURRENTLY IF NOT EXISTS idx_tx_user_created ON transactions (user_id, created_at DESC);",
+    "tags": [
+      "ZeroDowntimeDDL",
+      "PostgreSQL",
+      "ConcurrentIndex",
+      "ExpandContract",
+      "Production"
+    ]
+  },
+  {
+    "id": "Q-SQL-APP-27",
+    "domain": "SQL & Database Performance",
+    "domainCode": "SQL",
+    "category": "Thực Hành & Áp Dụng",
+    "theme": "PostgreSQL BRIN Index Thu Nhỏ 99% Dung Lượng Cho Bảng Audit Log 2 Tỷ Dòng",
+    "question": "Bảng `audit_events` có 2 tỷ dòng chỉ chèn nối tiếp theo thời gian (`created_at` tăng dần). B-Tree Index trên `created_at` phình tới **45 GB** (vượt quá RAM Buffer Pool, làm chậm mọi insert). Áp dụng loại Index nào trong PostgreSQL để vừa lọc khoảng thời gian nhanh, vừa giảm kích thước index xuống dưới **100 MB**?",
+    "scenarioContext": "Cần giữ khả năng truy vết lịch sử `WHERE created_at BETWEEN '2026-10-01' AND '2026-10-02'` nhưng B-Tree Index 45 GB đang đốt sạch bộ nhớ đệm dùng cho bảng thanh toán nóng.",
+    "juniorTrap": "Cố giữ B-Tree truyền thống trên cột thời gian của bảng append-only hoặc xóa hẳn index khiến truy vấn audit phải `Seq Scan` toàn bộ 2 tỷ dòng.",
+    "seniorSolution": "Thay thế B-Tree bằng **PostgreSQL BRIN Index (Block Range Index)**: `CREATE INDEX idx_audit_brin ON audit_events USING brin (created_at) WITH (pages_per_range = 64);`. Thay vì lưu con trỏ cho *từng dòng đơn lẻ*, BRIN chỉ lưu cặp giá trị `[min(created_at), max(created_at)]` cho mỗi khối 64–128 trang vật lý liên tiếp. Khi dữ liệu chèn tuần tự theo thời gian, BRIN chỉ nặng vài chục MB (nhỏ hơn 99% so với B-Tree), nằm gọn trong RAM và bỏ qua tức thì 99.9% block không liên quan.",
+    "pros": [
+      "Kích thước index cực nhỏ (~vài MB so với hàng chục GB B-Tree), giải phóng toàn bộ RAM Buffer Pool cho dữ liệu nóng.",
+      "Chi phí cập nhật khi `INSERT` gần như bằng 0 (không phải chia tách trang B-Tree)."
+    ],
+    "cons": [
+      "CHỈ hiệu quả khi thứ tự vật lý lưu trên đĩa tương quan chặt với giá trị cột (append-only theo thời gian/ID tăng dần); nếu update/delete xáo trộn dữ liệu ngẫu nhiên, BRIN trở nên vô dụng.",
+      "Không phù hợp cho tìm kiếm chính xác 1 bản ghi duy nhất (`WHERE user_id = 123`) khi dữ liệu rải rác khắp bảng."
+    ],
+    "practicalProof": "CREATE INDEX CONCURRENTLY idx_audit_created_brin\nON audit_events USING brin (created_at) WITH (pages_per_range = 64);",
+    "tags": [
+      "BRINIndex",
+      "PostgreSQL",
+      "BigData",
+      "Indexing",
+      "MemoryOptimization"
+    ]
+  },
+  {
+    "id": "Q-SQL-APP-28",
+    "domain": "SQL & Database Performance",
+    "domainCode": "SQL",
+    "category": "Thực Hành & Áp Dụng",
+    "theme": "Export 5 Triệu Dòng Ra CSV Với Keyset Seek + JDBC Server-Side Streaming Cursor",
+    "question": "Xây dựng API / Batch xuất báo cáo 5 triệu giao dịch ra file CSV mà RAM Pod Java chỉ giới hạn **512 MiB** và Database KHÔNG được phép bị quá tải bởi `OFFSET 4,500,000`?",
+    "scenarioContext": "Cách làm cũ dùng Spring Data `PageRequest` + `OFFSET` làm trang cuối chạy mất 20 giây/lượt, hoặc chạy `SELECT *` bình thường khiến PostgreSQL JDBC driver nạp hết 5 triệu row vào Java Heap gây `OutOfMemoryError`.",
+    "juniorTrap": "Gọi `List<Tx> all = repo.findAll()` hoặc dùng vòng lặp `LIMIT 1000 OFFSET n` trên 5 triệu dòng.",
+    "seniorSolution": "Kết hợp 2 lớp tối ưu: (1) Với **JDBC Streaming** một lượt trong `@Transactional(readOnly = true)`: tắt `autoCommit = false` và đặt **`statement.setFetchSize(1000)`** (trên MySQL dùng `Integer.MIN_VALUE`) để JDBC mở Server-Side Cursor chỉ kéo từng 1,000 dòng qua mạng, stream thẳng vào `BufferedWriter` / `OutputStream` với mức RAM Heap cố định < 64 MB. (2) Nếu cần khả năng **tạm dừng/khôi phục (resumable export)** giữa chừng mà không giữ transaction dài gây bloat MVCC, phân lô chạy **Keyset Seek**: `WHERE (created_at, id) > (:lastTs, :lastId) ORDER BY created_at, id LIMIT 2000`.",
+    "pros": [
+      "Tiêu thụ RAM Heap hằng số O(1) (< 64 MB) dù file CSV xuất ra nặng hàng GB.",
+      "Keyset Seek giữ tốc độ lấy từng batch O(log N) ổn định từ dòng đầu tới dòng thứ 5 triệu và tránh transaction kéo dài gây phình Undo/MVCC."
+    ],
+    "cons": [
+      "Server-side cursor đơn lẻ giữ một Read Snapshot suốt quá trình xuất (nếu xuất mất 15 phút có thể chặn VACUUM — trường hợp xuất >1 phút nên ưu tiên Keyset Seek từng batch hoặc đọc từ Read Replica chuyên biệt).",
+      "Keyset Seek nhiều lô liên tiếp có thể thấy dữ liệu mới chèn thêm nếu không giới hạn mốc `created_at <= exportSnapshotTime`."
+    ],
+    "practicalProof": "// Streaming cursor with bounded fetchSize (in read-only TX)\njdbcTemplate.setFetchSize(1000);\njdbcTemplate.query(sql, rs -> { writeCsvRow(writer, rs); });\n// Hoặc Keyset Seek: WHERE (created_at, id) > (?, ?) ORDER BY created_at ASC, id ASC LIMIT 2000",
+    "tags": [
+      "StreamingExport",
+      "JDBC",
+      "KeysetPagination",
+      "MemorySafe",
+      "PostgreSQL"
+    ]
+  },
+  {
+    "id": "Q-SQL-APP-29",
+    "domain": "SQL & Database Performance",
+    "domainCode": "SQL",
+    "category": "Thực Hành & Áp Dụng",
+    "theme": "PostgreSQL Covering Index (`INCLUDE`) Đạt Index-Only Scan Triệt Tiêu Heap Fetch",
+    "question": "Truy vấn `SELECT status, total_amount FROM orders WHERE customer_id = ? ORDER BY created_at DESC LIMIT 20` đã có index trên `(customer_id, created_at)` nhưng `EXPLAIN (ANALYZE, BUFFERS)` vẫn cho thấy 20 lượt đọc trang ngẫu nhiên vào Heap Table. Tối ưu triệt để bằng cách nào?",
+    "scenarioContext": "Màn hình lịch sử đơn hàng của người dùng nhận 15,000 QPS, khiến disk IOPS đọc ngẫu nhiên trên bảng Heap `orders` (bảng rất rộng có cột JSONB 4KB) chạm trần.",
+    "juniorTrap": "Nhét thêm `status, total_amount` vào thẳng danh sách khóa chính của B-Tree index `(customer_id, created_at, status, total_amount)` làm phình to toàn bộ các tầng Branch node của cây B-Tree.",
+    "seniorSolution": "Áp dụng **Covering Index với mệnh đề `INCLUDE`** (PostgreSQL 11+): `CREATE INDEX idx_orders_cust_cover ON orders (customer_id, created_at DESC) INCLUDE (status, total_amount);`. Hai cột `status` và `total_amount` CHỈ được lưu ở tầng Leaf Node (không tham gia sắp xếp ở tầng Branch/Root), giúp cây B-Tree vẫn nông gọn nhưng thỏa mãn toàn bộ cột cần `SELECT` — Optimizer chuyển từ `Index Scan` sang **`Index Only Scan`** với gần 0 lượt chạm bảng Heap (miễn Visibility Map được `autovacuum` giữ sạch).",
+    "pros": [
+      "Chuyển sang `Index Only Scan`, loại bỏ hoàn toàn I/O đọc ngẫu nhiên từ bảng Heap có các cột JSONB/text lớn.",
+      "Giữ phần key sắp xếp `(customer_id, created_at DESC)` gọn nhẹ ở các node nội bộ, tối ưu khả năng cache và độ sâu B-Tree."
+    ],
+    "cons": [
+      "Nếu bảng bị ghi/update quá dày khiến Visibility Map chưa kịp đánh dấu `all-visible` bởi autovacuum, PostgreSQL vẫn phải nhảy vào Heap kiểm tra hiển thị (`Heap Fetches > 0`).",
+      "Các cột đặt trong `INCLUDE` không thể dùng để tìm kiếm `WHERE` hoặc `ORDER BY`, đồng thời vẫn làm tăng kích thước leaf node của index."
+    ],
+    "practicalProof": "CREATE INDEX CONCURRENTLY idx_orders_cust_cover\nON orders (customer_id, created_at DESC)\nINCLUDE (status, total_amount);",
+    "tags": [
+      "CoveringIndex",
+      "IndexOnlyScan",
+      "PostgreSQL",
+      "QueryOptimization",
+      "IOPS"
+    ]
+  },
+  {
+    "id": "Q-SQL-APP-30",
+    "domain": "SQL & Database Performance",
+    "domainCode": "SQL",
+    "category": "Thực Hành & Áp Dụng",
+    "theme": "PostgreSQL Advisory Locks (`pg_try_advisory_xact_lock`) Điều Phối Leader/Cron Singleton",
+    "question": "Hệ thống có 10 Spring Boot Pods cùng chạy lịch trình đối soát EOD lúc 00:00 mỗi đêm và kiến trúc sư muốn đảm bảo CHỈ 1 Pod được chạy job mà KHÔNG muốn thêm hạ tầng ZooKeeper/Redis/ShedLock table mới. Áp dụng tính năng nào sẵn có của PostgreSQL?",
+    "scenarioContext": "Các Pod chạy auto-scaling trong Kubernetes; khi có 10 Pod cùng thức dậy lúc 00:00, job tổng hợp đối soát có thể chạy trùng 10 lần nếu không có khóa phân tán.",
+    "juniorTrap": "Dùng `synchronized` cục bộ trong JVM (chỉ khóa trong 1 Pod) hoặc tạo khóa file trên đĩa container (mỗi Pod có filesystem riêng!).",
+    "seniorSolution": "Sử dụng **PostgreSQL Transaction-Scoped Advisory Lock (`pg_try_advisory_xact_lock(bigint_key)`)** ngay đầu `@Transactional` job: hàm trả về `true` ngay lập tức cho duy nhất 1 Pod thắng cuộc, 9 Pod còn lại nhận `false` và thoát êm (fail-fast, không chờ đợi!). Đặc biệt, vì dùng biến thể `*_xact_lock`, khóa tự động được giải phóng bởi PostgreSQL ngay khi transaction commit/rollback hoặc khi Pod bị crash đột ngột làm đứt kết nối TCP — **triệt tiêu hoàn toàn nguy cơ deadlock/khóa ma kẹt vĩnh viễn**.",
+    "pros": [
+      "Tận dụng ngay PostgreSQL sẵn có với độ tin cậy ACID, zero thêm hạ tầng Redis/ZooKeeper hoặc bảng khóa riêng.",
+      "`pg_try_advisory_xact_lock` tự động nhả khóa khi crash/commit/rollback nên không cần TTL Watchdog phức tạp."
+    ],
+    "cons": [
+      "Chỉ khóa được trong phạm vi cùng 1 cụm PostgreSQL và khóa sẽ nhả ngay khi transaction DB kết thúc (không phù hợp nếu công việc ngoài DB kéo dài sau khi đóng transaction).",
+      "Các key số 64-bit (`bigint`) là không gian dùng chung toàn database — cần quy ước hash namespace cố định (e.g., `hashtext('eod-recon-job')`) để tránh trùng giữa các job."
+    ],
+    "practicalProof": "SELECT pg_try_advisory_xact_lock(hashtext('eod-settlement-job')); -- Trả về true chỉ cho đúng 1 Pod duy nhất",
+    "tags": [
+      "AdvisoryLocks",
+      "PostgreSQL",
+      "DistributedLock",
+      "CronJob",
+      "SpringBoot"
+    ]
+  },
+  {
+    "id": "Q-REDIS-APP-26",
+    "domain": "Redis & Caching Architecture",
+    "domainCode": "REDIS",
+    "category": "Thực Hành & Áp Dụng",
+    "theme": "Redis Bitmaps (`SETBIT`, `BITCOUNT`, `BITOP`) Đếm Active Users & Chuỗi Điểm Danh 50M User",
+    "question": "Cần theo dõi trạng thái đăng nhập hàng ngày và tính tổng số User hoạt động liên tiếp ít nhất 3 ngày trong tuần qua trên tập **50 triệu User ID** (số nguyên tăng dần) bằng bộ nhớ tối thiểu trong Redis. Triển khai bằng cấu trúc dữ liệu nào?",
+    "scenarioContext": "Nếu dùng Redis `SET` (`SADD dau:2026-12-13 userId`) cho 50 triệu ID mỗi ngày sẽ tiêu tốn tới ~3–4 GB RAM/ngày. Bạn chỉ được cấp ~50 MB RAM cho bài toán thống kê này.",
+    "juniorTrap": "Lưu mỗi ngày một Hash hoặc Set chứa 50 triệu chuỗi `user_id` làm tràn sạch RAM Redis ngay trong tuần đầu tiên.",
+    "seniorSolution": "Áp dụng **Redis Bitmaps** (thực chất là String thao tác từng bit): dùng key `dau:YYYY-MM-DD`, mỗi user ứng với đúng 1 bit tại offset `userId`: `SETBIT dau:2026-12-13 <userId> 1`. 50 triệu bits chỉ tốn chính xác `50,000,000 / 8 ≈ 6.25 MB` RAM/ngày! Để đếm DAU dùng `BITCOUNT`; để tìm user đăng nhập CẢ thứ 2, thứ 3, thứ 4 chỉ chạy một lệnh bitwise **`BITOP AND res dau:mon dau:tue dau:wed`** rồi `BITCOUNT res` với tốc độ vài mili-giây.",
+    "pros": [
+      "Tiết kiệm bộ nhớ tới 99% (~6.25 MB cho 50 triệu user mỗi ngày) so với Hash/Set.",
+      "Thao tác thống kê giao/hợp nhiều ngày (`BITOP AND / OR`) và đếm (`BITCOUNT`) chạy cực nhanh ở tốc độ thao tác bit C."
+    ],
+    "cons": [
+      "CHỈ tối ưu khi `userId` là số nguyên dày đặc bắt đầu từ nhỏ (0..50M); nếu đưa UUID ngẫu nhiên hoặc một `userId = 2,000,000,000` lẻ loi vào một key trống, Redis lập tức cấp phát chuỗi dài 250 MB toàn số 0 (`sparse offset trap`).",
+      "Trong Redis Cluster, các key tham gia `BITOP` bắt buộc phải nằm cùng Hash Slot (`{dau}:mon`, `{dau}:tue`)."
+    ],
+    "practicalProof": "SETBIT dau:2026-12-13 42190 1\nBITCOUNT dau:2026-12-13\nBITOP AND active_3d {dau}:2026-12-11 {dau}:2026-12-12 {dau}:2026-12-13",
+    "tags": [
+      "RedisBitmaps",
+      "MemoryOptimization",
+      "Analytics",
+      "DAU",
+      "Bitwise"
+    ]
+  },
+  {
+    "id": "Q-REDIS-APP-27",
+    "domain": "Redis & Caching Architecture",
+    "domainCode": "REDIS",
+    "category": "Thực Hành & Áp Dụng",
+    "theme": "Redis Geospatial (`GEOADD`, `GEOSEARCH`) Tìm Tài Xế Gần Nhất Dưới 2ms",
+    "question": "Xây dựng dịch vụ điều phối gọi xe (Ride-Hailing): hàng chục nghìn tài xế cập nhật tọa độ `(lat, lon)` mỗi 4 giây và cần tìm top 10 tài xế gần nhất trong bán kính **3 km** cho hành khách với độ trễ < 2ms?",
+    "scenarioContext": "Truy vấn khoảng cách Haversine trực tiếp trên PostgreSQL liên tục với 25,000 update/giây làm bão WAL/VACUUM và CPU Database luôn 100%.",
+    "juniorTrap": "Ghi tọa độ liên tục vào bảng PostgreSQL không index hoặc duyệt toàn bộ danh sách tài xế trong Java heap mỗi lần khách gọi xe.",
+    "seniorSolution": "Đưa vị trí thời gian thực vào **Redis Geospatial Index** (nền tảng lưu trên Sorted Set với **52-bit Geohash**): tài xế cập nhật bằng `GEOADD drivers:hcm <lon> <lat> <driverId>`, khách tìm bằng **`GEOSEARCH drivers:hcm FROMLONLAT <lon> <lat> BYRADIUS 3 km ASC COUNT 10 WITHDIST`**. Tuy nhiên lưu ý Geohash không tự gắn TTL cho từng driver member — bắt buộc kết hợp một ZSET/Key phụ kèm heartbeat timestamp để dọn định kỳ các tài xế offline.",
+    "pros": [
+      "Tốc độ tìm kiếm bán kính O(N + log M) trên RAM dưới 1–2ms và hấp thụ nhẹ nhàng hàng chục nghìn cập nhật tọa độ/giây mà không đụng đĩa DB.",
+      "Tích hợp sẵn trong Redis (từ 6.2 hỗ trợ `GEOSEARCH` tìm cả hình tròn lẫn hình chữ nhật) mà không cần dựng thêm cụm chuyên dụng."
+    ],
+    "cons": [
+      "Toàn bộ một key `GEOADD` nằm trên duy nhất 1 Shard trong Redis Cluster — ở quy mô toàn quốc cần chia key theo khu vực/thành phố (`drivers:hcm`, `drivers:hn`) để tránh Hot Key.",
+      "Redis không hỗ trợ đặt TTL riêng cho từng member bên trong Sorted Set Geo, cần luồng nền quét lọc tài xế mất kết nối."
+    ],
+    "practicalProof": "GEOADD drivers:hcm 106.700981 10.776889 driver_108\nGEOSEARCH drivers:hcm FROMLONLAT 106.698 10.775 BYRADIUS 3 km ASC COUNT 10 WITHDIST",
+    "tags": [
+      "RedisGeo",
+      "Geohash",
+      "RideHailing",
+      "LowLatency",
+      "RealTimeLocation"
+    ]
+  },
+  {
+    "id": "Q-REDIS-APP-28",
+    "domain": "Redis & Caching Architecture",
+    "domainCode": "REDIS",
+    "category": "Thực Hành & Áp Dụng",
+    "theme": "Redis Pipelining & `MGET` Cắt Giảm 500 Network RTTs Xuống Còn 1 RTT",
+    "question": "Trang danh sách sản phẩm cần lấy thông tin tồn kho/giá cache cho 500 `product_id` từ Redis. Vòng lặp `for` gọi `redisTemplate.opsForValue().get(id)` tốn tới **180ms** dù Redis Server báo mỗi lệnh chỉ mất 20 microseconds. Tối ưu thời gian xuống **< 3ms** như thế nào?",
+    "scenarioContext": "Mỗi RTT mạng nội bộ từ App Pod sang Redis Cluster mất ~0.35ms; gọi tuần tự 500 lần mất `500 * 0.35ms = 175ms` chờ đợi đường truyền.",
+    "juniorTrap": "Đổ lỗi cho Redis chậm rồi nâng cấp CPU máy chủ Redis, trong khi 98% thời gian thực tế là ứng dụng ngồi chờ mạng (Network RTT Bottleneck).",
+    "seniorSolution": "Gộp toàn bộ 500 lệnh đọc vào **1 lần gửi mạng duy nhất**: (1) Dùng `multiGet` (**`MGET`**) nếu cùng kiểu GET đơn giản (hoặc chia nhóm theo Hash Slot trên Redis Cluster nếu các key phân tán qua nhiều node). (2) Dùng **Redis Pipelining (`executePipelined`)** khi cần gộp nhiều loại lệnh khác nhau (`GET`, `HGETALL`, `SISMEMBER`) trong một batch — lưu ý không gộp batch quá lớn hàng trăm nghìn lệnh một lần vì sẽ làm phình output buffer trên Redis Server.",
+    "pros": [
+      "Giảm độ trễ từ `N * RTT` xuống xấp xỉ `1 * RTT` (từ 180ms xuống ~1–3ms) và giảm mạnh syscalls đọc/ghi socket của Redis.",
+      "Tối ưu thông lượng (throughput) gấp hàng chục lần cho cả Client lẫn Redis Server."
+    ],
+    "cons": [
+      "Pipeline **KHÔNG có tính nguyên tử (non-atomic)** — lệnh từ client khác vẫn có thể chen vào giữa các lệnh trong pipeline (muốn nguyên tử phải dùng Lua Script).",
+      "Trên Redis Cluster, `MGET` trực tiếp nhiều key khác Hash Slot sẽ bị lỗi `CROSSSLOT` nếu client driver (Lettuce/Jedis) không tự động gom nhóm theo từng shard song song."
+    ],
+    "practicalProof": "List<Object> results = redisTemplate.executePipelined((RedisCallback<Object>) conn -> {\n  for (String id : productIds) conn.stringCommands().get((\"inv:\" + id).getBytes());\n  return null;\n});",
+    "tags": [
+      "RedisPipeline",
+      "MGET",
+      "NetworkRTT",
+      "LatencyOptimization",
+      "RedisCluster"
+    ]
+  },
+  {
+    "id": "Q-REDIS-APP-29",
+    "domain": "Redis & Caching Architecture",
+    "domainCode": "REDIS",
+    "category": "Thực Hành & Áp Dụng",
+    "theme": "Bảng Xếp Hạng Thời Gian Thực (Real-Time Leaderboard) Với Redis ZSET & Composite Tie-Breaker",
+    "question": "Xây dựng Leaderboard game/chiến dịch Marketing cho 1 triệu người chơi với yêu cầu: cập nhật điểm tức thì (`ZINCRBY`), lấy Top 100 (`ZREVRANGE`), tra thứ hạng của bản thân (`ZREVRANK`), và khi **hai người bằng điểm nhau thì ai đạt điểm đó SỚM HƠN sẽ xếp hạng cao hơn**?",
+    "scenarioContext": "Mặc định khi hai member trong Redis `Sorted Set` có cùng điểm `score`, Redis tự sắp xếp ngược theo thứ tự từ điển tên (`ZREVRANGE` ưu tiên `user_z` trước `user_a`), gây bất công cho người chơi đạt điểm sớm hơn!",
+    "juniorTrap": "Dùng `ZADD` với điểm nguyên thuần túy rồi chạy câu SQL/logic Java sort lại hàng nghìn dòng khi bằng điểm.",
+    "seniorSolution": "Áp dụng **Redis Sorted Set (`ZSET`) với Composite Double Score (bit/decimal encoding)**: kết hợp `points` ở phần nguyên cao và `(MAX_EPOCH - timestampMs)` ở phần thập phân nhỏ (lưu ý giới hạn 53-bit chính xác của IEEE-754 double trong Redis — nếu điểm & timestamp lớn, tránh vượt 2^53, tức dùng giây hoặc timestamp tương đối kể từ ngày bắt đầu sự kiện!). Người đạt điểm cao hơn đứng trước; nếu bằng điểm, người có timestamp nhỏ hơn sẽ có phần thập phân `(MAX - ts)` LỚN hơn nên đứng trên chuẩn xác với độ phức tạp O(log N).",
+    "pros": [
+      "Tất cả thao tác cập nhật, lấy Top 100 và xem thứ hạng cá nhân đều đạt O(log N) dưới 1ms ngay trên 1 triệu users.",
+      "Xử lý tie-breaker thời gian hoàn toàn tự động ngay bên trong cây SkipList của Redis ZSET."
+    ],
+    "cons": [
+      "Redis Score là số thực 64-bit IEEE-754 chỉ giữ chính xác tối đa **53-bit số nguyên** (`9e15`) — ghép điểm lớn + epoch milliseconds thô sẽ bị mất chính xác (phải tính `offsetSeconds = MAX_END_EPOCH_SEC - nowSec`).",
+      "Chỉ dùng `ZINCRBY` trực tiếp không hỗ trợ cập nhật phần thập phân timestamp (cần đọc/tính hoặc dùng Lua Script ghi `ZADD` nguyên tử)."
+    ],
+    "practicalProof": "-- Trong Lua Script:\nlocal newPoints = math.floor(tonumber(redis.call('ZSCORE', KEYS[1], ARGV[1]) or 0)) + tonumber(ARGV[2])\nlocal tieFrac = (2000000000 - tonumber(ARGV[3])) / 1e10\nredis.call('ZADD', KEYS[1], newPoints + tieFrac, ARGV[1])",
+    "tags": [
+      "RedisZSET",
+      "Leaderboard",
+      "SkipList",
+      "IEEE754",
+      "LuaScript"
+    ]
+  },
+  {
+    "id": "Q-REDIS-APP-30",
+    "domain": "Redis & Caching Architecture",
+    "domainCode": "REDIS",
+    "category": "Thực Hành & Áp Dụng",
+    "theme": "Redis Cluster Hash Tag (`{...}`) Cho Giao Dịch Nguyên Tử Nhiều Key Không Lỗi `CROSSSLOT`",
+    "question": "Hệ thống nâng cấp từ Redis Standalone lên **Redis Cluster (6 nodes)** thì hàng loạt Lua Script (trừ ví + ghi log phiên + khóa idempotency cùng lúc) đồng loạt ném lỗi `CROSSSLOT Keys in request don't hash to the same slot`. Khắc phục kiến trúc key như thế nào?",
+    "scenarioContext": "Trước đây key được đặt là `wallet:user_88`, `session:user_88`, `lock:user_88`. Trên Redis Cluster, 3 key này bị CRC16 băm vào 3 shard vật lý khác nhau khiến Lua Script từ chối thực thi.",
+    "juniorTrap": "Tắt Lua Script và tách thành 3 lệnh Redis rời rạc (gây ra race condition mất an toàn giao dịch tài chính!) hoặc gom tất cả key của toàn hệ thống vào chung một tag `{global}`.",
+    "seniorSolution": "Áp dụng chuẩn **Redis Cluster Hash Tagging (`{...}`)** ở cấp thực thể nghiệp vụ (Entity-scoped): đổi tên key thành `wallet:{user_88}`, `session:{user_88}`, `lock:{user_88}`. Redis chỉ chạy thuật toán `CRC16(...) mod 16384` trên **chuỗi bên trong cặp dấu ngoặc nhọn đầu tiên `{user_88}`**, nhờ đó toàn bộ key liên quan tới cùng một user rơi vào chính xác 1 Hash Slot trên 1 Shard duy nhất, giúp Lua Script và `MGET`/`MSET` thực thi nguyên tử 100% trong khi các user khác vẫn phân tán đều trên 16,384 slots.",
+    "pros": [
+      "Cho phép dùng lại hoàn toàn sức mạnh nguyên tử của Lua Script, `MGET`, `RENAME` ngay trên Redis Cluster phân tán.",
+      "Giữ phân bố dữ liệu cân bằng đều trên cả cụm khi chọn Hash Tag ở độ mịn cấp `userId`/`orderId`."
+    ],
+    "cons": [
+      "Đặt Hash Tag ở cấp quá thô (e.g., `{tenant_big}` hoặc `{app}`) sẽ dồn toàn bộ dữ liệu vào 1 Shard duy nhất gây OOM cục bộ (Hot Slot Skew).",
+      "Thay đổi format key trên Production cần chiến lược migration hai chiều (dual-read/TTL drain) để không làm mất cache/session đang hoạt động."
+    ],
+    "practicalProof": "EVAL \"...\" 3 \"wallet:{u:88}\" \"ledger:{u:88}\" \"idem:{u:88}\" 50000 \"tx_991\"\n-- Cả 3 key đều băm theo chuỗi 'u:88' -> cùng Hash Slot!",
+    "tags": [
+      "RedisCluster",
+      "HashTag",
+      "CROSSSLOT",
+      "LuaScript",
+      "Sharding"
+    ]
+  },
+  {
+    "id": "Q-KAFKA-APP-26",
+    "domain": "Apache Kafka & Event Streaming",
+    "domainCode": "KAFKA",
+    "category": "Thực Hành & Áp Dụng",
+    "theme": "Debezium CDC + Outbox Event Router SMT Thay Thế Cron Poller (<50ms Latency)",
+    "question": "Hệ thống đang dùng bảng `outbox_events` trong PostgreSQL với cron job `SELECT ... FOR UPDATE SKIP LOCKED` quét mỗi 1 giây, gây tốn CPU DB và trễ sự kiện. Chuyển sang kiến trúc **Debezium CDC + Outbox Event Router SMT** không cần polling như thế nào?",
+    "scenarioContext": "Tần suất đơn hàng tăng lên 5,000 TPS; cron poller chạy dày làm tăng tải read IOPS lên Primary Database và tạo nhiều dead tuple cần autovacuum.",
+    "juniorTrap": "Kết nối Debezium thẳng vào các bảng nghiệp vụ thô (`orders`, `order_items`) khiến consumer bên ngoài bị ràng buộc chặt vào cấu trúc schema nội bộ của Database.",
+    "seniorSolution": "Áp dụng **Debezium PostgreSQL Connector kết hợp Outbox Event Router SMT (`io.debezium.transforms.outbox.EventRouter`)**: ứng dụng vẫn ghi nghiệp vụ + dòng sự kiện Domain Event sạch vào bảng `outbox_events` trong cùng 1 ACID transaction. Debezium đọc thẳng từ **PostgreSQL WAL (`pgoutput` logical replication slot)** với độ trễ vài chục mili-giây mà KHÔNG query SQL lên bảng, dùng SMT định tuyến `aggregatetype` thành tên Topic Kafka đích, giữ `aggregateid` làm Partition Key, rồi xóa ngay bản ghi Outbox (hoặc cắt partition theo ngày).",
+    "pros": [
+      "Đạt độ trễ gần thời gian thực (<50ms), triệt tiêu 100% chi phí polling query định kỳ lên Primary DB.",
+      "Che giấu hoàn toàn schema bảng nội bộ thông qua Domain Event chuẩn hóa bởi Outbox SMT."
+    ],
+    "cons": [
+      "Bắt buộc phải giám sát chặt chẽ độ trễ/trạng thái của **PostgreSQL Replication Slot** — nếu Kafka Connect chết nhiều ngày mà không dọn slot, WAL logs sẽ phình to làm **đầy 100% ổ đĩa Primary DB**!",
+      "Đòi hỏi vận hành thêm cụm Kafka Connect cluster với tính sẵn sàng cao."
+    ],
+    "practicalProof": "transforms=outbox\ntransforms.outbox.type=io.debezium.transforms.outbox.EventRouter\ntransforms.outbox.table.field.event.key=aggregateid\ntransforms.outbox.route.topic.replacement=events.${routedByValue}",
+    "tags": [
+      "Debezium",
+      "CDC",
+      "OutboxPattern",
+      "KafkaConnect",
+      "WAL"
+    ]
+  },
+  {
+    "id": "Q-KAFKA-APP-27",
+    "domain": "Apache Kafka & Event Streaming",
+    "domainCode": "KAFKA",
+    "category": "Thực Hành & Áp Dụng",
+    "theme": "Confluent Parallel Consumer (Key-Ordered Mode) Xử Lý Slow I/O Trên Ít Partitions",
+    "question": "Topic `notifications` chỉ có **6 Partitions** (không muốn tăng lên 500 partitions vì tốn tài nguyên Broker), nhưng mỗi message phải gọi HTTP sang đối tác SMS mất **300ms** — làm tốc độ tối đa bị kẹt ở `6 / 0.3s = 20 msg/s`. Làm sao đạt **2,000 msg/s** mà VẪN giữ đúng thứ tự theo từng `user_id` và không mất offset?",
+    "scenarioContext": "Nếu chỉ tung message vào một `ExecutorService` thông thường sau `poll()`, việc commit offset tuần tự sẽ gặp lỗi **out-of-order commit** (nếu message #10 thành công trước message #5 rồi Pod crash, message #5 bị mất vĩnh viễn!).",
+    "juniorTrap": "Tăng số lượng Partition lên 500 hoặc ném vào `CompletableFuture.runAsync()` rồi bật `enable.auto.commit=true`.",
+    "seniorSolution": "Áp dụng thư viện **Confluent Parallel Consumer (`ParallelStreamProcessor`) ở chế độ `ProcessingOrder.KEY`** kết hợp `CommitMode.PERIODIC_CONSUMER_SYNC`: một consumer thread duy nhất gọi `poll()`, nhưng Parallel Consumer giải phóng việc xử lý lên hàng trăm worker/virtual threads song song cho các Key khác nhau trong cùng một Partition (đảm bảo tuần tự nghiêm ngặt cho từng `user_id`), và **lưu vết trạng thái hoàn tất từng offset dưới dạng BitSet/Run-Length Encoding trong Consumer Group offset metadata** — chỉ nâng watermark offset khi các message trước đã xong hết.",
+    "pros": [
+      "Tăng thông lượng xử lý các tác vụ I/O chậm lên gấp 50–100x ngay trên Topic ít Partition (ví dụ 6 partitions) mà vẫn bảo đảm đúng thứ tự theo từng Key.",
+      "Theo dõi offset rời rạc chuẩn xác từng message, không làm mất tin nhắn khi worker crash giữa chừng."
+    ],
+    "cons": [
+      "Metadata lưu vết các offset chưa hoàn tất (`UserData`) trong Kafka `__consumer_offsets` có kích thước tối đa hạn chế — nếu 1 message bị treo kẹt cực lâu (không có DLQ) sẽ làm phình metadata và chặn nâng mốc offset.",
+      "Phức tạp hơn Spring Kafka `@KafkaListener` chuẩn khi tích hợp theo dõi/DLQ."
+    ],
+    "practicalProof": "var options = ParallelConsumerOptions.<String, String>builder()\n  .ordering(ProcessingOrder.KEY)\n  .maxConcurrency(500)\n  .consumer(kafkaConsumer).build();",
+    "tags": [
+      "ParallelConsumer",
+      "KafkaThroughput",
+      "KeyOrdering",
+      "OffsetTracking",
+      "Java"
+    ]
+  },
+  {
+    "id": "Q-KAFKA-APP-28",
+    "domain": "Apache Kafka & Event Streaming",
+    "domainCode": "KAFKA",
+    "category": "Thực Hành & Áp Dụng",
+    "theme": "Kafka Streams Sliding/Tumbling Window + `TopologyTestDriver` Kiểm Thử Gian Lận",
+    "question": "Xây dựng luồng **Kafka Streams** đếm số lần quẹt thẻ thất bại của cùng một `card_id` trong cửa sổ **5 phút** (cho phép sự kiện đến trễ tối đa 1 phút — `grace`), chỉ phát cảnh báo gian lận khi vượt quá 5 lần và viết **Unit Test tức thì (<1 giây)** không cần dựng Docker/Broker thật?",
+    "scenarioContext": "Dữ liệu sự kiện từ các máy POS ở vùng sóng yếu có thể gửi trễ 20–45 giây so với thời điểm quẹt thẻ thực tế (`event-time`).",
+    "juniorTrap": "Dùng đồng hồ máy chủ hiện tại (`System.currentTimeMillis()`) thay vì Event-Time timestamp, bỏ quên `grace(Duration.ofMinutes(1))` và dùng `@EmbeddedKafka` khiến bộ test mất 40 giây mới chạy xong.",
+    "seniorSolution": "Dùng **`TimeWindows.ofSizeAndGrace(Duration.ofMinutes(5), Duration.ofMinutes(1))`** trên `KStream` nhóm theo `card_id` (lưu ý `TimestampExtractor` dựa trên `event_time` trong payload), đếm qua RocksDB WindowStore với tên store tường minh (`Materialized.as(...)`), và kết hợp `filter((winKey, count) -> count > 5)` (hoặc `suppress(untilWindowCloses(unbounded()))` nếu chỉ muốn phát duy nhất một tổng kết khi cửa sổ đóng — nhớ stream-time phải tiến qua mốc đóng!). Kiểm thử 100% logic bằng **`TopologyTestDriver`** + `TestInputTopic`/`TestOutputTopic` chạy hoàn toàn trong JVM RAM trong vài mili-giây.",
+    "pros": [
+      "Xử lý chính xác sự kiện đến trễ ngoài thứ tự theo Event-Time mà không cần Redis/DB đếm rời bên ngoài.",
+      "`TopologyTestDriver` giúp kiểm thử chính xác hành vi cửa sổ, grace period và state store trong chưa đầy 100ms trong CI."
+    ],
+    "cons": [
+      "`suppress(untilWindowCloses)` CHỈ phát output khi có record mới đẩy stream-time của partition đó vượt qua `windowEnd + grace` (im lặng trên partition vắng traffic sẽ làm bản ghi kẹt lại chưa emit!).",
+      "RocksDB WindowStore tiêu tốn bộ nhớ Off-Heap và Disk cho từng segment cửa sổ, cần cấu hình `RocksDBConfigSetter` giới hạn RAM."
+    ],
+    "practicalProof": "stream.groupByKey()\n  .windowedBy(TimeWindows.ofSizeAndGrace(Duration.ofMinutes(5), Duration.ofMinutes(1)))\n  .count(Materialized.as(\"failed-swipe-counts\"))\n  .toStream().filter((wk, cnt) -> cnt != null && cnt > 5).to(\"fraud-alerts\");",
+    "tags": [
+      "KafkaStreams",
+      "TimeWindows",
+      "TopologyTestDriver",
+      "FraudDetection",
+      "EventTime"
+    ]
+  },
+  {
+    "id": "Q-KAFKA-APP-29",
+    "domain": "Apache Kafka & Event Streaming",
+    "domainCode": "KAFKA",
+    "category": "Thực Hành & Áp Dụng",
+    "theme": "Claim-Check Pattern (S3/MinIO + Kafka Pointer) Cho Payload Lớn > 10 MB",
+    "question": "Dịch vụ cần đẩy sự kiện hoàn tất đối soát kèm file báo cáo JSON/PDF nặng từ **15 MB đến 80 MB** qua Kafka cho 3 microservice hạ nguồn. Làm sao thiết kế chuẩn mực mà KHÔNG nâng `message.max.bytes` lên 100 MB?",
+    "scenarioContext": "Một lập trình viên thử nâng `max.message.bytes` trên Broker lên 100 MB khiến mạng nội bộ replication nghẽn cứng, Garbage Collection của Consumer tăng vọt và Consumer liên tục timeout rebalance.",
+    "juniorTrap": "Tăng `message.max.bytes`, `replica.fetch.max.bytes` và `max.partition.fetch.bytes` lên 100 MB hoặc tự chia cắt 80 mảnh nhỏ gửi qua Kafka rồi ghép lại thủ công.",
+    "seniorSolution": "Áp dụng **Claim-Check Pattern**: (1) Producer nén (Gzip/Zstd) và tải file 80 MB lên Object Storage (**S3 / GCS / MinIO**) tại khóa bất biến kèm **checksum SHA-256**. (2) Chỉ gửi một **Event nhẹ (~500 bytes)** lên Kafka chứa `{ eventId, s3Uri, sha256, contentType, sizeBytes }`. (3) Các Consumer nhận pointer, kiểm tra tính toàn vẹn SHA-256 khi tải xuống theo stream, và áp dụng **S3 Lifecycle Policy** tự xóa file tạm sau 7–30 ngày (hoặc sau khi xử lý xong tùy yêu cầu audit).",
+    "pros": [
+      "Giữ kích thước bản ghi Kafka siêu nhỏ (< 10 KB), bảo toàn hiệu năng Zero-Copy, OS Page Cache và Replication tốc độ cao của Broker.",
+      "Tận dụng Object Storage giá rẻ cực bền cho dữ liệu nhị phân lớn mà không làm Consumer bị OOM khi `poll(500)`."
+    ],
+    "cons": [
+      "Ghi Object Storage + gửi Kafka không cùng một giao dịch ACID — cần ghi S3 TRƯỚC khi `producer.send()` (nếu `send()` lỗi, lifecycle S3 sẽ tự dọn file mồ côi).",
+      "Phát sinh thêm độ trễ tải HTTP S3 ở phía Consumer và cần quyền IAM truy cập đồng bộ."
+    ],
+    "practicalProof": "String s3Uri = s3Client.uploadStream(\"recon-bucket\", key, payloadStream, sha256);\nkafkaTemplate.send(\"recon-completed\", batchId, new ReconClaimCheckEvent(batchId, s3Uri, sha256));",
+    "tags": [
+      "ClaimCheckPattern",
+      "Kafka",
+      "S3",
+      "LargePayload",
+      "Architecture"
+    ]
+  },
+  {
+    "id": "Q-KAFKA-APP-30",
+    "domain": "Apache Kafka & Event Streaming",
+    "domainCode": "KAFKA",
+    "category": "Thực Hành & Áp Dụng",
+    "theme": "Consumer `pause()` / `resume()` Backpressure Không Làm Rớt Heartbeat & Rebalance",
+    "question": "Khi Consumer phát hiện Database downstream đang quá tải (hoặc hàng đợi nội bộ đầy), cần tạm dừng tiêu thụ trong 20 giây để chờ DB hồi phục nhưng TUYỆT ĐỐI không được kích hoạt Rebalance đuổi Pod ra khỏi Consumer Group. Thực hiện trong Spring Kafka / Kafka Consumer API như thế nào?",
+    "scenarioContext": "Cách làm cũ gọi `Thread.sleep(20_000)` ngay trong hàm `@KafkaListener` làm quá thời gian `max.poll.interval.ms`, khiến Broker đá Pod ra khỏi nhóm và chuyển sang cơn bão Rebalance liên hoàn!",
+    "juniorTrap": "Gọi `Thread.sleep(...)` bên trong listener hoặc đóng/dừng hoàn toàn `KafkaConsumer` rồi tạo lại gây ra Stop-The-World Rebalance.",
+    "seniorSolution": "Áp dụng cơ chế **`consumer.pause(assignedPartitions)`** và **`consumer.resume(partitions)`** (hoặc `MessageListenerContainer.pause()` trong Spring Kafka): vòng lặp consumer VẪN tiếp tục gọi `consumer.poll(Duration.ofMillis(500))` đều đặn để giữ **`max.poll.interval.ms`** và **background heartbeat thread (`session.timeout.ms`)** luôn sống khỏe mạnh, nhưng `poll()` trả về **0 bản ghi** mà không tải thêm dữ liệu từ Broker cho đến khi Circuit Breaker/Backpressure đóng lại và gọi `resume()`.",
+    "pros": [
+      "Triệt tiêu hoàn toàn bão Rebalance khi downstream suy giảm tạm thời (slow DB / maintenance window).",
+      "Kiểm soát áp lực ngược (backpressure) chính xác ở cấp từng Partition hoặc toàn Container mà không mất offset."
+    ],
+    "cons": [
+      "Khi đang ở trạng thái `pause()`, Consumer Lag trên các Partition đó sẽ tăng lên — cần cấu hình alert phân biệt 'Paused due to Backpressure' với 'Consumer Dead'.",
+      "Trong Spring Kafka, gọi `container.pause()` chỉ có hiệu lực hoàn toàn ở lượt `poll()` kế tiếp (nếu đang giữ batch cũ vẫn cần xử lý nốt hoặc dùng `ConsumerSeekAware`)."
+    ],
+    "practicalProof": "// Spring Kafka Backpressure with Circuit Breaker:\nif (circuitBreaker.getState() == State.OPEN) { listenerContainer.pause(); }\nelse if (circuitBreaker.getState() == State.CLOSED) { listenerContainer.resume(); }",
+    "tags": [
+      "KafkaConsumer",
+      "Backpressure",
+      "PauseResume",
+      "RebalancePrevention",
+      "SpringKafka"
+    ]
+  },
+  {
+    "id": "Q-SYS-APP-26",
+    "domain": "System Design & Troubleshooting",
+    "domainCode": "SYS",
+    "category": "Thực Hành & Áp Dụng",
+    "theme": "Temporal Durable Execution Cho Quy Trình Đặt Hàng & Chờ Giao 7 Ngày",
+    "question": "Thiết kế hệ thống xử lý đơn hàng đa bước: `Thu tiền Stripe -> Giữ tồn kho -> Chờ tối đa 7 ngày nhận Webhook giao hàng thành công (nếu quá 7 ngày tự động hoàn tiền) -> Giải ngân cho người bán` sao cho nếu Worker bị crash OOM đúng lúc đang chờ hoặc giữa hai bước, trạng thái KHÔNG BAO GIỜ mất và KHÔNG BAO GIỜ trừ tiền lại thẻ khách hàng?",
+    "scenarioContext": "Nếu tự viết bằng Spring Boot + bảng Postgres + hàng chục cron job quét mỗi phút, khi có 1 triệu đơn hàng đang chờ 7 ngày, DB ngập trong polling query và khó viết logic bù trừ khi hoàn tiền.",
+    "juniorTrap": "Dùng `Thread.sleep(7 days)` trong microservice, hoặc tạo 4 Kafka topic rời rạc không ai biết đơn hàng đang kẹt ở bước nào sau 5 ngày.",
+    "seniorSolution": "Áp dụng mô hình **Durable Execution (Temporal Workflow + Activities)**: (1) Bọc phần điều phối tuần tự, vòng chờ **`Workflow.await(Duration.ofDays(7), () -> delivered)`** (Durable Timer tiêu tốn **0 thread trên Worker**) và **Signal (`@SignalMethod`)** đón webhook vào trong Workflow thuần túy deterministic. (2) Bọc các I/O gọi Stripe/Kho vào **Activities** kèm `StartToCloseTimeout` chặt và Idempotency Key (`workflowId + \"-charge\"`). Khi Worker A crash sau bước Stripe, Temporal Server cấp **Event History** cho Worker B thực hiện **Deterministic Replay** trả về ngay kết quả thu tiền đã lưu mà không gọi lại Stripe.",
+    "pros": [
+      "Viết luồng nghiệp vụ nhiều ngày/nhiều bước bằng code Java/Go tự nhiên với lịch sử chạy từng bước rõ ràng trên UI.",
+      "Hỗ trợ hàng triệu tiến trình ngủ chờ 7–30 ngày với 0 OS thread bị chiếm giữ và tự động khôi phục khi pod crash."
+    ],
+    "cons": [
+      "Code bên trong Workflow BẮT BUỘC phải tuân thủ tuyệt đối quy tắc **Determinism** (cấm gọi `System.currentTimeMillis()`, `Math.random()`, hay gọi HTTP trực tiếp ngoài Activity).",
+      "Phát sinh thêm hạ tầng vận hành cụm Temporal Server (Frontend/History/Matching) và Persistence DB (hoặc dùng Temporal Cloud)."
+    ],
+    "practicalProof": "String txId = activities.chargeCard(wfId + \"-pay\", amount);\nactivities.reserveStock(orderId);\nboolean ok = Workflow.await(Duration.ofDays(7), () -> this.deliveredSignalReceived);\nif (!ok) activities.refundCard(wfId + \"-refund\", txId);",
+    "tags": [
+      "Temporal",
+      "DurableExecution",
+      "Saga",
+      "SystemDesign",
+      "Workflow"
+    ]
+  },
+  {
+    "id": "Q-SYS-APP-27",
+    "domain": "System Design & Troubleshooting",
+    "domainCode": "SYS",
+    "category": "Thực Hành & Áp Dụng",
+    "theme": "Sinh Khóa Chính Phân Tán Bằng UUIDv7 / Snowflake Tránh Phân Mảnh B+Tree (Page Split)",
+    "question": "Thiết kế chiến lược sinh Primary Key cho bảng đơn hàng phân tán trên nhiều cụm Microservices/Shards nhận 20,000 INSERT/giây sao cho KHÔNG cần DB `AUTO_INCREMENT` tập trung, không lộ tổng số đơn hàng cho đối thủ và **KHÔNG gây B+Tree Page Split**?",
+    "scenarioContext": "Trước đây dùng `UUIDv4` ngẫu nhiên hoàn toàn làm chỉ mục Primary Key của bảng 200 triệu dòng bị phân mảnh dữ liệu, tỷ lệ Cache Hit của InnoDB/Postgres Buffer Pool tụt xuống dưới 35% và IOPS đĩa tăng gấp 5 lần.",
+    "juniorTrap": "Dùng `UUID.randomUUID()` (UUIDv4) cho mọi bảng lớn trên MySQL InnoDB / PostgreSQL hoặc dùng DB `SEQUENCE` đơn lẻ giữa nhiều Shard.",
+    "seniorSolution": "Áp dụng **UUIDv7 (RFC 9562) hoặc 64-bit Snowflake ID**: UUIDv7 giữ **48-bit đầu là Unix Epoch Milliseconds** tăng đơn điệu theo thời gian và phần còn lại là bit ngẫu nhiên đảm bảo tính duy nhất toàn cục giữa các node mà không cần server sinh ID tập trung (zero SPOF). Khi chèn vào B+Tree, mọi bản ghi mới luôn rơi vào **trang lá ngoài cùng bên phải (rightmost leaf page)** nằm nóng sẵn trong Buffer Pool RAM, giúp đạt hiệu năng Insert tiệm cận `BIGINT AUTO_INCREMENT` và loại bỏ Page Split (trên Java/Postgres lưu dưới kiểu `UUID` 16-byte gốc, tuyệt đối không lưu chuỗi `VARCHAR(36)`).",
+    "pros": [
+      "Tăng tính cục bộ B+Tree Buffer Pool lên >95%, triệt tiêu Random Disk I/O và Page Split của UUIDv4.",
+      "Sinh ngay tại tầng ứng dụng (stateless), hoàn toàn sẵn sàng cho Sharding đa vùng và dễ dàng phân trang Keyset theo thời gian."
+    ],
+    "cons": [
+      "48-bit timestamp đầu để lộ gần đúng thời điểm tạo bản ghi (tránh dùng UUIDv7 làm secret token/API key bí mật).",
+      "Nếu đồng hồ hệ thống (NTP) trên 1 node bị nhảy lùi, cần sử dụng bộ đếm đơn điệu cục bộ (monotonic sub-ms counter) trong thư viện sinh UUIDv7."
+    ],
+    "practicalProof": "// RFC 9562 UUIDv7 Layout: [ 48-bit Unix Epoch ms | 4-bit ver(0111) | 12-bit rand_a/seq | 2-bit var(10) | 62-bit rand_b ]\nUUID orderId = UuidCreator.getTimeOrderedEpoch(); // Stored as native 16-byte UUID column",
+    "tags": [
+      "UUIDv7",
+      "SnowflakeID",
+      "BTree",
+      "Sharding",
+      "DatabaseDesign"
+    ]
+  },
+  {
+    "id": "Q-SYS-APP-28",
+    "domain": "System Design & Troubleshooting",
+    "domainCode": "SYS",
+    "category": "Thực Hành & Áp Dụng",
+    "theme": "Priority Load Shedding & Token Bucket Ở API Gateway Bảo Vệ Luồng Thanh Toán",
+    "question": "Trong sự kiện Flash Sale lưu lượng tăng gấp **6 lần** công suất thiết kế (từ 10k QPS lên 60k QPS), thiết kế cơ chế **Rate Limiting + Priority Load Shedding** tại API Gateway để LUÔN bảo vệ 100% các API P0 (`Checkout`, `Payment Callback`) sống sót thay vì sập chết chung với API P2 (`Recommendations`, `Search History`)?",
+    "scenarioContext": "Nếu không phân tầng ưu tiên, hàng nghìn lượt F5 tải danh sách gợi ý & đánh giá làm cạn kiệt toàn bộ thread/connection của Backend, kéo theo cả giao dịch trả tiền thất bại!",
+    "juniorTrap": "Áp dụng chung một mức Rate Limit cố định cho mọi endpoint hoặc để backend tự ném lỗi DB Timeout 30s rồi mới trả về 500.",
+    "seniorSolution": "Áp dụng **Token Bucket Rate Limiting theo User/IP kết hợp Priority-Based Load Shedding tại lớp Edge/Gateway**: (1) Gắn nhãn mức độ ưu tiên (`P0_CRITICAL`: Checkout/Auth, `P1_CORE`: Product Detail, `P2_BEST_EFFORT`: Recommendations/Reviews) vào mỗi route. (2) Theo dõi tín hiệu bão hòa thực (inflight requests / Little's Law latency budget hoặc CPU > 75%); khi vượt ngưỡng cảnh báo, Gateway **từ chối chủ động ngay ở lớp biên (Load Shedding)** toàn bộ traffic P2 (trả fallback rỗng `200 []` hoặc `429 Retry-After: <jitter>`) và siết P1 trước, dành trọn 100% tài nguyên Backend cho P0.",
+    "pros": [
+      "Giữ tỷ lệ thành công của luồng tạo doanh thu cốt lõi (P0 Checkout/Payment) đạt ~100% ngay cả dưới lưu lượng 6x công suất.",
+      "Ngăn ngừa hiệu ứng đổ vỡ dây chuyền (overload collapse) do chờ timeout ở tầng Database."
+    ],
+    "cons": [
+      "Yêu cầu sự thống nhất giữa Product & Engineering về danh sách tính năng nào được phép tắt/suy giảm có kiểm soát (graceful degradation) trong giờ cao điểm.",
+      "Nếu client không tôn trọng header `Retry-After` có jitter mà lặp retry ngay lập tức ở 0ms, lưu lượng vẫn dội vào tầng LB."
+    ],
+    "practicalProof": "if (gatewayInflightRatio > 0.75 && route.priority == Priority.P2_BEST_EFFORT) {\n  return Response.status(429).header(\"Retry-After\", String.valueOf(5 + randomJitter())).build();\n}",
+    "tags": [
+      "LoadShedding",
+      "RateLimiting",
+      "GracefulDegradation",
+      "FlashSale",
+      "APIGateway"
+    ]
+  },
+  {
+    "id": "Q-SYS-APP-29",
+    "domain": "System Design & Troubleshooting",
+    "domainCode": "SYS",
+    "category": "Thực Hành & Áp Dụng",
+    "theme": "Kiến Trúc Sổ Cái Ghi Kép (Double-Entry Immutable Ledger) Trong Hệ Thống Ví Điện Tử",
+    "question": "Thiết kế mô hình dữ liệu và luồng ghi giao dịch tài chính cho hệ thống Ví điện tử / Ngân hàng đạt chuẩn kiểm toán (Audit) và chống sai lệch số dư tuyệt đối — thay vì chỉ chạy `UPDATE wallets SET balance = balance - 100`?",
+    "scenarioContext": "Nếu chỉ cộng trừ trực tiếp trên 1 cột `balance`, khi có khiếu nại 'Tại sao ví tôi hụt mất 500k tuần trước?' hoặc lỗi cộng trùng webhook, không có dấu vết lịch sử bất biến để chứng minh dòng tiền đi đâu.",
+    "juniorTrap": "Chỉ lưu bảng `wallets(user_id, balance)` rồi cập nhật đè lên số dư cũ kèm một bảng log rời rạc có thể sửa/xóa được.",
+    "seniorSolution": "Áp dụng **Double-Entry Bookkeeping (Sổ cái ghi kép bất biến)**: mọi biến động tiền là một giao dịch cân bằng gồm tối thiểu **2 dòng bút toán `ledger_entries` (chỉ được INSERT, cấm UPDATE/DELETE)**: một dòng **DEBIT (`-amount`)** trên tài khoản nguồn và một dòng **CREDIT (`+amount`)** trên tài khoản đích (bao gồm cả tài khoản hệ thống `FEE_REVENUE`, `ESCROW`), đảm bảo bất biến kế toán toàn hệ thống: `SUM(DEBIT) == SUM(CREDIT)`. Bảng `accounts` vẫn lưu `cached_balance` kèm `version`/lock để kiểm tra số dư không âm tức thời ($O(1)$) trong **cùng một ACID transaction** với lệnh chèn `ledger_entries`, và chạy job đối soát kiểm tra `cached_balance == SUM(entries)` định kỳ.",
+    "pros": [
+      "Tạo lịch sử kiểm toán tài chính hoàn chỉnh 100%, minh bạch từng đồng tiền vào/ra (không thể 'tạo tiền từ không khí').",
+      "Hoàn tiền hoặc đảo giao dịch được thực hiện bằng **bút toán đảo chiều mới** (reversal entry) thay vì xóa dữ liệu cũ, dễ dàng đối soát EOD 3 chiều."
+    ],
+    "cons": [
+      "Tăng gấp đôi số dòng ghi trong bảng `ledger_entries` (cần thiết kế Partitioning theo tháng cho bảng lịch sử trăm triệu dòng).",
+      "Các tài khoản hệ thống nóng (như ví tổng `SYSTEM_ESCROW`) nếu cùng bị khóa dòng `FOR UPDATE` ở mỗi giao dịch sẽ trở thành nút cổ chai tranh chấp lock (cần tách shard ví nóng hoặc cập nhật số dư tổng theo lô bất đồng bộ)."
+    ],
+    "practicalProof": "BEGIN;\nINSERT INTO journal_entries(tx_id, acct_id, direction, amount) VALUES\n  ('tx_1', 'user_A', 'DEBIT', 50000), ('tx_1', 'merchant_B', 'CREDIT', 50000);\nUPDATE accounts SET balance = balance - 50000 WHERE acct_id = 'user_A' AND balance >= 50000;\nCOMMIT;",
+    "tags": [
+      "DoubleEntryLedger",
+      "FinTech",
+      "DataIntegrity",
+      "ACID",
+      "WalletDesign"
+    ]
+  },
+  {
+    "id": "Q-SYS-APP-30",
+    "domain": "System Design & Troubleshooting",
+    "domainCode": "SYS",
+    "category": "Thực Hành & Áp Dụng",
+    "theme": "Tách Database Từ Monolith Sang Microservice Không Downtime (Dual-Write + Shadow Read)",
+    "question": "Cần tách bảng `billing_invoices` ra khỏi PostgreSQL Monolith sang Database riêng của Billing Microservice đang chạy 4,000 TPS trên Production. Làm sao thực hiện quy trình di trú Zero-Downtime và tự tin 100% dữ liệu khớp trước khi cắt đứt hoàn toàn khỏi Monolith?",
+    "scenarioContext": "Nếu bảo trì tắt hệ thống 4 tiếng để `pg_dump` và bật service mới sẽ vi phạm SLA tài chính; nếu chuyển nóng vội vàng mà có sai lệch 1 trường dữ liệu sẽ gây vỡ hóa đơn khách hàng.",
+    "juniorTrap": "Cắt ngang một phát đổi toàn bộ traffic đọc/ghi sang DB mới ngay sau khi copy dữ liệu một lần, không có cơ chế kiểm chứng đối chiếu dữ liệu (Shadow Verification) hay đường lùi (Rollback).",
+    "seniorSolution": "Thực thi lộ trình **5 pha Strangler Fig + Dual-Write + Shadow Read**: (1) **Deploy Billing DB & CDC Backfill**: đồng bộ lịch sử và luồng thay đổi thời gian thực từ Monolith DB sang Billing DB qua Debezium CDC. (2) **Dual-Write (Monolith Primary)**: ứng dụng ghi chính vào Monolith, đồng bộ/bất đồng bộ sang Billing DB. (3) **Shadow Read (Dark Launch)**: chạy song song đọc từ Billing DB ở chế độ ngầm (không trả cho user), so sánh diff từng trường với kết quả Monolith; phát hiện & vá sai lệch đến khi đạt **0% mismatch**. (4) **Flip Read Traffic** theo tỷ lệ canary 5%->50%->100% sang Billing Service. (5) **Switch Write Source of Truth** sang Billing Service (vẫn giữ CDC ngược về Monolith vài ngày làm đường lùi rollback), sau đó mới gỡ bảng cũ ở Monolith.",
+    "pros": [
+      "Zero downtime trong suốt quá trình di trú dữ liệu hàng trăm GB và chứng minh định lượng dữ liệu khớp 100% qua Shadow Read trước khi cắt thật.",
+      "Luôn có công tắc lùi (Feature Flag + reverse sync) tức thì nếu phát hiện bất thường ở DB mới."
+    ],
+    "cons": [
+      "Chu kỳ thực hiện kéo dài nhiều tuần (3–5 đợt deploy) và tốn chi phí vận hành 2 luồng dữ liệu + logic so sánh Shadow Diff tạm thời.",
+      "Cần xử lý cẩn thận trường hợp vòng lặp vô tận (infinite sync loop) khi chạy CDC ngược làm cơ chế rollback."
+    ],
+    "practicalProof": "Invoice prodRes = monolithRepo.find(id);\nif (flags.isShadowReadEnabled()) {\n  CompletableFuture.runAsync(() -> diffCompare(prodRes, newBillingClient.getInvoice(id)), shadowPool);\n}\nreturn prodRes;",
+    "tags": [
+      "DatabaseMigration",
+      "StranglerFig",
+      "ShadowRead",
+      "DualWrite",
+      "ZeroDowntime"
+    ]
+  },
+  {
+    "id": "Q-JAVA-ANA-31",
+    "domain": "Core Java & Concurrency",
+    "domainCode": "JAVA",
+    "category": "Phân Tích & Điều Tra Sự Cố",
+    "theme": "G1 GC Humongous Allocations Gây Evacuation Failure & Full GC Stop-The-World",
+    "question": "Phân tích tại sao dịch vụ chạy G1 GC với Heap 16 GB vẫn còn tới 45% bộ nhớ trống (`used < 9 GB`) nhưng lại liên tục nổ `To-space exhausted` và kích hoạt Full GC đứng cứng ứng dụng 6 giây mỗi khi xử lý file báo cáo JSON?",
+    "scenarioContext": "Log GC xuất hiện dày đặc các dòng `Pause Young (Concurrent Start) (G1 Humongous Allocation)` và `Evacuation Failure`, ngay cả khi Heap tổng chưa hề đầy.",
+    "juniorTrap": "Tăng `-Xmx` lên 24 GB hoặc giảm `-XX:MaxGCPauseMillis` xuống 50ms khiến G1 càng thu gom gấp rút và cạn kiệt region nhanh hơn.",
+    "seniorSolution": "Bản chất nằm ở kích thước G1 Region và ngưỡng **Humongous Object**: với Heap 16 GB, G1 mặc định chia `G1HeapRegionSize = 8 MB` (hoặc 4 MB). Bất kỳ mảng `byte[]`/`char[]` nào lớn hơn **50% kích thước 1 Region** (tức > 2–4 MB) bị cấp phát trực tiếp thành **Humongous Allocation** chiếm trọn một chuỗi các Region liên tiếp trong Old Gen (kể cả phần đuôi dư bị lãng phí — internal fragmentation). Khi nhiều response JSON > 4 MB được tạo đồng thời, Heap bị phân mảnh thành các lỗ hổng khiến G1 không còn cụm Region liên tiếp hay To-space region để copy object sống, dẫn tới `Evacuation Failure` và thoái hóa về Serial Full GC STW! Hướng xử lý: đọc GC log xác định kích thước mảng lớn, cấu hình `-XX:G1HeapRegionSize=32m` để nâng ngưỡng Humongous lên 16 MB, và quan trọng nhất là **stream JSON (`JsonParser` / Streaming API)** thay vì đọc cả payload 5 MB vào 1 `String`/`byte[]`.",
+    "pros": [
+      "Tăng `G1HeapRegionSize` phù hợp kết hợp streaming payload triệt tiêu hoàn toàn `To-space exhausted` và Full GC 6 giây.",
+      "Giảm mạnh phân mảnh Old Gen (internal & external fragmentation) và tăng tỷ lệ tận dụng Heap thực tế."
+    ],
+    "cons": [
+      "Đặt `G1HeapRegionSize` quá lớn (ví dụ 32 MB cho Heap nhỏ) làm giảm số lượng Region dưới mức mục tiêu ~2048, làm G1 điều chỉnh kích thước Young Gen kém linh hoạt hơn.",
+      "Chuyển sang Streaming JSON parsing đòi hỏi refactor code thay thế `ObjectMapper.readValue(..., String.class)` tiện lợi cũ."
+    ],
+    "practicalProof": "java -XX:+UseG1GC -XX:G1HeapRegionSize=32m -Xlog:gc*=info:file=gc.log:time,uptime,level,tags -jar app.jar",
+    "tags": [
+      "G1GC",
+      "HumongousAllocation",
+      "EvacuationFailure",
+      "JVM",
+      "GCLog"
+    ]
+  },
+  {
+    "id": "Q-JAVA-ANA-32",
+    "domain": "Core Java & Concurrency",
+    "domainCode": "JAVA",
+    "category": "Phân Tích & Điều Tra Sự Cố",
+    "theme": "Điều Tra Rò Rỉ Off-Heap DirectByteBuffer / Netty `ByteBuf` (Heap Thấp Nhưng Pod OOMKilled)",
+    "question": "Mổ xẻ nguyên nhân một API Gateway dùng Spring WebFlux / Netty có biểu đồ JVM Heap hoàn toàn ổn định ở mức 350 MB, nhưng RSS bộ nhớ Container cứ tăng đều 100 MB mỗi giờ cho đến khi Kubernetes kill Pod với `Exit Code 137`?",
+    "scenarioContext": "Dịch vụ dùng Netty WebClient nhận webhook payload lớn, có một filter đọc body để verify chữ ký HMAC nhưng thỉnh thoảng ném exception ở nhánh lỗi.",
+    "juniorTrap": "Chụp Heap Dump rồi kết luận 'ứng dụng không hề có Memory Leak' vì Heap Dump chỉ nặng 300 MB và thấy toàn object nhỏ bình thường.",
+    "seniorSolution": "Đây là rò rỉ **Native Off-Heap Memory** (nằm ngoài Java Heap nên không hiển thị trong Heap Dump tiêu chuẩn!). Nguyên nhân gốc thường gặp: (1) Dùng Netty `ByteBuf` (`DataBufferUtils.join()`) trong WebFlux filter nhưng quên `DataBufferUtils.release(buffer)` khi gặp exception hoặc không subscribe hết `Flux<DataBuffer>`, làm reference count > 0 vĩnh viễn. (2) Cấp phát quá nhiều `ByteBuffer.allocateDirect` khiến `Cleaner` (`PhantomReference`) chưa kịp chạy vì Heap Young/Old vẫn rảnh (không có GC trigger dọn cleaner!). Khắc phục điều tra: bật `-XX:NativeMemoryTracking=summary` (`jcmd <pid> VM.native_memory`), gắn cờ Netty `-Dio.netty.leakDetection.level=PARANOID` trên Staging để bắt chính xác stack trace làm rò rỉ `ByteBuf`, và đặt trần `-XX:MaxDirectMemorySize` để fail-fast.",
+    "pros": [
+      "Netty Leak Detector cấp `PARANOID` chỉ ra chính xác dòng code cấp phát `ByteBuf` quên `release()` trong môi trường Staging/Test.",
+      "`jcmd VM.native_memory` tách bạch tức thì Direct Memory / Internal Native với Java Heap."
+    ],
+    "cons": [
+      "Mức leak detection `PARANOID` kiểm tra 100% buffer nên rất chậm — tuyệt đối chỉ bật lúc debug/CI, Production giữ mức `SIMPLE`.",
+      "Đặt `MaxDirectMemorySize` quá nhỏ làm WebFlux/Netty ném `OutOfDirectMemoryError` dưới tải burst."
+    ],
+    "practicalProof": "jcmd 1 VM.native_memory summary\n# Bật trên staging tìm chính xác dòng leak:\n-Dio.netty.leakDetection.level=PARANOID -XX:MaxDirectMemorySize=256m",
+    "tags": [
+      "OffHeapLeak",
+      "Netty",
+      "ByteBuf",
+      "NativeMemoryTracking",
+      "WebFlux"
+    ]
+  },
+  {
+    "id": "Q-JAVA-ANA-33",
+    "domain": "Core Java & Concurrency",
+    "domainCode": "JAVA",
+    "category": "Phân Tích & Điều Tra Sự Cố",
+    "theme": "JVM CodeCache Đầy Khiến JIT Compiler Tắt Ngấm (Throughput Tụt 90%)",
+    "question": "Phân tích kịch bản một microservice Java chạy ổn định suốt 10 ngày đầu với p99 = 12ms, bỗng nhiên vào ngày thứ 11 Throughput sụt giảm **10 lần** và CPU tăng vọt 100% dù Heap, GC Pause và số lượng Thread đều hoàn toàn bình thường?",
+    "scenarioContext": "Ứng dụng dùng Groovy/SpEL dynamic scripting engine biên dịch hàng nghìn biểu thức rule khuyến mãi động lúc runtime; trong log stdout xuất hiện đúng 1 dòng cảnh báo dễ bị bỏ qua: `CodeCache is full. Compiler has been disabled`.",
+    "juniorTrap": "Tập trung tinh chỉnh G1 GC, tăng Heap `-Xmx` hoặc tăng số lượng HikariCP connections nhưng hiệu năng không hề cải thiện.",
+    "seniorSolution": "JVM lưu mã máy (native machine code) do trình biên dịch **JIT C1/C2** biên dịch trong một vùng nhớ Off-Heap có kích thước cố định gọi là **ReservedCodeCache** (mặc định Java 17/21 là **240 MB**). Khi ứng dụng sinh quá nhiều class/lambda/Groovy script/MethodHandle động mà class cũ chưa được unload, CodeCache chạm ngưỡng 240 MB -> JVM lập tức phát thông báo `CodeCache is full` và **tắt hoàn toàn JIT Compiler** (`UseCodeCacheFlushing` không kịp dọn). Mọi đoạn code nóng mới gọi tới đều rơi về chế độ **Interpreter thuần túy** chậm hơn 10–50 lần! Giải pháp: theo dõi JMX/Prometheus metric `jvm_buffer_pool_used_bytes` / `CodeHeap`, mở rộng `-XX:ReservedCodeCacheSize=512m`, kiểm tra nguyên nhân sinh động script không cache AST, và bật `-XX:+UseCodeCacheFlushing` (mặc định bật nhưng không cứu nổi nếu class live bị giữ tham chiếu).",
+    "pros": [
+      "Giám sát metric `CodeCache` trong Grafana cảnh báo sớm trước khi JIT bị vô hiệu hóa.",
+      "Mở rộng `ReservedCodeCacheSize` kết hợp cache biên dịch SpEL/Groovy AST loại bỏ hoàn toàn cú sập throughput bất ngờ ngày thứ 11."
+    ],
+    "cons": [
+      "Tăng `ReservedCodeCacheSize` (ví dụ lên 512 MB) cộng trực tiếp vào lượng Native RAM tiêu thụ của Container (phải chừa chỗ trong K8s `limits.memory`).",
+      "Nếu nguyên nhân gốc là ClassLoader/Script leak, tăng CodeCache chỉ kéo dài thời gian trước khi lặp lại."
+    ],
+    "practicalProof": "jcmd 1 Compiler.codecache\n# Flag JVM:\n-XX:ReservedCodeCacheSize=512m -Xlog:jit+compilation=info",
+    "tags": [
+      "CodeCache",
+      "JITCompiler",
+      "PerformanceDegradation",
+      "JVMInternals",
+      "GroovySpEL"
+    ]
+  },
+  {
+    "id": "Q-JAVA-ANA-34",
+    "domain": "Core Java & Concurrency",
+    "domainCode": "JAVA",
+    "category": "Phân Tích & Điều Tra Sự Cố",
+    "theme": "Finalizer Queue Backpressure Gây OutOfMemoryError Dù Object Đã Hết Tham Chiếu",
+    "question": "Mổ xẻ nguyên nhân ứng dụng vẫn bị `OutOfMemoryError: Java heap space` sau khi mở/đóng hàng triệu kết nối qua một thư viện cũ có hàm `finalize()`, mặc dù bạn chắc chắn không hề giữ bất kỳ reference nào tới chúng trong HashMap hay List?",
+    "scenarioContext": "Heap Dump trong Eclipse MAT cho thấy 65% Old Gen bị chiếm giữ bởi hàng triệu `java.lang.ref.Finalizer` giữ tham chiếu tới object `LegacyClientConnection` của thư viện bên thứ ba.",
+    "juniorTrap": "Thử gọi `System.gc()` định kỳ hoặc giảm Young Gen với hy vọng object mồ côi sẽ bị dọn nhanh hơn.",
+    "seniorSolution": "Trong JVM, bất kỳ lớp nào override `protected void finalize()` đều bị xử lý đặc biệt: (1) Khi tạo mới, JVM phải đăng ký một wrapper `java.lang.ref.Finalizer` giữ tham chiếu mạnh tới object đó. (2) Khi object trở nên unreachable, **GC KHÔNG THỂ thu hồi RAM ngay lập tức** — nó phải đẩy vào `ReferenceQueue` chờ một luồng ưu tiên thấp duy nhất tên **`Finalizer` thread** thức dậy chạy tuần tự `finalize()`. Nếu tốc độ tạo object nhanh hơn tốc độ 1 luồng `Finalizer` chạy (hoặc `finalize()` thực hiện đóng socket/I/O bị treo chậm!), hàng đợi `Finalizer` phình to hàng triệu phần tử và giữ sống cả chuỗi đồ thị object cho tới khi nổ OOM (JEP 421 đã deprecate `finalize()` để loại bỏ). Cách giải quyết: loại bỏ hoàn toàn `finalize()`, bọc tài nguyên bằng `AutoCloseable` + `try-with-resources`, hoặc dùng `java.lang.ref.Cleaner` (Java 9+).",
+    "pros": [
+      "Soi Dominator Tree trên MAT thấy `java.lang.ref.Finalizer` giúp tìm đúng thủ phạm trong 5 phút thay vì đoán mò.",
+      "Thay bằng `try-with-resources` và `Cleaner` giúp giải phóng tài nguyên xác định, đúng lúc và an toàn với GC."
+    ],
+    "cons": [
+      "Nếu hàm `finalize()` nằm sâu trong thư viện bên thứ ba đóng gói sẵn, buộc phải nâng cấp thư viện hoặc tái sử dụng (pool) client thay vì khởi tạo liên tục.",
+      "Cần tái kiểm tra các class override `finalize()` trên toàn codebase bằng static analysis (SpotBugs/ErrorProne)."
+    ],
+    "practicalProof": "jcmd 1 GC.finalizer_info # Xem độ dài Finalizer queue\n// Thay thế bằng try-with-resources hoặc java.lang.ref.Cleaner",
+    "tags": [
+      "Finalizer",
+      "OOM",
+      "EclipseMAT",
+      "JEP421",
+      "GarbageCollection"
+    ]
+  },
+  {
+    "id": "Q-JAVA-ANA-35",
+    "domain": "Core Java & Concurrency",
+    "domainCode": "JAVA",
+    "category": "Phân Tích & Điều Tra Sự Cố",
+    "theme": "Lạm Dụng `String.intern()` Gây StringTable Hash Collision & Kéo Dài Young GC Pause",
+    "question": "Phân tích tại sao sau khi một lập trình viên thêm `.intern()` vào tất cả mã đơn hàng (`orderId.intern()`) để 'tiết kiệm RAM', thời gian dừng Young GC (`Pause Young`) lại tăng gấp **6 lần** (từ 8ms lên 50ms) và tỷ lệ tranh chấp lock tăng cao?",
+    "scenarioContext": "Mỗi ngày dịch vụ xử lý hàng chục triệu `orderId` duy nhất (`ORD-uuid-...`) và gọi `.intern()` trước khi lưu vào DTO.",
+    "juniorTrap": "Tin rằng `String.intern()` luôn giảm bộ nhớ cho mọi chuỗi và không tốn chi phí CPU/GC.",
+    "seniorSolution": "`String.intern()` đẩy chuỗi vào **StringTable** — một bảng băm (C++ HashTable) toàn cục nằm trong Native/Heap quản lý ở JVM. Có 2 thảm họa xảy ra khi gọi `.intern()` trên chuỗi có **tính duy nhất cao (high cardinality)** như UUID/`orderId`: (1) StringTable là cấu trúc **chia sẻ toàn cục có lock bảo vệ**: hàng trăm worker threads đồng loạt `intern()` gây lock contention và quét bucket dài khi vượt ngưỡng kích thước mặc định (`-XX:StringTableSize=65536`). (2) Trong mọi chu kỳ Young GC, JVM phải **quét và cập nhật lại bảng StringTable toàn cục** — bảng chứa hàng triệu `orderId` rác khiến pha Root Scanning / StringTable cleaning của Young GC phình to gấp nhiều lần! Chỉ dùng `intern()` (hoặc `Caffeine` canonicalizer có giới hạn) cho tập giá trị **lặp lại cực cao và hữu hạn** (như tên quốc gia, mã tiền tệ `USD`/`VND`, hoặc bật `-XX:+UseStringDeduplication` với G1 GC thay thế).",
+    "pros": [
+      "Gỡ bỏ `.intern()` khỏi chuỗi high-cardinality giúp Young GC pause quay về 8ms ngay lập tức.",
+      "Sử dụng `-XX:+UseStringDeduplication` (G1 GC) khử trùng lặp mảng ký tự nền bất đồng bộ mà không gây lock contention ở luồng ứng dụng."
+    ],
+    "cons": [
+      "`-XX:+UseStringDeduplication` tốn nhẹ CPU của các GC worker thread để tính hash `byte[]` đối với các chuỗi sống sót qua vài chu kỳ GC.",
+      "Nếu thực sự cần canonicalize tập chuỗi vừa phải (ví dụ tên tenant), dùng `Caffeine` bounded cache an toàn hơn `String.intern()`."
+    ],
+    "practicalProof": "jcmd 1 VM.stringtable -verbose # Soi số lượng bucket & avg chain length\n# Thay vì gọi .intern() bừa bãi:\n-XX:+UseG1GC -XX:+UseStringDeduplication",
+    "tags": [
+      "StringIntern",
+      "StringTable",
+      "YoungGCPause",
+      "StringDeduplication",
+      "JVM"
+    ]
+  },
+  {
+    "id": "Q-SPRING-ANA-31",
+    "domain": "Spring Boot Ecosystem",
+    "domainCode": "SPRING",
+    "category": "Phân Tích & Điều Tra Sự Cố",
+    "theme": "Hibernate `MultipleBagFetchException` & Cảnh Báo `HHH90003004` Phân Trang Trên RAM",
+    "question": "Điều tra nguyên nhân API danh sách đơn hàng bị crash `MultipleBagFetchException`, sau đó khi sửa lại chỉ `JOIN FETCH` một collection kèm `Pageable` thì log xuất hiện cảnh báo `HHH90003004: firstResult/maxResults specified with collection fetch; applying in memory` và ứng dụng bị `OutOfMemoryError`?",
+    "scenarioContext": "Một `Order` có `List<OrderItem> items` và `List<OrderAttachment> attachments`. Khi bạn thêm `Pageable` vào query `@EntityGraph` hoặc `JOIN FETCH`, toàn bộ 200,000 bản ghi bảng `orders` bị tải hết về JVM!",
+    "juniorTrap": "Đổi `List` sang `Set` để hết lỗi `MultipleBagFetchException` (vẫn bị tích Descartes và vẫn phân trang trên RAM!) hoặc bỏ qua dòng cảnh báo `HHH90003004`.",
+    "seniorSolution": "Hai nguyên nhân gốc bên trong Hibernate engine: (1) `List` không có `@OrderColumn` bị Hibernate xem là `Bag` (có thể trùng lặp phần tử) nên JOIN FETCH 2 Bag cùng lúc tạo tích Descartes không thể tách trùng -> ném `MultipleBagFetchException`. (2) Khi dùng `LIMIT/OFFSET` ở SQL kết hợp `JOIN FETCH` trên quan hệ `@OneToMany`, số dòng SQL trả về đại diện cho số dòng *con*, không phải số *cha*; do đó Hibernate buộc phải **bỏ `LIMIT/OFFSET` khỏi câu SQL**, kéo toàn bộ bảng lên Heap RAM và cắt trang trong Java (`HHH90003004`)! Cách giải quyết chuẩn Principal: **Tách 2 bước (Two-Step Query)**: Bước 1 truy vấn SQL phân trang nhẹ chỉ lấy danh sách `List<Long> orderIds` với `LIMIT 20 OFFSET ...`; Bước 2 nạp dữ liệu chi tiết dùng `WHERE o.id IN :orderIds` (hoặc cấu hình `hibernate.default_batch_fetch_size: 100` / DTO Projection thẳng từ SQL).",
+    "pros": [
+      "Giữ `LIMIT/OFFSET` (hoặc Keyset) chạy chuẩn xác dưới PostgreSQL/MySQL với độ trễ vài ms và RAM hằng số.",
+      "Loại bỏ hoàn toàn tích Descartes phình mạng và lỗi `HHH90003004` in-memory pagination OOM."
+    ],
+    "cons": [
+      "Tách thành 2 câu query (ID pagination + Fetch details IN) tốn thêm 1 network RTT tới DB (không đáng kể so với thảm họa tải cả bảng).",
+      "Nếu có 2 collection `@OneToMany` vẫn phải query nạp từng collection riêng theo `orderIds` (trên cùng transaction) hoặc dùng `@BatchSize`."
+    ],
+    "practicalProof": "// Bước 1: Lấy đúng 20 ID có LIMIT ở SQL\nPage<Long> ids = orderRepo.findPageIds(status, pageable);\n// Bước 2: Nạp graph cho đúng 20 ID đó\nList<Order> orders = orderRepo.findWithItemsByIdIn(ids.getContent());",
+    "tags": [
+      "Hibernate",
+      "HHH90003004",
+      "MultipleBagFetchException",
+      "Pagination",
+      "SpringDataJPA"
+    ]
+  },
+  {
+    "id": "Q-SPRING-ANA-32",
+    "domain": "Spring Boot Ecosystem",
+    "domainCode": "SPRING",
+    "category": "Phân Tích & Điều Tra Sự Cố",
+    "theme": "Bẫy `UnexpectedRollbackException` Do Nuốt Exception Trong Sub-Service `@Transactional`",
+    "question": "Mổ xẻ nguyên nhân luồng đặt hàng (`OrderService.placeOrder`) đã chủ động bọc `try { loyaltyService.addPoints(); } catch (Exception ignored) {}` để không làm hỏng đơn hàng nếu cộng điểm thưởng lỗi, nhưng cuối cùng cả đơn hàng VẪN BỊ ROLLBACK và văng lỗi `UnexpectedRollbackException: Transaction silently rolled back because it has been marked as rollback-only`?",
+    "scenarioContext": "Khách hàng thanh toán thành công cổng tiền nhưng API lại trả 500 `UnexpectedRollbackException`, toàn bộ dữ liệu `Order` biến mất khỏi Database!",
+    "juniorTrap": "Đổ lỗi do thư viện DB lỗi hoặc thêm `noRollbackFor = Exception.class` ở mỗi hàm ngoài mà không hiểu cơ chế chia sẻ Physical Transaction.",
+    "seniorSolution": "Bởi vì cả `OrderService` và `LoyaltyService` cùng chạy mặc định với `Propagation.REQUIRED`, chúng **chia sẻ chung MỘT Physical Transaction duy nhất**. Khi `loyaltyService.addPoints()` ném ra `RuntimeException` đi qua Spring AOP `TransactionInterceptor` của chính nó trước khi rơi vào khối `try/catch` của `OrderService`, proxy của `LoyaltyService` đã âm thầm gắn cờ **`rollbackOnly = true`** lên `TransactionStatus` dùng chung! Sau đó `OrderService` bắt lỗi và tiếp tục chạy bình thường tới cuối hàm; khi `OrderService` thực hiện `commit()`, `TransactionManager` thấy cờ `rollbackOnly == true` nên buộc phải hủy giao dịch và ném `UnexpectedRollbackException`. Cách xử lý chuẩn: (1) Nếu điểm thưởng thực sự phụ trợ, chạy nó bằng `Propagation.REQUIRES_NEW` (lưu ý cạn DB pool khi nested!) hoặc **tốt hơn là dùng `@TransactionalEventListener(phase = TransactionPhase.AFTER_COMMIT)` / Outbox Event** để tách hoàn toàn khỏi transaction chính; (2) Nếu giữ trong cùng transaction, bắt exception ngay *bên trong* phương thức phụ hoặc đặt `noRollbackFor` rõ ràng.",
+    "pros": [
+      "Tách side-effect phụ (`addPoints`, email) sang `AFTER_COMMIT` hoặc `Outbox` giữ transaction chính gọn, nhanh và không bao giờ bị vạ lây rollback.",
+      "Hiểu rõ ranh giới AOP `TransactionInterceptor` giúp debug dứt điểm mọi ca `UnexpectedRollbackException`."
+    ],
+    "cons": [
+      "Dùng `Propagation.REQUIRES_NEW` giữ đồng thời **2 DB connections trên cùng 1 thread** (dễ gây **Self-Deadlock cạn kiệt HikariCP pool** dưới tải đồng thời cao!).",
+      "Chuyển sang `AFTER_COMMIT` không tự đảm bảo lưu điểm nếu JVM sập ngay sau commit (cần Outbox nếu điểm thưởng bắt buộc phải có)."
+    ],
+    "practicalProof": "// Không dùng REQUIRES_NEW bừa bãi (dễ cạn HikariCP); tách sang Domain Event:\napplicationEventPublisher.publishEvent(new OrderPlacedEvent(order.getId()));\n// Listener chạy @TransactionalEventListener(phase = TransactionPhase.AFTER_COMMIT)",
+    "tags": [
+      "UnexpectedRollbackException",
+      "SpringTransactions",
+      "AOP",
+      "Propagation",
+      "HikariCP"
+    ]
+  },
+  {
+    "id": "Q-SPRING-ANA-33",
+    "domain": "Spring Boot Ecosystem",
+    "domainCode": "SPRING",
+    "category": "Phân Tích & Điều Tra Sự Cố",
+    "theme": "Bẫy Custom `JwtAuthFilter` Chạy Hai Lần Khi Đánh Dấu `@Component` Trong Spring Security",
+    "question": "Chẩn đoán nguyên nhân một Custom Filter (`JwtAuthenticationFilter extends OncePerRequestFilter`) được gắn vào `SecurityFilterChain` và gắn thêm `@Component` lại **chạy tới 2 lần** cho một số request nội bộ/forward hoặc vẫn chặn cả các đường dẫn `/public/**` dù bạn đã cấu hình `permitAll()` trong `SecurityFilterChain`?",
+    "scenarioContext": "Log cho thấy request tới `/api/public/health` (đã cho phép `permitAll()`) vẫn bị `JwtAuthFilter` chạy kiểm tra JWT rồi bị Filter chạy lại lần nữa ở Servlet container!",
+    "juniorTrap": "Không hiểu sự khác biệt giữa **Servlet Container Filter Chain** (Tomcat) và **Spring Security `FilterChainProxy`**.",
+    "seniorSolution": "Hai sai lầm kinh điển khi đăng ký Filter trong Spring Boot: (1) Bất kỳ Bean nào implement `jakarta.servlet.Filter` (kể cả `OncePerRequestFilter`) mà gắn `@Component` sẽ được **Spring Boot tự động đăng ký làm Servlet Filter ở tầng ngoài cùng** áp dụng cho TẤT CẢ URL (`/*`). Khi bạn lại gọi `http.addFilterBefore(jwtFilter, ...)` trong `SecurityFilterChain`, Filter đó vừa chạy trong Servlet Chain bên ngoài (nơi không áp dụng `requestMatchers().permitAll()` của Security!), vừa nằm trong `FilterChainProxy` (hoặc chạy lặp ở pha `ERROR`/`ASYNC` dispatch nếu không chặn `shouldNotFilterErrorDispatch`). (2) Khắc phục triệt để: **KHÔNG gắn `@Component` lên Security Filter** (hoặc phải khai báo `FilterRegistrationBean` với `registration.setEnabled(false)`), khởi tạo Filter sạch bên trong `@Configuration`, override `shouldNotFilter(HttpServletRequest)` nếu cần bỏ qua đường dẫn public, và nhớ rằng `permitAll()` vẫn đi qua tất cả filter — chỉ cho phép đi tiếp khi không có Authentication, muốn bỏ qua hoàn toàn Security dùng `WebSecurityCustomizer` (chỉ cho static assets) hoặc `shouldNotFilter()`.",
+    "pros": [
+      "Loại bỏ hoàn toàn lỗi Filter thực thi 2 lần và tránh chặn nhầm các trang lỗi `/error` hay static endpoint.",
+      "Tách bạch sạch sẽ vòng đời giữa Tomcat Servlet Container và Spring `FilterChainProxy`."
+    ],
+    "cons": [
+      "Nếu không khai báo `@Component` trên Filter mà khởi tạo bằng `new`, các dependency bên trong Filter phải truyền qua constructor từ `@Configuration` (nên làm để code sạch và dễ test).",
+      "Lạm dụng `WebSecurityCustomizer.ignoring()` để bỏ qua URL API thường gây mất các Security Headers bảo vệ (XSS, HSTS, FrameOptions) — chỉ nên dùng `permitAll()` + `shouldNotFilter` thông minh."
+    ],
+    "practicalProof": "@Bean\npublic FilterRegistrationBean<JwtAuthFilter> disableAutoServletReg(JwtAuthFilter filter) {\n  var reg = new FilterRegistrationBean<>(filter);\n  reg.setEnabled(false); // Chỉ chạy đúng 1 lần bên trong Spring SecurityFilterChain\n  return reg;\n}",
+    "tags": [
+      "SpringSecurity6",
+      "OncePerRequestFilter",
+      "ServletFilter",
+      "JWT",
+      "Debugging"
+    ]
+  },
+  {
+    "id": "Q-SPRING-ANA-34",
+    "domain": "Spring Boot Ecosystem",
+    "domainCode": "SPRING",
+    "category": "Phân Tích & Điều Tra Sự Cố",
+    "theme": "Hibernate Dirty Checking Snapshot CPU Spike & Bão `UPDATE` Không Mong Muốn Trên JSONB/Read API",
+    "question": "Phân tích tại sao một endpoint `GET /api/orders` (CHỈ ĐỌC dữ liệu, không hề gọi `save()`) lại ngốn 65% CPU ứng dụng Java và thỉnh thoảng phát sinh hàng nghìn câu lệnh **`UPDATE orders SET ...` ngầm** xuống PostgreSQL làm khóa dòng?",
+    "scenarioContext": "Service viết đúng `@Transactional` (quên mất `readOnly = true`), Entity có chứa cột kiểu tùy biến (`JSONB` / `List<String>` custom Type hoặc setter làm chuẩn hóa chuỗi trong getter).",
+    "juniorTrap": "Tin rằng hễ không gọi `repository.save()` thì Hibernate/JPA chắc chắn không bao giờ bắn câu lệnh `UPDATE` xuống Database.",
+    "seniorSolution": "Bản chất nằm ở cơ chế **Managed Entity Snapshot & Automatic Dirty Checking** của Hibernate: khi tải 5,000 Entities bên trong một `@Transactional` (mặc định `readOnly = false`, `FlushModeType.AUTO`), Hibernate cấp phát một bản **mảng snapshot (deep copy)** cho toàn bộ 5,000 Entity trong Persistence Context RAM. Đến cuối transaction (hoặc trước JPQL query), Hibernate duyệt toàn bộ 5,000 Entity **so sánh từng field (`deepEquals`)** với snapshot — ngốn cực nhiều CPU và gây lỗi `UPDATE` ngầm nếu: (a) Dev vô tình sửa 1 field (vd làm sạch DTO trên Entity managed thay vì map sang DTO), hoặc (b) Custom JSONB/Array Hibernate Type không cài chuẩn `deepEquals`/`hashCode` khiến Hibernate tưởng field đã bị sửa (`dirty = true`) và bắn `UPDATE` xuống DB! Cách khắc phục triệt để: (1) Mọi luồng chỉ đọc bắt buộc gắn **`@Transactional(readOnly = true)`** (Spring đặt `FlushMode.MANUAL`, Hibernate bỏ qua việc chụp snapshot & dirty checking!). (2) Tốt hơn nữa cho màn hình đọc là dùng **DTO Projection** / `@Query(\"SELECT new ...\")` để bỏ qua hoàn toàn Persistence Context.",
+    "pros": [
+      "Gắn `@Transactional(readOnly = true)` + DTO Projection giảm 60–80% CPU GC allocation và triệt tiêu 100% câu lệnh `UPDATE` ma.",
+      "Kết hợp với RoutingDataSource cho phép định tuyến luôn truy vấn sang Read Replica."
+    ],
+    "cons": [
+      "Nếu một hàm ghi gọi vào hàm đọc nội bộ cùng class (self-invocation) hoặc lỡ sửa Entity bên trong `readOnly = true`, `FlushMode.MANUAL` sẽ âm thầm KHÔNG lưu thay đổi đó (cần phân ranh giới Read vs Write Service rõ ràng).",
+      "DTO Projection yêu cầu viết thêm constructor/interface mapping thay vì tái sử dụng sẵn Entity."
+    ],
+    "practicalProof": "@Transactional(readOnly = true) // Hibernate chuyển sang FlushMode.MANUAL -> không chụp snapshot\npublic List<OrderSummaryDto> listOrders(Long customerId) { return orderRepo.findSummaries(customerId); }",
+    "tags": [
+      "DirtyChecking",
+      "Hibernate",
+      "ReadOnlyTransaction",
+      "DTOProjection",
+      "CPUOptimization"
+    ]
+  },
+  {
+    "id": "Q-SPRING-ANA-35",
+    "domain": "Spring Boot Ecosystem",
+    "domainCode": "SPRING",
+    "category": "Phân Tích & Điều Tra Sự Cố",
+    "theme": "Bão Query & `StackOverflowError` Khi Jackson Serialize Trực Tiếp JPA Entity Hai Chiều",
+    "question": "Điều tra nguyên nhân API trả về `ResponseEntity<Order>` (JPA Entity) gây 2 thảm họa cùng lúc trên Production: lúc thì nổ **`StackOverflowError` trong Jackson**, lúc OSIV bật lại bắn ra **400 câu SQL Lazy Fetch ẩn** khiến CPU Database vọt 100% chỉ từ 1 lời gọi GET?",
+    "scenarioContext": "`Order` có `@OneToMany List<OrderItem> items` và `OrderItem` có `@ManyToOne Order order` (mặc định `@ManyToOne` là EAGER, `@OneToMany` là LAZY); Controller trả thẳng đối tượng Entity cho Jackson chuyển thành JSON.",
+    "juniorTrap": "Gắn đại `@JsonManagedReference` / `@JsonBackReference` (hoặc `@JsonIgnoreProperties(\"hibernateLazyInitializer\")`) lên Entity để JSON khỏi lặp vòng và cứ tiếp tục trả Entity ra API.",
+    "seniorSolution": "Việc trả thẳng JPA Entity ở Controller trộn lẫn 2 ranh giới hoàn toàn khác nhau (**Persistence Layer** và **API Contract Layer**): (1) Jackson gọi tất cả getters (`getItems()`, `getCustomer()`, `getAuditHistory()`) khi serialize JSON; nếu OSIV (`open-in-view`) đang bật, mỗi getter vô tình **kích hoạt 1 câu SQL Lazy Loading ngay trong tầng HTTP View/Jackson**, tạo cơn bão N+1 ẩn không kiểm soát; còn nếu tắt OSIV sẽ nổ `LazyInitializationException` hoặc lộ `ByteBuddyInterceptor` proxy field. (2) Quan hệ hai chiều `Order <-> OrderItem` khiến Jackson đệ quy vô tận (`StackOverflowError`). Giải pháp chuẩn kiến trúc: **KHÔNG BAO GIỜ trả JPA Entity khỏi Controller**. Map sang các **Java Record / DTO bất biến** tại tầng `@Service` (bên trong ranh giới transaction đã chủ động `JOIN FETCH` hoặc DTO Projection đúng cột cần thiết), hoàn toàn tách biệt API Contract khỏi Database Schema.",
+    "pros": [
+      "Triệt tiêu vĩnh viễn `StackOverflowError`, `LazyInitializationException` và hiện tượng lộ cột nhạy cảm (`passwordHash`, `internalCost`) ra JSON.",
+      "Cho phép tắt `spring.jpa.open-in-view=false` an toàn, giải phóng DB connection pool sớm hơn."
+    ],
+    "cons": [
+      "Phát sinh thêm code chuyển đổi Entity -> DTO Record (có thể giảm thiểu dễ dàng bằng MapStruct compile-time hoặc Spring Data DTO Projection).",
+      "Refactoring toàn bộ các Controller đang trả Entity trong dự án cũ cần lộ trình chuyển đổi từng endpoint."
+    ],
+    "practicalProof": "public record OrderResponse(Long id, String status, List<OrderItemDto> items) {}\n// Tắt OSIV bắt buộc trong application.yml:\nspring.jpa.open-in-view: false",
+    "tags": [
+      "Jackson",
+      "JPAEntity",
+      "OSIV",
+      "DTO",
+      "ArchitectureAntiPattern"
+    ]
+  },
+  {
+    "id": "Q-GIT-ANA-31",
+    "domain": "Git & Repository Engineering",
+    "domainCode": "GIT",
+    "category": "Phân Tích & Điều Tra Sự Cố",
+    "theme": "Điều Tra 'Evil Merge' Làm Mất Bản Vá Bảo Mật Bằng `git show --remerge-diff` & `--cc`",
+    "question": "Phân tích tại sao kiểm tra lịch sử từng commit (`git log -p`) đều có mặt đoạn code kiểm tra phân quyền, `git status` sạch sẽ, nhưng trên nhánh `main` sau một Merge Commit lại biến mất hoàn toàn dòng kiểm tra đó ('Evil Merge') — làm sao truy tìm chính xác ai và merge commit nào đã làm mất nó?",
+    "scenarioContext": "Khi gộp 2 nhánh có xung đột, một dev bấm nhầm nút `Accept Incoming Change` trong VSCode và bỏ quên 3 dòng code security ở nhánh kia, tạo ra sự thay đổi ẩn bên trong một Merge Commit.",
+    "juniorTrap": "Chạy `git show <merge-commit-sha>` hoặc `git diff <merge-sha>^1 <merge-sha>` rồi thắc mắc tại sao Git KHÔNG in ra bất kỳ diff nào (mặc định `git show` trên merge commit chỉ in các dòng khác với CẢ HAI parent hoặc ẩn đi trong diff rỗng!).",
+    "seniorSolution": "Trong Git, một **Evil Merge** là Merge Commit đưa vào thay đổi *không nằm ở bất kỳ parent nào* (thường do giải quyết xung đột sai tay). Để soi chính xác sai lệch bên trong các Merge Commit, dùng **`git show --remerge-diff <merge-sha>`** (Git 2.36+ — tự động tái tạo bản merge sạch giả định rồi diff với bản merge thực tế bạn đã commit!) hoặc **`git log -p --cc -S \"checkPermission\"`** (`--cc` hiển thị combined diff của merge conflict resolution). Kết hợp **`git bisect`** tự động tìm chính xác merge commit thủ phạm trong O(log N) bước.",
+    "pros": [
+      "`--remerge-diff` phơi bày 100% rõ ràng mọi thay đổi thủ công hoặc xóa nhầm trong lúc resolve conflict mà lệnh `git show` thường che khuất.",
+      "Nhanh chóng chỉ ra thủ phạm để revert/cherry-pick vá lại bản security fix đã bị mất."
+    ],
+    "cons": [
+      "Cờ `--remerge-diff` chỉ có từ Git >= 2.36 (các bản Git cũ hơn phải dùng `--cc` hoặc tự diff với kết quả `git merge-tree`).",
+      "Chạy trên hàng nghìn merge commit tốn CPU tái tạo merge tree nếu không giới hạn đường dẫn file (`-- path/to/Security.java`)."
+    ],
+    "practicalProof": "git show --remerge-diff <merge-sha>\n# Hoặc tìm lịch sử bao gồm cả merge resolution cho 1 từ khóa:\ngit log -p --cc -S \"validateUserRole\" -- src/",
+    "tags": [
+      "EvilMerge",
+      "RemergeDiff",
+      "GitForensics",
+      "MergeConflict",
+      "Security"
+    ]
+  },
+  {
+    "id": "Q-GIT-ANA-32",
+    "domain": "Git & Repository Engineering",
+    "domainCode": "GIT",
+    "category": "Phân Tích & Điều Tra Sự Cố",
+    "theme": "Sự Cố Git Submodules (`unadvertised object` / Quên Push Submodule) Làm Vỡ Build CI",
+    "question": "Mổ xẻ nguyên nhân trên máy dev chạy build vượt qua 100% test, nhưng ngay khi push PR lên GitHub Actions, pipeline CI lập tức sập với thông báo `fatal: Fetched in submodule path 'libs/proto', but it did not contain a4f9c21... Direct fetching of that commit failed`?",
+    "scenarioContext": "Repo chính dùng Git Submodule trỏ vào repo `proto-contracts`. Dev vào thư mục `libs/proto`, tạo commit `a4f9c21`, rồi quay ra repo chính commit con trỏ Gitlink `a4f9c21` và chỉ `git push` ở repo chính.",
+    "juniorTrap": "Chạy lại CI pipeline vài lần hoặc xóa thư mục `.git/modules` rồi clone lại trên máy dev để thử (mà không nhận ra commit `a4f9c21` mới chỉ nằm trên ổ cứng laptop của dev!).",
+    "seniorSolution": "Repo cha trong Git KHÔNG lưu nội dung file của Submodule — nó chỉ lưu một đối tượng đặc biệt gọi là **Gitlink (mode `160000`) chứa đúng 1 chuỗi SHA-1 (`a4f9c21`)** trỏ sang repo con. Lỗi xảy ra khi dev đã commit SHA `a4f9c21` lên repo cha và `git push`, nhưng lại **quên push commit `a4f9c21` bên trong thư mục submodule** (hoặc dùng commit ở nhánh cục bộ chưa đẩy lên remote `proto-contracts`, hoặc server Git không cho fetch unadvertised object chưa gắn vào ref/nhánh nào!). Khắc phục & phòng ngừa: chạy `git push --recurse-submodules=check` (hoặc `=on-demand`) làm cấu hình mặc định (`git config --global push.recurseSubmodules check`) để Git **chặn đứng `git push` ở repo cha** nếu submodule chưa được push trước!",
+    "pros": [
+      "Cấu hình `push.recurseSubmodules=check` (hoặc `on-demand`) chặn triệt để lỗi CI vỡ build do quên push submodule ngay từ laptop dev.",
+      "Hiểu rõ cơ chế Gitlink `160000` giúp phân biệt lỗi Detached HEAD submodule và lỗi thiếu object trên remote."
+    ],
+    "cons": [
+      "Git Submodules vẫn dễ gây ma sát vận hành cao (Detached HEAD mặc định, xung đột Gitlink liên tục khi nhiều team cùng sửa proto); ở quy mô trung bình trở lên nên thay bằng package registry (Maven/npm) hoặc Monorepo.",
+      "Một số CI runner cũ cần cấp thêm PAT/Deploy Key đa repo mới có quyền `actions/checkout` `submodules: recursive`."
+    ],
+    "practicalProof": "git config --global push.recurseSubmodules check\n# Cập nhật & đồng bộ submodule khi kéo code:\ngit submodule update --init --recursive",
+    "tags": [
+      "GitSubmodules",
+      "Gitlink",
+      "CICD",
+      "Troubleshooting",
+      "GitWorkflow"
+    ]
+  },
+  {
+    "id": "Q-GIT-ANA-33",
+    "domain": "Git & Repository Engineering",
+    "domainCode": "GIT",
+    "category": "Phân Tích & Điều Tra Sự Cố",
+    "theme": "Xung Đột Line Ending (`CRLF` vs `LF`) Gây Diff 10,000 Dòng & Lỗi Container `/bin/sh^M`",
+    "question": "Phân tích hai hậu quả liên hoàn khi 1 dev Windows không cấu hình Git đồng nhất đẩy PR lên repo: (1) PR hiển thị **2,500 dòng thay đổi đỏ-xanh toàn bộ file** dù chỉ sửa đúng 2 dòng code; (2) Container Linux Docker khởi động crash ngay với lỗi `exec ./entrypoint.sh: no such file or directory` dù file thực sự nằm ngay đó?",
+    "scenarioContext": "Dev Windows mở và lưu `entrypoint.sh` kèm mã nguồn bằng chế độ CRLF (`\\r\\n`), sau đó commit đẩy lên CI Docker Linux.",
+    "juniorTrap": "Bảo từng lập trình viên tự chỉnh tay cài đặt VSCode từng người hoặc thêm `dos2unix` vào Dockerfile runtime làm chữa cháy phần ngọn.",
+    "seniorSolution": "Lỗi thứ nhất đến từ việc lưu `\\r\\n` (CRLF) vào Git repository làm thay đổi checksum byte của mọi dòng trong file. Lỗi thứ hai kinh điển trên Linux: dòng shebang đầu tiên `#!/bin/sh\\r` bị kernel Linux hiểu tên trình thông dịch là `/bin/sh^M` (dính ký tự `\\r` vào cuối đường dẫn!), dẫn tới lỗi `no such file or directory` cực kỳ khó hiểu! Giải pháp chuẩn gốc ở cấp Repository: commit file **`.gitattributes`** ngay ở root dự án (`* text=auto eol=lf`, `*.sh text eol=lf`, `*.bat text eol=crlf`, `*.png binary`) và chạy chuẩn hóa 1 lần `git add --renormalize .`. File `.gitattributes` ghi đè mọi thiết lập `core.autocrlf` hỗn loạn trên từng máy cá nhân.",
+    "pros": [
+      "`.gitattributes` ép buộc chuẩn `LF` đồng nhất vào Git object store bất kể dev dùng Windows, macOS hay Linux.",
+      "Ngăn chặn dứt điểm lỗi container crash `/bin/sh^M` và xóa bỏ các PR rác diff hàng nghìn dòng."
+    ],
+    "cons": [
+      "Commit chuẩn hóa `git add --renormalize .` đầu tiên sẽ chạm vào nhiều file lịch sử — nên thực hiện trong 1 commit riêng và gắn hash vào `.git-blame-ignore-revs` để giữ sạch `git blame`.",
+      "Cần khai báo đầy đủ đuôi file nhị phân (`.jar`, `.png`, `.woff2`) trong `.gitattributes` để Git không vô tình biến đổi byte file nhị phân."
+    ],
+    "practicalProof": "# File .gitattributes tại root repo:\n* text=auto eol=lf\n*.sh text eol=lf\n*.bat text eol=crlf\n*.jar binary\ngit add --renormalize .",
+    "tags": [
+      "GitAttributes",
+      "CRLF",
+      "DockerEntrypoint",
+      "LineEndings",
+      "CrossPlatform"
+    ]
+  },
+  {
+    "id": "Q-GIT-ANA-34",
+    "domain": "Git & Repository Engineering",
+    "domainCode": "GIT",
+    "category": "Phân Tích & Điều Tra Sự Cố",
+    "theme": "Bẫy Shallow Clone (`fetch-depth: 1`) Làm Hỏng `git describe`, `SonarQube` & `Semantic Release`",
+    "question": "Điều tra nguyên nhân sau khi bật `fetch-depth: 1` (Shallow Clone) để tăng tốc GitHub Actions từ 45 giây xuống 5 giây, pipeline bỗng gán sai phiên bản thành `v0.0.0-dev` (thay vì `v2.4.12`), SonarQube báo cáo sai 'New Code' lên toàn bộ repo cũ, và lệnh `git merge-base` trong CI bị lỗi?",
+    "scenarioContext": "Nhiều pipeline hiện đại dùng `actions/checkout@v4` với cấu hình mặc định `fetch-depth: 1` để giảm thời gian clone.",
+    "juniorTrap": "Bỏ hoàn toàn Shallow Clone quay về `fetch-depth: 0` (kéo toàn bộ lịch sử 10 năm và file lớn hàng GB ở mọi job test đơn giản!).",
+    "seniorSolution": "**Shallow Clone (`depth=1`)** cắt đứt đồ thị DAG lịch sử, chỉ giữ đúng 1 snapshot commit HEAD không có parent và không có lịch sử tag/merge-base trước đó — khiến mọi công cụ dựa vào đồ thị commit (`git describe --tags`, SonarQube blame/diff so với `main`, JGit/Semantic-Release tính version bump, script tính danh sách microservice thay đổi qua `git diff origin/main...HEAD`) đều mất điểm neo hoặc thất bại! Giải pháp cân bằng hiệu năng & đầy đủ đồ thị DAG: thay vì `depth=1` hoặc full clone khổng lồ, sử dụng **Blobless Partial Clone (`git clone --filter=blob:none`)** (hoặc `fetch-depth: 0` riêng cho job Release/Sonar và chạy `git fetch --unshallow` / `--filter=blob:none`). Blobless clone tải **toàn bộ DAG commits, trees và tags** cực nhanh mà chỉ tải blob nội dung file của HEAD hiện tại!",
+    "pros": [
+      "`--filter=blob:none` giữ nguyên 100% đồ thị commit/tag/merge-base cho `git describe`, `git blame`, `merge-base` mà vẫn giảm 70–90% dung lượng tải.",
+      "Tách biệt cấu hình checkout nhẹ cho job unit test thường và checkout có lịch sử cho job SonarQube/Release."
+    ],
+    "cons": [
+      "Nếu chạy lệnh đọc nội dung lịch sử sâu (`git log -S` tìm chữ trong mọi commit cũ) trên Blobless clone, Git phải tải lắt nhắt từng blob thiếu qua mạng.",
+      "Chạy `git fetch --filter=blob:none` đòi hỏi Git server (GitHub/GitLab/Bitbucket hiện đại) hỗ trợ Partial Clone protocol v2."
+    ],
+    "practicalProof": "# Thay vì depth=1 gây cụt DAG, dùng Blobless clone hoặc fetch unshallow cho job cần lịch sử:\ngit clone --filter=blob:none https://github.com/org/repo.git\n# Hoặc trong GitHub Actions cho SonarQube/Release:\nwith: { fetch-depth: 0 }",
+    "tags": [
+      "ShallowClone",
+      "PartialClone",
+      "GitHubActions",
+      "SonarQube",
+      "CICD"
+    ]
+  },
+  {
+    "id": "Q-GIT-ANA-35",
+    "domain": "Git & Repository Engineering",
+    "domainCode": "GIT",
+    "category": "Phân Tích & Điều Tra Sự Cố",
+    "theme": "Lỗi Đổi Tên File Chỉ Khác Chữ Hoa/Thường (`UserService.java` -> `userservice.java`) Trên macOS/Windows",
+    "question": "Mổ xẻ nguyên nhân trên máy macOS của lập trình viên ứng dụng biên dịch xanh lè, `git status` báo sạch sẽ, nhưng ngay khi push lên CI Linux lại nổ lỗi biên dịch Java `duplicate class` hoặc `file UserService.java not found`?",
+    "scenarioContext": "Dev đổi tên file `UserDto.java` sang `UserDTO.java` bằng cách rename trong Finder/Explorer mà không dùng `git mv`, sau đó sửa code và push lên GitHub.",
+    "juniorTrap": "Bảo đồng đội xóa node_modules/target cache rồi thử `git add .` lại trên macOS.",
+    "seniorSolution": "Git mặc định theo dõi phân biệt hoa/thường (**case-sensitive**), nhưng hệ thống file mặc định của **macOS (APFS) và Windows (NTFS)** lại **case-insensitive** — nên Git khi `init` trên máy Mac/Windows tự đặt `core.ignorecase = true`! Khi đổi `UserDto.java` -> `UserDTO.java` trên đĩa, Git tưởng 2 tên đó là 1 file cũ nên KHÔNG cập nhật tên mới vào Index (`UserDto.java` vẫn nằm trong Git tree), hoặc trong trường hợp tạo mới file trùng tên khác hoa thường, trên Linux (case-sensitive) **cả 2 file `UserDto.java` và `UserDTO.java` cùng tồn tại song song** gây lỗi `duplicate class`! Khắc phục chuẩn: luôn đổi tên qua **`git mv UserDto.java UserDTO.java`** (hoặc `git mv -f`), dọn bản trùng lặp ở Linux/Index bằng `git rm --cached`, và bổ sung check CI từ chối PR chứa 2 đường dẫn trùng tên không phân biệt hoa/thường.",
+    "pros": [
+      "`git mv` cập nhật chính xác đường dẫn phân biệt hoa/thường trong Git Index ngay trên macOS và Windows.",
+      "Thêm check CI kiểm tra xung đột tên case-insensitive ngăn lỗi build giữa Dev Mac/Windows và Linux CI."
+    ],
+    "cons": [
+      "TUYỆT ĐỐI KHÔNG tự ý bật `git config core.ignorecase false` một cách mù quáng trên macOS/Windows — điều đó khiến Git tạo ra 2 entry song song khác hoa/thường trong repo chỉ trỏ về 1 file trên đĩa làm hỏng trạng thái Index nặng hơn!",
+      "Cần cẩn trọng khi đồng đội pull commit đổi hoa/thường (đôi khi cần `git rm --cached` sạch sẽ)."
+    ],
+    "practicalProof": "git mv -f src/UserDto.java src/UserDTO.java\n# Hoặc dọn khi đã lỡ tồn tại 2 bản khác hoa thường trong repo:\ngit ls-files | tr '[:upper:]' '[:lower:]' | uniq -d",
+    "tags": [
+      "CaseSensitivity",
+      "GitMv",
+      "macOS",
+      "CrossPlatform",
+      "Troubleshooting"
+    ]
+  },
+  {
+    "id": "Q-DOCKER-ANA-31",
+    "domain": "Docker & Containerization",
+    "domainCode": "DOCKER",
+    "category": "Phân Tích & Điều Tra Sự Cố",
+    "theme": "Rò Rỉ / Phình Bộ Nhớ Native Do glibc `malloc` Arenas Trong Java Container (`MALLOC_ARENA_MAX`)",
+    "question": "Mổ xẻ nguyên nhân ứng dụng Java chạy trên base image Debian/Ubuntu/RHEL dùng **glibc**, dù Heap + Metaspace + DirectMemory + Thread Stack trong `jcmd VM.native_memory` cộng lại chỉ có **650 MB**, nhưng RSS Container vẫn phình vọt lên **1.4 GB** và bị Linux OOMKiller xử trảm?",
+    "scenarioContext": "Pod chạy trên máy chủ Kubernetes host có **64 vCPU cores**, container đặt `limits.cpu: 2000m`, `limits.memory: 1Gi`. Ngay cả khi tải thấp sau vài giờ, Linux RSS cứ tăng dần vượt 1 GiB!",
+    "juniorTrap": "Hạ `-Xmx` xuống thật thấp (vd 300 MB) khiến GC chạy điên cuồng mà bộ nhớ RSS Native của Container vẫn chạm mốc 1 GiB.",
+    "seniorSolution": "Đây là bẫy kinh điển của bộ cấp phát bộ nhớ **glibc `ptmalloc2`**: để giảm lock contention đa luồng, glibc mặc định tạo tối đa **`8 * CPU_cores`** vùng nhớ **Memory Arenas** tách biệt (trên host 64-core, bất chấp cgroups limit chỉ là 2 vCPU, glibc vẫn thấy `/proc/cpuinfo` có 64 cores và có thể tạo hàng trăm Arenas x 64 MB mỗi arena!). Các cấp phát native từ JNI, ZIP/Gzip Deflater, DNS, hoặc Thread stacks để lại nhiều vùng `mmap` trống phân mảnh bên trong từng Arena không trả ngay cho OS (`RSS` cao giả tạo khiến cgroup OOMKiller bắn `Exit Code 137`). Hướng xử lý chuẩn: (1) Thiết lập biến môi trường **`MALLOC_ARENA_MAX=2`** (hoặc `4`) trong Dockerfile/Kubernetes Deployment để khóa số lượng arena của glibc; (2) Với hệ thống hiệu năng cao gặp nặng với glibc, cân nhắc dùng **`jemalloc`** (`LD_PRELOAD=/usr/lib/x86_64-linux-gnu/libjemalloc.so.2`) có cơ chế trả page nhàn rỗi về OS rất tích cực.",
+    "pros": [
+      "Đặt `MALLOC_ARENA_MAX=2` thường cắt giảm tức thì 20–40% lượng RAM RSS dư thừa trong các container Java chạy trên Node nhiều CPU core.",
+      "Dùng `jemalloc` vừa kiểm soát phân mảnh native cực tốt vừa cung cấp profiler soi chi tiết cấp phát C/JNI."
+    ],
+    "cons": [
+      "Nếu ứng dụng có hàng trăm thread cấp phát native C/JNI cực kỳ dày đặc, ép `MALLOC_ARENA_MAX=1` quá thấp có thể gây nhẹ lock contention trong `malloc` (mức `2` hoặc `4` thường cân bằng tối ưu).",
+      "Phải test kiểm chứng cùng workload thật vì hành vi glibc khác với musl libc trên Alpine."
+    ],
+    "practicalProof": "ENV MALLOC_ARENA_MAX=2\n# Kiểm tra bản đồ bộ nhớ process Linux:\npmap -x 1 | sort -nk2 | tail -n 20",
+    "tags": [
+      "Glibc",
+      "MallocArena",
+      "OOMKilled",
+      "NativeMemory",
+      "LinuxContainers"
+    ]
+  },
+  {
+    "id": "Q-DOCKER-ANA-32",
+    "domain": "Docker & Containerization",
+    "domainCode": "DOCKER",
+    "category": "Phân Tích & Điều Tra Sự Cố",
+    "theme": "Kubernetes Node Cạn `nf_conntrack` (`table full, dropping packet`) Gây Rớt Kết Nối Ngẫu Nhiên",
+    "question": "Chẩn đoán sự cố bí ẩn trên cụm Kubernetes: CPU/RAM cả ứng dụng lẫn Database đều dưới 40%, nhưng cứ vào giờ cao điểm lại có ~1–2% lời gọi HTTP/Redis/DNS giữa các Pod bị **timeout hoàn toàn ở pha TCP SYN** và xuất hiện dòng `nf_conntrack: table full, dropping packet` trong `dmesg` của Worker Node?",
+    "scenarioContext": "Mỗi Worker Node chạy 40 Pods microservice giao tiếp tần suất cao (ngắn hạn, không Keep-Alive và rất nhiều DNS UDP lookup `ndots:5`).",
+    "juniorTrap": "Tăng timeout HTTP client trong Spring Boot hoặc scale thêm Pods lên cùng Worker Node (càng tạo thêm nhiều kết nối ngắn hạn làm bảng conntrack đầy nhanh hơn!).",
+    "seniorSolution": "Mạng Service IP / kube-proxy (chế độ `iptables` hoặc `IPVS`) trên Linux sử dụng Netfilter **`nf_conntrack`** ở Kernel để ghi nhớ trạng thái NAT của mọi luồng TCP/UDP đi qua Node. Mỗi Node thường có giới hạn `net.netfilter.nf_conntrack_max` mặc định chỉ ~`65,536` hoặc `131,072` dòng — một kết nối TCP đóng vẫn nằm lại trong conntrack tới **120 giây** (`TIME_WAIT`), và mỗi DNS lookup UDP `ndots:5` đẻ ra hàng loạt entry conntrack! Khi bảng đầy, Linux Kernel **im lặng thả rơi (drop) gói tin `SYN` mới**, gây timeout không rõ nguyên nhân ở ứng dụng. Cách khắc phục gốc: (1) Bật **HTTP Keep-Alive Connection Pooling** (Apache HttpClient/WebClient/Jedis/Lettuce) để tái sử dụng kết nối dài thay vì mở đóng mỗi request; (2) Giảm DNS query thừa bằng cấu hình `ndots:2` hoặc NodeLocal DNSCache; (3) Tăng `nf_conntrack_max` và `nf_conntrack_buckets` tương xứng ở cấp DaemonSet/Node Sysctl (hoặc chuyển sang **Cilium eBPF kube-proxy replacement** bỏ qua conntrack nội bộ).",
+    "pros": [
+      "HTTP Connection Pool + NodeLocal DNSCache cắt giảm 80–95% số lượng entry conntrack phát sinh mỗi giây trên Node.",
+      "Tăng `nf_conntrack_max` hoặc chuyển sang eBPF giải phóng hoàn toàn nút cổ chai trạng thái NAT."
+    ],
+    "cons": [
+      "Mỗi entry conntrack tiêu tốn ~320 bytes Kernel Slab RAM (không nằm trong Pod memory limit) — tăng `nf_conntrack_max` quá cao trên Node RAM nhỏ cần tính toán Slab budget.",
+      "Chỉ tăng `nf_conntrack_max` mà không sửa client mở đóng TCP socket không pooling thì khi traffic gấp đôi vẫn sẽ chạm trần lại."
+    ],
+    "practicalProof": "sysctl net.netfilter.nf_conntrack_count net.netfilter.nf_conntrack_max\ndmesg -T | grep -i conntrack",
+    "tags": [
+      "Conntrack",
+      "KubernetesNetworking",
+      "PacketDrop",
+      "LinuxKernel",
+      "eBPF"
+    ]
+  },
+  {
+    "id": "Q-DOCKER-ANA-33",
+    "domain": "Docker & Containerization",
+    "domainCode": "DOCKER",
+    "category": "Phân Tích & Điều Tra Sự Cố",
+    "theme": "Rủi Ro Supply Chain & Lệch Phiên Bản Do Dùng Mutable Docker Tags (`:latest`, `:v1`, `:java21`)",
+    "question": "Phân tích kịch bản một Kubernetes Pod bị CrashLoopBackOff hoặc dính lỗ hổng sau khi Cluster Autoscaler kéo lên một Node mới vào lúc 3 giờ sáng, mặc dù không có bất kỳ ai chạy CI/CD deploy code mới trong 2 tuần qua?",
+    "scenarioContext": "Dockerfile dùng `FROM eclipse-temurin:21-jre` (mutable tag) và Deployment YAML dùng `image: registry.internal/checkout:prod-latest` kèm `imagePullPolicy: Always`.",
+    "juniorTrap": "Đổi `imagePullPolicy` sang `IfNotPresent` để node mới... lấy hên xui không cần kéo lại? (Thực ra node mới hoàn toàn trắng cache vẫn PHẢI kéo từ registry, dẫn đến mỗi Node trong cùng cụm chạy một phiên bản binary khác nhau!).",
+    "seniorSolution": "Tag của OCI/Docker Image là **biến tham chiếu có thể ghi đè (mutable pointer)** — hoàn toàn khác với Commit SHA bất biến! Khi `:prod-latest` hay `:21-jre` được đẩy đè bản mới lên Registry (ví dụ bản cập nhật base OS đổi phiên bản glibc/OpenSSL hoặc 1 job staging lỡ push đè `:latest`), Node cũ giữ cached layer cũ trong khi Node mới kéo về digest mới -> tạo ra **Cluster Node Drift (2 Pod cùng ReplicaSet chạy 2 binary khác nhau)**! Giải pháp chuẩn Production & SLSA Supply Chain: (1) Đóng dấu Image mọi release bằng **Immutable Git SHA / SemVer tag** (`checkout:v1.8.4-9f3a2c1`) và cấu hình Registry bật **Tag Immutability**. (2) Trong Kubernetes manifest và `FROM` Dockerfile, **pin thẳng theo SHA-256 Digest (`image@sha256:e3b0c44...`)** kèm chữ ký xác thực bằng **Cosign** trước khi Admission Controller cho phép chạy.",
+    "pros": [
+      "Đảm bảo 100% Reproducible Builds và tính đồng nhất tuyệt đối giữa toàn bộ các Node trong cụm (zero node drift).",
+      "Ngăn chặn tấn công Supply Chain tráo đổi tag container trên Registry."
+    ],
+    "cons": [
+      "Pin digest (`@sha256:...`) khiến việc cập nhật bản vá CVE cho base image đòi hỏi bot tự động (như Renovate/Dependabot) mở PR nâng digest định kỳ.",
+      "Chuỗi digest dài kém thân thiện khi con người đọc nhanh YAML (nên giữ cả tag gợi nhớ + digest: `nginx:1.27.2@sha256:...`)."
+    ],
+    "practicalProof": "FROM gcr.io/distroless/java21-debian12@sha256:8f2e...\n# Bật Tag Immutability trên ECR/GAR/Harbor và verify chữ ký:\ncosign verify --key cosign.pub ghcr.io/org/checkout@sha256:...",
+    "tags": [
+      "SupplyChainSecurity",
+      "ImageDigest",
+      "Kubernetes",
+      "Reproducibility",
+      "Docker"
+    ]
+  },
+  {
+    "id": "Q-DOCKER-ANA-34",
+    "domain": "Docker & Containerization",
+    "domainCode": "DOCKER",
+    "category": "Phân Tích & Điều Tra Sự Cố",
+    "theme": "Thảm Họa Restart Dây Chuyền Do Đặt Kiểm Tra Database Bên Trong `Liveness Probe`",
+    "question": "Phân tích tại sao một sự cố mạng chớp nhoáng 10 giây làm PostgreSQL chậm lại lại biến thành **sự cố mất điện hoàn toàn kéo dài 45 phút**: toàn bộ 50 Pod Spring Boot đồng loạt rơi vào `CrashLoopBackOff` và liên tục nã bão kết nối vào DB ngay cả khi DB đã hồi phục?",
+    "scenarioContext": "Nhóm DevOps trỏ cả `readinessProbe` lẫn `livenessProbe` vào cùng một endpoint `/actuator/health` (mặc định có kiểm tra cả `DataSourceHealthIndicator` tới Postgres và `RedisHealthIndicator`).",
+    "juniorTrap": "Tăng `failureThreshold` của Liveness Probe lên 6 lần hoặc tăng timeout kết nối DB lên 30 giây.",
+    "seniorSolution": "Đây là sai lầm thiết kế Kubernetes kinh điển: **trộn lẫn ngữ nghĩa của Readiness Probe và Liveness Probe**! (1) Khi DB tạm gián đoạn 10 giây, `DataSourceHealthIndicator` trả `503 DOWN`. (2) Vì **`livenessProbe`** trỏ chung endpoint đó, Kubelet kết luận sai rằng *tiến trình JVM đã chết* và **gửi SIGKILL restart toàn bộ 50 Pod cùng lúc**! (3) Trong lúc cả 50 Pod khởi động lại đồng loạt, chúng ngốn 100% CPU Node cho JVM classloading + Spring IoC + Flyway, đồng thời 50 HikariCP pool dội bão kết nối vào DB đang yếu khiến DB tiếp tục chậm -> vòng lặp `Liveness Fail -> Kill -> Boot Storm` bất tận! Cách thiết kế chuẩn: tách biệt rõ ràng qua Spring Boot Health Groups (`/actuator/health/liveness` và `/actuator/health/readiness`): **`livenessProbe` CHỈ được phép kiểm tra sức khỏe nội bộ tiến trình JVM** (`ping`, deadlock check — **TUYỆT ĐỐI KHÔNG check DB/Redis/External API**), còn **`readinessProbe`** mới check kết nối DB/dependencies để tạm rút Pod khỏi Load Balancer Service mà KHÔNG giết Pod!",
+    "pros": [
+      "Khi DB bị chậm, Kubernetes chỉ tạm ngắt traffic qua `readinessProbe` và tự phục hồi tức thì ngay giây DB sống lại — 0 lần restart Pod.",
+      "Tránh hoàn toàn thảm họa Boot Storm giết chết cụm CPU lẫn Database khi khôi phục."
+    ],
+    "cons": [
+      "Nếu tất cả Pod đều fail Readiness cùng lúc khi DB lỗi nhẹ không đáng (e.g., lỗi 1 dependency phụ như Analytics DB không thiết yếu), hệ thống vẫn trả 503 toàn cụm — chỉ đưa các dependency sống còn (Critical DB) vào `readiness` group.",
+      "Cần cấu hình `management.endpoint.health.probes.enabled=true` tường minh ở Spring Boot."
+    ],
+    "practicalProof": "management.endpoint.health.probes.enabled: true\nmanagement.endpoint.health.group.readiness.include: readinessState,db\nmanagement.endpoint.health.group.liveness.include: livenessState # KHÔNG bao gồm db/redis!",
+    "tags": [
+      "LivenessProbe",
+      "ReadinessProbe",
+      "Kubernetes",
+      "CascadingFailure",
+      "SpringBootActuator"
+    ]
+  },
+  {
+    "id": "Q-DOCKER-ANA-35",
+    "domain": "Docker & Containerization",
+    "domainCode": "DOCKER",
+    "category": "Phân Tích & Điều Tra Sự Cố",
+    "theme": "Ảo Tưởng Dung Lượng & Bảo Mật Khi Xóa File Ở Layer Sau (`RUN rm`) Trong OverlayFS",
+    "question": "Mổ xẻ tại sao bạn đã chạy `RUN rm -rf /tmp/huge-sdk.tar.gz ~/.m2 /etc/secrets.json` ở dòng cuối Dockerfile, `docker exec` vào xem thấy file đã biến mất 100%, nhưng dung lượng Image đẩy lên Registry vẫn nặng **950 MB** và chuyên gia bảo mật vẫn trích xuất nguyên vẹn được `secrets.json`?",
+    "scenarioContext": "Dockerfile viết `COPY secrets.json .` hoặc `RUN curl ... -o huge.tar.gz` ở bước trên, rồi đến lệnh `RUN rm ...` ở bước tiếp theo.",
+    "juniorTrap": "Thử chạy thêm `RUN apt-get clean && rm -rf /var/lib/apt/lists/*` ở một câu `RUN` riêng biệt khác phía dưới rồi thắc mắc sao image vẫn to nguyên.",
+    "seniorSolution": "Bản chất nằm ở kiến trúc **Union Filesystem (OverlayFS) Immutable Layers** của Docker/OCI: mỗi chỉ thị `COPY`/`RUN` tạo ra một **layer mới chỉ-đọc (immutable)** đóng băng vĩnh viễn tại thời điểm kết thúc lệnh đó! Khi bạn chạy `RUN rm secrets.json` ở một layer *mới* bên dưới, OverlayFS **KHÔNG hề sửa hay thu hồi dữ liệu của layer phía trên** — nó chỉ tạo ra một tệp đánh dấu ẩn (**whiteout file** `.wh.secrets.json`) trong layer mới để che giấu file đó ở góc nhìn hợp nhất (merged view). Vì vậy: (1) Dung lượng image vẫn bằng tổng tất cả layer (`COPY/curl` layer + whiteout layer = 950 MB). (2) Bất kỳ ai chạy `docker save` hoặc giải nén từng tarball layer đều đọc được nguyên văn `secrets.json` cũ! Cách xử lý chuẩn: tải, giải nén và xóa file tạm **trong CÙNG 1 lệnh `RUN ... && rm -rf ...` duy nhất**, sử dụng **Multi-Stage Build** chỉ `COPY --from=builder` đúng artifact sạch cuối cùng, và đối với thông tin nhạy cảm khi build phải dùng **`RUN --mount=type=secret`**.",
+    "pros": [
+      "Giảm mạnh dung lượng image thực tế trên Registry và loại bỏ hoàn toàn dấu vết file nhạy cảm khỏi mọi layer lịch sử.",
+      "Dùng `dive <image>` kiểm tra trực quan hiệu quả tối ưu từng layer trước khi phát hành."
+    ],
+    "cons": [
+      "Gộp nhiều bước cài đặt vào 1 câu lệnh `RUN` duy nhất làm giảm khả năng tái sử dụng cache giữa chừng (nên tách `COPY pom.xml` + BuildKit cache mount `--mount=type=cache` kết hợp multi-stage build).",
+      "Xử lý các image legacy đã lỡ lộ secret trong layer cũ bắt buộc phải rotate secret ngay, không chỉ build đè tag mới."
+    ],
+    "practicalProof": "# SAI (tạo whiteout, vẫn giữ file ở layer 1): RUN curl ... && ... \n# ĐÚNG: Xóa trong cùng 1 RUN hoặc tách sang Multi-stage + BuildKit secret:\nRUN --mount=type=secret,id=npm_token npm ci && rm -rf ~/.npm",
+    "tags": [
+      "OverlayFS",
+      "DockerLayers",
+      "WhiteoutFile",
+      "ImageSize",
+      "ContainerSecurity"
+    ]
+  },
+  {
+    "id": "Q-SQL-ANA-31",
+    "domain": "SQL & Database Performance",
+    "domainCode": "SQL",
+    "category": "Phân Tích & Điều Tra Sự Cố",
+    "theme": "PostgreSQL Parameter Sniffing / Plan Flipping (Generic Plan Sau Lần Chạy Thứ 5 Với PreparedStatement)",
+    "question": "Phân tích hiện tượng cực kỳ quái dị trên PostgreSQL Production: một câu truy vấn `SELECT * FROM orders WHERE tenant_id = $1 AND status = $2` chạy bằng PreparedStatement ổn định ở **2ms trong 5 lần đầu tiên**, bỗng nhiên **từ lần thứ 6 trở đi** lại chậm lên **4,500ms (Seq Scan)** dù tham số truyền vào là `tenant_id` nhỏ ít dữ liệu?",
+    "scenarioContext": "Bảng `orders` có 50 triệu dòng bị lệch phân phối cực đoan (Data Skew): `tenant_id = 1` (khách VIP) chiếm 49 triệu dòng; 999 tenant còn lại mỗi tenant chỉ có 5,000 dòng. Ứng dụng dùng JDBC PreparedStatement (ngưỡng mặc định `prepareThreshold = 5`).",
+    "juniorTrap": "Thấy `Seq Scan` trên Prod rồi chạy thử câu SQL thô (literal value) trong DBeaver/pgAdmin lại thấy ra `Index Scan` mất 2ms, tưởng DB bị ma ám hoặc chạy `ANALYZE` liên tục mà không hết.",
+    "seniorSolution": "Đây là cơ chế chuyển đổi **Custom Plan -> Generic Plan** của PostgreSQL Planner (cũng gặp dưới dạng Parameter Sniffing trên SQL Server)! Trong **5 lần thực thi đầu tiên** của một PreparedStatement (`prepareThreshold = 5`), Postgres lập **Custom Plan** dựa trên giá trị tham số cụ thể `$1` (thấy `tenant_id = 99` có 5k dòng -> dùng `Index Scan` mất 2ms). Đến **lần thứ 6**, Planner tạo một **Generic Plan** dùng giá trị trung bình thống kê toàn bảng (không biết `$1` là ai) — thấy mật độ trung bình cao nên ước lượng `Seq Scan` rẻ hơn `Custom Plan` trung bình -> khóa chặt toàn bộ các lần gọi tiếp theo vào **`Seq Scan` 4.5 giây** cho cả tenant nhỏ! Khắc phục chuẩn: (1) Nếu có Skew cực đoan, đặt `plan_cache_mode = force_custom_plan` ở cấp session/query hoặc dùng **`prepareThreshold=0`** trên kết nối JDBC nếu cần lập kế hoạch theo từng tham số (chỉ cho query skew, đánh đổi CPU parse nhẹ). (2) Tối ưu kiến trúc dữ liệu bằng **Partial Index** hoặc **Partitioning** tách riêng tenant khổng lồ.",
+    "pros": [
+      "Hiểu đúng ngưỡng `5 custom executions` giải thích và dứt điểm ngay các ca suy giảm hiệu năng đột ngột chỉ xảy ra qua JDBC PreparedStatement.",
+      "Partial Index hoặc `force_custom_plan` đưa truy vấn tenant nhỏ quay về 2ms ổn định."
+    ],
+    "cons": [
+      "Đặt `force_custom_plan` toàn cục làm mất lợi thế tiết kiệm CPU Planner cho hàng triệu query đồng đều không có data skew (nên chỉ bật cho session/statement có skew hoặc nâng cấp thống kê histogram + Partial Index).",
+      "Mỗi lần lập Custom Plan vẫn tốn thêm microseconds CPU phân tích cây kế hoạch trên PostgreSQL."
+    ],
+    "practicalProof": "-- Kiểm tra nguyên nhân bằng EXPLAIN ANALYZE trên PREPARE statement sau 6 lần EXECUTE!\nSET plan_cache_mode = 'force_custom_plan'; -- Hoặc tạo Partial Index cho trạng thái hiếm",
+    "tags": [
+      "PostgreSQL",
+      "GenericPlan",
+      "ParameterSniffing",
+      "PreparedStatement",
+      "QueryPlanner"
+    ]
+  },
+  {
+    "id": "Q-SQL-ANA-32",
+    "domain": "SQL & Database Performance",
+    "domainCode": "SQL",
+    "category": "Phân Tích & Điều Tra Sự Cố",
+    "theme": "Mất Tối Ưu PostgreSQL HOT Update Gây Bão Index Bloat Khi Bảng Có Quá Nhiều Index",
+    "question": "Mổ xẻ nguyên nhân một bảng `driver_locations` chỉ có 2 triệu dòng (lẽ ra chỉ nặng 300 MB) lại phình to lên tới **18 GB** sau 1 tuần và ghi IOPS tăng gấp 8 lần khi mỗi giây có 5,000 câu lệnh `UPDATE driver_locations SET lat = ?, lon = ?, updated_at = NOW() WHERE driver_id = ?`?",
+    "scenarioContext": "Trên bảng `driver_locations`, ngoài khóa chính `(driver_id)`, team đã tạo thêm 4 index phụ trong đó có `idx_updated_at ON driver_locations(updated_at)`.",
+    "juniorTrap": "Cố tăng tần suất `autovacuum` chạy liên tục mỗi giây hoặc định kỳ chạy `VACUUM FULL` khóa cứng toàn bộ bảng gây downtime.",
+    "seniorSolution": "Trong PostgreSQL (khác với InnoDB update in-place), mọi `UPDATE` thực chất là **`DELETE` bản ghi cũ + `INSERT` phiên bản tuple mới** (`MVCC`). Để tránh cập nhật tất cả các Index khi chỉ sửa cột không đánh index, Postgres có cơ chế **HOT Update (Heap-Only Tuple)**: nếu phiên bản mới nằm vừa trong **cùng 1 trang Heap 8 KB** và **KHÔNG có cột nào thuộc bất kỳ Index nào bị sửa**, Postgres không cần chạm vào bất kỳ B-Tree Index nào! Ngược lại, chỉ vì bạn đánh Index lên cột `updated_at` (cột bị sửa trong MỌI câu `UPDATE`!), **100% câu lệnh UPDATE bị vô hiệu hóa HOT Update (`Non-HOT Update`)** — buộc Postgres phải chèn hàng nghìn con trỏ rác mới vào CẢ 5 B-Tree Index ở mỗi câu UPDATE -> phình Index Bloat 18 GB và bão WAL! Giải pháp: (1) Xóa ngay các index không thực sự cần trên cột hay bị `UPDATE` liên tục (chỉ giữ trên cột bất biến hoặc đưa tọa độ live sang Redis). (2) Giảm **`fillfactor = 70` (hoặc `80`)** trên bảng hay update để chừa 20–30% chỗ trống trong mỗi trang Heap 8 KB cho **HOT Update** hoạt động tối đa!",
+    "pros": [
+      "Khôi phục HOT Update (`fillfactor = 75` + bỏ index cột thay đổi liên tục) giúp giảm 70–90% WAL write amplification và chặn đứng Index Bloat.",
+      "Giảm mạnh áp lực I/O cho quá trình `autovacuum` nền."
+    ],
+    "cons": [
+      "Giảm `fillfactor` xuống `75` làm bảng ban đầu chiếm thêm ~25% dung lượng đĩa và Buffer Pool RAM khi quét tuần tự.",
+      "Dữ liệu telemetry tọa độ tần suất cực cao vẫn phù hợp hơn nếu lưu tầng nóng ở Redis và chỉ ghi chốt chặng xuống PostgreSQL."
+    ],
+    "practicalProof": "-- Kiểm tra tỷ lệ n_tup_hot_upd / n_tup_upd:\nSELECT relname, n_tup_upd, n_tup_hot_upd FROM pg_stat_user_tables WHERE relname = 'driver_locations';\nALTER TABLE driver_locations SET (fillfactor = 75);",
+    "tags": [
+      "HOTUpdate",
+      "PostgreSQL",
+      "IndexBloat",
+      "Fillfactor",
+      "MVCC"
+    ]
+  },
+  {
+    "id": "Q-SQL-ANA-33",
+    "domain": "SQL & Database Performance",
+    "domainCode": "SQL",
+    "category": "Phân Tích & Điều Tra Sự Cố",
+    "theme": "Ô Nhiễm Buffer Pool (Buffer Pool Pollution) Do BI Full Table Scan Đẩy Sạch Trang Nóng Của OLTP",
+    "question": "Chẩn đoán sự cố: cứ đúng 09:00 sáng khi đội Data Analyst chạy 1 câu báo cáo quét tuần tự bảng lịch sử cũ trên MySQL InnoDB, độ trễ toàn bộ API thanh toán OLTP lại tăng vọt từ 5ms lên 400ms trong suốt 30 phút tiếp theo ngay cả sau khi câu báo cáo đã chạy xong?",
+    "scenarioContext": "InnoDB Buffer Pool có dung lượng 32 GB vừa đủ chứa toàn bộ working set nóng của 1 giờ giao dịch gần nhất; bảng lịch sử giao dịch năm ngoái nặng 80 GB.",
+    "juniorTrap": "Thấy query lúc 9:00 chạy xong rồi mà API vẫn chậm nên kết luận vô lý là 'hiệu ứng tâm lý' hoặc tăng `innodb_buffer_pool_size` mù quáng mà không tách tải.",
+    "seniorSolution": "Đây là hiện tượng **Buffer Pool Contamination / Cache Pollution**: câu báo cáo `Seq Scan` đọc 80 GB dữ liệu lịch sử nguội chạy ngang qua **InnoDB Buffer Pool (32 GB)** và đẩy sạch (evict) toàn bộ 32 GB trang B+Tree nóng của hệ thống OLTP ra khỏi RAM! Sau khi báo cáo kết thúc, mỗi request thanh toán của khách hàng gặp **Cache Miss** phải đọc từ ổ đĩa vật lý (`Disk IOPS spike`) suốt 30 phút cho tới khi Buffer Pool được 'hâm nóng' lại! (Ghi chú: InnoDB có `innodb_old_blocks_pct` / midpoint insertion list nhưng vẫn không ngăn hết khi analyst có điều kiện sort/join truy cập lặp trong vài giây; Postgres dùng Ring Buffer 256KB cho `Seq Scan` nhưng `Index Scan` phạm vi rộng vẫn có thể làm nhiễu `shared_buffers`). Giải pháp triệt để: **Tách hoàn toàn workload BI/Analytics sang Read Replica riêng biệt (hoặc OLAP ClickHouse/BigQuery)** + khóa tài khoản Analyst trên Primary DB + thiết lập `innodb_old_blocks_time = 1000`.",
+    "pros": [
+      "Tách Read Replica / OLAP bảo vệ tuyệt đối Buffer Pool Cache Hit Ratio (>99%) cho luồng tạo doanh thu OLTP.",
+      "`innodb_old_blocks_time=1000` ngăn các trang đọc lướt 1 lần lọt lên vùng Young List của InnoDB."
+    ],
+    "cons": [
+      "Tốn chi phí vận hành Read Replica riêng hoặc pipeline CDC sang kho dữ liệu phân tích (ClickHouse/Snowflake).",
+      "Báo cáo trên Read Replica chấp nhận trễ replication vài trăm mili-giây đến vài giây so với Primary."
+    ],
+    "practicalProof": "SHOW ENGINE INNODB STATUS\\G -- Kiểm tra Buffer pool hit rate & Pages read/s\nSET GLOBAL innodb_old_blocks_time = 1000; -- Chống full scan đẩy trang nóng",
+    "tags": [
+      "BufferPool",
+      "CachePollution",
+      "InnoDB",
+      "OLTPvsOLAP",
+      "ReadReplica"
+    ]
+  },
+  {
+    "id": "Q-SQL-ANA-34",
+    "domain": "SQL & Database Performance",
+    "domainCode": "SQL",
+    "category": "Phân Tích & Điều Tra Sự Cố",
+    "theme": "Tại Sao `SELECT COUNT(*)` Chậm Kinh Hoàng Trên PostgreSQL MVCC (Khác Với Ước Lượng Statistics)?",
+    "question": "Phân tích tại sao câu lệnh `SELECT COUNT(*) FROM orders;` trên MySQL MyISAM cũ chạy mất 1ms, nhưng trên PostgreSQL (hoặc InnoDB) lại mất tới **14 giây** và ngốn hàng GB Disk I/O khi bảng có 80 triệu dòng — và khi nào nên thay thế bằng phương án gì?",
+    "scenarioContext": "Dashboard Admin tải trang chủ nào cũng bắn `SELECT COUNT(*) FROM orders` để hiện tổng số đơn hàng, làm nghẽn CPU cụm PostgreSQL mỗi lần mở trang.",
+    "juniorTrap": "Thay `COUNT(*)` thành `COUNT(1)` hoặc `COUNT(id)` vì lầm tưởng `COUNT(1)` nhanh hơn, hoặc chê Postgres chậm hơn MySQL MyISAM.",
+    "seniorSolution": "Dưới kiến trúc **MVCC (Multi-Version Concurrency Control)** của PostgreSQL và MySQL InnoDB, tại cùng một thời điểm có thể tồn tại nhiều transaction song song thấy số lượng dòng khác nhau — **Database KHÔNG THỂ lưu một bộ đếm `total_rows` toàn cục duy nhất** vì làm vậy sẽ tạo điểm khóa tuần tự hóa giết chết khả năng ghi song song! Do đó `SELECT COUNT(*)` bắt buộc phải đếm từng dòng hợp lệ với Snapshot hiện tại (trên Postgres phải quét toàn bộ Index + **kiểm tra `Visibility Map`** xem trang có `all-visible` chưa; nếu bảng mới cập nhật chưa Vacuum kịp, nó phải nhảy vào đọc từng trang Heap table!). Cách xử lý theo bài toán thực tế: (1) Cho phân trang UI -> bỏ đếm tổng số trang, chuyển sang **Keyset Pagination** (`hasNext` bằng `LIMIT N+1`). (2) Cho thống kê xấp xỉ -> đọc thẳng `reltuples` từ **`pg_class`** (cập nhật bởi `ANALYZE/autovacuum`, chạy trong < 0.5ms!). (3) Nếu bắt buộc chính xác từng đơn vị -> duy trì bảng **Counter Cache (hoặc Sharded Counter / Redis)** cập nhật qua Trigger/Event.",
+    "pros": [
+      "Thay `COUNT(*)` bằng `pg_class.reltuples` hoặc `LIMIT N+1` (Keyset) cắt giảm tải CPU từ 14 giây xuống < 1ms.",
+      "Hiểu rõ MVCC Visibility Map giúp tránh bẫy tối ưu hão huyền (`COUNT(1)` vs `COUNT(*)` hoàn toàn giống nhau trong Postgres/MySQL hiện đại)."
+    ],
+    "cons": [
+      "`pg_class.reltuples` chỉ là con số ước lượng thống kê (lệch vài % giữa các lần `autovacuum`/`analyze`).",
+      "Bảng Counter Cache bằng Trigger có thể tạo contention khóa dòng nóng nếu 10,000 TPS cùng cập nhật vào 1 dòng bộ đếm duy nhất (cần Sharded Counter rows)."
+    ],
+    "practicalProof": "-- Đọc ước lượng cực nhanh (<1ms) thay cho Full Scan COUNT(*):\nSELECT reltuples::bigint AS approx_rows FROM pg_class WHERE relname = 'orders';",
+    "tags": [
+      "MVCC",
+      "CountStar",
+      "PostgreSQL",
+      "VisibilityMap",
+      "Pagination"
+    ]
+  },
+  {
+    "id": "Q-SQL-ANA-35",
+    "domain": "SQL & Database Performance",
+    "domainCode": "SQL",
+    "category": "Phân Tích & Điều Tra Sự Cố",
+    "theme": "Hiệu Ứng Domino Khóa Hàng Đợi (`AccessExclusiveLock` Queue Starvation) Khi Chạy `ALTER TABLE`",
+    "question": "Chẩn đoán một thảm họa Production khó tin: một lệnh `ALTER TABLE users ADD COLUMN nickname VARCHAR(50);` (chỉ mất **2ms** thực thi metadata trên Postgres 11+) lại làm **toàn bộ website sập 503** trong 3 phút liên tiếp?",
+    "scenarioContext": "Cùng thời điểm deploy có 1 báo cáo chạy chậm mất 3 phút đang giữ khóa đọc (`AccessShareLock`) trên bảng `users`. DevOps chạy `ALTER TABLE ADD COLUMN` nghĩ là tức thì nên không đặt `lock_timeout`!",
+    "juniorTrap": "Nghĩ rằng `ADD COLUMN nullable` trong PostgreSQL là thao tác O(1) metadata nên chạy thoải mái bất cứ lúc nào trên bảng nóng mà không chặn ai.",
+    "seniorSolution": "Mặc dù `ADD COLUMN` chỉ sửa metadata trong 2ms, PostgreSQL **VẪN BẮT BUỘC phải lấy được `AccessExclusiveLock`** trước khi sửa bảng! Quá trình xảy ra theo hiệu ứng domino như sau: (1) Báo cáo chậm 3 phút đang giữ `AccessShareLock` nên lệnh `ALTER TABLE` phải xếp hàng đứng chờ ở đầu hàng đợi khóa. (2) Vì **`AccessExclusiveLock` xung đột với MỌI khóa khác**, toàn bộ hàng nghìn query `SELECT / INSERT / UPDATE` từ API người dùng đến *sau* thời điểm đó đều **không được phép chen ngang vượt mặt `ALTER TABLE` đang chờ** — chúng bị xếp kẹt phía sau `ALTER TABLE` và treo cứng toàn bộ connection pool HikariCP trong suốt 3 phút cho đến khi báo cáo chạy xong! Khắc phục bất di bất dịch trong mọi script migration: luôn đặt **`SET lock_timeout = '2s';`** trước mọi DDL và bọc trong vòng lặp **Retry with backoff** ở tool migration (như `gh-ost` / custom script) để nếu không lấy được khóa trong 2s thì `ALTER TABLE` tự hủy ngay lập tức thay vì làm nghẽn toàn bộ API!",
+    "pros": [
+      "`SET lock_timeout = '2s'` triệt tiêu hoàn toàn nguy cơ hàng đợi DDL làm sập API người dùng khi gặp long-running query.",
+      "An toàn khi kết hợp retry loop (thử lại 3–5 lần cách nhau vài giây vào lúc ít tải)."
+    ],
+    "cons": [
+      "Đợt deploy migration có thể bị fail và phải chạy lại nếu đang có một batch query kéo dài đúng lúc đó chiếm bảng.",
+      "Cần cấu hình luôn `statement_timeout` cho user/role chạy báo cáo để không có query nào giữ `AccessShareLock` tới 3 phút trên Primary DB."
+    ],
+    "practicalProof": "SET lock_timeout = '2s';\nALTER TABLE users ADD COLUMN IF NOT EXISTS nickname VARCHAR(50);",
+    "tags": [
+      "LockQueue",
+      "AccessExclusiveLock",
+      "PostgreSQL",
+      "ZeroDowntimeDDL",
+      "OutageRCA"
+    ]
+  },
+  {
+    "id": "Q-REDIS-ANA-31",
+    "domain": "Redis & Caching Architecture",
+    "domainCode": "REDIS",
+    "category": "Phân Tích & Điều Tra Sự Cố",
+    "theme": "Bão Replication Buffer Overflow & Vòng Lặp Full Resync (`PSYNC`) Trên Cụm Redis Master-Replica",
+    "question": "Phân tích kịch bản một sự cố mạng ngắn khiến **Redis Replica** đứt kết nối 45 giây, sau đó toàn bộ cụm Redis (cả Master lẫn Replica) **rơi vào vòng lặp chết chóc Full Resync liên hoàn không bao giờ hồi phục** (CPU Master 100%, Disk I/O bão hòa, RAM tăng vọt)?",
+    "scenarioContext": "Cụm Redis lưu 24 GB dữ liệu và nhận 40,000 lệnh ghi/giây. Cấu hình đang giữ nguyên mặc định của Redis (`repl-backlog-size 1mb`, `client-output-buffer-limit replica 256mb 64mb 60`).",
+    "juniorTrap": "Thấy Replica chậm đồng bộ thì restart Replica (càng ép thực hiện lại Full Sync `BGSAVE` từ đầu!) hoặc tăng thêm nhiều Replica cùng lúc.",
+    "seniorSolution": "Hai nguyên nhân kỹ thuật liên hoàn kích hoạt **Full Resync Storm**: (1) Trong 45 giây đứt mạng ở tốc độ ghi 40k ops/s (~10–20 MB/s), luồng thay đổi vượt xa kích thước vòng đệm mặc định **`repl-backlog-size 1mb`** -> khi nối lại, offset đã bị ghi đè nên Master buộc từ chối Partial Resync (`PSYNC`) và chuyển sang **Full Resync (`BGSAVE` 24 GB!)**. (2) Trong lúc Master tốn 60 giây chạy `BGSAVE` tạo file RDB 24 GB và gửi qua mạng, các lệnh ghi mới tiếp tục đổ vào **`client-output-buffer-limit replica`** (mặc định chỉ **256 MB hard / 64 MB soft trong 60s**). Buffer bị tràn -> Master **chủ động ngắt kết nối Replica** -> Replica kết nối lại -> Master lại khởi chạy `BGSAVE` tiếp theo -> vòng lặp bất tận và COW OOM! Cách xử lý chuẩn SRE: (a) Tăng **`repl-backlog-size`** lên đủ chứa 15–30 phút ghi đỉnh (ví dụ **`512mb` – `2gb`**) để đứt mạng ngắn chỉ chạy Partial Resync; (b) Mở rộng hoặc đặt `client-output-buffer-limit replica 2gb 1gb 180` cho các node chứa dữ liệu lớn; (c) Tuyệt đối không gắn nhiều Replica mới đồng thời cùng 1 phút (dùng `repl-diskless-sync` có kiểm soát).",
+    "pros": [
+      "Tăng `repl-backlog-size` giúp 99% các đợt chập chờn mạng dưới vài phút phục hồi tức thì bằng Partial Resync trong vài mili-giây.",
+      "Nới `client-output-buffer-limit replica` ngăn vòng lặp tự hủy giữa chừng trong lúc đồng bộ RDB lớn."
+    ],
+    "cons": [
+      "`repl-backlog-size 1gb` chiếm cố định 1 GB RAM trên Master ngay cả khi nhàn rỗi.",
+      "Nới `client-output-buffer-limit` quá lớn khiến Master tốn thêm RAM nếu Replica chết treo thật sự trong vài phút."
+    ],
+    "practicalProof": "CONFIG SET repl-backlog-size 1073741824\nCONFIG SET client-output-buffer-limit \"replica 2147483648 1073741824 180\"",
+    "tags": [
+      "RedisReplication",
+      "PSYNC",
+      "Backlog",
+      "FullResyncStorm",
+      "SRE"
+    ]
+  },
+  {
+    "id": "Q-REDIS-ANA-32",
+    "domain": "Redis & Caching Architecture",
+    "domainCode": "REDIS",
+    "category": "Phân Tích & Điều Tra Sự Cố",
+    "theme": "Bão Thu Hồi Key Chủ Động (Active Key Expiration Storm) Làm Treo Redis Event Loop Vào Đúng 00:00",
+    "question": "Điều tra nguyên nhân hệ thống Cache Redis chạy mượt mà suốt cả ngày với p99 < 1ms, nhưng cứ đúng **00:00:00 sáng** hàng đêm lại bị đứng hình **10–15 giây**, kéo theo toàn bộ API Gateway timeout hàng loạt dù lưu lượng người dùng lúc nửa đêm rất thấp?",
+    "scenarioContext": "Chiến dịch đồng bộ dữ liệu ban ngày đặt lịch hết hạn cứng (`EXPIREAT` vào đúng `00:00:00` đêm hôm đó) cho 8 triệu key khuyến mãi/session.",
+    "juniorTrap": "Nghĩ nguyên nhân do lúc 00:00 nhiều người vào web săn sale hoặc do CPU server bận chạy cron hệ điều hành.",
+    "seniorSolution": "Bản chất nằm ở thuật toán **Active Key Expiration của Single-Threaded Event Loop Redis**: cứ mỗi 100ms (theo `hz 10`), Redis lấy ngẫu nhiên 20 key có TTL để kiểm tra; nếu thấy **> 25% số key mẫu đã hết hạn**, nó **lặp lại ngay vòng lấy mẫu đó trong cùng một tick** để dọn cho tới khi tỷ lệ hết hạn < 25% (hoặc chạm ngưỡng 25ms trong các bản mới hơn, nhưng vẫn chiếm tới **25% CPU và làm tăng jitter khủng khiếp**, cộng thêm nếu giải phóng đồng loạt 8 triệu key/BigKey mà CHƯA bật `lazyfree-lazy-expire yes`!). Khi bạn gán cứng `EXPIREAT` hàng triệu key vào cùng một giây `00:00:00`, xác suất > 25% mẫu hết hạn đạt gần 100%, khiến Event Loop Redis xoay vòng xóa key liên tục và làm nghẽn mọi lệnh đọc/ghi! Giải pháp: (1) **Bắt buộc thêm Random Jitter vào mọi TTL hàng loạt** (`TTL = baseSeconds + random(0, 600)`) để phân tán thời điểm hết hạn ra nhiều phút. (2) Bật **`lazyfree-lazy-expire yes`** để chuyển việc giải phóng bộ nhớ key hết hạn sang background bio-thread.",
+    "pros": [
+      "Random TTL Jitter san phẳng hoàn toàn đỉnh tải thu hồi bộ nhớ và đỉnh tái nạp cache DB (Cache Avalanche) lúc nửa đêm.",
+      "`lazyfree-lazy-expire yes` bảo vệ Single-Threaded Event Loop khỏi bị block khi xóa BigKey hết hạn."
+    ],
+    "cons": [
+      "Random Jitter khiến một số key có thể tồn tại lệch ±5–10 phút so với mốc 00:00 (nếu nghiệp vụ cần chính xác từng giây cho khuyến mãi, kiểm tra `valid_until` trong payload JSON thay vì dựa thuần vào Redis TTL!).",
+      "Lazy-free giải phóng RAM chậm hơn vài mili-giây trên background thread."
+    ],
+    "practicalProof": "CONFIG SET lazyfree-lazy-expire yes\n// Trong code ứng dụng khi đặt TTL hàng loạt:\nlong ttlWithJitter = secondsUntilMidnight + ThreadLocalRandom.current().nextLong(0, 900);",
+    "tags": [
+      "ActiveExpiration",
+      "CacheAvalanche",
+      "TTLJitter",
+      "RedisEventLoop",
+      "OutageRCA"
+    ]
+  },
+  {
+    "id": "Q-REDIS-ANA-33",
+    "domain": "Redis & Caching Architecture",
+    "domainCode": "REDIS",
+    "category": "Phân Tích & Điều Tra Sự Cố",
+    "theme": "Chẩn Đoán `mem_fragmentation_ratio` Trên Redis (`> 2.0` Phân Mảnh vs `< 1.0` Swap Disk Thrashing)",
+    "question": "Khi chạy lệnh `INFO memory` trên Redis Production, phân tích ý nghĩa và hướng xử lý hoàn toàn trái ngược nhau giữa 2 trạng thái cực đoan: Case A báo **`mem_fragmentation_ratio: 2.85`**, còn Case B báo **`mem_fragmentation_ratio: 0.72`**?",
+    "scenarioContext": "Redis server đang dùng 8 GB `used_memory` nhưng hệ điều hành báo tiến trình `redis-server` RSS ở Case A lên tới **22.8 GB** (sắp OOM node), còn ở Case B `used_memory_rss` chỉ có **5.7 GB** nhưng độ trễ mọi lệnh lại vọt lên **300ms**!",
+    "juniorTrap": "Thấy chỉ số `mem_fragmentation_ratio < 1.0` tưởng là Redis đang... 'nén bộ nhớ rất tốt', hoặc ở Case A chạy lệnh `FLUSHALL` xóa sạch cache mà RSS vẫn không giảm.",
+    "seniorSolution": "`mem_fragmentation_ratio = used_memory_rss (OS cấp thực tế) / used_memory (dữ liệu Redis sử dụng)`:\n- **Case A (`2.85 >> 1.5` — External Memory Fragmentation):** Xảy ra khi Redis từng chứa lượng key khổng lồ (hoặc thay đổi liên tục kích thước value khác nhau rất lớn) rồi xóa bớt nhiều key đi; bộ cấp phát `jemalloc` giữ lại các trang nhớ 4KB bị đục lỗ rải rác nên OS vẫn tính 22.8 GB RSS. **Xử lý:** Bật **`CONFIG SET activedefrag yes`** (Redis 4+) để jemalloc dồn các allocation nhỏ nằm rải rác lại và trả page trống về OS mà không cần restart (hoặc failover sang Replica khỏe).\n- **Case B (`0.72 < 1.0` — THẢM HỌA SWAP):** OS không đủ RAM vật lý cấp cho Redis (`5.7 GB RAM < 8 GB data`) nên Linux Kernel đã **đẩy một phần bộ nhớ Redis xuống ổ đĩa Swap**! Vì đọc từ ổ đĩa chậm hơn RAM hàng nghìn lần, độ trễ event loop vọt lên 300ms làm treo toàn hệ thống. **Xử lý khẩn cấp:** Tăng RAM máy chủ / giới hạn `maxmemory` thấp hơn RAM vật lý chừa chỗ cho COW, và **tắt Swap / đặt `vm.swappiness=0`** kết hợp failover sang node dư RAM!",
+    "pros": [
+      "Nhận diện đúng `ratio < 1.0` là thảm họa Swap Disk giúp giải cứu tức thì sự cố độ trễ 300ms.",
+      "`activedefrag yes` xử lý được `ratio > 1.5` trực tuyến không downtime (Zero-Downtime Defrag)."
+    ],
+    "cons": [
+      "`activedefrag` tiêu tốn thêm CPU trên Event Loop chính để copy dữ liệu — chỉ chạy trong ngưỡng `active-defrag-max-scan-fields` và ngưỡng `active-defrag-ignore-bytes` hợp lý.",
+      "Tắt Swap khi không đặt `maxmemory` đúng chuẩn sẽ khiến Linux OOMKiller giết thẳng tiến trình Redis thay vì chạy chậm."
+    ],
+    "practicalProof": "redis-cli INFO memory | grep -E 'used_memory_human|used_memory_rss_human|mem_fragmentation_ratio'\nCONFIG SET activedefrag yes # Dùng cho Case A (>1.5)",
+    "tags": [
+      "MemoryFragmentation",
+      "RedisSwap",
+      "Jemalloc",
+      "ActiveDefrag",
+      "Observability"
+    ]
+  },
+  {
+    "id": "Q-REDIS-ANA-34",
+    "domain": "Redis & Caching Architecture",
+    "domainCode": "REDIS",
+    "category": "Phân Tích & Điều Tra Sự Cố",
+    "theme": "Race Condition Giữa Cập Nhật DB Và Xóa Cache (Cache-Aside Stale Data Window)",
+    "question": "Mổ xẻ lý do tại sao dù bạn đã tuân thủ khuyến nghị **'Cập nhật Database trước, rồi XÓA Cache (`DEL`) sau'** (Cache-Aside Pattern), trong môi trường đồng thời cao Redis VẪN BỊ GHI ĐÈ GIÁ TRỊ CŨ VĨNH VIỄN (Stale Cache) cho tới khi hết TTL — và cách hóa giải?",
+    "scenarioContext": "Tài khoản vừa đổi giá bán sản phẩm từ 500k xuống 350k. DB đã lưu chuẩn 350k, nhưng 1 tiếng sau người dùng mở app vẫn thấy hiển thị giá cũ 500k!",
+    "juniorTrap": "Đổi sang chiến lược 'Xóa Cache trước, Update DB sau' (càng dễ bị lỗi stale hơn!) hoặc `SET` trực tiếp giá trị mới đè lên Redis ngay trước khi commit DB.",
+    "seniorSolution": "Hãy lần theo kịch bản xen kẽ 2 luồng (**Read Miss + Concurrent Write**) cực kỳ tinh vi: (1) Ban đầu Cache đang hết hạn (Cache Miss). Thread A (Đọc) đọc giá cũ **500k** từ DB, nhưng trước khi kịp gọi `SET cache 500k`, Thread A bị GC Pause / network chậm 100ms! (2) Trong 100ms đó, Thread B (Ghi) thực hiện xong việc **`UPDATE DB = 350k`** và chạy xong lệnh **`DEL cache`** (lúc này cache vẫn đang trống!). (3) Thread A tỉnh dậy và thực thi lệnh `SET cache 500k` bị chậm trễ đó -> **Dữ liệu cũ 500k bị ghi đè vĩnh viễn vào Cache**! Ngoài ra khi dùng Read Replica DB chậm lag, đọc ngay sau `DEL` cũng dễ nạp nhầm giá cũ từ Replica lên Cache. Giải pháp chuẩn hóa giải: (a) Luôn gắn **TTL hữu hạn** làm lưới an toàn cuối; (b) Áp dụng **Version/Timestamp Compare-And-Set trong Lua (`SET` chỉ khi `newVersion > cachedVersion`)**; (c) Với dữ liệu nhạy cảm nhất quán cao, dùng **Debezium CDC / Canal lắng nghe Binlog/WAL của DB để xóa/cập nhật Cache tuần tự theo LSN/Offset**, triệt tiêu race condition tầng ứng dụng.",
+    "pros": [
+      "Tách việc cập nhật Cache sang CDC Pipeline (Binlog/WAL) bảo đảm thứ tự phiên bản nhất quán với Database và có retry tự động nếu Redis tạm lỗi.",
+      "Gắn version/LSN vào cache value loại bỏ hoàn toàn khả năng luồng đọc cũ ghi đè luồng ghi mới."
+    ],
+    "cons": [
+      "Dùng CDC Pipeline để xóa cache tạo thêm độ trễ lan truyền vài chục mili-giây (Read-Your-Own-Writes của chính user vừa sửa vẫn có thể thấy dữ liệu cũ trong 50ms nếu không đọc trực tiếp DB).",
+      "Tăng độ phức tạp hạ tầng so với Cache-Aside đơn giản."
+    ],
+    "practicalProof": "-- Lua guard chống luồng đọc chậm ghi đè version mới hơn:\nif tonumber(ARGV[2]) > tonumber(redis.call('HGET', KEYS[1], 'ver') or 0) then\n  redis.call('HSET', KEYS[1], 'val', ARGV[1], 'ver', ARGV[2])\nend",
+    "tags": [
+      "CacheAside",
+      "RaceCondition",
+      "StaleCache",
+      "CDC",
+      "DistributedSystems"
+    ]
+  },
+  {
+    "id": "Q-REDIS-ANA-35",
+    "domain": "Redis & Caching Architecture",
+    "domainCode": "REDIS",
+    "category": "Phân Tích & Điều Tra Sự Cố",
+    "theme": "Bão Chuyển Hướng `MOVED` vs `ASK` Trong Redis Cluster Khi Scale Shard Hoặc Đọc Replica",
+    "question": "Phân tích sự khác biệt bản chất giữa 2 mã lỗi chuyển hướng **`MOVED`** và **`ASK`** trong Redis Cluster — và tại sao khi bật tính năng scale thêm 1 Shard mới (Resharding) lại làm độ trễ client tăng gấp 3 lần hoặc ném lỗi `TRYAGAIN` trên các Lua Script?",
+    "scenarioContext": "Đội hạ tầng chạy `redis-cli --cluster reshard` di chuyển 2,000 slots sang Master mới giữa giờ cao điểm; ứng dụng dùng client cấu hình cache slot chưa kịp làm mới hoặc tắt theo dõi redirect.",
+    "juniorTrap": "Tưởng `MOVED` và `ASK` giống nhau hoặc đặt `maxRedirects = 0` để chặn vòng lặp mạng, dẫn tới sập toàn bộ request ngay khi Cluster cân bằng lại slot.",
+    "seniorSolution": "Hai thông điệp phản ánh 2 trạng thái di chuyển Hash Slot khác nhau trong 16,384 slots:\n1. **`MOVED <slot> <ip:port>` (Chuyển hẳn vĩnh viễn):** Slot đã di dời XONG hoàn toàn sang Node mới. Khi nhận `MOVED`, Redis Client (Lettuce/Jedis) PHẢI cập nhật lại **Cluster Topology Table cục bộ** để mọi request sau bắn thẳng sang Node mới.\n2. **`ASK <slot> <ip:port>` (Đang di dời dang dở — Migration In Progress):** Slot đang ở trạng thái `MIGRATING` ở Node cũ và `IMPORTING` ở Node mới. Một phần key đã chuyển đi, phần còn lại chưa. Node cũ trả `ASK` để hướng dẫn client gửi tạm **duy nhất 1 request hiện tại** sang Node mới kèm lệnh tiền tố **`ASKING`** (KHÔNG được phép cập nhật bảng Topology cố định!). Nếu client không gửi `ASKING` trước lệnh chính, Node mới sẽ từ chối ngược lại bằng `MOVED` tạo thành ping-pong! Đồng thời trong lúc slot đang migration, bất kỳ lệnh multi-key nào có 1 key đã chuyển sang node mới còn key kia ở node cũ sẽ ném **`TRYAGAIN Multiple keys request during rehashing`**.",
+    "pros": [
+      "Hiểu rõ `MOVED` vs `ASK` giúp cấu hình đúng `ClusterTopologyRefreshOptions` (Lettuce) bật adaptive refresh và `maxRedirects >= 3–5`.",
+      "Lập kế hoạch Resharding vào giờ thấp điểm kèm theo dõi `TRYAGAIN` retry với backoff ở tầng client."
+    ],
+    "cons": [
+      "Bật `ClusterTopologyRefreshOptions` refresh định kỳ quá dày (vd mỗi 1 giây) sẽ tạo tải kiểm tra `CLUSTER SLOTS`/`CLUSTER SHARDS` không cần thiết trên cụm nhiều client.",
+      "Trong quá trình slot đang di dời, các multi-key operation tạm thời tăng tỷ lệ retry `TRYAGAIN`."
+    ],
+    "practicalProof": "// Lettuce Client Topology Adaptive Refresh cho MOVED/ASK:\nClusterTopologyRefreshOptions.builder()\n  .enableAdaptiveRefreshTrigger(RefreshTrigger.MOVED_REDIRECT, RefreshTrigger.ASK_REDIRECT)\n  .enablePeriodicRefresh(Duration.ofSeconds(30)).build();",
+    "tags": [
+      "RedisCluster",
+      "MOVEDvsASK",
+      "Resharding",
+      "Lettuce",
+      "DistributedCache"
+    ]
+  },
+  {
+    "id": "Q-KAFKA-ANA-31",
+    "domain": "Apache Kafka & Event Streaming",
+    "domainCode": "KAFKA",
+    "category": "Phân Tích & Điều Tra Sự Cố",
+    "theme": "Bẫy Producer `kafkaTemplate.send()` (Gọi Bất Đồng Bộ Nhưng Vẫn Block HTTP Thread 60 Giây!)",
+    "question": "Mổ xẻ nguyên nhân một API Controller chỉ gọi `kafkaTemplate.send(topic, payload)` (KHÔNG hề gọi `.get()` chờ phản hồi!) để đẩy log clickstream, nhưng khi 1 Kafka Broker gặp sự cố chậm đĩa, **toàn bộ Tomcat HTTP Thread Pool vẫn bị treo cứng đúng 60 giây** và làm sập cả website chính?",
+    "scenarioContext": "Đội dev tin rằng `kafkaTemplate.send()` chạy hoàn toàn non-blocking bất đồng bộ, nhưng Grafana thread dump lại chỉ ra 200 HTTP worker threads đều đang bị kẹt ở `org.apache.kafka.clients.producer.BufferPool.allocate`!",
+    "juniorTrap": "Thấy treo 60s tưởng do thiếu Tomcat threads (`max-threads`) hoặc quên gắn `@Async`, không đọc thuộc tính `max.block.ms` của KafkaProducer.",
+    "seniorSolution": "Trong `KafkaProducer`, lệnh `send()` chỉ bất đồng bộ **chừng nào bộ đệm nội bộ (`buffer.memory`, mặc định 32 MB) còn chỗ trống và Metadata của Topic đã có sẵn**! Khi Broker chậm hoặc mất kết nối khiến `Sender` thread không rút kịp batch đi, **`RecordAccumulator` nhanh chóng đầy kín 32 MB** (hoặc khi Topic chưa có metadata lúc khởi động). Lúc đó, chính **HTTP Thread gọi `send()`** sẽ bị block đồng bộ bên trong `BufferPool.allocate()` / `waitOnMetadata()` chờ tới hết **`max.block.ms` (mặc định 60,000 ms = 60 giây!)** rồi mới chịu ném `TimeoutException` — làm chết đứng cả web server! Khắc phục chuẩn: (1) Nếu Producer ghi log/telemetry chấp nhận rớt hoặc fail-fast khi Kafka nghẽn, hạ **`max.block.ms`** xuống thấp (e.g., `1000`–`3000ms`), tăng `buffer.memory` phù hợp và bọc thêm Circuit Breaker / fallback ghi đĩa tạm; (2) Tách riêng việc gọi `send()` cho tác vụ không tối quan trọng sang một Bounded Executor có chính sách `DiscardPolicy` để không bao giờ block Tomcat HTTP thread.",
+    "pros": [
+      "Hạ `max.block.ms` + tách bounded executor bảo vệ 100% Tomcat HTTP Threads khỏi bị kéo chết chùm khi cụm Kafka bảo trì/suy giảm.",
+      "Fail-fast trong 1–2 giây giúp Circuit Breaker mở kịp thời."
+    ],
+    "cons": [
+      "Đặt `max.block.ms` quá thấp (vd 200ms) ở giai đoạn Broker Leader election bình thường có thể gây thất bại giả lúc metadata refresh.",
+      "Tăng `buffer.memory` quá lớn trên Producer tốn RAM JVM Heap trực tiếp của ứng dụng."
+    ],
+    "practicalProof": "spring.kafka.producer.properties.max.block.ms: 2000\nspring.kafka.producer.buffer-memory: 67108864 # 64MB + hạ max.block.ms để fail-fast!",
+    "tags": [
+      "KafkaProducer",
+      "MaxBlockMs",
+      "BufferMemory",
+      "ThreadStarvation",
+      "Resilience"
+    ]
+  },
+  {
+    "id": "Q-KAFKA-ANA-32",
+    "domain": "Apache Kafka & Event Streaming",
+    "domainCode": "KAFKA",
+    "category": "Phân Tích & Điều Tra Sự Cố",
+    "theme": "Chẩn Đoán Poison Pill Livelock Trong Consumer (Không Crash Nhưng Lag Đứng Im Ở Đúng 1 Offset)",
+    "question": "Điều tra sự cố trên Spring Kafka: Consumer Pod vẫn `Running`, CPU 5%, **không hề crash restart**, nhưng Consumer Lag trên Partition #3 tăng vọt lên 1 triệu tin nhắn còn `current-offset` đứng im bất động ở đúng offset `84,120` suốt 4 tiếng?",
+    "scenarioContext": "Một tin nhắn JSON bị lỗi thiếu dấu ngoặc ở offset `84,120` lọt vào topic. Consumer cấu hình mặc định `DefaultErrorHandler` không có giới hạn retry hoặc đang tự bắt exception và seek lại offset.",
+    "juniorTrap": "Thấy không có crash nên tưởng Consumer Pod đang xử lý chậm -> scale từ 6 Pod lên 20 Pod (vẫn 100% vô dụng vì 1 Partition chỉ gán cho 1 Consumer, 14 Pod dư ngồi chơi!).",
+    "seniorSolution": "Đây là hiện tượng **Poison Pill Livelock (Vòng lặp lỗi vô tận trên 1 offset)**: hai nguyên nhân kinh điển gây ra trạng thái đứng im mà không chết: (1) Lỗi xảy ra ngay ở lớp **Deserializer** (`JsonDeserializer` / `ErrorHandlingDeserializer` không được bọc đúng cách): vòng lặp `poll()` của Kafka Consumer gọi Deserializer trước khi đưa tới code Spring Listener -> ném `SerializationException` lặp đi lặp lại vô tận trên đúng offset `84,120` (vì offset chưa bao giờ được commit!). (2) Hoặc trong listener, code tự `try/catch` ném lại exception với BackOff mặc định/không có `DeadLetterPublishingRecoverer` làm Consumer lặp vô hạn seek về `84,120`. Cách xử lý triệt để: (a) Bắt buộc bọc **`ErrorHandlingDeserializer`** quanh key/value deserializer để chuyển payload hỏng thành lỗi xử lý được thay vì kẹt ở `poll()`; (b) Gắn **`DefaultErrorHandler(new DeadLetterPublishingRecoverer(template), new FixedBackOff(1000L, 3))`** để sau tối đa 3 lần thử lại, tin nhắn độc được đẩy thẳng sang `.DLT` topic và offset `84,121` được giải phóng ngay lập tức!",
+    "pros": [
+      "`ErrorHandlingDeserializer` + `DeadLetterPublishingRecoverer` giải phóng luồng xử lý chỉ trong vài giây thay vì đứng hình hàng giờ.",
+      "Lưu giữ nguyên vẹn raw bytes + stack trace exception trong header của bản ghi `.DLT` để điều tra sửa lỗi."
+    ],
+    "cons": [
+      "Đẩy tin nhắn độc sang DLQ phá vỡ thứ tự nghiêm ngặt nếu các tin nhắn `84,121+` của CÙNG một `entityId` phụ thuộc vào bản ghi lỗi `84,120`.",
+      "Cần dashboard cảnh báo ngay khi `.DLT` có > 0 message để không bỏ sót dữ liệu nghiệp vụ."
+    ],
+    "practicalProof": "spring.kafka.consumer.value-deserializer: org.springframework.kafka.support.serializer.ErrorHandlingDeserializer\nspring.kafka.consumer.properties.spring.deserializer.value.delegate.class: org.springframework.kafka.support.serializer.JsonDeserializer",
+    "tags": [
+      "PoisonPill",
+      "ErrorHandlingDeserializer",
+      "DLQ",
+      "ConsumerLag",
+      "SpringKafka"
+    ]
+  },
+  {
+    "id": "Q-KAFKA-ANA-33",
+    "domain": "Apache Kafka & Event Streaming",
+    "domainCode": "KAFKA",
+    "category": "Phân Tích & Điều Tra Sự Cố",
+    "theme": "Chẩn Đoán Bão Under-Replicated Partitions (URP) & ISR Flapping Trên Kafka Broker",
+    "question": "Mổ xẻ cảnh báo `UnderReplicatedPartitions > 0` và nhật ký Broker liên tục ghi `Shrinking ISR` rồi 5 giây sau lại `Expanding ISR` (ISR Flapping) gây sụt giảm đột ngột tính sẵn sàng ghi (`NotEnoughReplicasException`) cho Producer `acks=all`?",
+    "scenarioContext": "Cụm có 3 Broker (`RF=3, min.insync.replicas=2`). Cả 3 Broker đều còn sống không crash, nhưng Broker #2 liên tục bị đá ra khỏi ISR rồi vào lại suốt giờ cao điểm.",
+    "juniorTrap": "Thấy `NotEnoughReplicasException` thì hạ `min.insync.replicas` từ `2` xuống `1` trên topic tài chính (đánh đổi nguy cơ mất dữ liệu đã acked!) hoặc chỉ tăng `replica.lag.time.max.ms` lên 5 phút.",
+    "seniorSolution": "Cơ chế **ISR (In-Sync Replicas)** đánh dấu Follower đồng bộ với Leader dựa trên thời gian trễ tối đa **`replica.lag.time.max.ms` (mặc định 30s)**: nếu Follower không gửi kịp `FetchRequest` bắt kịp LEO (Log End Offset) của Leader trong 30 giây, Leader sẽ đá Follower đó ra khỏi ISR (`Shrinking ISR`). Hiện tượng **ISR Flapping** khi Broker vẫn sống thường xuất phát từ 3 nguyên nhân gốc ở **Broker Follower #2** (hoặc Leader): (1) **STW GC Pause** trên JVM Broker kéo dài do cấp Heap quá lớn (> 8 GB thay vì 6 GB chuẩn) khiến Follower ngưng fetch quá 30s. (2) **Disk IOPS / Page Cache Bão Hòa** trên Broker #2 (do disk hỏng chậm hoặc quá nhiều Partition/Log Compaction Cleaner chạy nặng) làm `ReplicaFetcherThread` ghi đĩa không kịp tốc độ Leader. (3) **Thiếu `num.replica.fetchers`** (mặc định = 1 thread copy chung cho mọi partition!) hoặc bão hòa băng thông NIC giữa các Broker (`inter.broker` chung card mạng với client traffic).",
+    "pros": [
+      "Tăng `num.replica.fetchers=4`, giữ JVM Broker Heap <= 6 GB (G1GC) và tách NIC / disk I/O giải quyết tận gốc ISR Flapping mà vẫn giữ nguyên an toàn `acks=all, min.insync.replicas=2`.",
+      "Giám sát metric `ReplicaFetcherManager-MaxLag` giúp khoanh vùng đúng 1 Broker yếu thay vì đoán mò toàn cụm."
+    ],
+    "cons": [
+      "Tăng `num.replica.fetchers` cao giúp copy nhanh hơn nhưng cũng tăng áp lực CPU/IOPS đồng thời lên Leader Broker.",
+      "Đặt `replica.lag.time.max.ms` quá dài sẽ che giấu tình trạng một Replica đang tụt hậu nặng, khiến thời gian failover khi Leader chết bị kéo dài hoặc lỗi lâu hơn."
+    ],
+    "practicalProof": "# Kiểm tra danh sách Partition bị URP & thông số Broker:\nkafka-topics.sh --bootstrap-server broker:9092 --describe --under-replicated-partitions\n# Tối ưu Broker server.properties:\nnum.replica.fetchers=4",
+    "tags": [
+      "ISRFlapping",
+      "UnderReplicatedPartitions",
+      "KafkaBroker",
+      "Durability",
+      "OutageRCA"
+    ]
+  },
+  {
+    "id": "Q-KAFKA-ANA-34",
+    "domain": "Apache Kafka & Event Streaming",
+    "domainCode": "KAFKA",
+    "category": "Phân Tích & Điều Tra Sự Cố",
+    "theme": "Lỗi Đổi Cấu Trúc Topology Kafka Streams (Unintended Repartition / State Store Name Drift)",
+    "question": "Phân tích tại sao một bản deploy nhỏ — chỉ **thêm 1 bước `.filter()`** vào giữa chuỗi DSL của ứng dụng **Kafka Streams** và dùng tên store mặc định — lại khiến toàn bộ Pod đang chạy nổ tung `TopologyException` / `Invalid StateStoreException` và mất sạch dữ liệu trạng thái tích lũy suốt 6 tháng?",
+    "scenarioContext": "Trong quá trình nâng cấp Rolling Deployment, một số Pod cũ chạy Topology v1, số khác chạy Topology v2 trong cùng `application.id`!",
+    "juniorTrap": "Chạy nhanh `kafka-streams-application-reset.sh` trên Production (làm xóa sạch toàn bộ topic trung gian & changelog, mất vĩnh viễn state 6 tháng!).",
+    "seniorSolution": "Nếu bạn không đặt tên tường minh, Kafka Streams DSL tự động sinh tên nội bộ theo số thứ tự bước (`KSTREAM-AGGREGATE-STATE-STORE-0000000003` -> topic `app-KSTREAM-AGGREGATE-STATE-STORE-0000000003-changelog` và `...-repartition`). Chỉ cần **chèn thêm 1 `.filter()` hoặc đổi vị trí `.map()` ở phía trước**, bộ đếm index dịch chuyển làm toàn bộ tên Changelog Topic, Repartition Topic và Sub-topology ID **bị đổi tên thành `...0000000004`**! Hậu quả: (1) Rolling Update có 2 bản Topology khác số Sub-topology chạy chung 1 Consumer Group gây vỡ gán Partition (`TopologyException`) và sai lệch state; (2) Store mới trỏ vào changelog topic mới trống rỗng -> mất sạch trạng thái 6 tháng! Quy tắc sống còn cho Production Kafka Streams: **BẮT BUỘC đặt tên tường minh bằng `Named.as(...)`, `Materialized.as(...)`, `Grouped.as(...)`, `Joined.as(...)` cho MỌI toán tử stateful/repartition ngay từ ngày đầu**, và với các thay đổi làm thay đổi cấu trúc Sub-topology (thêm repartition mới) phải dùng **Blue/Green deploy với một `application.id` mới** thay vì rolling upgrade đè!",
+    "pros": [
+      "Gắn tên cố định (`Named.as`, `Materialized.as`) giữ nguyên 100% tên Changelog/Repartition Topic kể cả khi thêm/bớt bước `.filter()` stateless phía trước.",
+      "Kiểm tra cấu trúc `topology.describe()` trong CI Test ngăn chặn vô tình làm dịch tên store trước khi lên Production."
+    ],
+    "cons": [
+      "Blue/Green deploy với `application.id` mới cho các thay đổi topology phá vỡ tương thích đòi hỏi xử lý cẩn thận việc chuyển giao offset/state warm-up hoặc chấp nhận chạy song song 2 phiên bản.",
+      "Code DSL dài hơn một chút do phải khai báo đầy đủ `Named.as(...)` và `Materialized.as(...)`."
+    ],
+    "practicalProof": "stream.filter((k, v) -> v != null, Named.as(\"filter-nulls\"))\n  .groupByKey(Grouped.as(\"group-by-account\"))\n  .aggregate(..., Materialized.as(\"account-balance-store\"));",
+    "tags": [
+      "KafkaStreams",
+      "TopologyEvolution",
+      "MaterializedAs",
+      "RocksDB",
+      "ProductionTrap"
+    ]
+  },
+  {
+    "id": "Q-KAFKA-ANA-35",
+    "domain": "Apache Kafka & Event Streaming",
+    "domainCode": "KAFKA",
+    "category": "Phân Tích & Điều Tra Sự Cố",
+    "theme": "Hiện Tượng Mất Zero-Copy (`sendfile`) Trên Kafka Broker Khiến CPU & Heap Tăng Đột Biến",
+    "question": "Mổ xẻ nguyên nhân một cụm Kafka Broker đang phục vụ 800 MB/s cực nhẹ với CPU chỉ 15% (nhờ OS Page Cache + Zero-Copy `sendfile`), sau khi team bật mã hóa **TLS/SSL trên Broker** (hoặc tích hợp một nhóm Consumer Python/Go dùng thư viện cũ v0) thì CPU Broker lập tức vọt lên **85%**, JVM Garbage Collection chạy liên tục và băng thông đọc sụt giảm một nửa?",
+    "scenarioContext": "Không hề tăng số lượng Producer hay lượng dữ liệu ghi, chỉ thay đổi cấu hình bảo mật SSL hoặc xuất hiện một dịch vụ Consumer mới kết nối vào cụm.",
+    "juniorTrap": "Nghĩ rằng cứ dùng Apache Kafka thì mặc định 100% lúc nào cũng hưởng Zero-Copy `sendfile()` từ Linux Kernel thẳng ra card mạng.",
+    "seniorSolution": "Lệnh hệ thống **`sendfile()` (Zero-Copy)** chỉ hoạt động khi Linux Kernel được phép đẩy **nguyên xi các byte từ Page Cache/Đĩa thẳng xuống bộ đệm NIC card mạng mà KHÔNG phải chép lên User Space JVM để sửa đổi**. Có 3 tình huống khiến Kafka Broker **âm thầm vô hiệu hóa Zero-Copy (`sendfile`)**, buộc phải đọc toàn bộ dữ liệu vào JVM Heap: (1) **Bật mã hóa TLS/SSL ngay tại JVM của Kafka Broker**: Java `SSLEngine` chạy ở User Space phải giải mã/mã hóa lại từng byte trước khi gửi qua socket -> mất sạch Zero-Copy (khắc phục: chạy TLS offload ở tầng Kernel kTLS nếu OS/JDK hỗ trợ hoặc cân nhắc mạng VPC riêng/Envoy/mTLS phần cứng dựa trên yêu cầu tuân thủ). (2) **Lệch phiên bản định dạng Message (Message Format Up/Down-conversion)**: Producer gửi bản ghi v2 (Kafka >= 0.11) nhưng Consumer dùng client quá cũ chỉ hiểu v0/v1 -> Broker buộc phải kéo toàn bộ batch lên JVM Heap để giải nén, chuyển đổi format rồi nén lại cho từng request! (3) Nén khác nhau giữa Producer codec và Topic `compression.type` ép Broker re-compress.",
+    "pros": [
+      "Theo dõi JMX metric `MessageConversionsTimeMs` và thống nhất phiên bản Client/Format v2 + `compression.type=producer` khôi phục tức thì Zero-Copy.",
+      "Hiểu rõ chi phí thực của Broker-level TLS giúp định cỡ CPU Broker chính xác (~2–3x CPU khi bật TLS ở JVM)."
+    ],
+    "cons": [
+      "Trong môi trường Zero-Trust bắt buộc mã hóa đầu cuối trên đường truyền, KHÔNG thể tắt TLS chỉ để lấy lại `sendfile()` — buộc phải định cỡ dư CPU cho Kafka Broker.",
+      "Ép nâng cấp toàn bộ legacy Consumer client ở các team khác trong công ty đôi khi tốn thời gian điều phối."
+    ],
+    "practicalProof": "# Kiểm tra JMX xem Broker có đang bị ép convert message format làm mất Zero-Copy:\n# metric: kafka.network:type=RequestMetrics,name=MessageConversionsTimeMs,request=Fetch\n# Giữ topic config mặc định:\ncompression.type=producer",
+    "tags": [
+      "ZeroCopy",
+      "Sendfile",
+      "KafkaTLS",
+      "MessageConversion",
+      "KafkaPerformance"
+    ]
+  },
+  {
+    "id": "Q-SYS-ANA-31",
+    "domain": "System Design & Troubleshooting",
+    "domainCode": "SYS",
+    "category": "Phân Tích & Điều Tra Sự Cố",
+    "theme": "Lệch Đồng Hồ Hệ Thống (Clock Skew / NTP Step Jump) Phá Hỏng LWW & Distributed Lock",
+    "question": "Phân tích hai thảm họa dữ liệu âm thầm trong hệ thống phân tán khi dựa vào đồng hồ tường (`System.currentTimeMillis()`) qua giao thức NTP: (1) Ghi đè mất dữ liệu mới hợp lệ theo chiến lược **Last-Write-Wins (LWW)**; (2) Hai Worker cùng giữ một Distributed Lock cùng lúc?",
+    "scenarioContext": "Node A bị trôi đồng hồ nhanh hơn thực tế 800ms; đúng lúc đồng bộ NTP (`ntpd` step jump), đồng hồ trên Node A bị giật lùi 800ms, hoặc bản ghi trên Node B (chậm hơn 500ms) ghi sau 200ms nhưng mang timestamp nhỏ hơn Node A.",
+    "juniorTrap": "Cấu hình cron `ntpdate` ép đồng bộ lại đồng hồ mỗi giờ để mọi node 'luôn khớp nhau tuyệt đối' (chính việc giật lùi đồng hồ bằng `ntpdate` lại gây vỡ logic timeout/TTL!).",
+    "seniorSolution": "Đồng hồ vật lý (`Clock-of-the-Wall` / `System.currentTimeMillis()`) trên các máy chủ phân tán **KHÔNG BAO GIỜ đồng bộ tuyệt đối và KHÔNG đơn điệu (non-monotonic)** — đồng hồ trên một máy hoàn toàn có thể bị NTP kéo giật lùi! Hậu quả: (1) Trong **LWW (như Cassandra dựa timestamp client)**, Node B thực sự ghi đè cập nhật *sau* Node A về thời gian vật lý nhưng vì đồng hồ Node B chậm hơn 500ms nên mang timestamp nhỏ hơn -> bản ghi mới bị xóa sạch không dấu vết! (2) Với TTL/Timeout đo hiệu số `end - start`, nếu `currentTimeMillis()` bị giật lùi hoặc 1 node bị nhảy vọt, khóa Distributed Lock tưởng hết hạn hoặc giữ quá hạn. Giải pháp chuẩn Hệ thống Phân tán: dùng **`System.nanoTime()`** (Monotonic Clock) cho mọi đo lường thời lượng/timeout cục bộ; còn cho **sắp xếp nhân quả toàn cục (Distributed Ordering)** phải dùng **Hybrid Logical Clocks (HLC)** / **Lamport Timestamps** / **Fencing Tokens đơn điệu tăng từ Consensus (ZooKeeper/etcd/Raft)** thay vì tin tưởng đồng hồ tường!",
+    "pros": [
+      "Tách rạch ròi Monotonic Clock (`nanoTime`) cho elapsed duration và HLC/Fencing Token cho thứ tự phân tán giúp triệt tiêu 100% lỗi sai thứ tự do NTP jump.",
+      "Dùng `chrony` chế độ slew (chỉnh tần số từ từ) thay vì step jump giữ ổn định ứng dụng."
+    ],
+    "cons": [
+      "HLC không loại bỏ hoàn toàn 'Read Uncertainty Window' nếu `MaxOffset` phần cứng lớn — vẫn cần thiết kế giao thức xử lý read uncertainty (như CockroachDB).",
+      "Không dùng được timestamp HLC thô để hiển thị trực tiếp như giờ đồng hồ tường chính xác đến microsecond."
+    ],
+    "practicalProof": "// Đo thời gian / timeout cục bộ: LUÔN dùng Monotonic Clock\nlong startNanos = System.nanoTime();\n// Tuyệt đối không dùng System.currentTimeMillis() cho duration hay Fencing!",
+    "tags": [
+      "ClockSkew",
+      "NTP",
+      "HLC",
+      "FencingToken",
+      "DistributedSystems"
+    ]
+  },
+  {
+    "id": "Q-SYS-ANA-32",
+    "domain": "System Design & Troubleshooting",
+    "domainCode": "SYS",
+    "category": "Phân Tích & Điều Tra Sự Cố",
+    "theme": "Lỗi Lệch Tầng Timeout (Cascading Timeout Mismatch) & Công Việc Ma ('Zombie Work') Tiêu Tốn CPU",
+    "question": "Mổ xẻ nguyên nhân sau một đợt nghẽn mạng nhẹ, dù Client và API Gateway đã ngắt trả lỗi timeout sau **3 giây**, cụm Backend Database & Service C ở tầng sâu bên dưới vẫn tiếp tục bốc cháy CPU 100% suốt **15 phút sau** với hàng chục nghìn câu SQL chạy không công cho những người dùng đã bỏ đi?",
+    "scenarioContext": "Kiến trúc gọi dây chuyền 4 tầng: `Mobile Client (timeout 3s)` -> `API Gateway (timeout 30s)` -> `OrderService (no timeout)` -> `PostgreSQL (statement_timeout = 0 / không giới hạn)`.",
+    "juniorTrap": "Giảm timeout ở Mobile/API Gateway xuống 2 giây mà quên cấu hình Timeout Budget giảm dần theo chiều sâu và hủy context xuống tầng dưới.",
+    "seniorSolution": "Đây là thảm họa **Inverted Timeout Hierarchy & Unbounded Zombie Work**: (1) Client ngắt kết nối ở giây thứ 3 (và có thể lập tức retry tạo request #2, #3!), nhưng API Gateway đặt timeout 30s, Service Order không đặt readTimeout, còn PostgreSQL `statement_timeout = 0` nên mọi câu truy vấn nặng vẫn **âm thầm chạy tiếp tới hàng chục phút (Zombie Work)** dù không còn ai chờ nhận kết quả! (2) Kết hợp retry từ Client biến mỗi request thành 3–5 câu SQL song song khóa lẫn nhau trên Database! Giải pháp chuẩn **Deadline Propagation**: (a) Tầng ngoài luôn có Timeout lớn hơn hoặc bao trọn tổng budget các tầng trong (`Gateway 5s` -> `Service A deadline 4s` -> `DB statement_timeout 2.5s`), tuyệt đối cấm tầng sâu đặt timeout dài hơn tầng ngoài. (b) Truyền header **`X-Request-Deadline` / gRPC Context Deadline** qua các hop: nếu deadline còn lại < 50ms thì **reject ngay tại cửa (shed work)** thay vì khởi chạy query DB vô ích.",
+    "pros": [
+      "Deadline Propagation + `statement_timeout` hợp lý chặt đứt tức thì Zombie Work khi client đã timeout.",
+      "Ngăn chặn bão retry tích tụ làm sập Database trong thời gian dài sau sự cố mạng."
+    ],
+    "cons": [
+      "Đặt `statement_timeout` cứng ở tầng DB cần cẩn trọng tách riêng user/connection pool cho các Batch/Report hợp lệ chạy lâu (tránh giết nhầm batch job).",
+      "Hủy HTTP request giữa chừng từ client không tự hủy transaction SQL đang chạy nếu JDBC/Reactive stack không truyền `cancel()` xuống driver."
+    ],
+    "practicalProof": "-- Cấp phát statement_timeout chặt cho API Role vs Batch Role trên PostgreSQL:\nALTER ROLE app_api_user SET statement_timeout = '3000ms';",
+    "tags": [
+      "DeadlinePropagation",
+      "TimeoutHierarchy",
+      "ZombieWork",
+      "PostgreSQL",
+      "Reliability"
+    ]
+  },
+  {
+    "id": "Q-SYS-ANA-33",
+    "domain": "System Design & Troubleshooting",
+    "domainCode": "SYS",
+    "category": "Phân Tích & Điều Tra Sự Cố",
+    "theme": "Trạng Thái Hỏng Bền Vững (Metastable Failure Loop) Không Tự Hồi Phục Dù Đã Hết Đỉnh Tải",
+    "question": "Phân tích hiện tượng **Metastable Failure**: lúc 20:00 Flash Sale có 1 đợt spike lưu lượng kéo dài chỉ 60 giây, nhưng đến 20:45 lưu lượng đã tụt về mức bình thường buổi tối (chỉ 20% công suất thiết kế) mà toàn bộ cụm Microservices vẫn **liên tục sập 503 không thể tự hồi phục** cho tới khi SRE khởi động lại cả cụm hoặc cắt 100% traffic?",
+    "scenarioContext": "Cụm 20 Pod chạy bình thường gánh được 10k RPS. Sau đợt spike 60 giây lúc 20:00, chỉ còn 2k RPS thực từ người dùng nhưng đồ thị RPC nội bộ vọt lên 18k RPS và CPU vẫn 100%!",
+    "juniorTrap": "Thấy hệ thống chưa phục hồi thì tưởng đợt Flash Sale vẫn chưa hết hoặc thêm vài Pod bằng tay (Pod mới vừa lên cũng bị bão lưu lượng đè chết ngay lập tức!).",
+    "seniorSolution": "Một hệ thống rơi vào **Metastable Failure (Trạng thái cân bằng hỏng bền vững)** khi một **cơ chế khuếch đại chi phí (amplification loop)** tự nuôi sống tình trạng quá tải sau khi tác nhân kích hoạt ban đầu (spike 60s) đã biến mất! Các vòng lặp kinh điển: (1) **Retry Amplification Loop**: khi latency tăng nhẹ, mỗi tầng Retry x3 (Mobile -> Gateway -> Service A -> Service B -> `3*3*3 = 27x` tải nội bộ!), khiến 2k RPS người dùng biến thành 18k RPS nội bộ giữ CPU mãi ở 100%. (2) **Queue Backlog / Cache Miss Cold-Restart Loop**: hàng đợi đầy request cũ đã hết deadline người dùng nhưng worker vẫn cày qua từng cái, hoặc Liveness Probe giết Pod làm mất ấm Local Cache (Cold Cache -> dội tải lên DB -> DB chậm -> kill thêm Pod). Hóa giải tận gốc: (a) **Retry Budget** (tối đa 10–20% lưu lượng, chỉ retry ở 1 tầng ngoài cùng với Jitter) + **Circuit Breaker**. (b) **Priority Load Shedding** kèm hàng đợi **LIFO (CoDel)** loại bỏ request đã quá hạn tuổi thay vì FIFO xử lý xác chết.",
+    "pros": [
+      "Nhận diện đúng vòng lặp khuếch đại (Retry / Cold Cache / Liveness Kill) giúp SRE cắt đứt nguyên nhân trong 2 phút (vd ngắt retry/shed load) thay vì đoán mò.",
+      "Áp dụng Retry Budget + CoDel/Deadline giúp hệ thống tự phục hồi về xanh mượt ngay khi đợt tải spike kết thúc."
+    ],
+    "cons": [
+      "Phải chủ động chấp nhận trả lỗi 429/503 sớm cho một phần traffic trong 30 giây bão để bảo toàn khả năng tự phục hồi cho toàn cụm.",
+      "Cần công cụ quan trắc phân tách rõ lưu lượng gốc từ User với lưu lượng Retry nội bộ."
+    ],
+    "practicalProof": "// Nguyên tắc phá vỡ Metastable Failure:\n// 1. Retry Budget (<=10% traffic) + 1 tầng retry duy nhất\n// 2. Load Shed request có age > deadline_ms trước khi xử lý",
+    "tags": [
+      "MetastableFailure",
+      "RetryStorm",
+      "LoadShedding",
+      "SRE",
+      "DistributedSystems"
+    ]
+  },
+  {
+    "id": "Q-SYS-ANA-34",
+    "domain": "System Design & Troubleshooting",
+    "domainCode": "SYS",
+    "category": "Phân Tích & Điều Tra Sự Cố",
+    "theme": "Mổ Xẻ 4 Kịch Bản Bất Nhất Dữ Liệu Khi Dual-Write Trực Tiếp (DB + Kafka / Redis Không Transaction)",
+    "question": "Nhiều lập trình viên bảo rằng: 'Trong hàm `@Transactional saveOrder()`, tôi cứ lưu Postgres xong rồi dòng cuối gọi `kafkaTemplate.send()` (hoặc `redis.set()`) — nếu Kafka lỗi thì rollback DB là xong, làm gì phải dùng Outbox Pattern cho rườm rà!'. Hãy chứng minh **4 kịch bản sụp đổ gây lệch dữ liệu** của cách làm đó?",
+    "scenarioContext": "Code viết: `1. db.save(order); 2. kafkaTemplate.send(...).get();` bên trong một phương thức `@Transactional` của Spring Boot.",
+    "juniorTrap": "Chỉ nghĩ tới 1 trường hợp 'Kafka lỗi thì DB rollback' mà không thấy 3 kịch bản còn lại và tác hại giữ kết nối DB khi chờ mạng Kafka!",
+    "seniorSolution": "Hai hệ thống khác nhau (PostgreSQL và Kafka/Redis) **không chia sẻ chung 1 Transaction Coordinator (trừ 2PC chậm chạp)** — thực hiện Dual-Write trực tiếp tạo ra **4 lỗi chí mạng**: (1) **Kafka gửi thành công, nhưng DB `commit()` thất bại ngay sau đó** (do Constraint/Serialization/DB chết ở mili-giây cuối): Event `OrderCreated` đã bay đi trừ kho/gửi hàng thật trong khi đơn hàng KHÔNG hề tồn tại trong DB (**Phantom Event**)! (2) **DB `commit()` thành công, nhưng gửi Kafka lỗi hoặc Pod bị `SIGKILL` ở giữa**: đơn hàng đã thu tiền trong DB nhưng KHÔNG bao giờ có sự kiện gửi sang Warehouse (**Lost Event**). (3) **Concurrent Reordering**: Thread 1 sửa `status=PENDING` (bị chậm trước lúc gọi Kafka), Thread 2 sửa `status=CANCELLED` và đẩy xong trước -> Kafka nhận `CANCELLED` trước `PENDING`, trạng thái đích bị đảo ngược sai sự thật! (4) **DB Connection Pool Exhaustion**: giữ khóa dòng và HikariCP DB connection nằm chờ qua mạng TCP tới Kafka/Redis làm cạn pool khi Kafka chậm! Giải pháp duy nhất bảo toàn tính nguyên tử là **Transactional Outbox (+ CDC hoặc `SKIP LOCKED`)**.",
+    "pros": [
+      "Transactional Outbox ghi DB + Outbox trong 1 ACID transaction duy nhất, triệt tiêu cả Phantom Event lẫn Lost Event.",
+      "Tách biệt hoàn toàn thời gian giữ DB Connection khỏi độ trễ mạng Kafka/Redis."
+    ],
+    "cons": [
+      "Transactional Outbox vẫn là bảo đảm **At-Least-Once** (có thể bắn trùng message nếu CDC/worker crash sau khi gửi Kafka trước lúc xóa/commit offset Outbox) -> Consumer vẫn phải Idempotent.",
+      "Phát sinh thêm bảng Outbox + quy trình dọn dẹp hoặc Kafka Connect CDC."
+    ],
+    "practicalProof": "// Dual-write anti-pattern trong @Transactional -> 4 kịch bản lệch DB vs Kafka!\n// Chuẩn: 1 ACID TX lưu (orders + outbox_events) -> Debezium CDC / Outbox Relayer -> Idempotent Consumer",
+    "tags": [
+      "DualWrite",
+      "OutboxPattern",
+      "PhantomEvent",
+      "DataConsistency",
+      "DistributedSystems"
+    ]
+  },
+  {
+    "id": "Q-SYS-ANA-35",
+    "domain": "System Design & Troubleshooting",
+    "domainCode": "SYS",
+    "category": "Phân Tích & Điều Tra Sự Cố",
+    "theme": "Bùng Nổ Khóa Cache `Vary` Header & Rò Rỉ Dữ Liệu Cá Nhân (CDN Cache Poisoning) Trên Edge",
+    "question": "Mổ xẻ hai sự cố nghiêm trọng thường gặp ở lớp CDN / Edge Caching (Cloudflare / CloudFront): (1) Tỷ lệ Cache Hit bất ngờ tụt từ 95% xuống **2%** làm sập Origin; (2) Một người dùng đăng nhập vào `/api/profile` lại nhận được JSON hồ sơ của một khách hàng hoàn toàn xa lạ?",
+    "scenarioContext": "Backend vừa bổ sung header `Vary: User-Agent, Cookie, Accept-Encoding` cho toàn bộ API và bật cache CDN cho đường dẫn `/api/*` để tăng tốc độ trang.",
+    "juniorTrap": "Gắn `Vary: *` (hoặc thêm cả `User-Agent`, `Cookie`) lên CDN với hy vọng CDN tự hiểu cách tách cache riêng cho từng người.",
+    "seniorSolution": "Hai mặt của một vấn đề cấu hình **CDN Cache Key & Vary Header**:\n- **Thảm họa 1 (Cache Key Explosion -> Tụt Hit xuống 2% -> Sập Origin):** Đưa các header có độ đa dạng khổng lồ (**High Cardinality**) như `User-Agent` (hàng nghìn phiên bản trình duyệt/OS) hoặc `Accept-Language` thô vào `Vary` khiến mỗi URL tạo ra hàng chục nghìn phiên bản Cache Key rời rạc trên mỗi Edge PoP -> tỷ lệ Cache Miss vọt lên 98% đánh sập máy chủ Origin!\n- **Thảm họa 2 (Cross-User Data Leak / Cache Poisoning):** CDN mặc định có thể phớt lờ header `Cookie` / `Authorization` nếu cấu hình rule ép cache theo URL (`Cache Everything`). Khi quên trả `Cache-Control: private, no-store` cho dữ liệu cá nhân (`/api/profile`, `/api/wallet`), người đầu tiên đăng nhập đi qua CDN sẽ đóng băng response cá nhân của họ cho hàng triệu người tiếp theo! Chuẩn kiến trúc Edge: dữ liệu công khai dùng `Cache-Control: public, max-age=60, stale-while-revalidate=300` với `Vary` tối giản (`Accept-Encoding` được CDN tự chuẩn hóa); còn **mọi API chứa PII/Auth bắt buộc trả `Cache-Control: private, no-store`** + cấu hình CDN không bao giờ cache khi có `Authorization`/`Session` cookie.",
+    "pros": [
+      "Tách bạch triệt để Public Cacheable Endpoints (`public, s-maxage, stale-while-revalidate`) và Private Authenticated APIs (`private, no-store`).",
+      "Chuẩn hóa `Vary` chỉ giữ yếu tố ít biến thiên bảo toàn Cache Hit Ratio > 90% bảo vệ Origin."
+    ],
+    "cons": [
+      "Dùng `no-store` cho API cá nhân khiến mọi request đều đi về Origin (muốn cache gần user phải đẩy logic token/hydration ra Edge Worker hoặc tách dữ liệu chung vs dữ liệu riêng thành 2 API!).",
+      "Quên tách API công khai với thông tin cá nhân trên cùng 1 URL buộc phải hy sinh tốc độ để bảo toàn bảo mật."
+    ],
+    "practicalProof": "// Public catalog API:\nCache-Control: public, s-maxage=120, stale-while-revalidate=300\nVary: Accept-Encoding\n// Authenticated / PII endpoint:\nCache-Control: private, no-store",
+    "tags": [
+      "CDNCaching",
+      "VaryHeader",
+      "CachePoisoning",
+      "PII",
+      "EdgeArchitecture"
+    ]
   }
 ];
 
@@ -5528,3 +7685,7 @@ export function getRandomInterview5120Questions(
 export const ALL_INTERVIEW_QUESTIONS_5120 = RAW_QUESTIONS_128;
 export const ALL_INTERVIEW_QUESTIONS_128 = RAW_QUESTIONS_128;
 export const ALL_INTERVIEW_QUESTIONS_200 = RAW_QUESTIONS_128;
+
+export const ALL_INTERVIEW_QUESTIONS_240 = RAW_QUESTIONS_128;
+
+export const ALL_INTERVIEW_QUESTIONS_280 = RAW_QUESTIONS_128;

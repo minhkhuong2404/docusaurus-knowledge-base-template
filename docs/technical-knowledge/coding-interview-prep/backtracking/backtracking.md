@@ -6,7 +6,6 @@ description: Exhaustive search with pruning — permutations, combinations, and 
 ---
 import InteractiveFlowDiagram from '@site/src/components/InteractiveFlowDiagram';
 
-
 # 🔙 Backtracking
 
 ## Concept
@@ -243,3 +242,11 @@ private List<String> buildBoard(int[] queens, int n) {
 | 37 | [Sudoku Solver](https://leetcode.com/problems/sudoku-solver/) | Constraint satisfaction |
 | 51 | [N-Queens](https://leetcode.com/problems/n-queens/) | Classic N-Queens |
 | 52 | [N-Queens II](https://leetcode.com/problems/n-queens-ii/) | Count solutions |
+
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [Week 10: Recursion & Backtracking](/technical-knowledge/dsa/week-10-recursion-backtracking)

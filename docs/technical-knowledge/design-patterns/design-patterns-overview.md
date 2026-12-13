@@ -10,7 +10,6 @@ tags: [design-patterns, java, software-design, oop]
 
 Design patterns are reusable solutions to common software design problems. They provide proven approaches that improve code maintainability, readability, and scalability, while establishing a shared vocabulary for developers to communicate design decisions.
 
-
 ## Design Patterns Quick Reference
 
 | Pattern | Category | Complexity | Popularity |
@@ -88,7 +87,6 @@ Design patterns are reusable solutions to common software design problems. They 
 | **[Strategy](strategy)** | ⭐☆☆ (1/3) | ⭐⭐⭐ (3/3) | Define a family of algorithms, encapsulate each one, and make them interchangeable. Strategy lets the algorithm vary independently from clients that use it. | Composition with strategy interface |
 | **[Template Method](template-method)** | ⭐☆☆ (1/3) | ⭐⭐☆ (2/3) | Define the skeleton of an algorithm in a superclass, letting subclasses override specific steps without changing the algorithm's structure. | Abstract class with `final` template method |
 | **[Visitor](visitor)** | ⭐⭐⭐ (3/3) | ⭐☆☆ (1/3) | Represent an operation to be performed on the elements of an object structure. Visitor lets you define a new operation without changing the classes of the elements on which it operates. | Double dispatch pattern |
-
 
 ## Design Patterns vs Design Principles
 
@@ -429,3 +427,13 @@ flowchart LR
 - [Factory Method Pattern](./factory-method.md)
 - [Decorator Pattern](./decorator.md)
 
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [Behavioral Patterns](/technical-knowledge/low-level-design/design-patterns/behavioral)
+- [Creational Patterns](/technical-knowledge/low-level-design/design-patterns/creational)
+- [Design Patterns Overview](/technical-knowledge/low-level-design/design-patterns/overview)
+- [Structural Patterns](/technical-knowledge/low-level-design/design-patterns/structural)

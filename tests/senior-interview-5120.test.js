@@ -4,7 +4,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { getUndeclaredIdentifiers, loadTsModule } = require('./helpers/transpileHelper');
 
-describe('200 Senior Interview Questions Bank (Curated Edition with Pros & Cons) Test Suite', () => {
+describe('280 Senior Interview Questions Bank (Curated Edition with Pros & Cons) Test Suite', () => {
   const dataFilePath = path.join(process.cwd(), 'src', 'data', 'interviewQuestions5120Data.ts');
   const componentPath = path.join(process.cwd(), 'src', 'components', 'career-hub', 'SeniorInterview5120Suite.tsx');
   const hubIndexPath = path.join(process.cwd(), 'src', 'pages', 'hub', 'index.tsx');
@@ -17,9 +17,9 @@ describe('200 Senior Interview Questions Bank (Curated Edition with Pros & Cons)
     assert.deepStrictEqual(undeclared, [], `interviewQuestions5120Data.ts has undeclared variables: ${undeclared.join(', ')}`);
   });
 
-  test('Data invariants: exactly 200 curated questions, 8 domains (25 Qs each), 100/100 split & Pros/Cons', () => {
+  test('Data invariants: exactly 280 curated questions, 8 domains (35 Qs each), 140/140 split & Pros/Cons', () => {
     const dataModule = loadTsModule(dataFilePath);
-    const { getInterview5120Questions, getRandomInterview5120Questions, DOMAINS_META, ALL_INTERVIEW_QUESTIONS_128 } = dataModule;
+    const { getInterview5120Questions, getRandomInterview5120Questions, DOMAINS_META, ALL_INTERVIEW_QUESTIONS_128, ALL_INTERVIEW_QUESTIONS_280 } = dataModule;
 
     // 1. Domains check
     assert.strictEqual(DOMAINS_META.length, 8, 'Must have exactly 8 technical domains');
@@ -28,39 +28,40 @@ describe('200 Senior Interview Questions Bank (Curated Edition with Pros & Cons)
     assert.deepStrictEqual(actualCodes, expectedDomainCodes, 'Domain codes must match expected set');
 
     const expectedDomainSplit = {
-      JAVA: { applying: 13, analyzing: 12 },
-      SPRING: { applying: 13, analyzing: 12 },
-      GIT: { applying: 13, analyzing: 12 },
-      DOCKER: { applying: 13, analyzing: 12 },
-      SQL: { applying: 12, analyzing: 13 },
-      REDIS: { applying: 12, analyzing: 13 },
-      KAFKA: { applying: 12, analyzing: 13 },
-      SYS: { applying: 12, analyzing: 13 }
+      JAVA: { applying: 18, analyzing: 17 },
+      SPRING: { applying: 18, analyzing: 17 },
+      GIT: { applying: 18, analyzing: 17 },
+      DOCKER: { applying: 18, analyzing: 17 },
+      SQL: { applying: 17, analyzing: 18 },
+      REDIS: { applying: 17, analyzing: 18 },
+      KAFKA: { applying: 17, analyzing: 18 },
+      SYS: { applying: 17, analyzing: 18 }
     };
 
     // Check domain counts
     DOMAINS_META.forEach((d) => {
       const expected = expectedDomainSplit[d.shortCode];
-      assert.strictEqual(d.totalCount, 25, `Domain ${d.shortCode} must have 25 total count in metadata`);
+      assert.strictEqual(d.totalCount, 35, `Domain ${d.shortCode} must have 35 total count in metadata`);
       assert.strictEqual(d.applyingCount, expected.applying, `Domain ${d.shortCode} must have ${expected.applying} applying count`);
       assert.strictEqual(d.analyzingCount, expected.analyzing, `Domain ${d.shortCode} must have ${expected.analyzing} analyzing count`);
     });
 
     // 2. Questions generation check
     const allQuestions = getInterview5120Questions();
-    assert.strictEqual(allQuestions.length, 200, 'getInterview5120Questions must return exactly 200 items');
-    assert.strictEqual(ALL_INTERVIEW_QUESTIONS_128.length, 200, 'ALL_INTERVIEW_QUESTIONS_128 must have 200 items');
+    assert.strictEqual(allQuestions.length, 280, 'getInterview5120Questions must return exactly 280 items');
+    assert.strictEqual(ALL_INTERVIEW_QUESTIONS_128.length, 280, 'ALL_INTERVIEW_QUESTIONS_128 must have 280 items');
+    assert.strictEqual(ALL_INTERVIEW_QUESTIONS_280.length, 280, 'ALL_INTERVIEW_QUESTIONS_280 must have 280 items');
 
     // 3. Category division check
     const applyingQuestions = allQuestions.filter((q) => q.category === 'Thực Hành & Áp Dụng');
     const analyzingQuestions = allQuestions.filter((q) => q.category === 'Phân Tích & Điều Tra Sự Cố');
-    assert.strictEqual(applyingQuestions.length, 100, 'Must have exactly 100 Thực Hành & Áp Dụng questions');
-    assert.strictEqual(analyzingQuestions.length, 100, 'Must have exactly 100 Phân Tích & Điều Tra Sự Cố questions');
+    assert.strictEqual(applyingQuestions.length, 140, 'Must have exactly 140 Thực Hành & Áp Dụng questions');
+    assert.strictEqual(analyzingQuestions.length, 140, 'Must have exactly 140 Phân Tích & Điều Tra Sự Cố questions');
 
     // 4. Per-domain division check
     expectedDomainCodes.forEach((code) => {
       const domainQs = allQuestions.filter((q) => q.domainCode === code);
-      assert.strictEqual(domainQs.length, 25, `Domain ${code} must have exactly 25 questions`);
+      assert.strictEqual(domainQs.length, 35, `Domain ${code} must have exactly 35 questions`);
 
       const expected = expectedDomainSplit[code];
       const domainApp = domainQs.filter((q) => q.category === 'Thực Hành & Áp Dụng');
@@ -87,7 +88,8 @@ describe('200 Senior Interview Questions Bank (Curated Edition with Pros & Cons)
       assert.ok(q.question && q.question.trim().length > 10, `ID ${q.id} question text too short`);
       assert.ok(q.scenarioContext && q.scenarioContext.trim().length > 10, `ID ${q.id} scenarioContext too short`);
       assert.ok(q.juniorTrap && q.juniorTrap.trim().length > 10, `ID ${q.id} juniorTrap too short`);
-      assert.ok(q.seniorSolution && q.seniorSolution.trim().length > 10, `ID ${q.id} seniorSolution too short`);
+      const minSolLen = q.category === 'Phân Tích & Điều Tra Sự Cố' ? 220 : 150;
+      assert.ok(q.seniorSolution && q.seniorSolution.trim().length >= minSolLen, `ID ${q.id} seniorSolution must be thorough (>=${minSolLen} chars, got ${q.seniorSolution.length})`);
       assert.ok(Array.isArray(q.pros) && q.pros.length >= 2, `ID ${q.id} must have at least 2 pros`);
       assert.ok(Array.isArray(q.cons) && q.cons.length >= 2, `ID ${q.id} must have at least 2 cons`);
       q.pros.forEach((p, idx) => assert.ok(typeof p === 'string' && p.trim().length > 10, `ID ${q.id} pro[${idx}] too short`));
@@ -95,8 +97,8 @@ describe('200 Senior Interview Questions Bank (Curated Edition with Pros & Cons)
       assert.ok(q.practicalProof && q.practicalProof.trim().length > 5, `ID ${q.id} practicalProof too short`);
       assert.ok(Array.isArray(q.tags) && q.tags.length > 0, `ID ${q.id} must have tags`);
     });
-    assert.strictEqual(idSet.size, 200, 'All 200 IDs must be strictly unique');
-    assert.strictEqual(questionTextSet.size, 200, 'All 200 Question texts must be strictly unique without duplication');
+    assert.strictEqual(idSet.size, 280, 'All 280 IDs must be strictly unique');
+    assert.strictEqual(questionTextSet.size, 280, 'All 280 Question texts must be strictly unique without duplication');
 
     // 6. Random selection utility check
     const random5 = getRandomInterview5120Questions(5);
@@ -121,9 +123,9 @@ describe('200 Senior Interview Questions Bank (Curated Edition with Pros & Cons)
     const hubContent = fs.readFileSync(hubIndexPath, 'utf8');
     assert.ok(hubContent.includes('SeniorInterview5120Suite'), 'hub/index.tsx must import SeniorInterview5120Suite');
     assert.ok(hubContent.includes('Ngân Hàng Phỏng Vấn Senior'), 'hub/index.tsx must contain unified Ngân Hàng Phỏng Vấn Senior tab label');
-    assert.ok(hubContent.includes('200 Câu'), 'hub/index.tsx must surface the 200 Senior scenario questions inside the unified interview tab');
+    assert.ok(hubContent.includes('280 Câu'), 'hub/index.tsx must surface the 280 Senior scenario questions inside the unified interview tab');
     const suiteContent = fs.readFileSync(componentPath, 'utf8');
-    assert.ok(suiteContent.includes('200 Câu Hỏi Phỏng Vấn Kỹ Sư Thực Chiến Tinh Hoa'), 'SeniorInterview5120Suite must display 200 questions header');
+    assert.ok(suiteContent.includes('280 Câu Hỏi Phỏng Vấn Kỹ Sư Thực Chiến Tinh Hoa'), 'SeniorInterview5120Suite must display 280 questions header');
     assert.ok(suiteContent.includes('ƯU ĐIỂM (PROS)') && suiteContent.includes('NHƯỢC ĐIỂM'), 'SeniorInterview5120Suite must render Pros & Cons panel');
   });
 

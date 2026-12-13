@@ -196,3 +196,11 @@ Host RAM: 64 GB
 - [ ] **Consumer Fetching**: Set `fetch.min.bytes=1048576` (1MB) and `fetch.max.wait.ms=500`.
 - [ ] **Kernel Tuning**: Apply TCP buffer and dirty page ratio configs in `sysctl.conf`.
 - [ ] **Partitions**: Provision sufficient partitions ($N_{\text{partitions}} \ge \text{Total Consumer Threads}$).
+
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [Kafka Performance Tuning Guide](/technical-knowledge/kafka/advanced/kafka-performance-tuning)

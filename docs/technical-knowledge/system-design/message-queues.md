@@ -796,7 +796,6 @@ Queues are inherently designed for work that can happen *later*. Introducing one
 * **[Scaling Reads](./scaling-reads.md)**: Explore cache-aside/event-driven invalidation and read replication concepts.
 * **[Scaling Writes](./scaling-writes.md)**: Explore async write pipelines, producer configurations, batching, and Kafka throughput settings.
 
-
 ---
 
 ## Where Queues Fit in the Course Designs
@@ -959,3 +958,15 @@ public class EffectivelyOncePaymentConsumer {
 | **Consumer Rebalancing** | *"When a consumer crashes, Kafka moves its partitions to another consumer."* | *"Eager rebalancing revokes all partitions globally (stop-the-world). We configure `CooperativeStickyAssignor` + `group.instance.id` (static membership) so rolling restarts don't trigger unnecessary partition shuffles."* |
 | **Backpressure Control** | *"The message queue absorbs all traffic spikes so the backend never crashes."* | *"An unbounded queue under sustained overload ($\lambda > \mu$) just turns a throughput problem into disk exhaustion and infinite tail latency. We enforce bounded broker retention, consumer `pause()`/`resume()` flow control, and producer-side HTTP `429 Retry-After` load shedding."* |
 
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [Deduplication in Distributed Messaging — Kafka, Kafka Streams, RabbitMQ, SQS, Redis](/technical-knowledge/kafka/advanced/exactly-once-vs-dedup)
+- [Apache Kafka Architecture & Core Fundamentals](/technical-knowledge/kafka/core/kafka-overview)
+- [Kafka vs Traditional Queues (RabbitMQ & AWS SQS) — System Design Guide](/technical-knowledge/kafka/core/kafka-vs-rabbitmq)
+- [Apache Kafka Knowledge Base](/technical-knowledge/kafka/intro)
+- [Dead Letter Queue (DLQ) Pattern](/technical-knowledge/system-design/dead-letter-queue)
+- [Event-Driven Microservices](/technical-knowledge/system-design/event-driven-microservices)

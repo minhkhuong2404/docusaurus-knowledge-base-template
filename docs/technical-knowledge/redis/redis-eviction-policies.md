@@ -279,3 +279,17 @@ The winner is whichever yields the higher hit ratio on **your** access distribut
 - [Redis Distributed Cache Patterns](./redis-distributed-cache.md)
 - [Redis Pub/Sub](./redis-pubsub.md) — keyspace notifications, including eviction events
 - [Redis Performance Patterns](./redis-performance-patterns.md) — cache stampede mitigation after mass eviction
+
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [Redis Clustering, Replication & High Availability](/technical-knowledge/redis/redis-clustering-replication)
+- [Redis as Distributed Cache](/technical-knowledge/redis/redis-distributed-cache)
+- [Distributed Lock](/technical-knowledge/redis/redis-distributed-lock)
+- [Redis: Overview & Architecture](/technical-knowledge/redis/redis-overview)
+- [Rate Limiting](/technical-knowledge/redis/redis-rate-limiting)
+- [Caching Strategies](/technical-knowledge/system-design/caching-strategies)
+- [Design a Distributed In-Memory Cache Like Redis](/technical-knowledge/system-design/problem-breakdowns/distributed-cache)

@@ -7,7 +7,6 @@ tags: [system-design, microservices, observability, logging, elk, fluentd, loki,
 ---
 import InteractiveFlowDiagram from '@site/src/components/InteractiveFlowDiagram';
 
-
 # Log Aggregation
 
 **Log Aggregation** is the practice of collecting, centralizing, indexing, and searching log output from every service in a distributed system in one place — so that engineers can trace a user request across 20 microservices in seconds instead of hours.
@@ -563,4 +562,13 @@ When asked to *"Design a Distributed Logging System at 50 TB/day"*, immediately 
 - **[SLF4J, Log Levels & Error Stacktrace Printout Internals](../java/java-logging-slf4j-stacktrace.md)** — Complete deep dive into SLF4J 2.x facade binding, log level severity gates, line-by-line stack trace printout anatomy, `Suppressed:` vs `Caused by:`, and JVM `fillInStackTrace()` mechanics.
 - **[Exception Handling in Spring Boot (`@RestControllerAdvice`)](../spring/spring-exception-handling.md)**
 
+---
 
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [Observability Stack](/technical-knowledge/devops/devops-observability)
+- [Splunk Architecture & SPL Fundamentals](/technical-knowledge/splunk/splunk-fundamentals)
+- [Observability & Monitoring](/technical-knowledge/system-design/observability)
+- [OpenTelemetry Sampling Strategies (Tail-based vs Head-based)](/technical-knowledge/system-design/opentelemetry-sampling-strategies)

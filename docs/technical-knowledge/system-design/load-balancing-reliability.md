@@ -277,7 +277,6 @@ spec:
 
 ---
 
-
 ## Anycast
 
 CDNs use **anycast** to route users to the nearest PoP automatically.
@@ -287,7 +286,6 @@ CDNs use **anycast** to route users to the nearest PoP automatically.
 Used by: Cloudflare, Google (8.8.8.8), root DNS servers.
 
 ---
-
 
 ## Session Persistence (Sticky Sessions)
 
@@ -300,7 +298,6 @@ Avoid sticky sessions when possible. Store session data in a distributed cache (
 :::
 
 ---
-
 
 ## nginx Load Balancer Configuration
 
@@ -341,7 +338,6 @@ server {
 
 ---
 
-
 ## Global Server Load Balancing (GSLB)
 
 Distributes traffic across **multiple data centers globally** using DNS:
@@ -349,7 +345,6 @@ Distributes traffic across **multiple data centers globally** using DNS:
 <GSLBDiagram />
 
 ---
-
 
 ## Interview Questions
 
@@ -393,9 +388,7 @@ Distributes traffic across **multiple data centers globally** using DNS:
 
 **A:** Classify data by consistency need: strongly consistent writes via quorum/primary strategy, and eventually consistent data via async replication. Automate failover with clear write-routing and reconciliation plans.
 
-
 ### CDN & Network Level Load Balancing Questions
-
 
 **Q1. What is the difference between L4 and L7 load balancing?**
 > L4 (transport layer) load balancing operates on TCP/UDP — it sees source/destination IP and port but not application data. Fast, protocol-agnostic, but can't route by URL path or headers. L7 (application layer) operates on HTTP — it can route by URL, headers, cookies, method; terminate TLS; perform content-based routing; modify requests. More overhead but much more flexible.
@@ -536,3 +529,17 @@ When asked to design or scale the ingress / load balancing tier of a distributed
 | **L4 Return Path Scaling** | "Scale up the load balancer bandwidth if response payloads are huge." | "Enable **L4 Direct Server Return (DSR)** via IP-in-IP/GRE encapsulation so backends reply directly to clients, bypassing the LB on the egress path." |
 | **Connection Scaling** | "Increase `ulimit -n` to handle more connections." | "Account for **4-tuple ephemeral port exhaustion** ($\sim 64\text{k}$ limit per upstream `IP:Port`) by pooling upstream HTTP/2 connections and attaching multiple source IPs to the L7 proxy." |
 | **Zero-Downtime Deploys** | "Add a Kubernetes `readinessProbe` and rolling update strategy." | "Eliminate the endpoint-removal vs. `SIGTERM` race condition using a `preStop` delay, `HTTP 503` readiness transition, HTTP/2 `GOAWAY` frames, and bounded connection draining." |
+
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [Proxies, Firewalls, NAT & VPNs](/technical-knowledge/networking/proxies-nat-firewalls)
+- [Envoy Proxy — Threading Model, Filter Pipeline & Dynamic xDS Control Planes](/technical-knowledge/system-design/envoy-proxy)
+- [Nginx Internals & Architecture](/technical-knowledge/system-design/nginx-internals)
+- [Reverse Proxy vs. Load Balancer vs. API Gateway](/technical-knowledge/system-design/reverse-proxy-load-balancer-api-gateway)
+- [Service Discovery](/technical-knowledge/system-design/service-discovery)
+- [Service Mesh](/technical-knowledge/system-design/service-mesh)
+- [Sidecar Pattern](/technical-knowledge/system-design/sidecar-pattern)

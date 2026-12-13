@@ -12,7 +12,6 @@ description: A comprehensive, detailed list of tricky and real-world Java Multit
 ---
 import InteractiveFlowDiagram from '@site/src/components/InteractiveFlowDiagram';
 
-
 # Java Multithreading & Concurrency Interview Questions
 
 This guide provides an exhaustive list of detailed interview questions and answers focused on Java Multithreading, specifically curated for developers with 2 to 7 years of experience.
@@ -536,3 +535,14 @@ class MergeSortTask extends RecursiveAction {
 ```
 
 > **Production context:** `ForkJoinPool.commonPool()` is used by `parallelStream()` and `CompletableFuture`. Its size = `availableProcessors() - 1`. Override with `-Djava.util.concurrent.ForkJoinPool.common.parallelism=N` if needed — but be cautious, as all parallel streams in the JVM share this single pool.
+
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [Concurrent Collections (Part 2)](/technical-knowledge/interview-questions/java/concurrent-collections-tricky)
+- [Concurrent Collections (Part 1)](/technical-knowledge/interview-questions/java/concurrent-collections-interview)
+- [Java Multithreading Interview Questions](/technical-knowledge/interview-questions/java/java-multithreading-interview)
+- [Java Concurrency & Utilities](/technical-knowledge/java/java-concurrency)

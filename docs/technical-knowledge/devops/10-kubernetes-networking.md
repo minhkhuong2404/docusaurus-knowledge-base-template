@@ -433,3 +433,13 @@ spring:
 8. Trace the path of an HTTP request from a user's browser to a container running in Kubernetes.
 9. What is an Ingress Controller and how does it relate to the Ingress resource?
 10. What CNI plugin do you need for NetworkPolicy to work?
+
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [Docker Networking Under the Hood](/technical-knowledge/devops/docker-networking)
+- [IP Addressing & Routing](/technical-knowledge/networking/ip-addressing-routing)
+- [Kubernetes Networking — CNI Architectures, BGP Route Reflectors & Production Outage Analysis](/technical-knowledge/system-design/kubernetes-networking)

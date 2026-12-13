@@ -286,3 +286,18 @@ Used by: **Redshift, BigQuery, ClickHouse, Parquet, Apache ORC**
 - [Scaling Reads](../system-design/scaling-reads.md)
 - [Scaling Writes](../system-design/scaling-writes.md)
 
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [Designing Data-Intensive Applications](/books/ddia/intro)
+- [Chapter 1: Reliable, Scalable, and Maintainable Applications](/books/ddia/part1-foundations/chapter-01)
+- [Chapter 3: Storage and Retrieval](/books/ddia/part1-foundations/chapter-03)
+- [Chapter 4: Encoding and Evolution](/books/ddia/part1-foundations/chapter-04)
+- [Chapter 7: Transactions](/books/ddia/part2-distributed-data/chapter-07)
+- [PostgreSQL Checkpoint Tuning & WAL Buffers: Eliminating I/O Spikes](/technical-knowledge/database/postgresql-checkpoint-wal-tuning)
+- [PostgreSQL Heap Storage Architecture & Internals](/technical-knowledge/database/postgresql-heap-storage-architecture)
+- [PostgreSQL WAL & Replication: The 380MB No-Op Update, Orphan Slots & 2 AM Disk-Full Playbook](/technical-knowledge/database/postgresql-wal-replication-lag-playbook)
+- [11 Core System Design Lessons (DDIA Masterclass)](/technical-knowledge/system-design/ddia-11-system-design-lessons)

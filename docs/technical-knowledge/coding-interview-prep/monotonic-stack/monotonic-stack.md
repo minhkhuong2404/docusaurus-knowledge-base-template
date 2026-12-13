@@ -6,7 +6,6 @@ description: Next greater/smaller element and span problems using monotonic stac
 ---
 import InteractiveFlowDiagram from '@site/src/components/InteractiveFlowDiagram';
 
-
 # 📈 Monotonic Stack
 
 ## Concept
@@ -200,3 +199,12 @@ public int[] dailyTemperatures(int[] temperatures) {
 | 84 | [Largest Rectangle in Histogram](https://leetcode.com/problems/largest-rectangle-in-histogram/) | Width span |
 | 85 | [Maximal Rectangle](https://leetcode.com/problems/maximal-rectangle/) | Row-by-row histogram |
 | 1856 | [Maximum Subarray Min-Product](https://leetcode.com/problems/maximum-subarray-min-product/) | Span × prefix sum |
+
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [Stack](/technical-knowledge/coding-interview-prep/stack/)
+- [Week 5: Stacks, Queues & Monotonic Stack](/technical-knowledge/dsa/week-5-stacks-queues-monotonic)

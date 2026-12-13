@@ -5,8 +5,7 @@ sidebar_label: Overview
 ---
 import InteractiveFlowDiagram from '@site/src/components/InteractiveFlowDiagram';
 
-
-# Design Patterns Overview
+> **Canonical Cross-Reference:** For full Gang-of-Four catalogs with production Java examples, see the **[Design Patterns Overview](/technical-knowledge/design-patterns/design-patterns-overview)**.
 
 > Design patterns are **reusable solutions to recurring design problems**. They are a vocabulary, not a prescription. Knowing *when not* to use a pattern is as important as knowing the pattern itself.
 
@@ -189,3 +188,13 @@ Interviewers immediately down-level candidates who announce: *"I'm going to use 
 
 **Next →** [Creational Patterns](./creational)
 
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [Java Design Patterns: Overview](/technical-knowledge/design-patterns/design-patterns-overview)
+- [Behavioral Patterns](/technical-knowledge/low-level-design/design-patterns/behavioral)
+- [Creational Patterns](/technical-knowledge/low-level-design/design-patterns/creational)
+- [Structural Patterns](/technical-knowledge/low-level-design/design-patterns/structural)

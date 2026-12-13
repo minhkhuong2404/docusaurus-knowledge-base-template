@@ -6,7 +6,6 @@ description: Solve subarray and substring problems with the sliding window patte
 ---
 import InteractiveFlowDiagram from '@site/src/components/InteractiveFlowDiagram';
 
-
 # 🪟 Sliding Window
 
 ## Concept
@@ -208,3 +207,13 @@ private int atMost(int[] nums, int k) {
 | 76 | [Minimum Window Substring](https://leetcode.com/problems/minimum-window-substring/) | Variable |
 | 239 | [Sliding Window Maximum](https://leetcode.com/problems/sliding-window-maximum/) | Fixed + Deque |
 | 480 | [Sliding Window Median](https://leetcode.com/problems/sliding-window-median/) | Fixed + Two Heaps |
+
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [Two Pointers](/technical-knowledge/coding-interview-prep/two-pointers/)
+- [Week 15: Advanced Sliding Windows](/technical-knowledge/dsa/week-15-advanced-sliding-windows)
+- [Week 2: Two Pointers & Basic Sliding Window](/technical-knowledge/dsa/week-2-two-pointers-sliding-window)

@@ -44,7 +44,6 @@ Graph problems test whether you can **model a problem correctly** (translating r
 
 <DsaWeek7GraphFoundationsDiagram />
 
-
 ### 2.1 What Is a Graph? — From Tree to Graph
 
 You already know trees. A graph is a **generalization** of a tree with fewer restrictions:
@@ -750,3 +749,15 @@ Week 7 → Week 9+ (Weighted Graphs):
 - **Minimum Spanning Tree:** Connecting all nodes at minimum total edge cost (Kruskal's, Prim's).
 
 The pattern to internalize: **every advanced graph algorithm is a variation of BFS or DFS with extra tracking.** Dijkstra = BFS + priority queue. Topological sort = DFS + completion stack. Union-Find = path-compressed tree. Master the fundamentals this week and the advanced techniques become incremental additions.
+
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [BFS (Breadth-First Search)](/technical-knowledge/coding-interview-prep/bfs/)
+- [DFS (Depth-First Search)](/technical-knowledge/coding-interview-prep/dfs/)
+- [Graph](/technical-knowledge/coding-interview-prep/graph/)
+- [Week 17: Shortest Paths & MST](/technical-knowledge/dsa/week-17-shortest-paths-mst)
+- [Week 8: Advanced Graph Concepts](/technical-knowledge/dsa/week-8-advanced-graph-concepts)

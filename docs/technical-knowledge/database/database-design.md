@@ -454,3 +454,15 @@ public class Order {
 - [Schema Migrations](./schema-migrations.md)
 - [Database Patterns for Microservices](./database-patterns-microservices.md)
 - [Backup & Recovery](./backup-recovery.md)
+
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [Replication & Partitioning](/technical-knowledge/database/replication-partitioning)
+- [Consistent Hashing: An Advanced Architectural Guide](/technical-knowledge/system-design/consistent-hashing-deep-dive)
+- [Database Re-Sharding: Zero-Downtime Migration Approaches & Trade-Offs](/technical-knowledge/system-design/database-resharding-strategies)
+- [Scaling Writes](/technical-knowledge/system-design/scaling-writes)
+- [Database Sharding & Partitioning](/technical-knowledge/system-design/sharding-partitioning)

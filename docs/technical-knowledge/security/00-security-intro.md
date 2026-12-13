@@ -173,3 +173,16 @@ Security questions in system design interviews almost always touch one of three 
 - Return stack traces in API error responses
 - Trust the `user_id` sent by the client — always derive it from the validated token
 :::
+
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [API Authentication & Authorization](/technical-knowledge/networking/api-authentication-security)
+- [Authentication & Authorization](/technical-knowledge/security/authentication-authorization)
+- [Cookies vs Sessions vs JWT](/technical-knowledge/security/cookies-vs-sessions-vs-jwt)
+- [JWT, OAuth 2.1 & OpenID Connect (OIDC) — Principal Architecture Deep Dive](/technical-knowledge/security/jwt-oauth2-oidc-deep-dive)
+- [JWT Multi-Device Session Management, Invalidation & Security](/technical-knowledge/security/refresh-token-security-invalidation)
+- [Security Patterns](/technical-knowledge/system-design/security-patterns)

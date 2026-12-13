@@ -137,3 +137,17 @@ Maintain an API catalog with owners and lifecycle; enumerate gateway routes vs s
 | Runtime | WAF + anomaly detection on gateway | Abuse, scraping |
 
 Next: [API Design Interview Questions](./api-design-interview-questions.md).
+
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [API Design, OpenAPI & Swagger Deep Dive](/technical-knowledge/api-design/intro)
+- [OpenAPI & Swagger Fundamentals](/technical-knowledge/api-design/openapi-swagger-fundamentals)
+- [API Reliability - Idempotency, Concurrency, Retries & Webhooks](/technical-knowledge/api-design/reliability-idempotency-webhooks)
+- [Resource Modeling & HTTP Semantics](/technical-knowledge/api-design/resource-modeling-http-semantics)
+- [API Versioning, Breaking Changes & Deprecation](/technical-knowledge/api-design/versioning-evolution)
+- [API Authentication & Authorization](/technical-knowledge/networking/api-authentication-security)
+- [API Design — REST, gRPC & GraphQL](/technical-knowledge/system-design/api-design)

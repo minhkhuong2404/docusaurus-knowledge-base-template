@@ -810,3 +810,13 @@ Flyweight pools shared immutable state (intrinsic state) while passing unique st
 
 **Next →** [Behavioral Patterns](./behavioral)
 
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [Java Design Patterns: Overview](/technical-knowledge/design-patterns/design-patterns-overview)
+- [Behavioral Patterns](/technical-knowledge/low-level-design/design-patterns/behavioral)
+- [Creational Patterns](/technical-knowledge/low-level-design/design-patterns/creational)
+- [Design Patterns Overview](/technical-knowledge/low-level-design/design-patterns/overview)

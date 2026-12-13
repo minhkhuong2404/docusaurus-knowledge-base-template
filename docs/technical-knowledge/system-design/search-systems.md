@@ -7,7 +7,6 @@ tags: [search, elasticsearch, full-text-search, autocomplete, inverted-index, re
 ---
 import InteractiveFlowDiagram from '@site/src/components/InteractiveFlowDiagram';
 
-
 # Search Systems
 
 > **Reference**: [Sujeet Pro — Distributed Search Engine](https://sujeet.pro/articles/distributed-search-engine)
@@ -463,7 +462,6 @@ In Document-Based Partitioning, fetching full JSON `_source` payloads from all $
 
 **A:** Tune analyzers, field boosts, synonym handling, and business signals (freshness/popularity). Evaluate with offline judgments and online A/B metrics like CTR and conversion.
 
-
 ---
 
 ## Case Study: Hotel Search at Scale
@@ -548,3 +546,15 @@ When asked to *"Design a Distributed Search Engine (like Elasticsearch, E-Commer
 | **Sharding & Query Execution** | *"Split the index into shards and query them."* | *"Contrasts **Document Partitioning (Local Index)** vs. **Term Partitioning (Global Index)**, detailing two-phase **Scatter-Gather (`QUERY_THEN_FETCH` vs. `DFS_QUERY_THEN_FETCH`)**."* |
 | **JVM Heap & Hardware Sizing** | *"Give Elasticsearch as much JVM Heap RAM as possible."* | *"Enforces the **$\le 31\text{ GB}$ JVM Heap CompressedOops boundary** (50% RAM rule), dedicating the remaining 50%+ RAM to the **Linux OS Page Cache** for memory-mapped Lucene segments."* |
 
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [Full-Text Search](/technical-knowledge/database/full-text-search)
+- [Elasticsearch Internals: Inverted Index & Cluster Architecture](/technical-knowledge/elasticsearch/elasticsearch-internals)
+- [Elasticsearch & The ELK Stack Overview](/technical-knowledge/elasticsearch/elasticsearch-overview)
+- [Elasticsearch Senior Deep Dive: Performance & Scaling](/technical-knowledge/elasticsearch/elasticsearch-senior-deep-dive)
+- [Splunk Architecture & SPL Fundamentals](/technical-knowledge/splunk/splunk-fundamentals)
+- [OpenSearch Architecture Deep Dive & Splunk-to-OpenSearch Migration Guide](/technical-knowledge/system-design/opensearch-splunk-migration-guide)

@@ -7,7 +7,6 @@ tags: [java, interview, multithreading, concurrency]
 ---
 import InteractiveFlowDiagram from '@site/src/components/InteractiveFlowDiagram';
 
-
 # Java Multithreading Interview Questions & Answers
 
 ---
@@ -82,3 +81,13 @@ import InteractiveFlowDiagram from '@site/src/components/InteractiveFlowDiagram'
 - [AbstractQueuedSynchronizer (AQS) Deep Dive](../../java/java-aqs-internals.md)
 - [Java Concurrent Collections](./concurrent-collection-interview.md)
 
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [40+ Java Multithreading & Concurrency Interview Questions](/technical-knowledge/interview-questions/genz-career/java-multithreading-interview-guide)
+- [Concurrent Collections (Part 2)](/technical-knowledge/interview-questions/java/concurrent-collections-tricky)
+- [Concurrent Collections (Part 1)](/technical-knowledge/interview-questions/java/concurrent-collections-interview)
+- [Java Concurrency & Utilities](/technical-knowledge/java/java-concurrency)

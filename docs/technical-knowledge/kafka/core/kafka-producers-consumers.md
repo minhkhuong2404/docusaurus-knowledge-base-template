@@ -13,7 +13,7 @@ tags:
 
 import KafkaProducerConsumerFlowDiagram from '@site/src/components/KafkaProducerConsumerFlowDiagram';
 
-# Kafka Producers & Consumers
+> **Canonical Cross-Reference:** Looking for dedicated Producer or Consumer deep dives? See **[Kafka Producer Overview](/technical-knowledge/kafka/producer/producer-overview)**, **[Producer Acks & Durability](/technical-knowledge/kafka/producer/producer-acks)**, and **[Kafka Consumer Overview](/technical-knowledge/kafka/consumer/consumer-overview)**.
 
 <KafkaProducerConsumerFlowDiagram />
 
@@ -291,3 +291,12 @@ public class OrderConsumer {
 3. [Conduktor Glossary: Kafka Producers](https://www.conduktor.io/glossary/kafka-producers)
 4. [Conduktor Glossary: Kafka Producers and Consumers](https://www.conduktor.io/glossary/kafka-producers-and-consumers)
 5. Narkhede, N., Shapira, G., & Palino, T. — *Kafka: The Definitive Guide* (O'Reilly), Chapters 3 & 4
+
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [Kafka Consumer](/technical-knowledge/kafka/consumer/consumer-overview)
+- [Kafka Producer](/technical-knowledge/kafka/producer/producer-overview)

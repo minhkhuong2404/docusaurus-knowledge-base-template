@@ -207,3 +207,13 @@ bgwriter_lru_multiplier = 2.0
 :::danger[Operational Crisis: Orphan Replication Slots & 2 AM Disk-Full Playbook]
 When WAL files accumulate in `pg_wal/` due to orphan replication slots, silent `archive_command` failures, or no-op update amplification, the database will crash when disk hits 100%. Never run `rm pg_wal/*`! Follow the emergency triage runbook at **[PostgreSQL WAL, Replication & 2 AM Disk-Full Playbook](./postgresql-wal-replication-lag-playbook.md)**.
 :::
+
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [PostgreSQL Heap Storage Architecture & Internals](/technical-knowledge/database/postgresql-heap-storage-architecture)
+- [PostgreSQL WAL & Replication: The 380MB No-Op Update, Orphan Slots & 2 AM Disk-Full Playbook](/technical-knowledge/database/postgresql-wal-replication-lag-playbook)
+- [Storage Engines & Data Structures](/technical-knowledge/database/storage-engines-data-structures)

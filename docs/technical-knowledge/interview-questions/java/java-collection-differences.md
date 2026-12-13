@@ -7,7 +7,6 @@ tags: [java, interview, collections, data-structures]
 ---
 import InteractiveFlowDiagram from '@site/src/components/InteractiveFlowDiagram';
 
-
 # Java Collections Framework: Key Differences
 
 This guide provides a detailed comparison of common data structures in Java with performance characteristics and internal mechanics.
@@ -136,3 +135,14 @@ Modern CPUs have a **prefetcher** that loads adjacent memory into L1/L2 cache li
 | Constant-time removal during iteration | **LinkedList** | Iterator.remove() is O(1) |
 
 ---
+
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [50+ Real & Tricky Java Collection Framework Interview Questions](/technical-knowledge/interview-questions/genz-career/java-collections-interview-questions)
+- [Java Collections Interview Q&A (Part 2)](/technical-knowledge/interview-questions/java/java-collections-interview-p2)
+- [Java Collections Framework Interview Questions](/technical-knowledge/interview-questions/java/java-collections-interview)
+- [Java Collections Framework: Deep Dive](/technical-knowledge/java/java-collections)

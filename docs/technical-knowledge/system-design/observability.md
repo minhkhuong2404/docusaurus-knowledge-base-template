@@ -1273,4 +1273,13 @@ When asked to design or troubleshoot an observability stack in a Senior/Staff in
 | **Distributed Trace Sampling** | "Sample 5% of traces at the API Gateway." | "Route spans by `hash(trace_id)` to an OTel Collector pool for **Tail-Based Sampling** (100% of errors & tail-latency outliers, 1% baseline)." |
 | **Alerting Strategy** | "Page on-call if CPU > 85% or 5m error rate > 0.1%." | "Alert on **SLO Error Budget Burn Rates** using dual short/long windows (`1h + 5m` at `14.4x` burn) to achieve fast detection and zero reset lag." |
 
+---
 
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [Observability Stack](/technical-knowledge/devops/devops-observability)
+- [Splunk Architecture & SPL Fundamentals](/technical-knowledge/splunk/splunk-fundamentals)
+- [Log Aggregation](/technical-knowledge/system-design/log-aggregation)
+- [OpenTelemetry Sampling Strategies (Tail-based vs Head-based)](/technical-knowledge/system-design/opentelemetry-sampling-strategies)

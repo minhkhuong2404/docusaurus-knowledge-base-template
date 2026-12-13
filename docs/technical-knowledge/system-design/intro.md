@@ -18,6 +18,7 @@ tags: [system-design, overview, architecture, interview-prep]
 | [🎯 45 Problem Breakdowns](/technical-knowledge/system-design/problem-breakdowns) | Master syllabus of 45 real-world FAANG interview problems with deep architectural designs |
 | [🎓 Full System Design Course](/technical-knowledge/system-design/full-system-design-course) | Master course: Single server to production infra (Databases, L4/L7 LB, TCP/UDP, APIs, Auth, Multi-tier Caching) |
 | [Architecture Fundamentals](/technical-knowledge/system-design/architecture-fundamentals) | CAP theorem, consistency models, trade-offs |
+| [11 Core DDIA System Design Lessons](/technical-knowledge/system-design/ddia-11-system-design-lessons) | DDIA masterclass: 3-level scaling ladder, fault taxonomy, canary rollouts, SQL vs NoSQL, ACID, B-Tree vs LSM-Tree, Protobuf/gRPC |
 | [Capacity Planning & Estimation](/technical-knowledge/system-design/capacity-planning) | Back-of-envelope math, traffic/storage estimation |
 | [Interview Delivery Framework](/technical-knowledge/system-design/interview-framework) | The 6-step Delivery Framework (Requirements, Core Entities, API, Data Flow, HLD, Deep Dives) & L4–L6 calibration |
 | [Scaling Reads](/technical-knowledge/system-design/scaling-reads) | Caching, read replicas, CDN, CQRS |
@@ -28,6 +29,7 @@ tags: [system-design, overview, architecture, interview-prep]
 | [Large Blob Storage](/technical-knowledge/system-design/large-blobs) | Object storage, chunking, CDN delivery |
 | [Multi-Step Processes](/technical-knowledge/system-design/saga-pattern) | Sagas, orchestration, choreography |
 | [Long-Running Tasks](/technical-knowledge/system-design/long-running-tasks) | Job queues, async patterns, progress tracking |
+| [Temporal & Durable Execution](/technical-knowledge/system-design/temporal-durable-execution) | Workflows vs Activities, Event History, deterministic replay, Sticky Queues, Signals, durable timers & Sagas |
 | [Microservices Patterns](/technical-knowledge/system-design/microservices-patterns) | Service mesh, circuit breaker, API gateway |
 | [Database Design](/technical-knowledge/database/database-design) | Normalization, indexing, partitioning |
 | [Caching Strategies](/technical-knowledge/system-design/caching-strategies) | Cache aside, write-through, eviction policies |

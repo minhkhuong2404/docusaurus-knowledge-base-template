@@ -676,3 +676,20 @@ void benchmarkVirtualVsPlatform() throws InterruptedException {
 
 ### Q: How do virtual threads interact with `CompletableFuture`?
 **A:** `CompletableFuture` is still useful for composing results and expressing async workflows. But many patterns that required `CompletableFuture` chains (to avoid blocking a platform thread) can now be written as simple sequential blocking code on a virtual thread. Structured Concurrency (`StructuredTaskScope`) is often a cleaner alternative for fan-out/fan-in patterns.
+
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [Java Concurrency & Utilities](/technical-knowledge/java/java-concurrency)
+- [Java Memory Model, Happens-Before & Race Conditions](/technical-knowledge/java/java-jmm-memory-model)
+- [Java Locks & Synchronization](/technical-knowledge/java/java-locks)
+- [Concurrency: Coordination](/technical-knowledge/low-level-design/concurrency/coordination)
+- [Concurrency: Correctness](/technical-knowledge/low-level-design/concurrency/correctness)
+- [Concurrency: Scarcity](/technical-knowledge/low-level-design/concurrency/scarcity)
+- [Processes & Threads — Complete Guide](/technical-knowledge/operating-systems/processes-and-threads)
+- [Synchronization & Deadlocks](/technical-knowledge/operating-systems/synchronization-and-deadlocks)
+- [Concurrency Was HARD Until I Learned These 16 Concepts: From Hardware & Threads to Distributed Systems](/technical-knowledge/system-design/16-concurrency-concepts-master-guide)
+- [Concurrency, Asynchrony, Blocking & Threading Models — The Master Guide](/technical-knowledge/system-design/concurrency-async-threading-models)

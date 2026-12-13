@@ -174,3 +174,16 @@ The Elastic Stack (ELK + Beats) provides an end-to-end data pipeline:
 - [Elasticsearch Internals & Lucene Segments](./elasticsearch-internals.md)
 - [Senior Deep Dive: Cluster Discovery & JVM Tuning](./elasticsearch-senior-deep-dive.md)
 - [Logstash & Kibana Integration](./logstash-kibana-integration.md)
+
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [Full-Text Search](/technical-knowledge/database/full-text-search)
+- [Elasticsearch Internals: Inverted Index & Cluster Architecture](/technical-knowledge/elasticsearch/elasticsearch-internals)
+- [Elasticsearch Senior Deep Dive: Performance & Scaling](/technical-knowledge/elasticsearch/elasticsearch-senior-deep-dive)
+- [Splunk Architecture & SPL Fundamentals](/technical-knowledge/splunk/splunk-fundamentals)
+- [OpenSearch Architecture Deep Dive & Splunk-to-OpenSearch Migration Guide](/technical-knowledge/system-design/opensearch-splunk-migration-guide)
+- [Search Systems](/technical-knowledge/system-design/search-systems)

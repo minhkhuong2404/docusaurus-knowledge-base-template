@@ -149,3 +149,17 @@ Keep the number of concurrently supported majors small (2). Security fixes must 
 | How to rename a field? | Expand-contract with deprecation and usage tracking |
 
 Next: [Reliability: Idempotency, Concurrency & Webhooks](./reliability-idempotency-webhooks.md).
+
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [API Security Checklist (OWASP API Top 10 2023)](/technical-knowledge/api-design/api-security-owasp-checklist)
+- [API Design, OpenAPI & Swagger Deep Dive](/technical-knowledge/api-design/intro)
+- [OpenAPI & Swagger Fundamentals](/technical-knowledge/api-design/openapi-swagger-fundamentals)
+- [API Reliability - Idempotency, Concurrency, Retries & Webhooks](/technical-knowledge/api-design/reliability-idempotency-webhooks)
+- [Resource Modeling & HTTP Semantics](/technical-knowledge/api-design/resource-modeling-http-semantics)
+- [API Authentication & Authorization](/technical-knowledge/networking/api-authentication-security)
+- [API Design — REST, gRPC & GraphQL](/technical-knowledge/system-design/api-design)

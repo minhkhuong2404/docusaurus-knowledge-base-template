@@ -44,7 +44,6 @@ DSU powers some of the most fundamental infrastructure algorithms:
 
 <DsaWeek18DsuDiagram />
 
-
 ### 2.1 The "Political Parties" Model
 
 Imagine 6 people, each initially their own independent "party":
@@ -728,3 +727,11 @@ Week 18 (DSU) → System Design:
 - Pattern: When DSU solves "are these groups equivalent?", Trie solves "do these strings share a prefix?" — both are tree-based grouping structures.
 
 **The meta-skill DSU teaches:** Some problems are fundamentally about **group membership** — not about paths or traversals, just "do X and Y belong to the same group?" For these problems, maintaining an explicit graph and running BFS/DFS is overkill. DSU answers the exact same question in near-constant time with 30 lines of code. Recognizing when the problem is really about group membership — not navigation — is one of the most valuable pattern-recognition instincts you can develop.
+
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [Union-Find (Disjoint Set Union)](/technical-knowledge/coding-interview-prep/union-find/)

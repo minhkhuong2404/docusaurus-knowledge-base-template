@@ -208,11 +208,11 @@ ${q.practicalProof}
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '0.5rem' }}>
           <span style={{ fontSize: '2rem' }}>🧠</span>
           <h1 style={{ margin: 0, fontSize: '1.85rem', fontWeight: 800 }}>
-            200 Câu Hỏi Phỏng Vấn Kỹ Sư Thực Chiến Tinh Hoa
+            280 Câu Hỏi Phỏng Vấn Kỹ Sư Thực Chiến Tinh Hoa
           </h1>
         </div>
         <p style={{ margin: 0, color: 'var(--ifm-color-content-secondary)', fontSize: '1.05rem', lineHeight: 1.6 }}>
-          Ngân hàng <strong>200 câu hỏi kỹ thuật chuyên sâu tuyển chọn</strong>, phân bổ đều cho 8 trụ cột công nghệ cốt lõi (25 câu/trụ cột: 100 Thực Hành + 100 Phân Tích Sự Cố), kèm phân tích <strong>Ưu &amp; Nhược Điểm (Pros &amp; Cons)</strong> chi tiết.
+          Ngân hàng <strong>280 câu hỏi kỹ thuật chuyên sâu tuyển chọn</strong>, phân bổ đều cho 8 trụ cột công nghệ cốt lõi (35 câu/trụ cột: 140 Thực Hành &amp; Áp Dụng Tình Huống + 140 Phân Tích &amp; Điều Tra Sự Cố), kèm phân tích <strong>Ưu &amp; Nhược Điểm (Pros &amp; Cons)</strong> chi tiết.
           Triệt tiêu 100% trùng lặp, đi thẳng vào bản chất engine và đánh đổi kiến trúc (trade-offs) theo tiêu chuẩn <strong>Senior, Staff &amp; Principal Engineer</strong>.
         </p>
 
@@ -250,7 +250,7 @@ ${q.practicalProof}
           >
             <div style={{ fontSize: '1.75rem', fontWeight: 800, color: '#0ea5e9' }}>8 Trụ Cột</div>
             <div style={{ fontSize: '0.85rem', color: 'var(--ifm-color-content-secondary)', fontWeight: 600 }}>
-              25 Câu Mỗi Công Nghệ
+              35 Câu Mỗi Công Nghệ
             </div>
           </div>
           <div
@@ -262,7 +262,7 @@ ${q.practicalProof}
               textAlign: 'center'
             }}
           >
-            <div style={{ fontSize: '1.75rem', fontWeight: 800, color: '#10b981' }}>100 Câu</div>
+            <div style={{ fontSize: '1.75rem', fontWeight: 800, color: '#10b981' }}>140 Câu</div>
             <div style={{ fontSize: '0.85rem', color: 'var(--ifm-color-content-secondary)', fontWeight: 600 }}>
               🛠️ Thực Hành &amp; Áp Dụng
             </div>
@@ -276,7 +276,7 @@ ${q.practicalProof}
               textAlign: 'center'
             }}
           >
-            <div style={{ fontSize: '1.75rem', fontWeight: 800, color: '#f59e0b' }}>100 Câu</div>
+            <div style={{ fontSize: '1.75rem', fontWeight: 800, color: '#f59e0b' }}>140 Câu</div>
             <div style={{ fontSize: '0.85rem', color: 'var(--ifm-color-content-secondary)', fontWeight: 600 }}>
               🔬 Phân Tích &amp; Điều Tra
             </div>

@@ -370,3 +370,20 @@ If Thread Pool A executes Task X, and Task X submits Task Y to the *same* Thread
 :::note[Senior Deep Dive 🔴]
 The most impressive thing you can say about resource management in an interview: *"I'd make the queue bounded — an unbounded queue just delays the OOM instead of applying backpressure. With a bounded queue and CallerRunsPolicy, the system degrades gracefully under load rather than crashing."*
 :::
+
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [Java Concurrency & Utilities](/technical-knowledge/java/java-concurrency)
+- [Java Memory Model, Happens-Before & Race Conditions](/technical-knowledge/java/java-jmm-memory-model)
+- [Java Locks & Synchronization](/technical-knowledge/java/java-locks)
+- [Virtual Threads (Project Loom)](/technical-knowledge/java/java-virtual-threads)
+- [Concurrency: Coordination](/technical-knowledge/low-level-design/concurrency/coordination)
+- [Concurrency: Correctness](/technical-knowledge/low-level-design/concurrency/correctness)
+- [Processes & Threads — Complete Guide](/technical-knowledge/operating-systems/processes-and-threads)
+- [Synchronization & Deadlocks](/technical-knowledge/operating-systems/synchronization-and-deadlocks)
+- [Concurrency Was HARD Until I Learned These 16 Concepts: From Hardware & Threads to Distributed Systems](/technical-knowledge/system-design/16-concurrency-concepts-master-guide)
+- [Concurrency, Asynchrony, Blocking & Threading Models — The Master Guide](/technical-knowledge/system-design/concurrency-async-threading-models)

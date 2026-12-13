@@ -91,3 +91,16 @@ These three properties appear in every chapter and tie the whole book together.
 - Jump to distributed systems: [Chapter 8 - The Trouble with Distributed Systems](/books/ddia/part2-distributed-data/chapter-08)
 - Switch book: [Clean Code Introduction](/books/clean-code/intro)
 - Switch book: [Effective Java Introduction](/books/effective-java/introduction)
+
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [Chapter 1: Reliable, Scalable, and Maintainable Applications](/books/ddia/part1-foundations/chapter-01)
+- [Chapter 3: Storage and Retrieval](/books/ddia/part1-foundations/chapter-03)
+- [Chapter 4: Encoding and Evolution](/books/ddia/part1-foundations/chapter-04)
+- [Chapter 7: Transactions](/books/ddia/part2-distributed-data/chapter-07)
+- [Storage Engines & Data Structures](/technical-knowledge/database/storage-engines-data-structures)
+- [11 Core System Design Lessons (DDIA Masterclass)](/technical-knowledge/system-design/ddia-11-system-design-lessons)

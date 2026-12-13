@@ -679,3 +679,16 @@ Next up: [Interface Segregation Principle →](./interface-segregation)
 
 ### Q: How do LSP and OCP work together?
 **A:** OCP enables extension by substitution, and LSP ensures those substitutions are behaviorally safe.
+
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [Design Principles (SOLID + More)](/technical-knowledge/low-level-design/oop/principles)
+- [Dependency Inversion Principle](/technical-knowledge/solid/dependency-inversion)
+- [Interface Segregation Principle](/technical-knowledge/solid/interface-segregation)
+- [Introduction to SOLID Principles](/technical-knowledge/solid)
+- [Open/Closed Principle](/technical-knowledge/solid/open-closed)
+- [Single Responsibility Principle](/technical-knowledge/solid/single-responsibility)

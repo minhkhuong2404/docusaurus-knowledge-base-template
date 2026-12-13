@@ -7,7 +7,6 @@ tags: [java, interview-questions, core-java, backend]
 ---
 import InteractiveFlowDiagram from '@site/src/components/InteractiveFlowDiagram';
 
-
 # Java Interview Questions & Answers
 
 A curated collection of Java interview questions and answers organized by topic and difficulty level. Questions are drawn from real interview scenarios and cover core Java through expert-level topics.
@@ -1172,3 +1171,14 @@ Here is the master playbook, classic interviewer traps, and mental models requir
 - [Java Virtual Threads & Structured Concurrency](./java-virtual-threads.md)
 - [Java Object Layout & Memory Overhead](./java-object-layout-memory.md)
 - [Production OOM Debugging & Heap Dumps](./production-oom-debugging-guide.md)
+
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [Accenture Java Developer Interview Experience & Questions (Consolidated)](/company/accenture-java-developer-interview-questions)
+- [Deloitte Java Developer Interview Experience & Questions (Consolidated)](/company/deloitte-java-developer-interview-questions)
+- [Wipro Java Developer Interview Experience & Questions (Consolidated)](/company/wipro-fullstack-java-developer-interview)
+- [Spring Boot: Interview Questions](/technical-knowledge/spring/spring-boot-interview-questions)

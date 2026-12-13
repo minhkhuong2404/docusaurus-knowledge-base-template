@@ -21,7 +21,6 @@ import HikariSizingDiagram from '@site/src/components/HikariSizingDiagram';
 import TwoPhaseCommitDiagram from '@site/src/components/TwoPhaseCommitDiagram';
 import SagaCoreFlowDiagram from '@site/src/components/SagaCoreFlowDiagram';
 
-
 # Scaling Writes
 
 Write scaling is fundamentally more challenging than read scaling. Reads can be scaled almost indefinitely with caches and read replicas. **Writes mutate shared state** — which means every optimization must reason about consistency, ordering, durability, and contention simultaneously.
@@ -1069,3 +1068,15 @@ public class WriteMetrics {
 9. **Batch sizes are empirical, not theoretical.** Start at 500, measure throughput and latency under production load, adjust. The optimal batch size depends on row width, network RTT, and DB CPU — it cannot be calculated.
 
 10. **Design for replay.** Every async write pipeline will have a bug or failure. If your writes are idempotent and your events are in Kafka (with infinite retention or a DLQ), you can always replay and self-heal without data loss.
+
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [Database Design & Normalization](/technical-knowledge/database/database-design)
+- [Replication & Partitioning](/technical-knowledge/database/replication-partitioning)
+- [Consistent Hashing: An Advanced Architectural Guide](/technical-knowledge/system-design/consistent-hashing-deep-dive)
+- [Database Re-Sharding: Zero-Downtime Migration Approaches & Trade-Offs](/technical-knowledge/system-design/database-resharding-strategies)
+- [Database Sharding & Partitioning](/technical-knowledge/system-design/sharding-partitioning)

@@ -3282,4 +3282,16 @@ When asked to design an LRU cache or a caching layer in a Senior/Staff interview
 ## See Also
 * **[Scaling Reads](./scaling-reads.md)**: Explore how caching strategies fit into a broader high-scale read architecture.
 
+---
 
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [Redis Clustering, Replication & High Availability](/technical-knowledge/redis/redis-clustering-replication)
+- [Redis as Distributed Cache](/technical-knowledge/redis/redis-distributed-cache)
+- [Distributed Lock](/technical-knowledge/redis/redis-distributed-lock)
+- [Redis Eviction Policies](/technical-knowledge/redis/redis-eviction-policies)
+- [Redis: Overview & Architecture](/technical-knowledge/redis/redis-overview)
+- [Rate Limiting](/technical-knowledge/redis/redis-rate-limiting)
+- [Design a Distributed In-Memory Cache Like Redis](/technical-knowledge/system-design/problem-breakdowns/distributed-cache)

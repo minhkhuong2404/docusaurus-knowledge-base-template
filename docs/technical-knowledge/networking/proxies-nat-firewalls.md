@@ -460,3 +460,17 @@ conntrack -L | awk '{print $4}' | cut -d= -f2 | sort | uniq -c | sort -nr | head
 # 3. View dropped packet counters:
 cat /proc/net/stat/nf_conntrack
 ```
+
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [Envoy Proxy — Threading Model, Filter Pipeline & Dynamic xDS Control Planes](/technical-knowledge/system-design/envoy-proxy)
+- [Load Balancing & Service Reliability](/technical-knowledge/system-design/load-balancing-reliability)
+- [Nginx Internals & Architecture](/technical-knowledge/system-design/nginx-internals)
+- [Reverse Proxy vs. Load Balancer vs. API Gateway](/technical-knowledge/system-design/reverse-proxy-load-balancer-api-gateway)
+- [Service Discovery](/technical-knowledge/system-design/service-discovery)
+- [Service Mesh](/technical-knowledge/system-design/service-mesh)
+- [Sidecar Pattern](/technical-knowledge/system-design/sidecar-pattern)

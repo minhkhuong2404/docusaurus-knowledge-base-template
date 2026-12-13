@@ -231,3 +231,12 @@ consumer.resume(Set.of(new TopicPartition(record.topic(), record.partition())));
 ### Q: What happens to ordering when you add more partitions to a topic?
 
 > Adding partitions changes the `key → partition` mapping for future messages. Some keys that previously mapped to partition X will now map to partition Y. This means: (1) historical messages for a key are on the old partition, (2) new messages for the same key go to the new partition. Consumers must handle this temporal split, which can break ordering semantics during the transition.
+
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [Processing and Ordering](/technical-knowledge/kafka/advanced/processing-and-ordering)
+- [Kafka Partitioning Strategies & Best Practices](/technical-knowledge/kafka/core/kafka-partitioning-strategies)

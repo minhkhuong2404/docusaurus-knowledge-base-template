@@ -181,3 +181,13 @@ If `archive_command` is broken and disk capacity is approaching 100%:
   # Safe to remove: temporary spill files from crashed backend queries:
   rm -rf /var/lib/postgresql/data/base/pgsql_tmp/*
   ```
+
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [PostgreSQL Checkpoint Tuning & WAL Buffers: Eliminating I/O Spikes](/technical-knowledge/database/postgresql-checkpoint-wal-tuning)
+- [PostgreSQL Heap Storage Architecture & Internals](/technical-knowledge/database/postgresql-heap-storage-architecture)
+- [Storage Engines & Data Structures](/technical-knowledge/database/storage-engines-data-structures)

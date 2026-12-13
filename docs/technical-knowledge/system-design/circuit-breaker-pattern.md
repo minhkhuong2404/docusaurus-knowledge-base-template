@@ -26,7 +26,6 @@ Named after the electrical component: just as a household circuit breaker cuts p
 
 <CascadingFailureDiagram />
 
-
 ---
 
 ## State Machine Internals
@@ -68,7 +67,6 @@ Tracks the last `N` calls using a lock-free or synchronized **Ring Bit Buffer** 
 
 <CountBasedSlidingWindowDiagram />
 
-
 **Use when:** Call rate is steady and predictable. The window represents a meaningful number of operations.
 
 ### TIME_BASED Sliding Window
@@ -76,7 +74,6 @@ Tracks the last `N` calls using a lock-free or synchronized **Ring Bit Buffer** 
 Tracks all calls within the last `N` seconds using a circular array of per-second aggregation buckets.
 
 <TimeBasedSlidingWindowDiagram />
-
 
 **Use when:** Call rate varies significantly (e.g., bursty traffic). Time-based windows prevent a burst of failures from staying in the window indefinitely.
 
@@ -303,7 +300,6 @@ public class PaymentProcessor {
 When combining multiple Resilience4j decorators, the **order of decoration determines behavior**:
 
 <DecorationOrderDiagram />
-
 
 With annotations, the order is controlled by `@Order` on the aspect beans or via the `spring.cloud.circuitbreaker.resilience4j.aspect-order` property:
 
@@ -931,3 +927,14 @@ When an interviewer asks *"How do you prevent a slow or failing microservice fro
 | **Exception Filtering** | "Trip the breaker when exceptions are thrown." | "Record only `5xx` / `IOException` / `TimeoutException`; explicitly add `4xx` business exceptions to **`ignoreExceptions`**." |
 | **State Storage Location** | "Share circuit breaker state in Redis across pods." | "Keep state **in-process per pod** (zero network hop, preserves AZ partial-failure isolation); use host IPC only for multi-process Ruby/Python (Semian)." |
 | **Decorator Chain Order** | "Use `@CircuitBreaker` and `@Retry` in any order." | "Enforce **`Bulkhead -> TimeLimiter -> CircuitBreaker -> Retry`** so open breakers short-circuit retries and bound concurrent threads." |
+
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [Bulkhead Pattern](/technical-knowledge/system-design/bulkhead-pattern)
+- [Rate Limiting Algorithms](/technical-knowledge/system-design/rate-limiting-algorithms)
+- [Resilience Patterns for Mission-Critical Distributed Systems: Payments & Ticket Booking](/technical-knowledge/system-design/resilience-patterns-payments-ticketing)
+- [Retry Pattern](/technical-knowledge/system-design/retry-pattern)

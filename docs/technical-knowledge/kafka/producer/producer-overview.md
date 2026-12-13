@@ -218,3 +218,12 @@ public KafkaTemplate<String, OrderEvent> kafkaTemplate() {
 ### Q: What is `delivery.timeout.ms`?
 
 > It is the total time budget for a produce operation, including retries. If the message hasn't been delivered within this time, the producer fails the send with a `TimeoutException`. It must satisfy: `delivery.timeout.ms >= linger.ms + request.timeout.ms`. Default is 120 seconds.
+
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [Kafka Consumer](/technical-knowledge/kafka/consumer/consumer-overview)
+- [Kafka Producers & Consumers](/technical-knowledge/kafka/core/kafka-producers-consumers)

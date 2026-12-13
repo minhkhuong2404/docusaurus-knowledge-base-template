@@ -1073,3 +1073,12 @@ class Trie {
 | Shortest path with positive weights | **Dijkstra's Algorithm** | Min-Heap on distance |
 | String prefix search, dictionary autocomplete | **Trie** | `TrieNode[26]` |
 | Overlapping ranges, meeting rooms, interval merges | **Interval Sorting** | `Arrays.sort(intervals, (a, b) -> a[0] - b[0])` |
+
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [Coding Interview Preparation Guide: Strategy, Languages, Cheatsheets & Rubrics](/technical-knowledge/coding-interview-prep/intro)
+- [Week 20: Comprehensive Review & System Design Mappings](/technical-knowledge/dsa/week-20-comprehensive-review-systems)

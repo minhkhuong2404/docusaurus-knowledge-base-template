@@ -35,7 +35,6 @@ Recursion is a method where the solution to a problem depends on solutions to sm
 
 <DsaWeek10BacktrackingDiagram />
 
-
 ### 2.1 Mental Model: Recursion as Delegation
 
 The hardest part of recursion is trusting it. The key mental shift is:
@@ -75,3 +74,11 @@ main()                            ← entry point
 ```
 
 Practice drawing both views for small inputs (N=3) before attempting the full implementation. The decision tree shows the big picture; the call stack shows what's in memory at any moment.
+
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [Backtracking](/technical-knowledge/coding-interview-prep/backtracking/)

@@ -1074,8 +1074,6 @@ Start here: What is the primary access pattern?
 **Q: When would you use MongoDB transactions, and what are the trade-offs?**
 > Use multi-document transactions when atomicity across multiple documents/collections is a hard business requirement (e.g., transferring funds between accounts). The trade-offs: transactions acquire locks, increasing latency and reducing throughput; they abort after 60 seconds; and they add complexity. The preferred approach is to design documents so a single write covers all related data atomically (embedding), reserving transactions for cases where that's truly not possible.
 
-
-
 ---
 
 ## Summary Cheat Sheet
@@ -1095,3 +1093,11 @@ Start here: What is the primary access pattern?
 - [Time-Series Databases](./time-series-databases.md)
 - [MongoDB official docs: Data Modeling](https://www.mongodb.com/docs/manual/data-modeling/)
 - [Cassandra: The Definitive Guide (O'Reilly)](https://www.oreilly.com/library/view/cassandra-the-definitive/9781492097136/)
+
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [NoSQL & MongoDB — Complete Guide](/technical-knowledge/system-design/mongodb-deep-dive)

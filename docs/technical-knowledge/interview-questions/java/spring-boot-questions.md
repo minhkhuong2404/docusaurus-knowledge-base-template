@@ -7,7 +7,6 @@ tags: [spring-boot, java, interview, backend]
 ---
 import InteractiveFlowDiagram from '@site/src/components/InteractiveFlowDiagram';
 
-
 # Top Spring Boot Interview Questions & Answers
 
 ---
@@ -124,3 +123,13 @@ public class PaymentContext {
 - [Spring Data JPA & Hibernate Internals](../../interview-questions/java/spring-boot-questions.md)
 - [Microservices Design Patterns](../../system-design/microservices-patterns.md)
 
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [Spring Boot Tricky Interview Questions — Consolidated Master Guide](/technical-knowledge/interview-questions/genz-career/spring-boot/spring-boot-tricky-interview-questions)
+- [69 Real-Time Spring Boot Interview Questions](/technical-knowledge/interview-questions/java/spring-boot-real-time-questions)
+- [Spring Boot: Interview Questions](/technical-knowledge/spring/spring-boot-interview-questions)
+- [Spring Boot — Overview & Why It Matters](/technical-knowledge/spring/spring-boot)

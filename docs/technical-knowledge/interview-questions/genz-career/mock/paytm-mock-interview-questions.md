@@ -19,29 +19,7 @@ This guide covers real-world technical interview questions asked during the firs
 
 ## 1. Spring Boot Internals & Configuration
 
-### Q: What are Conditional Annotations in Spring Boot? Give an example.
-**A:** Conditional annotations are special instructions that tell Spring Boot to execute a piece of code or register a bean *only* if specific conditions are met. 
-* **Example:** `@ConditionalOnClass`. This tells Spring Boot to load a specific bean only if a particular class is present on the application's classpath.
-* **Purpose:** They provide fine-grained control over configuration, make the application highly flexible across different environments, and increase efficiency by ensuring unnecessary beans are not initialized, saving memory and startup time.
-
-### Q: Explain the role of `@EnableAutoConfiguration`. How does Spring Boot achieve this internally?
-**A:** `@EnableAutoConfiguration` tells Spring Boot to automatically configure the application based on the dependencies present in the `pom.xml`. For example, if it sees `spring-boot-starter-web`, it automatically configures an embedded Tomcat server and Spring MVC without manual XML setup.
-* **Internal Working:** It achieves this through **Classpath Scanning**. It inspects the libraries loaded in the project's classpath at runtime. It reads the `META-INF/spring.factories` (or auto-configure imports) file, which contains a list of auto-configuration classes, and uses `@Conditional` annotations to determine which default beans should be injected.
-
-### Q: Are you aware of Actuator endpoints? How can we secure them?
-**A:** Yes, Actuator exposes operational endpoints (like `/health`, `/metrics`, `/env`) to monitor and manage the application in production. The dependency is `spring-boot-starter-actuator`.
-**Securing them:**
-1. **Limit Exposure:** Expose only safe endpoints (like `/health`) and hide sensitive ones via the `application.properties` file (`management.endpoints.web.exposure.include`).
-2. **Spring Security:** Require authentication by integrating Spring Security.
-3. **Role-Based Access:** Create a specific role (e.g., `ACTUATOR_ADMIN`) and map it to these endpoints so standard users cannot access them.
-4. **HTTPS:** Ensure the endpoints are served over a secure, encrypted connection.
-
-### Q: How do Spring Boot Profiles work? Why use `.yml` over `.properties`?
-**A:** Profiles allow developers to separate and manage configurations for different environments (e.g., `dev`, `qa`, `prod`). You can define a test database in the `dev` profile and a real database in the `prod` profile, activating them using `spring.profiles.active=prod`.
-* **Why `.yml`:** YAML files are widely preferred because they offer a clean, hierarchical, tree-like structure using indentation. This vastly improves readability for deeply nested configurations and natively supports lists and maps, unlike flat `.properties` files.
-
-### Q: What is the default embedded server provided by Spring Boot? Can we change it?
-**A:** The default server is **Apache Tomcat**. Yes, it can be easily changed. You simply exclude the `spring-boot-starter-tomcat` dependency from the `spring-boot-starter-web` package in your `pom.xml`, and add the dependency for your preferred server, such as `spring-boot-starter-jetty` or `undertow`.
+> **Canonical Reference & Shared Questions:** Questions on `@Conditional` annotations, `@EnableAutoConfiguration`, Actuator endpoint security, Profiles/YAML, and embedded Tomcat replacement are covered in full in the **[Cognizant 3 Years Interview Guide (Section 1)](./cognizant-java-developer-interview-3-years)** and the canonical **[Spring Boot Architecture Deep Dive](/technical-knowledge/spring/spring-boot)**. Below are the Paytm-specific configuration and Spring Boot questions.
 
 ### Q: What is `@ComponentScan` and how would you prevent a specific package from being scanned?
 **A:** `@ComponentScan` tells Spring to scan the current package and its sub-packages for Spring components (`@Component`, `@Service`, `@Repository`) to register them in the Application Context. 
@@ -51,6 +29,8 @@ To exclude a specific package, you use the `excludeFilters` attribute:
 ---
 
 ## 2. API Optimization, AOP & Reactive Programming
+
+> **Canonical Reference:** Shared Spring Boot performance optimization, WebFlux analogy, and AOP Authorization scenarios are also covered in **[Cognizant 3 Years Interview Guide (Section 3)](./cognizant-java-developer-interview-3-years)** as well as canonical deep dives on **[Spring MVC & Concurrency](/technical-knowledge/spring/spring-mvc)** and **[Spring AOP](/technical-knowledge/spring/spring-aop)**. The Paytm round's specific framing is retained below.
 
 ### Q: What strategies would you use to optimize the performance of a Spring Boot application?
 **A:** 1. **Caching (Redis):** Cache frequently accessed, read-heavy data to reduce database hits.

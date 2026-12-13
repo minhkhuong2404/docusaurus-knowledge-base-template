@@ -32,7 +32,6 @@ Welcome to Week 1! This week lays the foundation for everything to come. We are 
 
 <DsaWeek1ArraysDiagram />
 
-
 ### 2.1 Arrays
 
 An array is a collection of items stored at **contiguous memory locations**. Think of it like a row of numbered mailboxes in an apartment building — they are physically next to each other, and you can jump directly to mailbox #42 without walking past all the others.
@@ -851,3 +850,14 @@ Math.abs(x);
 (int) Math.ceil((double) a / b);            // ceiling division
 a / b + (a % b != 0 ? 1 : 0);             // ceiling division (integer only)
 ```
+
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [Array](/technical-knowledge/coding-interview-prep/array/)
+- [Matrices (2D Arrays)](/technical-knowledge/coding-interview-prep/matrices/)
+- [Prefix Sum](/technical-knowledge/coding-interview-prep/prefix-sum/)
+- [Sorting](/technical-knowledge/coding-interview-prep/sorting/)

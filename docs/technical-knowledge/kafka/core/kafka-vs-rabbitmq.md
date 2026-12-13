@@ -321,3 +321,16 @@ When an interviewer asks *"Can we use Kafka for our background job processor / w
 - [Kafka Partitioning Strategies](./kafka-partitioning-strategies.md)
 - [Consumer Lag & Poison Messages](../consumer/consumer-lag.md)
 - [Exactly-Once Semantics](../advanced/exactly-once.md)
+
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [Deduplication in Distributed Messaging — Kafka, Kafka Streams, RabbitMQ, SQS, Redis](/technical-knowledge/kafka/advanced/exactly-once-vs-dedup)
+- [Apache Kafka Architecture & Core Fundamentals](/technical-knowledge/kafka/core/kafka-overview)
+- [Apache Kafka Knowledge Base](/technical-knowledge/kafka/intro)
+- [Dead Letter Queue (DLQ) Pattern](/technical-knowledge/system-design/dead-letter-queue)
+- [Event-Driven Microservices](/technical-knowledge/system-design/event-driven-microservices)
+- [Message Queues & Streaming](/technical-knowledge/system-design/message-queues)

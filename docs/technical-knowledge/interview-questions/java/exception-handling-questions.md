@@ -7,7 +7,6 @@ tags: [java, interview, exception-handling, backend]
 ---
 import InteractiveFlowDiagram from '@site/src/components/InteractiveFlowDiagram';
 
-
 # Exception Handling Interview Questions - Part 2
 
 This guide explores exception propagation through application layers, chaining, custom exceptions, and production-grade error handling patterns.
@@ -280,3 +279,11 @@ try (
 
 - **[SLF4J, Log Levels & Error Stacktrace Printout Internals](../../java/java-logging-slf4j-stacktrace.md)** — Deep dive into SLF4J 2.x facade binding, log level gates, line-by-line stack trace printout anatomy, and `rootCauseFirst` Logback configuration.
 - **[Exception Handling in Spring Boot (`@RestControllerAdvice`)](../../spring/spring-exception-handling.md)**
+
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [Exception Handling in Spring Boot](/technical-knowledge/spring/spring-exception-handling)

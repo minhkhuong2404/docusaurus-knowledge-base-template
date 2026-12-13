@@ -402,3 +402,16 @@ When an interviewer asks *"Design a Distributed Cache like Redis or Memcached"*,
 | **Memory Allocation & OOM** | *"Evict keys with LRU when RAM hits 100%."* | *"Caps RAM at 75–80% for `fork()` CoW safety; addresses **External Memory Fragmentation** via Memcached **Slab Classes** (and slab page reassignment) vs. Redis **`jemalloc` active defragmentation**."* |
 | **Failover & Node Recovery** | *"Spin up a new cache container and let Cache-Aside fill it."* | *"Prevents cold-shard DB avalanches via **Primary-Replica promotion** (`replication_offset` election) and **Shadow Traffic Replay** before shifting client routing."* |
 
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [Redis Clustering, Replication & High Availability](/technical-knowledge/redis/redis-clustering-replication)
+- [Redis as Distributed Cache](/technical-knowledge/redis/redis-distributed-cache)
+- [Distributed Lock](/technical-knowledge/redis/redis-distributed-lock)
+- [Redis Eviction Policies](/technical-knowledge/redis/redis-eviction-policies)
+- [Redis: Overview & Architecture](/technical-knowledge/redis/redis-overview)
+- [Rate Limiting](/technical-knowledge/redis/redis-rate-limiting)
+- [Caching Strategies](/technical-knowledge/system-design/caching-strategies)

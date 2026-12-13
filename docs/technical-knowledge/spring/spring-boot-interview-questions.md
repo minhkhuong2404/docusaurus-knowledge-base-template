@@ -5,7 +5,6 @@ tags: [spring-boot, java, interview-questions, backend]
 ---
 import InteractiveFlowDiagram from '@site/src/components/InteractiveFlowDiagram';
 
-
 # Spring Boot: Interview Questions
 
 A comprehensive collection of Spring Boot interview questions organized by difficulty level — from scenario-based to advanced and expert topics. Covers auto-configuration, microservices, performance, security, and production concerns.
@@ -1410,3 +1409,18 @@ In senior-level Spring Boot interviews at top tech companies, interviewers rarel
 - [Spring Boot - Configuration & Properties Architecture](./spring-boot-configuration-properties.md)
 - [Kubernetes Graceful Shutdown & Zero-Downtime](./kubernetes-graceful-shutdown-zero-downtime.md)
 - [Spring Data JPA: Interview Questions](./spring-data-jpa-interview-questions.md)
+
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [Accenture Java Developer Interview Experience & Questions (Consolidated)](/company/accenture-java-developer-interview-questions)
+- [Deloitte Java Developer Interview Experience & Questions (Consolidated)](/company/deloitte-java-developer-interview-questions)
+- [Wipro Java Developer Interview Experience & Questions (Consolidated)](/company/wipro-fullstack-java-developer-interview)
+- [Spring Boot Tricky Interview Questions — Consolidated Master Guide](/technical-knowledge/interview-questions/genz-career/spring-boot/spring-boot-tricky-interview-questions)
+- [Spring Boot Interview Questions](/technical-knowledge/interview-questions/java/spring-boot-interview)
+- [69 Real-Time Spring Boot Interview Questions](/technical-knowledge/interview-questions/java/spring-boot-real-time-questions)
+- [Java Interview Questions & Answers](/technical-knowledge/java/java-interview-questions)
+- [Spring Boot — Overview & Why It Matters](/technical-knowledge/spring/spring-boot)

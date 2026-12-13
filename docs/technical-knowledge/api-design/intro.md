@@ -50,3 +50,17 @@ This group complements the broader [API Design - REST, gRPC & GraphQL](../system
 ## Swagger vs OpenAPI in One Paragraph
 
 *Swagger* was the original name of both the specification and the tools (2011, Tony Tam / Reverb). In 2015 the spec was donated to the Linux Foundation as the **OpenAPI Initiative** and became the **OpenAPI Specification (OAS)**; versions 3.0 (2017) and 3.1 (2021, fully aligned with JSON Schema 2020-12) followed. **Swagger** now names SmartBear's tooling: Swagger UI, Swagger Editor, Swagger Codegen (the community fork is OpenAPI Generator). "Swagger 2.0" files are legacy; new work should target OAS 3.1.
+
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [API Security Checklist (OWASP API Top 10 2023)](/technical-knowledge/api-design/api-security-owasp-checklist)
+- [OpenAPI & Swagger Fundamentals](/technical-knowledge/api-design/openapi-swagger-fundamentals)
+- [API Reliability - Idempotency, Concurrency, Retries & Webhooks](/technical-knowledge/api-design/reliability-idempotency-webhooks)
+- [Resource Modeling & HTTP Semantics](/technical-knowledge/api-design/resource-modeling-http-semantics)
+- [API Versioning, Breaking Changes & Deprecation](/technical-knowledge/api-design/versioning-evolution)
+- [API Authentication & Authorization](/technical-knowledge/networking/api-authentication-security)
+- [API Design — REST, gRPC & GraphQL](/technical-knowledge/system-design/api-design)

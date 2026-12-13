@@ -37,7 +37,6 @@ Consider a naive approach: checking every pair of elements in an array of 100,00
 
 <DsaWeek2TwoPointersDiagram />
 
-
 A **pointer** in this context is simply an **integer variable holding an index**. It "points" to a position in the array or string. Nothing more. When we say "move the pointer right," we mean `pointer++`.
 
 ```mermaid
@@ -529,3 +528,13 @@ public int maxTrafficSpike(int[] requests, int k) {
 
 **Week 4** introduces:
 - **Variable-Size Sliding Window:** The window grows and shrinks dynamically based on conditions. The template is different — `right` moves forward in an outer loop, `left` moves forward in an inner `while` loop. This handles problems like "Minimum Window Substring" and "Longest Substring with K Distinct Characters."
+
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [Sliding Window](/technical-knowledge/coding-interview-prep/sliding-window/)
+- [Two Pointers](/technical-knowledge/coding-interview-prep/two-pointers/)
+- [Week 15: Advanced Sliding Windows](/technical-knowledge/dsa/week-15-advanced-sliding-windows)

@@ -209,3 +209,17 @@ When a client contacts a cluster node with a key that belongs elsewhere:
 - [Redis Advanced Data Structures & Memory Math](./redis-advanced-data-structures.md)
 - [Redis Lua Scripting & Distributed Locks](./redis-lua-scripting-distributed-locks.md)
 - [Split-Brain & Multi-Leader Divergence in Distributed Databases](../system-design/split-brain-multi-leader-divergence.md)
+
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [Redis as Distributed Cache](/technical-knowledge/redis/redis-distributed-cache)
+- [Distributed Lock](/technical-knowledge/redis/redis-distributed-lock)
+- [Redis Eviction Policies](/technical-knowledge/redis/redis-eviction-policies)
+- [Redis: Overview & Architecture](/technical-knowledge/redis/redis-overview)
+- [Rate Limiting](/technical-knowledge/redis/redis-rate-limiting)
+- [Caching Strategies](/technical-knowledge/system-design/caching-strategies)
+- [Design a Distributed In-Memory Cache Like Redis](/technical-knowledge/system-design/problem-breakdowns/distributed-cache)

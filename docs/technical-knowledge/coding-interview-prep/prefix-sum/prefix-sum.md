@@ -6,7 +6,6 @@ description: Efficiently answer range sum queries using prefix sum arrays
 ---
 import InteractiveFlowDiagram from '@site/src/components/InteractiveFlowDiagram';
 
-
 # ➕ Prefix Sum
 
 ## Concept
@@ -166,3 +165,14 @@ public int pivotIndex(int[] nums) {
 |---|---|---|
 | 327 | [Count of Range Sum](https://leetcode.com/problems/count-of-range-sum/) | Prefix + merge sort |
 | 1074 | [Number of Submatrices That Sum to Target](https://leetcode.com/problems/number-of-submatrices-that-sum-to-target/) | 2D prefix + fix 2 rows |
+
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [Array](/technical-knowledge/coding-interview-prep/array/)
+- [Matrices (2D Arrays)](/technical-knowledge/coding-interview-prep/matrices/)
+- [Sorting](/technical-knowledge/coding-interview-prep/sorting/)
+- [Week 1: Arrays, Strings & Prefix Sums](/technical-knowledge/dsa/week-1-arrays-strings-prefix-sums)

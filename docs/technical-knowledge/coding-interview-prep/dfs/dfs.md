@@ -201,3 +201,15 @@ void dfs(int[][] h, boolean[][] visited, int r, int c) {
 |---|---|---|
 | 329 | [Longest Increasing Path in Matrix](https://leetcode.com/problems/longest-increasing-path-in-a-matrix/) | DFS + memoization |
 | 827 | [Making A Large Island](https://leetcode.com/problems/making-a-large-island/) | Island labeling + merge |
+
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [BFS (Breadth-First Search)](/technical-knowledge/coding-interview-prep/bfs/)
+- [Graph](/technical-knowledge/coding-interview-prep/graph/)
+- [Week 17: Shortest Paths & MST](/technical-knowledge/dsa/week-17-shortest-paths-mst)
+- [Week 7: Graph Foundations](/technical-knowledge/dsa/week-7-graph-foundations)
+- [Week 8: Advanced Graph Concepts](/technical-knowledge/dsa/week-8-advanced-graph-concepts)

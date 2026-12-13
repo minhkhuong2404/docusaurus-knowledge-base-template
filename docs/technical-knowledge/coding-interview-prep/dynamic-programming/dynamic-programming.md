@@ -212,3 +212,12 @@ Answer: 3
 | 72 | [Edit Distance](https://leetcode.com/problems/edit-distance/) | LCS variant |
 | 312 | [Burst Balloons](https://leetcode.com/problems/burst-balloons/) | Interval DP |
 | 1312 | [Minimum Insertion Steps to Make Palindrome](https://leetcode.com/problems/minimum-insertion-steps-to-make-a-string-palindrome/) | LCS on palindrome |
+
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [Week 13: Dynamic Programming I (1D)](/technical-knowledge/dsa/week-13-dynamic-programming-1d)
+- [Week 14: Dynamic Programming II (2D)](/technical-knowledge/dsa/week-14-dynamic-programming-2d)

@@ -189,3 +189,15 @@ private int dfs(int[][] graph, int[] state, int node) {
 | 332 | [Reconstruct Itinerary](https://leetcode.com/problems/reconstruct-itinerary/) | Hierholzer's Euler path |
 | 787 | [Cheapest Flights Within K Stops](https://leetcode.com/problems/cheapest-flights-within-k-stops/) | Bellman-Ford / BFS |
 | 1192 | [Critical Connections in a Network](https://leetcode.com/problems/critical-connections-in-a-network/) | Tarjan's bridges |
+
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [BFS (Breadth-First Search)](/technical-knowledge/coding-interview-prep/bfs/)
+- [DFS (Depth-First Search)](/technical-knowledge/coding-interview-prep/dfs/)
+- [Week 17: Shortest Paths & MST](/technical-knowledge/dsa/week-17-shortest-paths-mst)
+- [Week 7: Graph Foundations](/technical-knowledge/dsa/week-7-graph-foundations)
+- [Week 8: Advanced Graph Concepts](/technical-knowledge/dsa/week-8-advanced-graph-concepts)

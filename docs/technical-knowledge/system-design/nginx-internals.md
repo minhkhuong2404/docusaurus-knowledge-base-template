@@ -146,7 +146,6 @@ events {
 
 <NginxEventLoopDiagram />
 
-
 This distinction is why Nginx needs both an event loop AND a thread pool — they solve different I/O problems.
 
 ### epoll — The Linux Kernel Interface
@@ -200,11 +199,9 @@ while (running) {
 
 <NginxConnectionLifecycleDiagram />
 
-
 ### Edge-Triggered vs Level-Triggered epoll
 
 <EpollTriggerModeDiagram />
-
 
 ---
 
@@ -213,7 +210,6 @@ while (running) {
 Standard filesystem read operations (`read()`, `pread()`) block the calling thread until data is available from disk. On an SSD with a cache miss, this is ~100µs. On an HDD, it can be 10ms+. A single blocking call freezes the entire event loop and all thousands of connections it manages.
 
 <NginxThreadPoolDiagram />
-
 
 ### Thread Pool Configuration
 
@@ -279,7 +275,6 @@ Nginx as a reverse proxy manages two separate event-loop state machines simultan
 
 <NginxUpstreamProxyDiagram />
 
-
 ### Upstream Connection Pooling (`keepalive`)
 
 Without connection pooling, every proxied request requires a new TCP connection to the upstream — including a 3-way handshake and potentially a TLS handshake. Under high traffic, this adds significant latency and causes connection exhaustion on the upstream.
@@ -343,7 +338,6 @@ proxy_buffering off:
 ## 6. Load Balancing Algorithms
 
 <NginxLoadBalancingDiagram />
-
 
 ### Round Robin (Default)
 
@@ -432,7 +426,6 @@ upstream backend {
 
 <NginxTlsInternalsDiagram />
 
-
 ### TLS Handshake Overhead and Session Resumption
 
 A full TLS 1.3 handshake adds ~1 RTT (round-trip time) latency before any HTTP data flows. For HTTPS connections over the public internet (50ms RTT), this adds 50ms to the first request of each connection.
@@ -504,11 +497,9 @@ server {
 
 <NginxHttp2Http3Diagram />
 
-
 ### HTTP/2 Multiplexing
 
 <Http2MultiplexingDiagram />
-
 
 ```nginx
 server {
@@ -537,7 +528,6 @@ server {
 
 <Http3QuicDiagram />
 
-
 ```nginx
 # HTTP/3 support (requires Nginx built with QUIC support — Nginx 1.25+)
 server {
@@ -559,7 +549,6 @@ server {
 ## 9. Caching
 
 <NginxCacheRateLimitDiagram />
-
 
 ```nginx
 # Cache zone definition (must be in http {} block)
@@ -721,7 +710,6 @@ Omit nodelay when: you want to smooth out bursts to protect the upstream
 ## 11. Performance Tuning Reference
 
 <NginxPerformanceTuningDiagram />
-
 
 ### Worker and Connection Tuning
 
@@ -895,7 +883,6 @@ http {
 
 <NginxGotchasChecklistDiagram />
 
-
 ### 1. Blocking the Event Loop with Synchronous Code
 
 ```nginx
@@ -1020,7 +1007,6 @@ If rlimit too low: "too many open files" errors, connections dropped
 
 <NginxProsConsDiagram />
 
-
 | Pros | Cons |
 |:---|:---|
 | **Minimal memory footprint** — ~4MB per worker, ~256 bytes per connection, scales to hundreds of thousands of concurrent connections | **Single-threaded per worker** — CPU-bound work (heavy Lua, complex regex, gzip) blocks the event loop for that worker |
@@ -1067,3 +1053,17 @@ With `proxy_buffering on` (default), Nginx reads the complete upstream response 
 ### Q6: How does Nginx rate limiting work internally?
 
 Nginx rate limiting uses the leaky bucket algorithm. A shared memory zone tracks request timestamps per key (usually client IP). Requests fill the bucket; the bucket drains at the configured rate. `limit_req zone=X rate=100r/s burst=200 nodelay` means: allow up to 200 requests immediately in a burst (filled bucket), then allow up to 100r/s continuously. Requests beyond burst capacity while the bucket is full are rejected with 429. The `nodelay` flag serves burst requests immediately rather than spreading them over the rate period.
+
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [Proxies, Firewalls, NAT & VPNs](/technical-knowledge/networking/proxies-nat-firewalls)
+- [Envoy Proxy — Threading Model, Filter Pipeline & Dynamic xDS Control Planes](/technical-knowledge/system-design/envoy-proxy)
+- [Load Balancing & Service Reliability](/technical-knowledge/system-design/load-balancing-reliability)
+- [Reverse Proxy vs. Load Balancer vs. API Gateway](/technical-knowledge/system-design/reverse-proxy-load-balancer-api-gateway)
+- [Service Discovery](/technical-knowledge/system-design/service-discovery)
+- [Service Mesh](/technical-knowledge/system-design/service-mesh)
+- [Sidecar Pattern](/technical-knowledge/system-design/sidecar-pattern)

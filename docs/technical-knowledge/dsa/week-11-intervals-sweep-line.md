@@ -46,7 +46,6 @@ The jump from brute-force $O(N^2)$ to sweep line $O(N \log N)$ is what separates
 
 <DsaWeek11IntervalsDiagram />
 
-
 ### 2.1 Intervals on a Number Line
 
 An interval `[start, end]` is a range on the number line. Visually:
@@ -742,3 +741,11 @@ Week 11 (Sweep Line) → System Design:
 - The interval merge pattern becomes a DP substructure in problems like "Minimum Cost to Cut a Stick."
 
 **The meta-skill intervals teach:** Any time you have events in time (or values on a number line), your first instinct should be to sort and sweep. This transforms $O(N^2)$ pairwise comparisons into $O(N)$ linear scans — a pattern that appears across scheduling, geometry, and system monitoring.
+
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [Intervals](/technical-knowledge/coding-interview-prep/intervals/)

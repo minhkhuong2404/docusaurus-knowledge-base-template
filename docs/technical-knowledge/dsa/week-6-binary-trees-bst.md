@@ -35,7 +35,6 @@ Trees are the underlying architecture for databases (B-Trees), file systems, DOM
 
 <DsaWeek6BinaryTreeDiagram />
 
-
 ### 2.1 Mental Model: Why Trees Exist
 
 Think of real-world hierarchies:
@@ -1428,3 +1427,11 @@ TreeNode buildTree(Integer[] arr) {
     return root;
 }
 ```
+
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [Tree](/technical-knowledge/coding-interview-prep/tree/)

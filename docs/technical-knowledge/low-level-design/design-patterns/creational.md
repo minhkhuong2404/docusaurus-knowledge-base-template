@@ -687,3 +687,13 @@ public final class Money {
 
 **Next →** [Structural Patterns](./structural)
 
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [Java Design Patterns: Overview](/technical-knowledge/design-patterns/design-patterns-overview)
+- [Behavioral Patterns](/technical-knowledge/low-level-design/design-patterns/behavioral)
+- [Design Patterns Overview](/technical-knowledge/low-level-design/design-patterns/overview)
+- [Structural Patterns](/technical-knowledge/low-level-design/design-patterns/structural)

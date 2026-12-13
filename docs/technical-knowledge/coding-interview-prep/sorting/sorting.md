@@ -191,3 +191,14 @@ Arrays.sort(strs, (a, b) -> (b + a).compareTo(a + b));
 |---|---|---|
 | 315 | [Count of Smaller Numbers After Self](https://leetcode.com/problems/count-of-smaller-numbers-after-self/) | Merge sort with index tracking |
 | 493 | [Reverse Pairs](https://leetcode.com/problems/reverse-pairs/) | Merge sort |
+
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [Array](/technical-knowledge/coding-interview-prep/array/)
+- [Matrices (2D Arrays)](/technical-knowledge/coding-interview-prep/matrices/)
+- [Prefix Sum](/technical-knowledge/coding-interview-prep/prefix-sum/)
+- [Week 1: Arrays, Strings & Prefix Sums](/technical-knowledge/dsa/week-1-arrays-strings-prefix-sums)

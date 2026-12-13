@@ -184,3 +184,16 @@ Evolvability is closely tied to simplicity — simpler systems are easier to mod
 | **Maintainability** | Is it easy to operate and evolve? | Operability, simplicity, evolvability |
 
 These three properties are the lens through which the entire book evaluates every system and design decision. Keep them in mind as you read on.
+
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [Designing Data-Intensive Applications](/books/ddia/intro)
+- [Chapter 3: Storage and Retrieval](/books/ddia/part1-foundations/chapter-03)
+- [Chapter 4: Encoding and Evolution](/books/ddia/part1-foundations/chapter-04)
+- [Chapter 7: Transactions](/books/ddia/part2-distributed-data/chapter-07)
+- [Storage Engines & Data Structures](/technical-knowledge/database/storage-engines-data-structures)
+- [11 Core System Design Lessons (DDIA Masterclass)](/technical-knowledge/system-design/ddia-11-system-design-lessons)

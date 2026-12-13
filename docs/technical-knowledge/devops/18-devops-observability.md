@@ -112,3 +112,14 @@ When building observability dashboards for a cluster, always measure the **Four 
 
 ### Q: Which golden signals should be dashboarded per service by default?
 **A:** Request rate, error rate, latency percentiles, and saturation indicators tied to service capacity.
+
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [Splunk Architecture & SPL Fundamentals](/technical-knowledge/splunk/splunk-fundamentals)
+- [Log Aggregation](/technical-knowledge/system-design/log-aggregation)
+- [Observability & Monitoring](/technical-knowledge/system-design/observability)
+- [OpenTelemetry Sampling Strategies (Tail-based vs Head-based)](/technical-knowledge/system-design/opentelemetry-sampling-strategies)

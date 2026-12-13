@@ -6,7 +6,6 @@ description: Master the two-pointer pattern for array and string problems
 ---
 import InteractiveFlowDiagram from '@site/src/components/InteractiveFlowDiagram';
 
-
 # 👉👈 Two Pointers
 
 ## Concept
@@ -218,3 +217,13 @@ private int expand(String s, int l, int r) {
 |---|---|---|
 | 42 | [Trapping Rain Water](https://leetcode.com/problems/trapping-rain-water/) | Converging with max tracking |
 | 76 | [Minimum Window Substring](https://leetcode.com/problems/minimum-window-substring/) | Sliding window variant |
+
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [Sliding Window](/technical-knowledge/coding-interview-prep/sliding-window/)
+- [Week 15: Advanced Sliding Windows](/technical-knowledge/dsa/week-15-advanced-sliding-windows)
+- [Week 2: Two Pointers & Basic Sliding Window](/technical-knowledge/dsa/week-2-two-pointers-sliding-window)

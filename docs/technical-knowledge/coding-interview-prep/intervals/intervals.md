@@ -169,3 +169,11 @@ public int minMeetingRooms(int[][] intervals) {
 |---|---|---|
 | 759 | [Employee Free Time](https://leetcode.com/problems/employee-free-time/) | Flatten + merge |
 | 1235 | [Maximum Profit in Job Scheduling](https://leetcode.com/problems/maximum-profit-in-job-scheduling/) | Sort + DP + binary search |
+
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [Week 11: Intervals & Sweep Line Algorithms](/technical-knowledge/dsa/week-11-intervals-sweep-line)

@@ -81,7 +81,6 @@ Multiple nodes accept writes. Each leader replicates its changes to all other le
 
 ### Leaderless (Dynamo-style)
 
-
 - No single point of failure
 - **Eventual consistency** by default
 - Tunable consistency: adjust W, R, N
@@ -205,8 +204,6 @@ public List<Order> getRecentOrders() { ... }
 **Q4. What is the CAP theorem? How does it apply to choosing a database?**
 > CAP states a distributed system can have at most 2 of: Consistency (reads always see latest write), Availability (every request gets a response), and Partition tolerance. Since partitions are inevitable, the real choice is between CP (consistency over availability) and AP (availability with eventual consistency).
 
-
-
 **Q7. What is leader election and why is it critical for replication?**
 > When the leader fails, a new leader must be elected from replicas. Common algorithms: Raft, Paxos, Zab (ZooKeeper). The new leader must have the most up-to-date data. Split-brain (two leaders simultaneously) is a dangerous failure mode — fencing mechanisms and quorums prevent it.
 
@@ -239,3 +236,14 @@ public List<Order> getRecentOrders() { ... }
 - [Scaling Reads](../system-design/scaling-reads.md)
 - [Scaling Writes](../system-design/scaling-writes.md)
 
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [Database Design & Normalization](/technical-knowledge/database/database-design)
+- [Consistent Hashing: An Advanced Architectural Guide](/technical-knowledge/system-design/consistent-hashing-deep-dive)
+- [Database Re-Sharding: Zero-Downtime Migration Approaches & Trade-Offs](/technical-knowledge/system-design/database-resharding-strategies)
+- [Scaling Writes](/technical-knowledge/system-design/scaling-writes)
+- [Database Sharding & Partitioning](/technical-knowledge/system-design/sharding-partitioning)

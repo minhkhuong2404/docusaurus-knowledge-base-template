@@ -88,3 +88,16 @@ Start with [Single Responsibility →](/technical-knowledge/solid/single-respons
 
 ### Q: Can SOLID help with incident recovery and MTTR?
 **A:** Yes. Clear boundaries and abstractions isolate failures, simplify root-cause analysis, and allow safer hotfixes without touching unrelated modules.
+
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [Design Principles (SOLID + More)](/technical-knowledge/low-level-design/oop/principles)
+- [Dependency Inversion Principle](/technical-knowledge/solid/dependency-inversion)
+- [Interface Segregation Principle](/technical-knowledge/solid/interface-segregation)
+- [Liskov Substitution Principle](/technical-knowledge/solid/liskov-substitution)
+- [Open/Closed Principle](/technical-knowledge/solid/open-closed)
+- [Single Responsibility Principle](/technical-knowledge/solid/single-responsibility)

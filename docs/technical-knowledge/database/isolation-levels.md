@@ -397,3 +397,16 @@ The isolation level you need is the **consequence** of this analysis — not a s
 @Transactional(isolation = Isolation.READ_COMMITTED)  // PostgreSQL default
 @Transactional(isolation = Isolation.REPEATABLE_READ) // when you re-read rows
 ```
+
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [Database ACID Properties](/technical-knowledge/database/acid)
+- [How Long Transactions Kill Services: Undo Log Bloat, Rollback Traps & The MDL Cascade](/technical-knowledge/database/long-transactions-undo-mdl-meltdown)
+- [Why You Deadlock Touching Only 1 Row: Gap Locks & The 3 Access Paths of WHERE](/technical-knowledge/database/mysql-deadlocks-gap-locks-internals)
+- [Optimistic vs Pessimistic Locking: Lock Lifespans & Why 'Retry on Conflict' Destroys Flash Sales](/technical-knowledge/database/optimistic-vs-pessimistic-lock-deep-dive)
+- [What PostgreSQL Locks on UPDATE: In-Place xmax, 4 Row Lock Modes, EvalPlanQual & SSI](/technical-knowledge/database/postgresql-update-locking-mechanics)
+- [Transactions & Concurrency Control](/technical-knowledge/database/transactions-concurrency)
