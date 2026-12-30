@@ -542,3 +542,6 @@ In Senior and Staff-level interviews, interviewers expect you to know **how Spri
 - [Spring Transactional Deep Dive](./spring-transactional-deep-dive.md)
 - [Spring Data JPA: Interview Questions](./spring-data-jpa-interview-questions.md)
 - [Spring Security Architecture](./spring-security.md)
+- [Spring IoC & Dependency Injection Interview Questions](./spring-ioc-di-interview-questions.md)
+- [Spring Beans Lifecycle & Scopes Interview Questions](./spring-beans-interview-questions.md)
+- [Spring AOP & Dynamic Proxies Interview Questions](./spring-aop-proxies-interview-questions.md)

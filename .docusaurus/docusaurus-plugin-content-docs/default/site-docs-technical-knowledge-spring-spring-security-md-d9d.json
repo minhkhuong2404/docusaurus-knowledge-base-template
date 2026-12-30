@@ -57,8 +57,8 @@
   },
   "sidebar": "tutorialSidebar",
   "previous": {
-    "title": "Spring Framework: Interview Questions",
-    "permalink": "/technical-knowledge/spring/spring-interview-questions"
+    "title": "Spring AOP & Proxies From Zero | How the Proxy Really Works",
+    "permalink": "/technical-knowledge/spring/spring-aop-proxies-interview-questions"
   },
   "next": {
     "title": "Spring Data JPA — Complete Guide",

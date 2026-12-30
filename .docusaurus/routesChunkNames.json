@@ -82,13 +82,13 @@
     },
     "config": "5e9f5e1a"
   },
-  "/-668": {
+  "/-693": {
     "__comp": "5e95c892",
     "__context": {
       "plugin": "aba21aa0"
     }
   },
-  "/-f87": {
+  "/-958": {
     "__comp": "a7bd4aaa",
     "__props": "22dd74f7"
   },
@@ -215,6 +215,10 @@
   "/tags/advanced-c89": {
     "__comp": "df203c0f",
     "__props": "ae5d0af1"
+  },
+  "/tags/advanced-java-b67": {
+    "__comp": "df203c0f",
+    "__props": "0572b1b9"
   },
   "/tags/aes-d1b": {
     "__comp": "df203c0f",
@@ -604,6 +608,10 @@
     "__comp": "df203c0f",
     "__props": "01cc66d1"
   },
+  "/tags/bajaj-finserv-a49": {
+    "__comp": "df203c0f",
+    "__props": "316e74be"
+  },
   "/tags/bandwidth-eaf": {
     "__comp": "df203c0f",
     "__props": "95cad204"
@@ -643,6 +651,10 @@
   "/tags/bcnf-044": {
     "__comp": "df203c0f",
     "__props": "b1ce8c9f"
+  },
+  "/tags/beans-6ab": {
+    "__comp": "df203c0f",
+    "__props": "9301c92f"
   },
   "/tags/beanstalk-8ee": {
     "__comp": "df203c0f",
@@ -1267,6 +1279,10 @@
   "/tags/circuit-breaker-af6": {
     "__comp": "df203c0f",
     "__props": "d942bea5"
+  },
+  "/tags/citi-74a": {
+    "__comp": "df203c0f",
+    "__props": "f45ac5a8"
   },
   "/tags/class-design-84c": {
     "__comp": "df203c0f",
@@ -2104,6 +2120,10 @@
     "__comp": "df203c0f",
     "__props": "96621438"
   },
+  "/tags/diffusion-e77": {
+    "__comp": "df203c0f",
+    "__props": "82976ae3"
+  },
   "/tags/dig-3a2": {
     "__comp": "df203c0f",
     "__props": "e33520d2"
@@ -2279,6 +2299,10 @@
   "/tags/dpop-422": {
     "__comp": "df203c0f",
     "__props": "f306d5ed"
+  },
+  "/tags/dqn-b4c": {
+    "__comp": "df203c0f",
+    "__props": "50b0ffbc"
   },
   "/tags/drm-61b": {
     "__comp": "df203c0f",
@@ -2632,6 +2656,10 @@
     "__comp": "df203c0f",
     "__props": "9855cea4"
   },
+  "/tags/exl-6de": {
+    "__comp": "df203c0f",
+    "__props": "4aec9c0e"
+  },
   "/tags/expiry-4f4": {
     "__comp": "df203c0f",
     "__props": "77beb5f7"
@@ -2683,6 +2711,10 @@
   "/tags/failure-modes-a94": {
     "__comp": "df203c0f",
     "__props": "471a13f3"
+  },
+  "/tags/fairness-de6": {
+    "__comp": "df203c0f",
+    "__props": "208835ef"
   },
   "/tags/fallback-603": {
     "__comp": "df203c0f",
@@ -2980,6 +3012,10 @@
     "__comp": "df203c0f",
     "__props": "0aab00a6"
   },
+  "/tags/genpact-49c": {
+    "__comp": "df203c0f",
+    "__props": "1738651f"
+  },
   "/tags/genz-career-274": {
     "__comp": "df203c0f",
     "__props": "fc586012"
@@ -3056,6 +3092,10 @@
     "__comp": "df203c0f",
     "__props": "75d5ae6b"
   },
+  "/tags/gradient-descent-986": {
+    "__comp": "df203c0f",
+    "__props": "a995d385"
+  },
   "/tags/gradle-9fe": {
     "__comp": "df203c0f",
     "__props": "25a2253a"
@@ -3087,6 +3127,10 @@
   "/tags/grpc-2d8": {
     "__comp": "df203c0f",
     "__props": "a4befbf4"
+  },
+  "/tags/grpo-235": {
+    "__comp": "df203c0f",
+    "__props": "a5f07ab0"
   },
   "/tags/gsi-49a": {
     "__comp": "df203c0f",
@@ -3552,6 +3596,10 @@
     "__comp": "df203c0f",
     "__props": "00682744"
   },
+  "/tags/ioc-b01": {
+    "__comp": "df203c0f",
+    "__props": "3d30b667"
+  },
   "/tags/iot-ee8": {
     "__comp": "df203c0f",
     "__props": "db162cbd"
@@ -3684,6 +3732,10 @@
     "__comp": "df203c0f",
     "__props": "2f7f8543"
   },
+  "/tags/jdk-ab4": {
+    "__comp": "df203c0f",
+    "__props": "fbd22c0a"
+  },
   "/tags/jep-290-93b": {
     "__comp": "df203c0f",
     "__props": "0f474172"
@@ -3727,6 +3779,10 @@
   "/tags/jpql-e20": {
     "__comp": "df203c0f",
     "__props": "6f3234dc"
+  },
+  "/tags/jre-798": {
+    "__comp": "df203c0f",
+    "__props": "b1e6ce8c"
   },
   "/tags/json-logs-64e": {
     "__comp": "df203c0f",
@@ -4128,6 +4184,10 @@
     "__comp": "df203c0f",
     "__props": "31fa36bf"
   },
+  "/tags/lora-989": {
+    "__comp": "df203c0f",
+    "__props": "5a8255fc"
+  },
   "/tags/lost-update-7a8": {
     "__comp": "df203c0f",
     "__props": "f471a0cd"
@@ -4243,6 +4303,10 @@
   "/tags/mdl-f45": {
     "__comp": "df203c0f",
     "__props": "21673958"
+  },
+  "/tags/mdp-9b8": {
+    "__comp": "df203c0f",
+    "__props": "2e2e70ef"
   },
   "/tags/mdr-327": {
     "__comp": "df203c0f",
@@ -4392,6 +4456,10 @@
     "__comp": "df203c0f",
     "__props": "556518f9"
   },
+  "/tags/mock-interview-d56": {
+    "__comp": "df203c0f",
+    "__props": "fd50c69e"
+  },
   "/tags/mocking-417": {
     "__comp": "df203c0f",
     "__props": "a85b1f06"
@@ -4420,6 +4488,10 @@
     "__comp": "df203c0f",
     "__props": "c8f99041"
   },
+  "/tags/moe-786": {
+    "__comp": "df203c0f",
+    "__props": "33fc7029"
+  },
   "/tags/money-mules-9c7": {
     "__comp": "df203c0f",
     "__props": "81af6598"
@@ -4443,6 +4515,10 @@
   "/tags/monotonic-stack-4c1": {
     "__comp": "df203c0f",
     "__props": "ff134f07"
+  },
+  "/tags/mphasis-750": {
+    "__comp": "df203c0f",
+    "__props": "45ffb38e"
   },
   "/tags/mq-525": {
     "__comp": "df203c0f",
@@ -4607,6 +4683,10 @@
   "/tags/networkpolicy-a99": {
     "__comp": "df203c0f",
     "__props": "ae7999aa"
+  },
+  "/tags/neural-networks-5e9": {
+    "__comp": "df203c0f",
+    "__props": "dd804d06"
   },
   "/tags/new-742": {
     "__comp": "df203c0f",
@@ -4920,6 +5000,10 @@
     "__comp": "df203c0f",
     "__props": "b06ff6e1"
   },
+  "/tags/overfitting-6fd": {
+    "__comp": "df203c0f",
+    "__props": "1279c706"
+  },
   "/tags/overloading-ee1": {
     "__comp": "df203c0f",
     "__props": "acfc579e"
@@ -5192,6 +5276,10 @@
     "__comp": "df203c0f",
     "__props": "233c6cb2"
   },
+  "/tags/photon-d9b": {
+    "__comp": "df203c0f",
+    "__props": "3abab3c4"
+  },
   "/tags/pin-block-0e7": {
     "__comp": "df203c0f",
     "__props": "d59a26fe"
@@ -5287,6 +5375,10 @@
   "/tags/ppl-862": {
     "__comp": "df203c0f",
     "__props": "48db1a13"
+  },
+  "/tags/ppo-3bf": {
+    "__comp": "df203c0f",
+    "__props": "e046b52a"
   },
   "/tags/practice-5a1": {
     "__comp": "df203c0f",
@@ -5452,6 +5544,10 @@
     "__comp": "df203c0f",
     "__props": "4f97ffc4"
   },
+  "/tags/proxies-f6f": {
+    "__comp": "df203c0f",
+    "__props": "f491bcd2"
+  },
   "/tags/proximity-search-826": {
     "__comp": "df203c0f",
     "__props": "4b795d81"
@@ -5504,6 +5600,10 @@
     "__comp": "df203c0f",
     "__props": "70f2a448"
   },
+  "/tags/q-learning-81a": {
+    "__comp": "df203c0f",
+    "__props": "b47bd72d"
+  },
   "/tags/qdrant-4e8": {
     "__comp": "df203c0f",
     "__props": "47c98d6d"
@@ -5519,6 +5619,10 @@
   "/tags/quality-engineering-b2a": {
     "__comp": "df203c0f",
     "__props": "2d6be7e8"
+  },
+  "/tags/quantization-0a7": {
+    "__comp": "df203c0f",
+    "__props": "0907f46b"
   },
   "/tags/query-7ce": {
     "__comp": "df203c0f",
@@ -5712,6 +5816,10 @@
     "__comp": "df203c0f",
     "__props": "05b3e9e0"
   },
+  "/tags/reinforcement-learning-396": {
+    "__comp": "df203c0f",
+    "__props": "259e194f"
+  },
   "/tags/relational-cf7": {
     "__comp": "df203c0f",
     "__props": "49205bd3"
@@ -5856,6 +5964,14 @@
     "__comp": "df203c0f",
     "__props": "9f5d9534"
   },
+  "/tags/revision-142": {
+    "__comp": "df203c0f",
+    "__props": "6229ffcc"
+  },
+  "/tags/reward-shaping-f56": {
+    "__comp": "df203c0f",
+    "__props": "19b72304"
+  },
   "/tags/rex-0d7": {
     "__comp": "df203c0f",
     "__props": "c4e372c0"
@@ -5915,6 +6031,10 @@
   "/tags/rollups-388": {
     "__comp": "df203c0f",
     "__props": "4b33fbf9"
+  },
+  "/tags/rope-6e6": {
+    "__comp": "df203c0f",
+    "__props": "692f292d"
   },
   "/tags/rotation-2aa": {
     "__comp": "df203c0f",
@@ -6020,6 +6140,10 @@
     "__comp": "df203c0f",
     "__props": "719d4b33"
   },
+  "/tags/sarsa-772": {
+    "__comp": "df203c0f",
+    "__props": "43ab914d"
+  },
   "/tags/sast-9ec": {
     "__comp": "df203c0f",
     "__props": "02f31446"
@@ -6051,6 +6175,10 @@
   "/tags/scenario-based-076": {
     "__comp": "df203c0f",
     "__props": "3d01197f"
+  },
+  "/tags/scenarios-c15": {
+    "__comp": "df203c0f",
+    "__props": "e3453826"
   },
   "/tags/scheduling-331": {
     "__comp": "df203c0f",
@@ -6159,6 +6287,10 @@
   "/tags/senior-developer-33d": {
     "__comp": "df203c0f",
     "__props": "ea2a8faf"
+  },
+  "/tags/senior-interview-c06": {
+    "__comp": "df203c0f",
+    "__props": "a5898508"
   },
   "/tags/sentinel-ed9": {
     "__comp": "df203c0f",
@@ -6408,6 +6540,10 @@
     "__comp": "df203c0f",
     "__props": "dd20f5b0"
   },
+  "/tags/sopra-steria-f43": {
+    "__comp": "df203c0f",
+    "__props": "5a2c4d72"
+  },
   "/tags/sorted-sets-ba4": {
     "__comp": "df203c0f",
     "__props": "438cd5f6"
@@ -6427,6 +6563,10 @@
   "/tags/spec-driven-development-c6e": {
     "__comp": "df203c0f",
     "__props": "e4f69084"
+  },
+  "/tags/speculative-decoding-385": {
+    "__comp": "df203c0f",
+    "__props": "9a4c1558"
   },
   "/tags/spiffe-e05": {
     "__comp": "df203c0f",
@@ -7128,6 +7268,10 @@
     "__comp": "df203c0f",
     "__props": "a2bd1cfe"
   },
+  "/tags/transformer-a26": {
+    "__comp": "df203c0f",
+    "__props": "a4f213f6"
+  },
   "/tags/transport-68d": {
     "__comp": "df203c0f",
     "__props": "41cf1a72"
@@ -7207,6 +7351,10 @@
   "/tags/udp-6c3": {
     "__comp": "df203c0f",
     "__props": "6c3ec569"
+  },
+  "/tags/ukg-b7f": {
+    "__comp": "df203c0f",
+    "__props": "e2e89814"
   },
   "/tags/ultimate-debtor-ea4": {
     "__comp": "df203c0f",
@@ -7660,7 +7808,7 @@
     "__comp": "df203c0f",
     "__props": "e05b6b95"
   },
-  "/-4fd": {
+  "/-30b": {
     "__comp": "a94703ab"
   },
   "/aws-d86": {
@@ -7831,11 +7979,11 @@
     "__comp": "17896441",
     "content": "862d45e1"
   },
-  "/books/ddia/intro-a98": {
+  "/books/ddia/intro-419": {
     "__comp": "17896441",
     "content": "693818bc"
   },
-  "/books/ddia/part1-foundations/chapter-01-aae": {
+  "/books/ddia/part1-foundations/chapter-01-195": {
     "__comp": "17896441",
     "content": "6e76c11d"
   },
@@ -7843,11 +7991,11 @@
     "__comp": "17896441",
     "content": "a8be8036"
   },
-  "/books/ddia/part1-foundations/chapter-03-e1e": {
+  "/books/ddia/part1-foundations/chapter-03-f3b": {
     "__comp": "17896441",
     "content": "82f6e2d7"
   },
-  "/books/ddia/part1-foundations/chapter-04-445": {
+  "/books/ddia/part1-foundations/chapter-04-110": {
     "__comp": "17896441",
     "content": "fcb9f174"
   },
@@ -7859,7 +8007,7 @@
     "__comp": "17896441",
     "content": "14976deb"
   },
-  "/books/ddia/part2-distributed-data/chapter-07-7dc": {
+  "/books/ddia/part2-distributed-data/chapter-07-222": {
     "__comp": "17896441",
     "content": "0b712ecb"
   },
@@ -8107,7 +8255,7 @@
     "__comp": "14eb3368",
     "__props": "ce409f81"
   },
-  "/company/accenture-java-developer-interview-questions-236": {
+  "/company/accenture-java-developer-interview-questions-130": {
     "__comp": "17896441",
     "content": "f63d5996"
   },
@@ -8115,9 +8263,17 @@
     "__comp": "17896441",
     "content": "39257677"
   },
+  "/company/bajaj-finserv-java-developer-interview-questions-839": {
+    "__comp": "17896441",
+    "content": "0384d264"
+  },
   "/company/capgemini-java-developer-interview-questions-27e": {
     "__comp": "17896441",
     "content": "b4237323"
+  },
+  "/company/citi-java-developer-interview-questions-794": {
+    "__comp": "17896441",
+    "content": "ede9b5a0"
   },
   "/company/coforge-java-developer-interview-22lpa-54a": {
     "__comp": "17896441",
@@ -8127,13 +8283,21 @@
     "__comp": "17896441",
     "content": "415d396d"
   },
-  "/company/deloitte-java-developer-interview-questions-a28": {
+  "/company/deloitte-java-developer-interview-questions-00b": {
     "__comp": "17896441",
     "content": "c413bb45"
   },
   "/company/epam-java-developer-interview-22lpa-f49": {
     "__comp": "17896441",
     "content": "674ec4d1"
+  },
+  "/company/exl-java-developer-interview-questions-998": {
+    "__comp": "17896441",
+    "content": "f355cbf4"
+  },
+  "/company/genpact-java-developer-interview-questions-8a2": {
+    "__comp": "17896441",
+    "content": "5efb77f9"
   },
   "/company/hashedin-java-developer-interview-questions-862": {
     "__comp": "17896441",
@@ -8159,6 +8323,14 @@
     "__comp": "17896441",
     "content": "b2f1b3d1"
   },
+  "/company/mastercard-java-developer-interview-questions-20d": {
+    "__comp": "17896441",
+    "content": "ab9ae6a4"
+  },
+  "/company/mphasis-java-developer-interview-questions-320": {
+    "__comp": "17896441",
+    "content": "eac54721"
+  },
   "/company/nagarro-java-developer-interview-questions-12e": {
     "__comp": "17896441",
     "content": "2cb367b4"
@@ -8175,9 +8347,17 @@
     "__comp": "17896441",
     "content": "9bef428e"
   },
+  "/company/photon-java-developer-interview-questions-a84": {
+    "__comp": "17896441",
+    "content": "23abfca1"
+  },
   "/company/pwc-java-developer-interview-questions-380": {
     "__comp": "17896441",
     "content": "a053e6c9"
+  },
+  "/company/sopra-steria-java-developer-interview-questions-3e4": {
+    "__comp": "17896441",
+    "content": "7ceccffa"
   },
   "/company/tcs-java-developer-interview-13lpa-b17": {
     "__comp": "17896441",
@@ -8187,11 +8367,15 @@
     "__comp": "17896441",
     "content": "ab0901ee"
   },
+  "/company/ukg-java-developer-interview-questions-555": {
+    "__comp": "17896441",
+    "content": "387e869e"
+  },
   "/company/walmart-java-developer-interview-30lpa-b9c": {
     "__comp": "17896441",
     "content": "c6512f2f"
   },
-  "/company/wipro-fullstack-java-developer-interview-52d": {
+  "/company/wipro-fullstack-java-developer-interview-aa6": {
     "__comp": "17896441",
     "content": "25a0d60e"
   },
@@ -8203,7 +8387,7 @@
     "__comp": "17896441",
     "content": "0e384e19"
   },
-  "/intro-bf8": {
+  "/intro-68e": {
     "__comp": "17896441",
     "content": "0dbb9876"
   },
@@ -8299,7 +8483,7 @@
     "__comp": "17896441",
     "content": "cb923f1c"
   },
-  "/security-36e": {
+  "/security-65a": {
     "__comp": "17896441",
     "content": "47ce4938"
   },
@@ -8307,7 +8491,7 @@
     "__comp": "17896441",
     "content": "8a8d0fdd"
   },
-  "/system-design-26f": {
+  "/system-design-32a": {
     "__comp": "17896441",
     "content": "93124d3b"
   },
@@ -8318,6 +8502,10 @@
   "/technical-knowledge/ai-agents/ai-agent-interview-questions-efa": {
     "__comp": "17896441",
     "content": "dae42d5a"
+  },
+  "/technical-knowledge/ai-agents/ai-ml-fundamentals-c16": {
+    "__comp": "17896441",
+    "content": "004c169c"
   },
   "/technical-knowledge/ai-agents/ai-tools-landscape-b45": {
     "__comp": "17896441",
@@ -8330,6 +8518,10 @@
   "/technical-knowledge/ai-agents/harness-d9e": {
     "__comp": "17896441",
     "content": "23da8883"
+  },
+  "/technical-knowledge/ai-agents/llm-internals-deep-dive-70e": {
+    "__comp": "17896441",
+    "content": "cb9ae56d"
   },
   "/technical-knowledge/ai-agents/llm-training-rlhf-rlvr-jev-063": {
     "__comp": "17896441",
@@ -8359,6 +8551,10 @@
     "__comp": "17896441",
     "content": "1de9e428"
   },
+  "/technical-knowledge/ai-agents/reinforcement-learning-fundamentals-2f9": {
+    "__comp": "17896441",
+    "content": "a55ea7e1"
+  },
   "/technical-knowledge/ai-agents/skills-a5a": {
     "__comp": "17896441",
     "content": "db3aad75"
@@ -8375,7 +8571,7 @@
     "__comp": "17896441",
     "content": "489e6a77"
   },
-  "/technical-knowledge/api-design/api-security-owasp-checklist-387": {
+  "/technical-knowledge/api-design/api-security-owasp-checklist-443": {
     "__comp": "17896441",
     "content": "107983ca"
   },
@@ -8387,7 +8583,7 @@
     "__comp": "17896441",
     "content": "a4ef67dc"
   },
-  "/technical-knowledge/api-design/intro-a1c": {
+  "/technical-knowledge/api-design/intro-e7a": {
     "__comp": "17896441",
     "content": "9bd24fb0"
   },
@@ -8395,15 +8591,15 @@
     "__comp": "17896441",
     "content": "dc5a7557"
   },
-  "/technical-knowledge/api-design/openapi-swagger-fundamentals-67e": {
+  "/technical-knowledge/api-design/openapi-swagger-fundamentals-820": {
     "__comp": "17896441",
     "content": "3e076cb5"
   },
-  "/technical-knowledge/api-design/reliability-idempotency-webhooks-12c": {
+  "/technical-knowledge/api-design/reliability-idempotency-webhooks-b5e": {
     "__comp": "17896441",
     "content": "a084c15d"
   },
-  "/technical-knowledge/api-design/resource-modeling-http-semantics-67f": {
+  "/technical-knowledge/api-design/resource-modeling-http-semantics-0ab": {
     "__comp": "17896441",
     "content": "e5856faa"
   },
@@ -8411,7 +8607,7 @@
     "__comp": "17896441",
     "content": "b4e7f33f"
   },
-  "/technical-knowledge/api-design/versioning-evolution-17a": {
+  "/technical-knowledge/api-design/versioning-evolution-dd9": {
     "__comp": "17896441",
     "content": "bf3583b0"
   },
@@ -8867,99 +9063,99 @@
     "__comp": "17896441",
     "content": "e281d3b7"
   },
-  "/technical-knowledge/coding-interview-prep/array/-11b": {
+  "/technical-knowledge/coding-interview-prep/array/-81d": {
     "__comp": "17896441",
     "content": "df0d7937"
   },
-  "/technical-knowledge/coding-interview-prep/backtracking/-414": {
+  "/technical-knowledge/coding-interview-prep/backtracking/-360": {
     "__comp": "17896441",
     "content": "3cc9e0ed"
   },
-  "/technical-knowledge/coding-interview-prep/bfs/-35a": {
+  "/technical-knowledge/coding-interview-prep/bfs/-ef5": {
     "__comp": "17896441",
     "content": "3e4ef2f7"
   },
-  "/technical-knowledge/coding-interview-prep/binary-search/-1cc": {
+  "/technical-knowledge/coding-interview-prep/binary-search/-396": {
     "__comp": "17896441",
     "content": "f88fd4cd"
   },
-  "/technical-knowledge/coding-interview-prep/bit-manipulation/-c4b": {
+  "/technical-knowledge/coding-interview-prep/bit-manipulation/-569": {
     "__comp": "17896441",
     "content": "aa575ab7"
   },
-  "/technical-knowledge/coding-interview-prep/dfs/-91a": {
+  "/technical-knowledge/coding-interview-prep/dfs/-9a6": {
     "__comp": "17896441",
     "content": "5106a157"
   },
-  "/technical-knowledge/coding-interview-prep/dsa-patterns-handbook-389": {
+  "/technical-knowledge/coding-interview-prep/dsa-patterns-handbook-8af": {
     "__comp": "17896441",
     "content": "062c3c2a"
   },
-  "/technical-knowledge/coding-interview-prep/dynamic-programming/-bdd": {
+  "/technical-knowledge/coding-interview-prep/dynamic-programming/-36a": {
     "__comp": "17896441",
     "content": "3cb71e0f"
   },
-  "/technical-knowledge/coding-interview-prep/graph/-ffe": {
+  "/technical-knowledge/coding-interview-prep/graph/-8c1": {
     "__comp": "17896441",
     "content": "e9884e7b"
   },
-  "/technical-knowledge/coding-interview-prep/greedy/-4b8": {
+  "/technical-knowledge/coding-interview-prep/greedy/-7cc": {
     "__comp": "17896441",
     "content": "b79a7a53"
   },
-  "/technical-knowledge/coding-interview-prep/heap/-ced": {
+  "/technical-knowledge/coding-interview-prep/heap/-867": {
     "__comp": "17896441",
     "content": "3c5fc3e0"
   },
-  "/technical-knowledge/coding-interview-prep/intervals/-e1d": {
+  "/technical-knowledge/coding-interview-prep/intervals/-cdf": {
     "__comp": "17896441",
     "content": "401e468a"
   },
-  "/technical-knowledge/coding-interview-prep/intro-496": {
+  "/technical-knowledge/coding-interview-prep/intro-294": {
     "__comp": "17896441",
     "content": "6687ac23"
   },
-  "/technical-knowledge/coding-interview-prep/linked-list/-107": {
+  "/technical-knowledge/coding-interview-prep/linked-list/-0c0": {
     "__comp": "17896441",
     "content": "ae741640"
   },
-  "/technical-knowledge/coding-interview-prep/matrices/-18b": {
+  "/technical-knowledge/coding-interview-prep/matrices/-b75": {
     "__comp": "17896441",
     "content": "2c6965b7"
   },
-  "/technical-knowledge/coding-interview-prep/monotonic-stack/-f38": {
+  "/technical-knowledge/coding-interview-prep/monotonic-stack/-eaa": {
     "__comp": "17896441",
     "content": "e8c494c6"
   },
-  "/technical-knowledge/coding-interview-prep/prefix-sum/-2d8": {
+  "/technical-knowledge/coding-interview-prep/prefix-sum/-48b": {
     "__comp": "17896441",
     "content": "400119be"
   },
-  "/technical-knowledge/coding-interview-prep/sliding-window/-c00": {
+  "/technical-knowledge/coding-interview-prep/sliding-window/-864": {
     "__comp": "17896441",
     "content": "bd6f9287"
   },
-  "/technical-knowledge/coding-interview-prep/sorting/-0bc": {
+  "/technical-knowledge/coding-interview-prep/sorting/-f16": {
     "__comp": "17896441",
     "content": "81060f52"
   },
-  "/technical-knowledge/coding-interview-prep/stack/-627": {
+  "/technical-knowledge/coding-interview-prep/stack/-914": {
     "__comp": "17896441",
     "content": "3150a891"
   },
-  "/technical-knowledge/coding-interview-prep/tree/-278": {
+  "/technical-knowledge/coding-interview-prep/tree/-540": {
     "__comp": "17896441",
     "content": "0db457de"
   },
-  "/technical-knowledge/coding-interview-prep/trie/-a9d": {
+  "/technical-knowledge/coding-interview-prep/trie/-584": {
     "__comp": "17896441",
     "content": "80237457"
   },
-  "/technical-knowledge/coding-interview-prep/two-pointers/-272": {
+  "/technical-knowledge/coding-interview-prep/two-pointers/-d48": {
     "__comp": "17896441",
     "content": "c3112b2b"
   },
-  "/technical-knowledge/coding-interview-prep/union-find/-a9a": {
+  "/technical-knowledge/coding-interview-prep/union-find/-354": {
     "__comp": "17896441",
     "content": "46793316"
   },
@@ -8971,7 +9167,7 @@
     "__comp": "17896441",
     "content": "d4d0b9b0"
   },
-  "/technical-knowledge/database/acid-f32": {
+  "/technical-knowledge/database/acid-ff6": {
     "__comp": "17896441",
     "content": "3be25515"
   },
@@ -8987,15 +9183,15 @@
     "__comp": "17896441",
     "content": "0dd1e07c"
   },
-  "/technical-knowledge/database/data-warehousing-olap-05b": {
+  "/technical-knowledge/database/data-warehousing-olap-8d2": {
     "__comp": "17896441",
     "content": "a404a845"
   },
-  "/technical-knowledge/database/database-design-24c": {
+  "/technical-knowledge/database/database-design-9fe": {
     "__comp": "17896441",
     "content": "39348cd3"
   },
-  "/technical-knowledge/database/database-patterns-microservices-158": {
+  "/technical-knowledge/database/database-patterns-microservices-17d": {
     "__comp": "17896441",
     "content": "52d464a4"
   },
@@ -9007,31 +9203,31 @@
     "__comp": "17896441",
     "content": "0da5d0ef"
   },
-  "/technical-knowledge/database/full-text-search-503": {
+  "/technical-knowledge/database/full-text-search-7cd": {
     "__comp": "17896441",
     "content": "f33f2ff7"
   },
-  "/technical-knowledge/database/indexing-query-optimization-179": {
+  "/technical-knowledge/database/indexing-query-optimization-91f": {
     "__comp": "17896441",
     "content": "3579e0cb"
   },
-  "/technical-knowledge/database/isolation-levels-c93": {
+  "/technical-knowledge/database/isolation-levels-597": {
     "__comp": "17896441",
     "content": "30b10c44"
   },
-  "/technical-knowledge/database/long-transactions-undo-mdl-meltdown-f62": {
+  "/technical-knowledge/database/long-transactions-undo-mdl-meltdown-6ba": {
     "__comp": "17896441",
     "content": "4b4bf2f2"
   },
-  "/technical-knowledge/database/mysql-deadlocks-gap-locks-internals-cd2": {
+  "/technical-knowledge/database/mysql-deadlocks-gap-locks-internals-a73": {
     "__comp": "17896441",
     "content": "ba7215e2"
   },
-  "/technical-knowledge/database/mysql-indexing-beyond-equality-1d0": {
+  "/technical-knowledge/database/mysql-indexing-beyond-equality-833": {
     "__comp": "17896441",
     "content": "03debe4c"
   },
-  "/technical-knowledge/database/nosql-distributed-e93": {
+  "/technical-knowledge/database/nosql-distributed-32f": {
     "__comp": "17896441",
     "content": "025815b7"
   },
@@ -9039,7 +9235,7 @@
     "__comp": "17896441",
     "content": "e0fa2ab5"
   },
-  "/technical-knowledge/database/optimistic-vs-pessimistic-lock-deep-dive-15a": {
+  "/technical-knowledge/database/optimistic-vs-pessimistic-lock-deep-dive-b75": {
     "__comp": "17896441",
     "content": "276bc1e3"
   },
@@ -9047,23 +9243,23 @@
     "__comp": "17896441",
     "content": "66dfb623"
   },
-  "/technical-knowledge/database/postgresql-brin-index-guide-088": {
+  "/technical-knowledge/database/postgresql-brin-index-guide-3af": {
     "__comp": "17896441",
     "content": "585e32bb"
   },
-  "/technical-knowledge/database/postgresql-checkpoint-wal-tuning-448": {
+  "/technical-knowledge/database/postgresql-checkpoint-wal-tuning-5ee": {
     "__comp": "17896441",
     "content": "0ab844fc"
   },
-  "/technical-knowledge/database/postgresql-heap-storage-architecture-6f7": {
+  "/technical-knowledge/database/postgresql-heap-storage-architecture-ab6": {
     "__comp": "17896441",
     "content": "50a41c4d"
   },
-  "/technical-knowledge/database/postgresql-update-locking-mechanics-e3e": {
+  "/technical-knowledge/database/postgresql-update-locking-mechanics-eaa": {
     "__comp": "17896441",
     "content": "188f78d6"
   },
-  "/technical-knowledge/database/postgresql-wal-replication-lag-playbook-108": {
+  "/technical-knowledge/database/postgresql-wal-replication-lag-playbook-3c0": {
     "__comp": "17896441",
     "content": "83f4cf8f"
   },
@@ -9071,11 +9267,11 @@
     "__comp": "17896441",
     "content": "8ecdb526"
   },
-  "/technical-knowledge/database/query-optimization-beyond-indexes-upsert-traps-442": {
+  "/technical-knowledge/database/query-optimization-beyond-indexes-upsert-traps-9ca": {
     "__comp": "17896441",
     "content": "8a311da9"
   },
-  "/technical-knowledge/database/query-planner-optimizer-fcc": {
+  "/technical-knowledge/database/query-planner-optimizer-e11": {
     "__comp": "17896441",
     "content": "44e5f61d"
   },
@@ -9083,7 +9279,7 @@
     "__comp": "17896441",
     "content": "30a60d4b"
   },
-  "/technical-knowledge/database/replication-partitioning-077": {
+  "/technical-knowledge/database/replication-partitioning-c00": {
     "__comp": "17896441",
     "content": "353f2454"
   },
@@ -9091,15 +9287,15 @@
     "__comp": "17896441",
     "content": "008ae538"
   },
-  "/technical-knowledge/database/storage-engines-data-structures-5f6": {
+  "/technical-knowledge/database/storage-engines-data-structures-26e": {
     "__comp": "17896441",
     "content": "c28018e1"
   },
-  "/technical-knowledge/database/time-series-databases-de9": {
+  "/technical-knowledge/database/time-series-databases-b5f": {
     "__comp": "17896441",
     "content": "04625431"
   },
-  "/technical-knowledge/database/transactions-concurrency-1ce": {
+  "/technical-knowledge/database/transactions-concurrency-c53": {
     "__comp": "17896441",
     "content": "d2fa8756"
   },
@@ -9139,7 +9335,11 @@
     "__comp": "17896441",
     "content": "4387012b"
   },
-  "/technical-knowledge/design-patterns/design-patterns-overview-95c": {
+  "/technical-knowledge/design-patterns/design-patterns-interview-questions-af4": {
+    "__comp": "17896441",
+    "content": "75d6cc16"
+  },
+  "/technical-knowledge/design-patterns/design-patterns-overview-936": {
     "__comp": "17896441",
     "content": "17fe6fad"
   },
@@ -9215,7 +9415,7 @@
     "__comp": "17896441",
     "content": "5ab7a520"
   },
-  "/technical-knowledge/devops/devops-observability-057": {
+  "/technical-knowledge/devops/devops-observability-a0d": {
     "__comp": "17896441",
     "content": "e9c5c9f2"
   },
@@ -9231,7 +9431,7 @@
     "__comp": "17896441",
     "content": "7c76fc84"
   },
-  "/technical-knowledge/devops/docker-networking-6b7": {
+  "/technical-knowledge/devops/docker-networking-a69": {
     "__comp": "17896441",
     "content": "7cebdcf3"
   },
@@ -9267,7 +9467,7 @@
     "__comp": "17896441",
     "content": "7f8362fa"
   },
-  "/technical-knowledge/devops/kubernetes-networking-f17": {
+  "/technical-knowledge/devops/kubernetes-networking-fb0": {
     "__comp": "17896441",
     "content": "6a4a3fd0"
   },
@@ -11927,59 +12127,59 @@
     "__comp": "17896441",
     "content": "4fa6d07d"
   },
-  "/technical-knowledge/dsa/week-1-arrays-strings-prefix-sums-68a": {
+  "/technical-knowledge/dsa/week-1-arrays-strings-prefix-sums-5e3": {
     "__comp": "17896441",
     "content": "23321538"
   },
-  "/technical-knowledge/dsa/week-10-recursion-backtracking-d7a": {
+  "/technical-knowledge/dsa/week-10-recursion-backtracking-ef4": {
     "__comp": "17896441",
     "content": "1a8ce53b"
   },
-  "/technical-knowledge/dsa/week-11-intervals-sweep-line-dcf": {
+  "/technical-knowledge/dsa/week-11-intervals-sweep-line-683": {
     "__comp": "17896441",
     "content": "4c44fe3f"
   },
-  "/technical-knowledge/dsa/week-12-heaps-greedy-d52": {
+  "/technical-knowledge/dsa/week-12-heaps-greedy-ae1": {
     "__comp": "17896441",
     "content": "1e425b33"
   },
-  "/technical-knowledge/dsa/week-13-dynamic-programming-1d-7c3": {
+  "/technical-knowledge/dsa/week-13-dynamic-programming-1d-bf5": {
     "__comp": "17896441",
     "content": "3c93192a"
   },
-  "/technical-knowledge/dsa/week-14-dynamic-programming-2d-90d": {
+  "/technical-knowledge/dsa/week-14-dynamic-programming-2d-890": {
     "__comp": "17896441",
     "content": "9c53d236"
   },
-  "/technical-knowledge/dsa/week-15-advanced-sliding-windows-3b4": {
+  "/technical-knowledge/dsa/week-15-advanced-sliding-windows-be8": {
     "__comp": "17896441",
     "content": "c51d122f"
   },
-  "/technical-knowledge/dsa/week-16-tries-prefix-trees-a35": {
+  "/technical-knowledge/dsa/week-16-tries-prefix-trees-143": {
     "__comp": "17896441",
     "content": "3e24ba61"
   },
-  "/technical-knowledge/dsa/week-17-shortest-paths-mst-d06": {
+  "/technical-knowledge/dsa/week-17-shortest-paths-mst-e2d": {
     "__comp": "17896441",
     "content": "fd2d4b52"
   },
-  "/technical-knowledge/dsa/week-18-disjoint-set-union-269": {
+  "/technical-knowledge/dsa/week-18-disjoint-set-union-87e": {
     "__comp": "17896441",
     "content": "725e31a3"
   },
-  "/technical-knowledge/dsa/week-19-bit-manipulation-math-2e6": {
+  "/technical-knowledge/dsa/week-19-bit-manipulation-math-f94": {
     "__comp": "17896441",
     "content": "ce68f421"
   },
-  "/technical-knowledge/dsa/week-2-two-pointers-sliding-window-de3": {
+  "/technical-knowledge/dsa/week-2-two-pointers-sliding-window-ad6": {
     "__comp": "17896441",
     "content": "c1cfa289"
   },
-  "/technical-knowledge/dsa/week-20-comprehensive-review-systems-be7": {
+  "/technical-knowledge/dsa/week-20-comprehensive-review-systems-7b3": {
     "__comp": "17896441",
     "content": "45cb3dd1"
   },
-  "/technical-knowledge/dsa/week-3-linked-lists-pointers-fd7": {
+  "/technical-knowledge/dsa/week-3-linked-lists-pointers-b08": {
     "__comp": "17896441",
     "content": "4ad1338f"
   },
@@ -11987,35 +12187,35 @@
     "__comp": "17896441",
     "content": "6877d740"
   },
-  "/technical-knowledge/dsa/week-5-stacks-queues-monotonic-321": {
+  "/technical-knowledge/dsa/week-5-stacks-queues-monotonic-d9a": {
     "__comp": "17896441",
     "content": "dc4b9d94"
   },
-  "/technical-knowledge/dsa/week-6-binary-trees-bst-304": {
+  "/technical-knowledge/dsa/week-6-binary-trees-bst-93a": {
     "__comp": "17896441",
     "content": "3b900936"
   },
-  "/technical-knowledge/dsa/week-7-graph-foundations-972": {
+  "/technical-knowledge/dsa/week-7-graph-foundations-c18": {
     "__comp": "17896441",
     "content": "5ef83587"
   },
-  "/technical-knowledge/dsa/week-8-advanced-graph-concepts-ee9": {
+  "/technical-knowledge/dsa/week-8-advanced-graph-concepts-405": {
     "__comp": "17896441",
     "content": "0f2dd4f8"
   },
-  "/technical-knowledge/dsa/week-9-binary-search-084": {
+  "/technical-knowledge/dsa/week-9-binary-search-3ab": {
     "__comp": "17896441",
     "content": "1bfd8fec"
   },
-  "/technical-knowledge/elasticsearch/elasticsearch-internals-7ea": {
+  "/technical-knowledge/elasticsearch/elasticsearch-internals-af5": {
     "__comp": "17896441",
     "content": "6a0a5d32"
   },
-  "/technical-knowledge/elasticsearch/elasticsearch-overview-81c": {
+  "/technical-knowledge/elasticsearch/elasticsearch-overview-500": {
     "__comp": "17896441",
     "content": "e3b59b1d"
   },
-  "/technical-knowledge/elasticsearch/elasticsearch-senior-deep-dive-80c": {
+  "/technical-knowledge/elasticsearch/elasticsearch-senior-deep-dive-bc4": {
     "__comp": "17896441",
     "content": "87b0d34b"
   },
@@ -12171,7 +12371,7 @@
     "__comp": "17896441",
     "content": "711f8a55"
   },
-  "/technical-knowledge/interview-questions/genz-career/java-collections-interview-questions-58a": {
+  "/technical-knowledge/interview-questions/genz-career/java-collections-interview-questions-628": {
     "__comp": "17896441",
     "content": "f7b87e9d"
   },
@@ -12183,7 +12383,7 @@
     "__comp": "17896441",
     "content": "4c2bd2ed"
   },
-  "/technical-knowledge/interview-questions/genz-career/java-multithreading-interview-guide-675": {
+  "/technical-knowledge/interview-questions/genz-career/java-multithreading-interview-guide-474": {
     "__comp": "17896441",
     "content": "67479252"
   },
@@ -12215,7 +12415,7 @@
     "__comp": "17896441",
     "content": "ebeac939"
   },
-  "/technical-knowledge/interview-questions/genz-career/mock/paytm-java-developer-interview-first-round-cfe": {
+  "/technical-knowledge/interview-questions/genz-career/mock/paytm-java-developer-interview-first-round-161": {
     "__comp": "17896441",
     "content": "edc45cfe"
   },
@@ -12239,7 +12439,7 @@
     "__comp": "17896441",
     "content": "a2843df9"
   },
-  "/technical-knowledge/interview-questions/genz-career/spring-boot/spring-boot-tricky-interview-questions-e3c": {
+  "/technical-knowledge/interview-questions/genz-career/spring-boot/spring-boot-tricky-interview-questions-27c": {
     "__comp": "17896441",
     "content": "83ceaff3"
   },
@@ -12275,15 +12475,15 @@
     "__comp": "17896441",
     "content": "16a82f5e"
   },
-  "/technical-knowledge/interview-questions/java/concurrent-collections-interview-c44": {
+  "/technical-knowledge/interview-questions/java/concurrent-collections-interview-810": {
     "__comp": "17896441",
     "content": "6d98976b"
   },
-  "/technical-knowledge/interview-questions/java/concurrent-collections-tricky-fe7": {
+  "/technical-knowledge/interview-questions/java/concurrent-collections-tricky-2aa": {
     "__comp": "17896441",
     "content": "6835911e"
   },
-  "/technical-knowledge/interview-questions/java/exception-handling-advanced-37e": {
+  "/technical-knowledge/interview-questions/java/exception-handling-advanced-3f7": {
     "__comp": "17896441",
     "content": "95a5837e"
   },
@@ -12299,15 +12499,15 @@
     "__comp": "17896441",
     "content": "8614bac8"
   },
-  "/technical-knowledge/interview-questions/java/java-collections-differences-0b7": {
+  "/technical-knowledge/interview-questions/java/java-collections-differences-335": {
     "__comp": "17896441",
     "content": "706d8acb"
   },
-  "/technical-knowledge/interview-questions/java/java-collections-interview-5fa": {
+  "/technical-knowledge/interview-questions/java/java-collections-interview-592": {
     "__comp": "17896441",
     "content": "bac09931"
   },
-  "/technical-knowledge/interview-questions/java/java-collections-interview-p2-8e8": {
+  "/technical-knowledge/interview-questions/java/java-collections-interview-p2-0dc": {
     "__comp": "17896441",
     "content": "3f8e6355"
   },
@@ -12331,7 +12531,7 @@
     "__comp": "17896441",
     "content": "6c0fe219"
   },
-  "/technical-knowledge/interview-questions/java/java-multithreading-interview-3a4": {
+  "/technical-knowledge/interview-questions/java/java-multithreading-interview-7c3": {
     "__comp": "17896441",
     "content": "3ecdd328"
   },
@@ -12351,11 +12551,11 @@
     "__comp": "17896441",
     "content": "e7946e9d"
   },
-  "/technical-knowledge/interview-questions/java/spring-boot-interview-60f": {
+  "/technical-knowledge/interview-questions/java/spring-boot-interview-945": {
     "__comp": "17896441",
     "content": "c45457bd"
   },
-  "/technical-knowledge/interview-questions/java/spring-boot-real-time-questions-950": {
+  "/technical-knowledge/interview-questions/java/spring-boot-real-time-questions-9b1": {
     "__comp": "17896441",
     "content": "74f0c56d"
   },
@@ -12375,6 +12575,38 @@
     "__comp": "17896441",
     "content": "e2052292"
   },
+  "/technical-knowledge/java/interviews/core-java-revision-practice-c60": {
+    "__comp": "17896441",
+    "content": "f1cb826c"
+  },
+  "/technical-knowledge/java/interviews/java-13-advanced-concepts-interview-5f7": {
+    "__comp": "17896441",
+    "content": "31799e74"
+  },
+  "/technical-knowledge/java/interviews/java-30-days-interview-plan-aca": {
+    "__comp": "17896441",
+    "content": "cfc8f857"
+  },
+  "/technical-knowledge/java/interviews/java-8-tricky-interview-questions-e21": {
+    "__comp": "17896441",
+    "content": "d75cf7b0"
+  },
+  "/technical-knowledge/java/interviews/java-82-tricky-interview-questions-261": {
+    "__comp": "17896441",
+    "content": "143277b9"
+  },
+  "/technical-knowledge/java/interviews/java-fundamentals-interview-questions-212": {
+    "__comp": "17896441",
+    "content": "e316cf78"
+  },
+  "/technical-knowledge/java/interviews/java-project-explanation-interview-54a": {
+    "__comp": "17896441",
+    "content": "46e7c75f"
+  },
+  "/technical-knowledge/java/interviews/jdk-jre-jvm-interview-questions-fba": {
+    "__comp": "17896441",
+    "content": "f0bae412"
+  },
   "/technical-knowledge/java/java-aqs-internals-63b": {
     "__comp": "17896441",
     "content": "2695042f"
@@ -12383,11 +12615,11 @@
     "__comp": "17896441",
     "content": "e12aeb20"
   },
-  "/technical-knowledge/java/java-collections-de9": {
+  "/technical-knowledge/java/java-collections-0cc": {
     "__comp": "17896441",
     "content": "a8d4740a"
   },
-  "/technical-knowledge/java/java-concurrency-6e0": {
+  "/technical-knowledge/java/java-concurrency-ce0": {
     "__comp": "17896441",
     "content": "f13bfd67"
   },
@@ -12423,7 +12655,7 @@
     "__comp": "17896441",
     "content": "e5f93e6e"
   },
-  "/technical-knowledge/java/java-interview-questions-b5b": {
+  "/technical-knowledge/java/java-interview-questions-77f": {
     "__comp": "17896441",
     "content": "f99a0434"
   },
@@ -12435,7 +12667,7 @@
     "__comp": "17896441",
     "content": "1d41a7f3"
   },
-  "/technical-knowledge/java/java-jmm-memory-model-934": {
+  "/technical-knowledge/java/java-jmm-memory-model-c6e": {
     "__comp": "17896441",
     "content": "331d11cc"
   },
@@ -12451,7 +12683,7 @@
     "__comp": "17896441",
     "content": "14c4e657"
   },
-  "/technical-knowledge/java/java-locks-1f7": {
+  "/technical-knowledge/java/java-locks-756": {
     "__comp": "17896441",
     "content": "efefd14e"
   },
@@ -12475,7 +12707,7 @@
     "__comp": "17896441",
     "content": "3f652da2"
   },
-  "/technical-knowledge/java/java-oop-669": {
+  "/technical-knowledge/java/java-oop-2a5": {
     "__comp": "17896441",
     "content": "5304fd8a"
   },
@@ -12495,13 +12727,141 @@
     "__comp": "17896441",
     "content": "190bfe65"
   },
-  "/technical-knowledge/java/java-virtual-threads-f66": {
+  "/technical-knowledge/java/java-virtual-threads-9c7": {
     "__comp": "17896441",
     "content": "dd9695a1"
   },
   "/technical-knowledge/java/java-zero-copy-serialization-569": {
     "__comp": "17896441",
     "content": "b128d433"
+  },
+  "/technical-knowledge/java/mock-interviews/fresher-1-2-years/fresher-1-2-yrs-vol-1-df2": {
+    "__comp": "17896441",
+    "content": "f139505f"
+  },
+  "/technical-knowledge/java/mock-interviews/fresher-1-2-years/fresher-1-2-yrs-vol-2-48a": {
+    "__comp": "17896441",
+    "content": "b76b42d2"
+  },
+  "/technical-knowledge/java/mock-interviews/fresher-1-2-years/fresher-1-2-yrs-vol-3-b43": {
+    "__comp": "17896441",
+    "content": "7b30fa4d"
+  },
+  "/technical-knowledge/java/mock-interviews/mid-level-3-years/mid-level-3-yrs-vol-1-4d0": {
+    "__comp": "17896441",
+    "content": "f60ff33e"
+  },
+  "/technical-knowledge/java/mock-interviews/mid-level-3-years/mid-level-3-yrs-vol-2-ef4": {
+    "__comp": "17896441",
+    "content": "7307e217"
+  },
+  "/technical-knowledge/java/mock-interviews/mid-level-3-years/mid-level-3-yrs-vol-3-aa0": {
+    "__comp": "17896441",
+    "content": "3fe92fde"
+  },
+  "/technical-knowledge/java/mock-interviews/mid-level-3-years/mid-level-3-yrs-vol-4-a25": {
+    "__comp": "17896441",
+    "content": "0a017374"
+  },
+  "/technical-knowledge/java/mock-interviews/mid-level-3-years/mid-level-3-yrs-vol-5-a20": {
+    "__comp": "17896441",
+    "content": "662f82e2"
+  },
+  "/technical-knowledge/java/mock-interviews/mid-level-3-years/mid-level-3-yrs-vol-6-937": {
+    "__comp": "17896441",
+    "content": "539c896d"
+  },
+  "/technical-knowledge/java/mock-interviews/mid-senior-4-years/mid-senior-4-yrs-vol-1-a21": {
+    "__comp": "17896441",
+    "content": "c1b6e28c"
+  },
+  "/technical-knowledge/java/mock-interviews/mid-senior-4-years/mid-senior-4-yrs-vol-2-b56": {
+    "__comp": "17896441",
+    "content": "b6f73ab6"
+  },
+  "/technical-knowledge/java/mock-interviews/mid-senior-4-years/mid-senior-4-yrs-vol-3-238": {
+    "__comp": "17896441",
+    "content": "0103d65a"
+  },
+  "/technical-knowledge/java/mock-interviews/mid-senior-4-years/mid-senior-4-yrs-vol-4-154": {
+    "__comp": "17896441",
+    "content": "1a2e1881"
+  },
+  "/technical-knowledge/java/mock-interviews/senior-5-7-years/senior-5-7-yrs-vol-1-db0": {
+    "__comp": "17896441",
+    "content": "7ea7d56f"
+  },
+  "/technical-knowledge/java/mock-interviews/senior-5-7-years/senior-5-7-yrs-vol-2-a22": {
+    "__comp": "17896441",
+    "content": "e35e7a83"
+  },
+  "/technical-knowledge/java/mock-interviews/senior-5-7-years/senior-5-7-yrs-vol-3-022": {
+    "__comp": "17896441",
+    "content": "2d79b1de"
+  },
+  "/technical-knowledge/java/mock-interviews/senior-5-7-years/senior-5-7-yrs-vol-4-7f2": {
+    "__comp": "17896441",
+    "content": "5fb92c4e"
+  },
+  "/technical-knowledge/java/mock-interviews/senior-8-plus-years/senior-10-yrs-best-skills-marathon-7ae": {
+    "__comp": "17896441",
+    "content": "8c92953c"
+  },
+  "/technical-knowledge/java/mock-interviews/senior-8-plus-years/senior-10-yrs-lead-developer-interview-e4a": {
+    "__comp": "17896441",
+    "content": "685bc031"
+  },
+  "/technical-knowledge/java/mock-interviews/senior-8-plus-years/senior-10-yrs-mock-interview-1-036": {
+    "__comp": "17896441",
+    "content": "a643d7c5"
+  },
+  "/technical-knowledge/java/mock-interviews/senior-8-plus-years/senior-10-yrs-mock-interview-2-dont-miss-31e": {
+    "__comp": "17896441",
+    "content": "50bb4512"
+  },
+  "/technical-knowledge/java/mock-interviews/senior-8-plus-years/senior-11-5-yrs-mock-interview-302": {
+    "__comp": "17896441",
+    "content": "d7e59bd4"
+  },
+  "/technical-knowledge/java/mock-interviews/senior-8-plus-years/senior-11-yrs-mock-interview-1-90c": {
+    "__comp": "17896441",
+    "content": "6b539903"
+  },
+  "/technical-knowledge/java/mock-interviews/senior-8-plus-years/senior-11-yrs-mock-interview-2-08e": {
+    "__comp": "17896441",
+    "content": "9867fae7"
+  },
+  "/technical-knowledge/java/mock-interviews/senior-8-plus-years/senior-13-yrs-mock-interview-036": {
+    "__comp": "17896441",
+    "content": "1c5ea74a"
+  },
+  "/technical-knowledge/java/mock-interviews/senior-8-plus-years/senior-15-yrs-tricky-spring-boot-26e": {
+    "__comp": "17896441",
+    "content": "593dfb6d"
+  },
+  "/technical-knowledge/java/mock-interviews/senior-8-plus-years/senior-18-yrs-architect-interview-70d": {
+    "__comp": "17896441",
+    "content": "b6b1c632"
+  },
+  "/technical-knowledge/java/mock-interviews/senior-8-plus-years/senior-8-yrs-mock-interview-fc4": {
+    "__comp": "17896441",
+    "content": "9166d470"
+  },
+  "/technical-knowledge/java/mock-interviews/senior-8-plus-years/senior-9-5-yrs-mock-interview-0c1": {
+    "__comp": "17896441",
+    "content": "752548b3"
+  },
+  "/technical-knowledge/java/mock-interviews/senior-8-plus-years/senior-9-yrs-mock-interview-1-27d": {
+    "__comp": "17896441",
+    "content": "bdaf9e4f"
+  },
+  "/technical-knowledge/java/mock-interviews/senior-8-plus-years/senior-9-yrs-mock-interview-2-8b8": {
+    "__comp": "17896441",
+    "content": "bb11c1e2"
+  },
+  "/technical-knowledge/java/mock-interviews/senior-8-plus-years/senior-9-yrs-mock-interview-3-dont-miss-9c7": {
+    "__comp": "17896441",
+    "content": "d6ad4b54"
   },
   "/technical-knowledge/java/production-oom-debugging-guide-6a8": {
     "__comp": "17896441",
@@ -12511,23 +12871,23 @@
     "__comp": "17896441",
     "content": "89378099"
   },
-  "/technical-knowledge/kafka/advanced/exactly-once-vs-dedup-16b": {
+  "/technical-knowledge/kafka/advanced/exactly-once-vs-dedup-ad3": {
     "__comp": "17896441",
     "content": "5a79051b"
   },
-  "/technical-knowledge/kafka/advanced/kafka-connect-408": {
+  "/technical-knowledge/kafka/advanced/kafka-connect-1f5": {
     "__comp": "17896441",
     "content": "e1e89bb9"
   },
-  "/technical-knowledge/kafka/advanced/kafka-connect-smts-bc7": {
+  "/technical-knowledge/kafka/advanced/kafka-connect-smts-890": {
     "__comp": "17896441",
     "content": "cd24d437"
   },
-  "/technical-knowledge/kafka/advanced/kafka-data-governance-3d7": {
+  "/technical-knowledge/kafka/advanced/kafka-data-governance-53f": {
     "__comp": "17896441",
     "content": "7372a84c"
   },
-  "/technical-knowledge/kafka/advanced/kafka-exactly-once-a90": {
+  "/technical-knowledge/kafka/advanced/kafka-exactly-once-36a": {
     "__comp": "17896441",
     "content": "a8e4316f"
   },
@@ -12539,19 +12899,19 @@
     "__comp": "17896441",
     "content": "e8795b9d"
   },
-  "/technical-knowledge/kafka/advanced/kafka-performance-tuning-f7c": {
+  "/technical-knowledge/kafka/advanced/kafka-performance-tuning-fb5": {
     "__comp": "17896441",
     "content": "637d90b2"
   },
-  "/technical-knowledge/kafka/advanced/kafka-security-acls-ebb": {
+  "/technical-knowledge/kafka/advanced/kafka-security-acls-375": {
     "__comp": "17896441",
     "content": "283b8b26"
   },
-  "/technical-knowledge/kafka/advanced/kafka-security-authentication-afc": {
+  "/technical-knowledge/kafka/advanced/kafka-security-authentication-03c": {
     "__comp": "17896441",
     "content": "14d829e9"
   },
-  "/technical-knowledge/kafka/advanced/kafka-security-best-practices-650": {
+  "/technical-knowledge/kafka/advanced/kafka-security-best-practices-915": {
     "__comp": "17896441",
     "content": "fbc6c2a1"
   },
@@ -12559,7 +12919,7 @@
     "__comp": "17896441",
     "content": "ce37e8db"
   },
-  "/technical-knowledge/kafka/advanced/kafka-throughput-optimization-b86": {
+  "/technical-knowledge/kafka/advanced/kafka-throughput-optimization-a7f": {
     "__comp": "17896441",
     "content": "92651169"
   },
@@ -12567,11 +12927,11 @@
     "__comp": "17896441",
     "content": "5cae2ae0"
   },
-  "/technical-knowledge/kafka/advanced/order-messages-26f": {
+  "/technical-knowledge/kafka/advanced/order-messages-855": {
     "__comp": "17896441",
     "content": "4dca4d8c"
   },
-  "/technical-knowledge/kafka/advanced/processing-and-ordering-890": {
+  "/technical-knowledge/kafka/advanced/processing-and-ordering-539": {
     "__comp": "17896441",
     "content": "aa5a7f28"
   },
@@ -12579,7 +12939,7 @@
     "__comp": "17896441",
     "content": "4276a506"
   },
-  "/technical-knowledge/kafka/advanced/schema-registry-36c": {
+  "/technical-knowledge/kafka/advanced/schema-registry-e0e": {
     "__comp": "17896441",
     "content": "b1dfa883"
   },
@@ -12591,7 +12951,7 @@
     "__comp": "17896441",
     "content": "26ead6e0"
   },
-  "/technical-knowledge/kafka/consumer/consumer-overview-84d": {
+  "/technical-knowledge/kafka/consumer/consumer-overview-9b0": {
     "__comp": "17896441",
     "content": "67ecd1fe"
   },
@@ -12603,19 +12963,19 @@
     "__comp": "17896441",
     "content": "820d99b7"
   },
-  "/technical-knowledge/kafka/core/kafka-overview-55c": {
+  "/technical-knowledge/kafka/core/kafka-overview-42c": {
     "__comp": "17896441",
     "content": "6438a9db"
   },
-  "/technical-knowledge/kafka/core/kafka-partitioning-strategies-64f": {
+  "/technical-knowledge/kafka/core/kafka-partitioning-strategies-3e7": {
     "__comp": "17896441",
     "content": "c37b5ac8"
   },
-  "/technical-knowledge/kafka/core/kafka-producers-consumers-9aa": {
+  "/technical-knowledge/kafka/core/kafka-producers-consumers-099": {
     "__comp": "17896441",
     "content": "16e4fe12"
   },
-  "/technical-knowledge/kafka/core/kafka-vs-rabbitmq-2c1": {
+  "/technical-knowledge/kafka/core/kafka-vs-rabbitmq-de9": {
     "__comp": "17896441",
     "content": "a9f771b0"
   },
@@ -12659,7 +13019,11 @@
     "__comp": "17896441",
     "content": "1cb248e8"
   },
-  "/technical-knowledge/kafka/intro-dbd": {
+  "/technical-knowledge/kafka/interview/kafka-scenario-based-interview-questions-71c": {
+    "__comp": "17896441",
+    "content": "a6e287db"
+  },
+  "/technical-knowledge/kafka/intro-aba": {
     "__comp": "17896441",
     "content": "4c007013"
   },
@@ -12671,15 +13035,15 @@
     "__comp": "17896441",
     "content": "ae0ebc3c"
   },
-  "/technical-knowledge/kafka/producer/producer-idempotency-e8c": {
+  "/technical-knowledge/kafka/producer/producer-idempotency-409": {
     "__comp": "17896441",
     "content": "542ecee1"
   },
-  "/technical-knowledge/kafka/producer/producer-overview-ce8": {
+  "/technical-knowledge/kafka/producer/producer-overview-385": {
     "__comp": "17896441",
     "content": "296249fb"
   },
-  "/technical-knowledge/kafka/producer/producer-transactions-1df": {
+  "/technical-knowledge/kafka/producer/producer-transactions-ebd": {
     "__comp": "17896441",
     "content": "7b527991"
   },
@@ -12723,39 +13087,39 @@
     "__comp": "17896441",
     "content": "1e569453"
   },
-  "/technical-knowledge/low-level-design/concurrency/coordination-67f": {
+  "/technical-knowledge/low-level-design/concurrency/coordination-835": {
     "__comp": "17896441",
     "content": "312f58ce"
   },
-  "/technical-knowledge/low-level-design/concurrency/correctness-78b": {
+  "/technical-knowledge/low-level-design/concurrency/correctness-cdb": {
     "__comp": "17896441",
     "content": "d7c44f8b"
   },
-  "/technical-knowledge/low-level-design/concurrency/scarcity-099": {
+  "/technical-knowledge/low-level-design/concurrency/scarcity-502": {
     "__comp": "17896441",
     "content": "be7a7a2e"
   },
-  "/technical-knowledge/low-level-design/design-patterns/behavioral-ac4": {
+  "/technical-knowledge/low-level-design/design-patterns/behavioral-1a6": {
     "__comp": "17896441",
     "content": "9a3d3002"
   },
-  "/technical-knowledge/low-level-design/design-patterns/creational-cfa": {
+  "/technical-knowledge/low-level-design/design-patterns/creational-cd8": {
     "__comp": "17896441",
     "content": "9b39a5d1"
   },
-  "/technical-knowledge/low-level-design/design-patterns/overview-b25": {
+  "/technical-knowledge/low-level-design/design-patterns/overview-23c": {
     "__comp": "17896441",
     "content": "f2d53ec6"
   },
-  "/technical-knowledge/low-level-design/design-patterns/structural-d31": {
+  "/technical-knowledge/low-level-design/design-patterns/structural-dc0": {
     "__comp": "17896441",
     "content": "947736aa"
   },
-  "/technical-knowledge/low-level-design/oop/concepts-77b": {
+  "/technical-knowledge/low-level-design/oop/concepts-91c": {
     "__comp": "17896441",
     "content": "2ee1fdd1"
   },
-  "/technical-knowledge/low-level-design/oop/principles-6bf": {
+  "/technical-knowledge/low-level-design/oop/principles-6f7": {
     "__comp": "17896441",
     "content": "b60a330c"
   },
@@ -12795,7 +13159,7 @@
     "__comp": "17896441",
     "content": "ef1e85d0"
   },
-  "/technical-knowledge/networking/api-authentication-security-1e4": {
+  "/technical-knowledge/networking/api-authentication-security-35f": {
     "__comp": "17896441",
     "content": "d1a1c7e0"
   },
@@ -12811,7 +13175,7 @@
     "__comp": "17896441",
     "content": "cd63af30"
   },
-  "/technical-knowledge/networking/ip-addressing-routing-dd0": {
+  "/technical-knowledge/networking/ip-addressing-routing-fc3": {
     "__comp": "17896441",
     "content": "24411305"
   },
@@ -12839,7 +13203,7 @@
     "__comp": "17896441",
     "content": "d75cea88"
   },
-  "/technical-knowledge/networking/proxies-nat-firewalls-4ad": {
+  "/technical-knowledge/networking/proxies-nat-firewalls-3ee": {
     "__comp": "17896441",
     "content": "5613a0c9"
   },
@@ -12887,11 +13251,11 @@
     "__comp": "17896441",
     "content": "66ff3ddc"
   },
-  "/technical-knowledge/operating-systems/processes-and-threads-2b1": {
+  "/technical-knowledge/operating-systems/processes-and-threads-422": {
     "__comp": "17896441",
     "content": "9dd074f3"
   },
-  "/technical-knowledge/operating-systems/synchronization-and-deadlocks-901": {
+  "/technical-knowledge/operating-systems/synchronization-and-deadlocks-cab": {
     "__comp": "17896441",
     "content": "53d70aa9"
   },
@@ -12907,7 +13271,7 @@
     "__comp": "17896441",
     "content": "047e591b"
   },
-  "/technical-knowledge/redis/redis-clustering-replication-e28": {
+  "/technical-knowledge/redis/redis-clustering-replication-355": {
     "__comp": "17896441",
     "content": "daff2f1a"
   },
@@ -12915,15 +13279,15 @@
     "__comp": "17896441",
     "content": "2291e668"
   },
-  "/technical-knowledge/redis/redis-distributed-cache-73e": {
+  "/technical-knowledge/redis/redis-distributed-cache-ff8": {
     "__comp": "17896441",
     "content": "87d1668b"
   },
-  "/technical-knowledge/redis/redis-distributed-lock-4fe": {
+  "/technical-knowledge/redis/redis-distributed-lock-815": {
     "__comp": "17896441",
     "content": "588595cf"
   },
-  "/technical-knowledge/redis/redis-eviction-policies-587": {
+  "/technical-knowledge/redis/redis-eviction-policies-d58": {
     "__comp": "17896441",
     "content": "d92134ba"
   },
@@ -12935,7 +13299,7 @@
     "__comp": "17896441",
     "content": "5c6875da"
   },
-  "/technical-knowledge/redis/redis-overview-d62": {
+  "/technical-knowledge/redis/redis-overview-e5a": {
     "__comp": "17896441",
     "content": "55c466bd"
   },
@@ -12951,7 +13315,7 @@
     "__comp": "17896441",
     "content": "9c77e95c"
   },
-  "/technical-knowledge/redis/redis-rate-limiting-892": {
+  "/technical-knowledge/redis/redis-rate-limiting-680": {
     "__comp": "17896441",
     "content": "3d3827a7"
   },
@@ -12971,11 +13335,11 @@
     "__comp": "17896441",
     "content": "0f1c16b4"
   },
-  "/technical-knowledge/security/authentication-authorization-eef": {
+  "/technical-knowledge/security/authentication-authorization-dc8": {
     "__comp": "17896441",
     "content": "aebb600c"
   },
-  "/technical-knowledge/security/cookies-vs-sessions-vs-jwt-d0e": {
+  "/technical-knowledge/security/cookies-vs-sessions-vs-jwt-01c": {
     "__comp": "17896441",
     "content": "991c719a"
   },
@@ -12995,7 +13359,7 @@
     "__comp": "17896441",
     "content": "ee283b96"
   },
-  "/technical-knowledge/security/jwt-oauth2-oidc-deep-dive-42b": {
+  "/technical-knowledge/security/jwt-oauth2-oidc-deep-dive-1a3": {
     "__comp": "17896441",
     "content": "dab3de14"
   },
@@ -13011,7 +13375,7 @@
     "__comp": "17896441",
     "content": "a232c503"
   },
-  "/technical-knowledge/security/refresh-token-security-invalidation-770": {
+  "/technical-knowledge/security/refresh-token-security-invalidation-984": {
     "__comp": "17896441",
     "content": "00b13f20"
   },
@@ -13027,27 +13391,27 @@
     "__comp": "17896441",
     "content": "49b42f03"
   },
-  "/technical-knowledge/solid-1ba": {
+  "/technical-knowledge/solid-fc0": {
     "__comp": "17896441",
     "content": "f082910f"
   },
-  "/technical-knowledge/solid/dependency-inversion-ae5": {
+  "/technical-knowledge/solid/dependency-inversion-f73": {
     "__comp": "17896441",
     "content": "41ff6ee9"
   },
-  "/technical-knowledge/solid/interface-segregation-f3b": {
+  "/technical-knowledge/solid/interface-segregation-597": {
     "__comp": "17896441",
     "content": "1558cd5b"
   },
-  "/technical-knowledge/solid/liskov-substitution-ea0": {
+  "/technical-knowledge/solid/liskov-substitution-363": {
     "__comp": "17896441",
     "content": "0921ef15"
   },
-  "/technical-knowledge/solid/open-closed-275": {
+  "/technical-knowledge/solid/open-closed-521": {
     "__comp": "17896441",
     "content": "d66b4907"
   },
-  "/technical-knowledge/solid/single-responsibility-63a": {
+  "/technical-knowledge/solid/single-responsibility-0ed": {
     "__comp": "17896441",
     "content": "9b551f63"
   },
@@ -13063,7 +13427,7 @@
     "__comp": "17896441",
     "content": "0a53e0f0"
   },
-  "/technical-knowledge/splunk/splunk-fundamentals-7d2": {
+  "/technical-knowledge/splunk/splunk-fundamentals-709": {
     "__comp": "17896441",
     "content": "2741aa95"
   },
@@ -13083,11 +13447,19 @@
     "__comp": "17896441",
     "content": "690a1177"
   },
+  "/technical-knowledge/spring/spring-aop-proxies-interview-questions-3e7": {
+    "__comp": "17896441",
+    "content": "492a7d66"
+  },
   "/technical-knowledge/spring/spring-batch-48a": {
     "__comp": "17896441",
     "content": "ca667498"
   },
-  "/technical-knowledge/spring/spring-boot-ea6": {
+  "/technical-knowledge/spring/spring-beans-interview-questions-251": {
+    "__comp": "17896441",
+    "content": "6355fbd2"
+  },
+  "/technical-knowledge/spring/spring-boot-775": {
     "__comp": "17896441",
     "content": "070cceee"
   },
@@ -13107,9 +13479,17 @@
     "__comp": "17896441",
     "content": "3177d0e7"
   },
-  "/technical-knowledge/spring/spring-boot-interview-questions-c0b": {
+  "/technical-knowledge/spring/spring-boot-interview-questions-403": {
     "__comp": "17896441",
     "content": "c7ff582f"
+  },
+  "/technical-knowledge/spring/spring-boot-top-40-scenarios-2-5-yrs-53a": {
+    "__comp": "17896441",
+    "content": "91c08a16"
+  },
+  "/technical-knowledge/spring/spring-boot-top-40-scenarios-5-10-yrs-229": {
+    "__comp": "17896441",
+    "content": "a86dedcf"
   },
   "/technical-knowledge/spring/spring-cloud-f1c": {
     "__comp": "17896441",
@@ -13131,7 +13511,7 @@
     "__comp": "17896441",
     "content": "da45351f"
   },
-  "/technical-knowledge/spring/spring-exception-handling-d40": {
+  "/technical-knowledge/spring/spring-exception-handling-450": {
     "__comp": "17896441",
     "content": "5a9a573d"
   },
@@ -13146,6 +13526,10 @@
   "/technical-knowledge/spring/spring-interview-questions-108": {
     "__comp": "17896441",
     "content": "91850dbd"
+  },
+  "/technical-knowledge/spring/spring-ioc-di-interview-questions-19e": {
+    "__comp": "17896441",
+    "content": "e0ab958c"
   },
   "/technical-knowledge/spring/spring-mvc-f0f": {
     "__comp": "17896441",
@@ -13163,7 +13547,7 @@
     "__comp": "17896441",
     "content": "6180830a"
   },
-  "/technical-knowledge/system-design/16-concurrency-concepts-master-guide-3b5": {
+  "/technical-knowledge/system-design/16-concurrency-concepts-master-guide-f98": {
     "__comp": "17896441",
     "content": "52c2d05f"
   },
@@ -13179,7 +13563,7 @@
     "__comp": "17896441",
     "content": "97b49958"
   },
-  "/technical-knowledge/system-design/api-design-204": {
+  "/technical-knowledge/system-design/api-design-0de": {
     "__comp": "17896441",
     "content": "0237d5d1"
   },
@@ -13199,11 +13583,11 @@
     "__comp": "17896441",
     "content": "3f36d9af"
   },
-  "/technical-knowledge/system-design/bulkhead-pattern-677": {
+  "/technical-knowledge/system-design/bulkhead-pattern-2b3": {
     "__comp": "17896441",
     "content": "bc804bd9"
   },
-  "/technical-knowledge/system-design/caching-strategies-4bd": {
+  "/technical-knowledge/system-design/caching-strategies-f8b": {
     "__comp": "17896441",
     "content": "724987fe"
   },
@@ -13231,7 +13615,7 @@
     "__comp": "17896441",
     "content": "8c140918"
   },
-  "/technical-knowledge/system-design/circuit-breaker-pattern-f4a": {
+  "/technical-knowledge/system-design/circuit-breaker-pattern-047": {
     "__comp": "17896441",
     "content": "62899fb2"
   },
@@ -13243,11 +13627,11 @@
     "__comp": "17896441",
     "content": "6efb14ae"
   },
-  "/technical-knowledge/system-design/concurrency-async-threading-models-7d6": {
+  "/technical-knowledge/system-design/concurrency-async-threading-models-268": {
     "__comp": "17896441",
     "content": "ad586cca"
   },
-  "/technical-knowledge/system-design/consistent-hashing-deep-dive-0b6": {
+  "/technical-knowledge/system-design/consistent-hashing-deep-dive-9fe": {
     "__comp": "17896441",
     "content": "65c13a58"
   },
@@ -13267,7 +13651,7 @@
     "__comp": "17896441",
     "content": "0098328c"
   },
-  "/technical-knowledge/system-design/data-driven-vs-event-driven-cfb": {
+  "/technical-knowledge/system-design/data-driven-vs-event-driven-f6d": {
     "__comp": "17896441",
     "content": "5db9d91a"
   },
@@ -13275,15 +13659,15 @@
     "__comp": "17896441",
     "content": "73d1f34f"
   },
-  "/technical-knowledge/system-design/database-resharding-strategies-d0b": {
+  "/technical-knowledge/system-design/database-resharding-strategies-52f": {
     "__comp": "17896441",
     "content": "7852c460"
   },
-  "/technical-knowledge/system-design/ddia-11-system-design-lessons-020": {
+  "/technical-knowledge/system-design/ddia-11-system-design-lessons-cf6": {
     "__comp": "17896441",
     "content": "6ba445ea"
   },
-  "/technical-knowledge/system-design/dead-letter-queue-18c": {
+  "/technical-knowledge/system-design/dead-letter-queue-40a": {
     "__comp": "17896441",
     "content": "8a82e430"
   },
@@ -13299,7 +13683,7 @@
     "__comp": "17896441",
     "content": "de33b6d0"
   },
-  "/technical-knowledge/system-design/distributed-transactions-c49": {
+  "/technical-knowledge/system-design/distributed-transactions-0bf": {
     "__comp": "17896441",
     "content": "96117505"
   },
@@ -13307,11 +13691,11 @@
     "__comp": "17896441",
     "content": "a12e521a"
   },
-  "/technical-knowledge/system-design/envoy-proxy-cc9": {
+  "/technical-knowledge/system-design/envoy-proxy-fa5": {
     "__comp": "17896441",
     "content": "ec34228d"
   },
-  "/technical-knowledge/system-design/event-driven-microservices-89d": {
+  "/technical-knowledge/system-design/event-driven-microservices-9bf": {
     "__comp": "17896441",
     "content": "9ebe4bab"
   },
@@ -13339,7 +13723,7 @@
     "__comp": "17896441",
     "content": "f01942d8"
   },
-  "/technical-knowledge/system-design/kubernetes-networking-a6e": {
+  "/technical-knowledge/system-design/kubernetes-networking-bb5": {
     "__comp": "17896441",
     "content": "f7ca0986"
   },
@@ -13347,15 +13731,15 @@
     "__comp": "17896441",
     "content": "5c3590ca"
   },
-  "/technical-knowledge/system-design/load-balancing-reliability-ea3": {
+  "/technical-knowledge/system-design/load-balancing-reliability-9bf": {
     "__comp": "17896441",
     "content": "b14a4730"
   },
-  "/technical-knowledge/system-design/log-aggregation-6a5": {
+  "/technical-knowledge/system-design/log-aggregation-dfd": {
     "__comp": "17896441",
     "content": "ee5a53d7"
   },
-  "/technical-knowledge/system-design/long-running-tasks-67d": {
+  "/technical-knowledge/system-design/long-running-tasks-638": {
     "__comp": "17896441",
     "content": "010e7447"
   },
@@ -13363,7 +13747,7 @@
     "__comp": "17896441",
     "content": "c7bf7178"
   },
-  "/technical-knowledge/system-design/message-queues-414": {
+  "/technical-knowledge/system-design/message-queues-a39": {
     "__comp": "17896441",
     "content": "3940c236"
   },
@@ -13371,19 +13755,35 @@
     "__comp": "17896441",
     "content": "a6472fd5"
   },
+  "/technical-knowledge/system-design/microservices-60-scenario-interview-questions-d3e": {
+    "__comp": "17896441",
+    "content": "3ce2a2ae"
+  },
+  "/technical-knowledge/system-design/microservices-distributed-transactions-saga-interview-eb6": {
+    "__comp": "17896441",
+    "content": "1a32132e"
+  },
+  "/technical-knowledge/system-design/microservices-full-scenario-interview-questions-19f": {
+    "__comp": "17896441",
+    "content": "7ddcb8ed"
+  },
   "/technical-knowledge/system-design/microservices-patterns-6c2": {
     "__comp": "17896441",
     "content": "a912936e"
   },
-  "/technical-knowledge/system-design/mongodb-deep-dive-91f": {
+  "/technical-knowledge/system-design/microservices-tricky-scenario-interview-questions-0fb": {
+    "__comp": "17896441",
+    "content": "38de53bb"
+  },
+  "/technical-knowledge/system-design/mongodb-deep-dive-ec7": {
     "__comp": "17896441",
     "content": "9aee46ea"
   },
-  "/technical-knowledge/system-design/nginx-internals-6e2": {
+  "/technical-knowledge/system-design/nginx-internals-1e8": {
     "__comp": "17896441",
     "content": "22875a92"
   },
-  "/technical-knowledge/system-design/observability-01b": {
+  "/technical-knowledge/system-design/observability-3cd": {
     "__comp": "17896441",
     "content": "f58357ef"
   },
@@ -13395,15 +13795,15 @@
     "__comp": "17896441",
     "content": "8db939b2"
   },
-  "/technical-knowledge/system-design/opensearch-splunk-migration-guide-c2a": {
+  "/technical-knowledge/system-design/opensearch-splunk-migration-guide-7da": {
     "__comp": "17896441",
     "content": "9007febd"
   },
-  "/technical-knowledge/system-design/opentelemetry-sampling-strategies-e14": {
+  "/technical-knowledge/system-design/opentelemetry-sampling-strategies-92b": {
     "__comp": "17896441",
     "content": "96eddd1c"
   },
-  "/technical-knowledge/system-design/outbox-pattern-565": {
+  "/technical-knowledge/system-design/outbox-pattern-c32": {
     "__comp": "17896441",
     "content": "5223f567"
   },
@@ -13443,7 +13843,7 @@
     "__comp": "17896441",
     "content": "204f6582"
   },
-  "/technical-knowledge/system-design/problem-breakdowns/distributed-cache-01a": {
+  "/technical-knowledge/system-design/problem-breakdowns/distributed-cache-dd5": {
     "__comp": "17896441",
     "content": "86a30b5f"
   },
@@ -13611,7 +14011,7 @@
     "__comp": "17896441",
     "content": "929b92a0"
   },
-  "/technical-knowledge/system-design/rate-limiting-algorithms-17e": {
+  "/technical-knowledge/system-design/rate-limiting-algorithms-4c2": {
     "__comp": "17896441",
     "content": "cb6f5ebf"
   },
@@ -13619,19 +14019,19 @@
     "__comp": "17896441",
     "content": "ec5f7116"
   },
-  "/technical-knowledge/system-design/resilience-patterns-payments-ticketing-9e1": {
+  "/technical-knowledge/system-design/resilience-patterns-payments-ticketing-fd2": {
     "__comp": "17896441",
     "content": "4703d793"
   },
-  "/technical-knowledge/system-design/retry-pattern-df9": {
+  "/technical-knowledge/system-design/retry-pattern-13a": {
     "__comp": "17896441",
     "content": "59112a05"
   },
-  "/technical-knowledge/system-design/reverse-proxy-load-balancer-api-gateway-02f": {
+  "/technical-knowledge/system-design/reverse-proxy-load-balancer-api-gateway-99d": {
     "__comp": "17896441",
     "content": "36929883"
   },
-  "/technical-knowledge/system-design/saga-pattern-589": {
+  "/technical-knowledge/system-design/saga-pattern-8cb": {
     "__comp": "17896441",
     "content": "bd0308dc"
   },
@@ -13639,15 +14039,15 @@
     "__comp": "17896441",
     "content": "382009e9"
   },
-  "/technical-knowledge/system-design/scaling-writes-237": {
+  "/technical-knowledge/system-design/scaling-writes-019": {
     "__comp": "17896441",
     "content": "91aa5927"
   },
-  "/technical-knowledge/system-design/search-systems-b50": {
+  "/technical-knowledge/system-design/search-systems-1e8": {
     "__comp": "17896441",
     "content": "d0e1a196"
   },
-  "/technical-knowledge/system-design/security-patterns-c03": {
+  "/technical-knowledge/system-design/security-patterns-a71": {
     "__comp": "17896441",
     "content": "e8a6b3e1"
   },
@@ -13659,11 +14059,11 @@
     "__comp": "17896441",
     "content": "c046f152"
   },
-  "/technical-knowledge/system-design/service-discovery-326": {
+  "/technical-knowledge/system-design/service-discovery-5b9": {
     "__comp": "17896441",
     "content": "c5e9f580"
   },
-  "/technical-knowledge/system-design/service-mesh-137": {
+  "/technical-knowledge/system-design/service-mesh-9e3": {
     "__comp": "17896441",
     "content": "820ce876"
   },
@@ -13671,11 +14071,11 @@
     "__comp": "17896441",
     "content": "b17ecb53"
   },
-  "/technical-knowledge/system-design/sharding-partitioning-3fa": {
+  "/technical-knowledge/system-design/sharding-partitioning-c64": {
     "__comp": "17896441",
     "content": "1d0030f3"
   },
-  "/technical-knowledge/system-design/sidecar-pattern-d3d": {
+  "/technical-knowledge/system-design/sidecar-pattern-30a": {
     "__comp": "17896441",
     "content": "7bef6529"
   },
@@ -13687,7 +14087,7 @@
     "__comp": "17896441",
     "content": "609055e5"
   },
-  "/technical-knowledge/system-design/temporal-durable-execution-b90": {
+  "/technical-knowledge/system-design/temporal-durable-execution-a53": {
     "__comp": "17896441",
     "content": "2971d951"
   },
@@ -13695,7 +14095,7 @@
     "__comp": "17896441",
     "content": "b3d57e71"
   },
-  "/technical-knowledge/system-design/two-phase-commit-1be": {
+  "/technical-knowledge/system-design/two-phase-commit-f15": {
     "__comp": "17896441",
     "content": "4c5a6247"
   },

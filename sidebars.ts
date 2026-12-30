@@ -135,6 +135,88 @@ const sidebars: SidebarsConfig = {
 							collapsed: true,
 							items: [
 								'technical-knowledge/java/java-interview-questions',
+								'technical-knowledge/java/interviews/java-fundamentals-interview-questions',
+								'technical-knowledge/java/interviews/jdk-jre-jvm-interview-questions',
+								'technical-knowledge/java/interviews/core-java-revision-practice',
+								'technical-knowledge/java/interviews/java-8-tricky-interview-questions',
+								'technical-knowledge/java/interviews/java-82-tricky-interview-questions',
+								'technical-knowledge/java/interviews/java-13-advanced-concepts-interview',
+								'technical-knowledge/java/interviews/java-30-days-interview-plan',
+								'technical-knowledge/java/interviews/java-project-explanation-interview',
+								{
+									type: 'category',
+									label: '🏆 Senior & Lead Mock Interviews (8+ Yrs)',
+									collapsed: true,
+									items: [
+										'technical-knowledge/java/mock-interviews/senior-8-plus-years/senior-8-yrs-mock-interview',
+										'technical-knowledge/java/mock-interviews/senior-8-plus-years/senior-9-yrs-mock-interview-1',
+										'technical-knowledge/java/mock-interviews/senior-8-plus-years/senior-9-yrs-mock-interview-2',
+										'technical-knowledge/java/mock-interviews/senior-8-plus-years/senior-9-yrs-mock-interview-3-dont-miss',
+										'technical-knowledge/java/mock-interviews/senior-8-plus-years/senior-9-5-yrs-mock-interview',
+										'technical-knowledge/java/mock-interviews/senior-8-plus-years/senior-10-yrs-mock-interview-1',
+										'technical-knowledge/java/mock-interviews/senior-8-plus-years/senior-10-yrs-mock-interview-2-dont-miss',
+										'technical-knowledge/java/mock-interviews/senior-8-plus-years/senior-10-yrs-lead-developer-interview',
+										'technical-knowledge/java/mock-interviews/senior-8-plus-years/senior-10-yrs-best-skills-marathon',
+										'technical-knowledge/java/mock-interviews/senior-8-plus-years/senior-11-yrs-mock-interview-1',
+										'technical-knowledge/java/mock-interviews/senior-8-plus-years/senior-11-yrs-mock-interview-2',
+										'technical-knowledge/java/mock-interviews/senior-8-plus-years/senior-11-5-yrs-mock-interview',
+										'technical-knowledge/java/mock-interviews/senior-8-plus-years/senior-13-yrs-mock-interview',
+										'technical-knowledge/java/mock-interviews/senior-8-plus-years/senior-15-yrs-tricky-spring-boot',
+										'technical-knowledge/java/mock-interviews/senior-8-plus-years/senior-18-yrs-architect-interview',
+									]
+								},
+								{
+									type: 'category',
+									label: '🎤 Mock Interview Question Banks',
+									collapsed: true,
+									items: [
+										{
+											type: 'category',
+											label: '🌱 Fresher & 1–2 Years',
+											collapsed: true,
+											items: [
+												'technical-knowledge/java/mock-interviews/fresher-1-2-years/fresher-1-2-yrs-vol-1',
+												'technical-knowledge/java/mock-interviews/fresher-1-2-years/fresher-1-2-yrs-vol-2',
+												'technical-knowledge/java/mock-interviews/fresher-1-2-years/fresher-1-2-yrs-vol-3',
+											],
+										},
+										{
+											type: 'category',
+											label: '⚙️ 3 Years Experience',
+											collapsed: true,
+											items: [
+												'technical-knowledge/java/mock-interviews/mid-level-3-years/mid-level-3-yrs-vol-1',
+												'technical-knowledge/java/mock-interviews/mid-level-3-years/mid-level-3-yrs-vol-2',
+												'technical-knowledge/java/mock-interviews/mid-level-3-years/mid-level-3-yrs-vol-3',
+												'technical-knowledge/java/mock-interviews/mid-level-3-years/mid-level-3-yrs-vol-4',
+												'technical-knowledge/java/mock-interviews/mid-level-3-years/mid-level-3-yrs-vol-5',
+												'technical-knowledge/java/mock-interviews/mid-level-3-years/mid-level-3-yrs-vol-6',
+											],
+										},
+										{
+											type: 'category',
+											label: '🚀 4 Years Experience',
+											collapsed: true,
+											items: [
+												'technical-knowledge/java/mock-interviews/mid-senior-4-years/mid-senior-4-yrs-vol-1',
+												'technical-knowledge/java/mock-interviews/mid-senior-4-years/mid-senior-4-yrs-vol-2',
+												'technical-knowledge/java/mock-interviews/mid-senior-4-years/mid-senior-4-yrs-vol-3',
+												'technical-knowledge/java/mock-interviews/mid-senior-4-years/mid-senior-4-yrs-vol-4',
+											],
+										},
+										{
+											type: 'category',
+											label: '🔥 5–7 Years Experience',
+											collapsed: true,
+											items: [
+												'technical-knowledge/java/mock-interviews/senior-5-7-years/senior-5-7-yrs-vol-1',
+												'technical-knowledge/java/mock-interviews/senior-5-7-years/senior-5-7-yrs-vol-2',
+												'technical-knowledge/java/mock-interviews/senior-5-7-years/senior-5-7-yrs-vol-3',
+												'technical-knowledge/java/mock-interviews/senior-5-7-years/senior-5-7-yrs-vol-4',
+											],
+										},
+									],
+								},
 							]
 						}
 					]
@@ -155,7 +237,9 @@ const sidebars: SidebarsConfig = {
 								'technical-knowledge/spring/spring-boot-configuration-properties',
 								'technical-knowledge/spring/spring-boot-advanced',
 								'technical-knowledge/spring/kubernetes-graceful-shutdown-zero-downtime',
-								'technical-knowledge/spring/spring-boot-interview-questions'
+								'technical-knowledge/spring/spring-boot-interview-questions',
+								'technical-knowledge/spring/spring-boot-top-40-scenarios-2-5-yrs',
+								'technical-knowledge/spring/spring-boot-top-40-scenarios-5-10-yrs',
 							]
 						},
 						{
@@ -166,7 +250,10 @@ const sidebars: SidebarsConfig = {
 								'technical-knowledge/spring/spring-framework',
 								'technical-knowledge/spring/spring-framework-deep-dive',
 								'technical-knowledge/spring/spring-aop',
-								'technical-knowledge/spring/spring-interview-questions'
+								'technical-knowledge/spring/spring-interview-questions',
+								'technical-knowledge/spring/spring-ioc-di-interview-questions',
+								'technical-knowledge/spring/spring-beans-interview-questions',
+								'technical-knowledge/spring/spring-aop-proxies-interview-questions',
 							]
 						},
 						{
@@ -262,6 +349,14 @@ const sidebars: SidebarsConfig = {
 								'technical-knowledge/design-patterns/strategy',
 								'technical-knowledge/design-patterns/template-method',
 								'technical-knowledge/design-patterns/visitor'
+							]
+						},
+						{
+							type: 'category',
+							label: '🎯 Interview Questions',
+							collapsed: true,
+							items: [
+								'technical-knowledge/design-patterns/design-patterns-interview-questions',
 							]
 						}
 					]
@@ -499,6 +594,10 @@ const sidebars: SidebarsConfig = {
 							items: [
 								'technical-knowledge/system-design/60-days-of-system-design',
 								'technical-knowledge/system-design/common-interview-questions',
+								'technical-knowledge/system-design/microservices-60-scenario-interview-questions',
+								'technical-knowledge/system-design/microservices-tricky-scenario-interview-questions',
+								'technical-knowledge/system-design/microservices-full-scenario-interview-questions',
+								'technical-knowledge/system-design/microservices-distributed-transactions-saga-interview',
 							],
 						},
 					]
@@ -870,7 +969,8 @@ const sidebars: SidebarsConfig = {
 							items: [
 								'technical-knowledge/kafka/interview/interview-core',
 								'technical-knowledge/kafka/interview/interview-producer-consumer',
-								'technical-knowledge/kafka/interview/interview-advanced'
+								'technical-knowledge/kafka/interview/interview-advanced',
+								'technical-knowledge/kafka/interview/kafka-scenario-based-interview-questions',
 							]
 						}
 					]
@@ -1566,24 +1666,33 @@ const sidebars: SidebarsConfig = {
 							items: [
 								'company/accenture-java-developer-interview-questions',
 								'company/airtel-java-developer-interview-questions',
+								'company/bajaj-finserv-java-developer-interview-questions',
 								'company/capgemini-java-developer-interview-questions',
+								'company/citi-java-developer-interview-questions',
 								'company/coforge-java-developer-interview-22lpa',
 								'company/cognizant-fresher-java-developer-interview',
 								'company/deloitte-java-developer-interview-questions',
 								'company/epam-java-developer-interview-22lpa',
+								'company/exl-java-developer-interview-questions',
+								'company/genpact-java-developer-interview-questions',
 								'company/hashedin-java-developer-interview-questions',
 								'company/hcl-java-fullstack-developer-interview',
 								'company/ibm-java-developer-interview-experience',
 								'company/infosys-java-developer-interview-17lpa',
 								'company/java-developer-interview-iris',
 								'company/ltimindtree-java-developer-interview-questions',
+								'company/mastercard-java-developer-interview-questions',
+								'company/mphasis-java-developer-interview-questions',
 								'company/nagarro-java-developer-interview-questions',
 								'company/ntt-data-java-developer-interview',
 								'company/oracle-java-developer-interview-questions',
 								'company/paytm-java-developer-interview-questions',
+								'company/photon-java-developer-interview-questions',
 								'company/pwc-java-developer-interview-questions',
+								'company/sopra-steria-java-developer-interview-questions',
 								'company/tcs-java-developer-interview-13lpa',
 								'company/tech-mahindra-java-developer-interview',
+								'company/ukg-java-developer-interview-questions',
 								'company/walmart-java-developer-interview-30lpa',
 								'company/wipro-fullstack-java-developer-interview'
 							]
@@ -2088,7 +2197,17 @@ const sidebars: SidebarsConfig = {
 			collapsed: true,
 			items: [
 				'technical-knowledge/ai-agents/overview',
-				'technical-knowledge/ai-agents/llm-training-rlhf-rlvr-jev',
+				{
+					type: 'category',
+					label: '🧠 AI, LLM & RL Foundations',
+					collapsed: false,
+					items: [
+						'technical-knowledge/ai-agents/ai-ml-fundamentals',
+						'technical-knowledge/ai-agents/llm-internals-deep-dive',
+						'technical-knowledge/ai-agents/reinforcement-learning-fundamentals',
+						'technical-knowledge/ai-agents/llm-training-rlhf-rlvr-jev',
+					],
+				},
 				'technical-knowledge/ai-agents/mcp-and-agentic-ai',
 				'technical-knowledge/ai-agents/rag-fundamentals',
 				'technical-knowledge/ai-agents/agents',

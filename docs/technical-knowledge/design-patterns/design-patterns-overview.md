@@ -437,3 +437,4 @@ flowchart LR
 - [Creational Patterns](/technical-knowledge/low-level-design/design-patterns/creational)
 - [Design Patterns Overview](/technical-knowledge/low-level-design/design-patterns/overview)
 - [Structural Patterns](/technical-knowledge/low-level-design/design-patterns/structural)
+- [50+ Java Design Patterns Interview Questions & Answers](/technical-knowledge/design-patterns/design-patterns-interview-questions)

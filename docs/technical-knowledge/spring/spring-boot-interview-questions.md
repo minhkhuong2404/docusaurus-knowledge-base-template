@@ -1424,3 +1424,5 @@ In senior-level Spring Boot interviews at top tech companies, interviewers rarel
 - [69 Real-Time Spring Boot Interview Questions](/technical-knowledge/interview-questions/java/spring-boot-real-time-questions)
 - [Java Interview Questions & Answers](/technical-knowledge/java/java-interview-questions)
 - [Spring Boot — Overview & Why It Matters](/technical-knowledge/spring/spring-boot)
+- [Top 40 Spring Boot Scenarios (2–5 Yrs)](/technical-knowledge/spring/spring-boot-top-40-scenarios-2-5-yrs)
+- [Top 40 Spring Boot Scenarios (5–10 Yrs)](/technical-knowledge/spring/spring-boot-top-40-scenarios-5-10-yrs)

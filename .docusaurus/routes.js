@@ -64,11 +64,11 @@ export default [
   },
   {
     path: '/',
-    component: ComponentCreator('/', '668'),
+    component: ComponentCreator('/', '693'),
     routes: [
       {
         path: '/',
-        component: ComponentCreator('/', 'f87'),
+        component: ComponentCreator('/', '958'),
         routes: [
           {
             path: '/tags',
@@ -223,6 +223,11 @@ export default [
           {
             path: '/tags/advanced',
             component: ComponentCreator('/tags/advanced', 'c89'),
+            exact: true
+          },
+          {
+            path: '/tags/advanced-java',
+            component: ComponentCreator('/tags/advanced-java', 'b67'),
             exact: true
           },
           {
@@ -711,6 +716,11 @@ export default [
             exact: true
           },
           {
+            path: '/tags/bajaj-finserv',
+            component: ComponentCreator('/tags/bajaj-finserv', 'a49'),
+            exact: true
+          },
+          {
             path: '/tags/bandwidth',
             component: ComponentCreator('/tags/bandwidth', 'eaf'),
             exact: true
@@ -758,6 +768,11 @@ export default [
           {
             path: '/tags/bcnf',
             component: ComponentCreator('/tags/bcnf', '044'),
+            exact: true
+          },
+          {
+            path: '/tags/beans',
+            component: ComponentCreator('/tags/beans', '6ab'),
             exact: true
           },
           {
@@ -1538,6 +1553,11 @@ export default [
           {
             path: '/tags/circuit-breaker',
             component: ComponentCreator('/tags/circuit-breaker', 'af6'),
+            exact: true
+          },
+          {
+            path: '/tags/citi',
+            component: ComponentCreator('/tags/citi', '74a'),
             exact: true
           },
           {
@@ -2586,6 +2606,11 @@ export default [
             exact: true
           },
           {
+            path: '/tags/diffusion',
+            component: ComponentCreator('/tags/diffusion', 'e77'),
+            exact: true
+          },
+          {
             path: '/tags/dig',
             component: ComponentCreator('/tags/dig', '3a2'),
             exact: true
@@ -2803,6 +2828,11 @@ export default [
           {
             path: '/tags/dpop',
             component: ComponentCreator('/tags/dpop', '422'),
+            exact: true
+          },
+          {
+            path: '/tags/dqn',
+            component: ComponentCreator('/tags/dqn', 'b4c'),
             exact: true
           },
           {
@@ -3246,6 +3276,11 @@ export default [
             exact: true
           },
           {
+            path: '/tags/exl',
+            component: ComponentCreator('/tags/exl', '6de'),
+            exact: true
+          },
+          {
             path: '/tags/expiry',
             component: ComponentCreator('/tags/expiry', '4f4'),
             exact: true
@@ -3308,6 +3343,11 @@ export default [
           {
             path: '/tags/failure-modes',
             component: ComponentCreator('/tags/failure-modes', 'a94'),
+            exact: true
+          },
+          {
+            path: '/tags/fairness',
+            component: ComponentCreator('/tags/fairness', 'de6'),
             exact: true
           },
           {
@@ -3681,6 +3721,11 @@ export default [
             exact: true
           },
           {
+            path: '/tags/genpact',
+            component: ComponentCreator('/tags/genpact', '49c'),
+            exact: true
+          },
+          {
             path: '/tags/genz-career',
             component: ComponentCreator('/tags/genz-career', '274'),
             exact: true
@@ -3776,6 +3821,11 @@ export default [
             exact: true
           },
           {
+            path: '/tags/gradient-descent',
+            component: ComponentCreator('/tags/gradient-descent', '986'),
+            exact: true
+          },
+          {
             path: '/tags/gradle',
             component: ComponentCreator('/tags/gradle', '9fe'),
             exact: true
@@ -3813,6 +3863,11 @@ export default [
           {
             path: '/tags/grpc',
             component: ComponentCreator('/tags/grpc', '2d8'),
+            exact: true
+          },
+          {
+            path: '/tags/grpo',
+            component: ComponentCreator('/tags/grpo', '235'),
             exact: true
           },
           {
@@ -4396,6 +4451,11 @@ export default [
             exact: true
           },
           {
+            path: '/tags/ioc',
+            component: ComponentCreator('/tags/ioc', 'b01'),
+            exact: true
+          },
+          {
             path: '/tags/iot',
             component: ComponentCreator('/tags/iot', 'ee8'),
             exact: true
@@ -4561,6 +4621,11 @@ export default [
             exact: true
           },
           {
+            path: '/tags/jdk',
+            component: ComponentCreator('/tags/jdk', 'ab4'),
+            exact: true
+          },
+          {
             path: '/tags/jep-290',
             component: ComponentCreator('/tags/jep-290', '93b'),
             exact: true
@@ -4613,6 +4678,11 @@ export default [
           {
             path: '/tags/jpql',
             component: ComponentCreator('/tags/jpql', 'e20'),
+            exact: true
+          },
+          {
+            path: '/tags/jre',
+            component: ComponentCreator('/tags/jre', '798'),
             exact: true
           },
           {
@@ -5116,6 +5186,11 @@ export default [
             exact: true
           },
           {
+            path: '/tags/lora',
+            component: ComponentCreator('/tags/lora', '989'),
+            exact: true
+          },
+          {
             path: '/tags/lost-update',
             component: ComponentCreator('/tags/lost-update', '7a8'),
             exact: true
@@ -5258,6 +5333,11 @@ export default [
           {
             path: '/tags/mdl',
             component: ComponentCreator('/tags/mdl', 'f45'),
+            exact: true
+          },
+          {
+            path: '/tags/mdp',
+            component: ComponentCreator('/tags/mdp', '9b8'),
             exact: true
           },
           {
@@ -5446,6 +5526,11 @@ export default [
             exact: true
           },
           {
+            path: '/tags/mock-interview',
+            component: ComponentCreator('/tags/mock-interview', 'd56'),
+            exact: true
+          },
+          {
             path: '/tags/mocking',
             component: ComponentCreator('/tags/mocking', '417'),
             exact: true
@@ -5481,6 +5566,11 @@ export default [
             exact: true
           },
           {
+            path: '/tags/moe',
+            component: ComponentCreator('/tags/moe', '786'),
+            exact: true
+          },
+          {
             path: '/tags/money-mules',
             component: ComponentCreator('/tags/money-mules', '9c7'),
             exact: true
@@ -5508,6 +5598,11 @@ export default [
           {
             path: '/tags/monotonic-stack',
             component: ComponentCreator('/tags/monotonic-stack', '4c1'),
+            exact: true
+          },
+          {
+            path: '/tags/mphasis',
+            component: ComponentCreator('/tags/mphasis', '750'),
             exact: true
           },
           {
@@ -5713,6 +5808,11 @@ export default [
           {
             path: '/tags/networkpolicy',
             component: ComponentCreator('/tags/networkpolicy', 'a99'),
+            exact: true
+          },
+          {
+            path: '/tags/neural-networks',
+            component: ComponentCreator('/tags/neural-networks', '5e9'),
             exact: true
           },
           {
@@ -6106,6 +6206,11 @@ export default [
             exact: true
           },
           {
+            path: '/tags/overfitting',
+            component: ComponentCreator('/tags/overfitting', '6fd'),
+            exact: true
+          },
+          {
             path: '/tags/overloading',
             component: ComponentCreator('/tags/overloading', 'ee1'),
             exact: true
@@ -6446,6 +6551,11 @@ export default [
             exact: true
           },
           {
+            path: '/tags/photon',
+            component: ComponentCreator('/tags/photon', 'd9b'),
+            exact: true
+          },
+          {
             path: '/tags/pin-block',
             component: ComponentCreator('/tags/pin-block', '0e7'),
             exact: true
@@ -6563,6 +6673,11 @@ export default [
           {
             path: '/tags/ppl',
             component: ComponentCreator('/tags/ppl', '862'),
+            exact: true
+          },
+          {
+            path: '/tags/ppo',
+            component: ComponentCreator('/tags/ppo', '3bf'),
             exact: true
           },
           {
@@ -6771,6 +6886,11 @@ export default [
             exact: true
           },
           {
+            path: '/tags/proxies',
+            component: ComponentCreator('/tags/proxies', 'f6f'),
+            exact: true
+          },
+          {
             path: '/tags/proximity-search',
             component: ComponentCreator('/tags/proximity-search', '826'),
             exact: true
@@ -6836,6 +6956,11 @@ export default [
             exact: true
           },
           {
+            path: '/tags/q-learning',
+            component: ComponentCreator('/tags/q-learning', '81a'),
+            exact: true
+          },
+          {
             path: '/tags/qdrant',
             component: ComponentCreator('/tags/qdrant', '4e8'),
             exact: true
@@ -6853,6 +6978,11 @@ export default [
           {
             path: '/tags/quality-engineering',
             component: ComponentCreator('/tags/quality-engineering', 'b2a'),
+            exact: true
+          },
+          {
+            path: '/tags/quantization',
+            component: ComponentCreator('/tags/quantization', '0a7'),
             exact: true
           },
           {
@@ -7096,6 +7226,11 @@ export default [
             exact: true
           },
           {
+            path: '/tags/reinforcement-learning',
+            component: ComponentCreator('/tags/reinforcement-learning', '396'),
+            exact: true
+          },
+          {
             path: '/tags/relational',
             component: ComponentCreator('/tags/relational', 'cf7'),
             exact: true
@@ -7276,6 +7411,16 @@ export default [
             exact: true
           },
           {
+            path: '/tags/revision',
+            component: ComponentCreator('/tags/revision', '142'),
+            exact: true
+          },
+          {
+            path: '/tags/reward-shaping',
+            component: ComponentCreator('/tags/reward-shaping', 'f56'),
+            exact: true
+          },
+          {
             path: '/tags/rex',
             component: ComponentCreator('/tags/rex', '0d7'),
             exact: true
@@ -7348,6 +7493,11 @@ export default [
           {
             path: '/tags/rollups',
             component: ComponentCreator('/tags/rollups', '388'),
+            exact: true
+          },
+          {
+            path: '/tags/rope',
+            component: ComponentCreator('/tags/rope', '6e6'),
             exact: true
           },
           {
@@ -7481,6 +7631,11 @@ export default [
             exact: true
           },
           {
+            path: '/tags/sarsa',
+            component: ComponentCreator('/tags/sarsa', '772'),
+            exact: true
+          },
+          {
             path: '/tags/sast',
             component: ComponentCreator('/tags/sast', '9ec'),
             exact: true
@@ -7518,6 +7673,11 @@ export default [
           {
             path: '/tags/scenario-based',
             component: ComponentCreator('/tags/scenario-based', '076'),
+            exact: true
+          },
+          {
+            path: '/tags/scenarios',
+            component: ComponentCreator('/tags/scenarios', 'c15'),
             exact: true
           },
           {
@@ -7653,6 +7813,11 @@ export default [
           {
             path: '/tags/senior-developer',
             component: ComponentCreator('/tags/senior-developer', '33d'),
+            exact: true
+          },
+          {
+            path: '/tags/senior-interview',
+            component: ComponentCreator('/tags/senior-interview', 'c06'),
             exact: true
           },
           {
@@ -7966,6 +8131,11 @@ export default [
             exact: true
           },
           {
+            path: '/tags/sopra-steria',
+            component: ComponentCreator('/tags/sopra-steria', 'f43'),
+            exact: true
+          },
+          {
             path: '/tags/sorted-sets',
             component: ComponentCreator('/tags/sorted-sets', 'ba4'),
             exact: true
@@ -7988,6 +8158,11 @@ export default [
           {
             path: '/tags/spec-driven-development',
             component: ComponentCreator('/tags/spec-driven-development', 'c6e'),
+            exact: true
+          },
+          {
+            path: '/tags/speculative-decoding',
+            component: ComponentCreator('/tags/speculative-decoding', '385'),
             exact: true
           },
           {
@@ -8866,6 +9041,11 @@ export default [
             exact: true
           },
           {
+            path: '/tags/transformer',
+            component: ComponentCreator('/tags/transformer', 'a26'),
+            exact: true
+          },
+          {
             path: '/tags/transport',
             component: ComponentCreator('/tags/transport', '68d'),
             exact: true
@@ -8963,6 +9143,11 @@ export default [
           {
             path: '/tags/udp',
             component: ComponentCreator('/tags/udp', '6c3'),
+            exact: true
+          },
+          {
+            path: '/tags/ukg',
+            component: ComponentCreator('/tags/ukg', 'b7f'),
             exact: true
           },
           {
@@ -9532,7 +9717,7 @@ export default [
           },
           {
             path: '/',
-            component: ComponentCreator('/', '4fd'),
+            component: ComponentCreator('/', '30b'),
             routes: [
               {
                 path: '/aws',
@@ -9788,13 +9973,13 @@ export default [
               },
               {
                 path: '/books/ddia/intro',
-                component: ComponentCreator('/books/ddia/intro', 'a98'),
+                component: ComponentCreator('/books/ddia/intro', '419'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/books/ddia/part1-foundations/chapter-01',
-                component: ComponentCreator('/books/ddia/part1-foundations/chapter-01', 'aae'),
+                component: ComponentCreator('/books/ddia/part1-foundations/chapter-01', '195'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
@@ -9806,13 +9991,13 @@ export default [
               },
               {
                 path: '/books/ddia/part1-foundations/chapter-03',
-                component: ComponentCreator('/books/ddia/part1-foundations/chapter-03', 'e1e'),
+                component: ComponentCreator('/books/ddia/part1-foundations/chapter-03', 'f3b'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/books/ddia/part1-foundations/chapter-04',
-                component: ComponentCreator('/books/ddia/part1-foundations/chapter-04', '445'),
+                component: ComponentCreator('/books/ddia/part1-foundations/chapter-04', '110'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
@@ -9830,7 +10015,7 @@ export default [
               },
               {
                 path: '/books/ddia/part2-distributed-data/chapter-07',
-                component: ComponentCreator('/books/ddia/part2-distributed-data/chapter-07', '7dc'),
+                component: ComponentCreator('/books/ddia/part2-distributed-data/chapter-07', '222'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
@@ -10202,7 +10387,7 @@ export default [
               },
               {
                 path: '/company/accenture-java-developer-interview-questions',
-                component: ComponentCreator('/company/accenture-java-developer-interview-questions', '236'),
+                component: ComponentCreator('/company/accenture-java-developer-interview-questions', '130'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
@@ -10213,8 +10398,20 @@ export default [
                 sidebar: "tutorialSidebar"
               },
               {
+                path: '/company/bajaj-finserv-java-developer-interview-questions',
+                component: ComponentCreator('/company/bajaj-finserv-java-developer-interview-questions', '839'),
+                exact: true,
+                sidebar: "tutorialSidebar"
+              },
+              {
                 path: '/company/capgemini-java-developer-interview-questions',
                 component: ComponentCreator('/company/capgemini-java-developer-interview-questions', '27e'),
+                exact: true,
+                sidebar: "tutorialSidebar"
+              },
+              {
+                path: '/company/citi-java-developer-interview-questions',
+                component: ComponentCreator('/company/citi-java-developer-interview-questions', '794'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
@@ -10232,13 +10429,25 @@ export default [
               },
               {
                 path: '/company/deloitte-java-developer-interview-questions',
-                component: ComponentCreator('/company/deloitte-java-developer-interview-questions', 'a28'),
+                component: ComponentCreator('/company/deloitte-java-developer-interview-questions', '00b'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/company/epam-java-developer-interview-22lpa',
                 component: ComponentCreator('/company/epam-java-developer-interview-22lpa', 'f49'),
+                exact: true,
+                sidebar: "tutorialSidebar"
+              },
+              {
+                path: '/company/exl-java-developer-interview-questions',
+                component: ComponentCreator('/company/exl-java-developer-interview-questions', '998'),
+                exact: true,
+                sidebar: "tutorialSidebar"
+              },
+              {
+                path: '/company/genpact-java-developer-interview-questions',
+                component: ComponentCreator('/company/genpact-java-developer-interview-questions', '8a2'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
@@ -10279,6 +10488,18 @@ export default [
                 sidebar: "tutorialSidebar"
               },
               {
+                path: '/company/mastercard-java-developer-interview-questions',
+                component: ComponentCreator('/company/mastercard-java-developer-interview-questions', '20d'),
+                exact: true,
+                sidebar: "tutorialSidebar"
+              },
+              {
+                path: '/company/mphasis-java-developer-interview-questions',
+                component: ComponentCreator('/company/mphasis-java-developer-interview-questions', '320'),
+                exact: true,
+                sidebar: "tutorialSidebar"
+              },
+              {
                 path: '/company/nagarro-java-developer-interview-questions',
                 component: ComponentCreator('/company/nagarro-java-developer-interview-questions', '12e'),
                 exact: true,
@@ -10303,8 +10524,20 @@ export default [
                 sidebar: "tutorialSidebar"
               },
               {
+                path: '/company/photon-java-developer-interview-questions',
+                component: ComponentCreator('/company/photon-java-developer-interview-questions', 'a84'),
+                exact: true,
+                sidebar: "tutorialSidebar"
+              },
+              {
                 path: '/company/pwc-java-developer-interview-questions',
                 component: ComponentCreator('/company/pwc-java-developer-interview-questions', '380'),
+                exact: true,
+                sidebar: "tutorialSidebar"
+              },
+              {
+                path: '/company/sopra-steria-java-developer-interview-questions',
+                component: ComponentCreator('/company/sopra-steria-java-developer-interview-questions', '3e4'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
@@ -10321,6 +10554,12 @@ export default [
                 sidebar: "tutorialSidebar"
               },
               {
+                path: '/company/ukg-java-developer-interview-questions',
+                component: ComponentCreator('/company/ukg-java-developer-interview-questions', '555'),
+                exact: true,
+                sidebar: "tutorialSidebar"
+              },
+              {
                 path: '/company/walmart-java-developer-interview-30lpa',
                 component: ComponentCreator('/company/walmart-java-developer-interview-30lpa', 'b9c'),
                 exact: true,
@@ -10328,7 +10567,7 @@ export default [
               },
               {
                 path: '/company/wipro-fullstack-java-developer-interview',
-                component: ComponentCreator('/company/wipro-fullstack-java-developer-interview', '52d'),
+                component: ComponentCreator('/company/wipro-fullstack-java-developer-interview', 'aa6'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
@@ -10346,7 +10585,7 @@ export default [
               },
               {
                 path: '/intro',
-                component: ComponentCreator('/intro', 'bf8'),
+                component: ComponentCreator('/intro', '68e'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
@@ -10490,7 +10729,7 @@ export default [
               },
               {
                 path: '/security',
-                component: ComponentCreator('/security', '36e'),
+                component: ComponentCreator('/security', '65a'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
@@ -10502,7 +10741,7 @@ export default [
               },
               {
                 path: '/system-design',
-                component: ComponentCreator('/system-design', '26f'),
+                component: ComponentCreator('/system-design', '32a'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
@@ -10515,6 +10754,12 @@ export default [
               {
                 path: '/technical-knowledge/ai-agents/ai-agent-interview-questions',
                 component: ComponentCreator('/technical-knowledge/ai-agents/ai-agent-interview-questions', 'efa'),
+                exact: true,
+                sidebar: "tutorialSidebar"
+              },
+              {
+                path: '/technical-knowledge/ai-agents/ai-ml-fundamentals',
+                component: ComponentCreator('/technical-knowledge/ai-agents/ai-ml-fundamentals', 'c16'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
@@ -10533,6 +10778,12 @@ export default [
               {
                 path: '/technical-knowledge/ai-agents/harness',
                 component: ComponentCreator('/technical-knowledge/ai-agents/harness', 'd9e'),
+                exact: true,
+                sidebar: "tutorialSidebar"
+              },
+              {
+                path: '/technical-knowledge/ai-agents/llm-internals-deep-dive',
+                component: ComponentCreator('/technical-knowledge/ai-agents/llm-internals-deep-dive', '70e'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
@@ -10579,6 +10830,12 @@ export default [
                 sidebar: "tutorialSidebar"
               },
               {
+                path: '/technical-knowledge/ai-agents/reinforcement-learning-fundamentals',
+                component: ComponentCreator('/technical-knowledge/ai-agents/reinforcement-learning-fundamentals', '2f9'),
+                exact: true,
+                sidebar: "tutorialSidebar"
+              },
+              {
                 path: '/technical-knowledge/ai-agents/skills',
                 component: ComponentCreator('/technical-knowledge/ai-agents/skills', 'a5a'),
                 exact: true,
@@ -10604,7 +10861,7 @@ export default [
               },
               {
                 path: '/technical-knowledge/api-design/api-security-owasp-checklist',
-                component: ComponentCreator('/technical-knowledge/api-design/api-security-owasp-checklist', '387'),
+                component: ComponentCreator('/technical-knowledge/api-design/api-security-owasp-checklist', '443'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
@@ -10622,7 +10879,7 @@ export default [
               },
               {
                 path: '/technical-knowledge/api-design/intro',
-                component: ComponentCreator('/technical-knowledge/api-design/intro', 'a1c'),
+                component: ComponentCreator('/technical-knowledge/api-design/intro', 'e7a'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
@@ -10634,19 +10891,19 @@ export default [
               },
               {
                 path: '/technical-knowledge/api-design/openapi-swagger-fundamentals',
-                component: ComponentCreator('/technical-knowledge/api-design/openapi-swagger-fundamentals', '67e'),
+                component: ComponentCreator('/technical-knowledge/api-design/openapi-swagger-fundamentals', '820'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/technical-knowledge/api-design/reliability-idempotency-webhooks',
-                component: ComponentCreator('/technical-knowledge/api-design/reliability-idempotency-webhooks', '12c'),
+                component: ComponentCreator('/technical-knowledge/api-design/reliability-idempotency-webhooks', 'b5e'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/technical-knowledge/api-design/resource-modeling-http-semantics',
-                component: ComponentCreator('/technical-knowledge/api-design/resource-modeling-http-semantics', '67f'),
+                component: ComponentCreator('/technical-knowledge/api-design/resource-modeling-http-semantics', '0ab'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
@@ -10658,7 +10915,7 @@ export default [
               },
               {
                 path: '/technical-knowledge/api-design/versioning-evolution',
-                component: ComponentCreator('/technical-knowledge/api-design/versioning-evolution', '17a'),
+                component: ComponentCreator('/technical-knowledge/api-design/versioning-evolution', 'dd9'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
@@ -11342,145 +11599,145 @@ export default [
               },
               {
                 path: '/technical-knowledge/coding-interview-prep/array/',
-                component: ComponentCreator('/technical-knowledge/coding-interview-prep/array/', '11b'),
+                component: ComponentCreator('/technical-knowledge/coding-interview-prep/array/', '81d'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/technical-knowledge/coding-interview-prep/backtracking/',
-                component: ComponentCreator('/technical-knowledge/coding-interview-prep/backtracking/', '414'),
+                component: ComponentCreator('/technical-knowledge/coding-interview-prep/backtracking/', '360'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/technical-knowledge/coding-interview-prep/bfs/',
-                component: ComponentCreator('/technical-knowledge/coding-interview-prep/bfs/', '35a'),
+                component: ComponentCreator('/technical-knowledge/coding-interview-prep/bfs/', 'ef5'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/technical-knowledge/coding-interview-prep/binary-search/',
-                component: ComponentCreator('/technical-knowledge/coding-interview-prep/binary-search/', '1cc'),
+                component: ComponentCreator('/technical-knowledge/coding-interview-prep/binary-search/', '396'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/technical-knowledge/coding-interview-prep/bit-manipulation/',
-                component: ComponentCreator('/technical-knowledge/coding-interview-prep/bit-manipulation/', 'c4b'),
+                component: ComponentCreator('/technical-knowledge/coding-interview-prep/bit-manipulation/', '569'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/technical-knowledge/coding-interview-prep/dfs/',
-                component: ComponentCreator('/technical-knowledge/coding-interview-prep/dfs/', '91a'),
+                component: ComponentCreator('/technical-knowledge/coding-interview-prep/dfs/', '9a6'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/technical-knowledge/coding-interview-prep/dsa-patterns-handbook',
-                component: ComponentCreator('/technical-knowledge/coding-interview-prep/dsa-patterns-handbook', '389'),
+                component: ComponentCreator('/technical-knowledge/coding-interview-prep/dsa-patterns-handbook', '8af'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/technical-knowledge/coding-interview-prep/dynamic-programming/',
-                component: ComponentCreator('/technical-knowledge/coding-interview-prep/dynamic-programming/', 'bdd'),
+                component: ComponentCreator('/technical-knowledge/coding-interview-prep/dynamic-programming/', '36a'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/technical-knowledge/coding-interview-prep/graph/',
-                component: ComponentCreator('/technical-knowledge/coding-interview-prep/graph/', 'ffe'),
+                component: ComponentCreator('/technical-knowledge/coding-interview-prep/graph/', '8c1'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/technical-knowledge/coding-interview-prep/greedy/',
-                component: ComponentCreator('/technical-knowledge/coding-interview-prep/greedy/', '4b8'),
+                component: ComponentCreator('/technical-knowledge/coding-interview-prep/greedy/', '7cc'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/technical-knowledge/coding-interview-prep/heap/',
-                component: ComponentCreator('/technical-knowledge/coding-interview-prep/heap/', 'ced'),
+                component: ComponentCreator('/technical-knowledge/coding-interview-prep/heap/', '867'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/technical-knowledge/coding-interview-prep/intervals/',
-                component: ComponentCreator('/technical-knowledge/coding-interview-prep/intervals/', 'e1d'),
+                component: ComponentCreator('/technical-knowledge/coding-interview-prep/intervals/', 'cdf'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/technical-knowledge/coding-interview-prep/intro',
-                component: ComponentCreator('/technical-knowledge/coding-interview-prep/intro', '496'),
+                component: ComponentCreator('/technical-knowledge/coding-interview-prep/intro', '294'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/technical-knowledge/coding-interview-prep/linked-list/',
-                component: ComponentCreator('/technical-knowledge/coding-interview-prep/linked-list/', '107'),
+                component: ComponentCreator('/technical-knowledge/coding-interview-prep/linked-list/', '0c0'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/technical-knowledge/coding-interview-prep/matrices/',
-                component: ComponentCreator('/technical-knowledge/coding-interview-prep/matrices/', '18b'),
+                component: ComponentCreator('/technical-knowledge/coding-interview-prep/matrices/', 'b75'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/technical-knowledge/coding-interview-prep/monotonic-stack/',
-                component: ComponentCreator('/technical-knowledge/coding-interview-prep/monotonic-stack/', 'f38'),
+                component: ComponentCreator('/technical-knowledge/coding-interview-prep/monotonic-stack/', 'eaa'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/technical-knowledge/coding-interview-prep/prefix-sum/',
-                component: ComponentCreator('/technical-knowledge/coding-interview-prep/prefix-sum/', '2d8'),
+                component: ComponentCreator('/technical-knowledge/coding-interview-prep/prefix-sum/', '48b'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/technical-knowledge/coding-interview-prep/sliding-window/',
-                component: ComponentCreator('/technical-knowledge/coding-interview-prep/sliding-window/', 'c00'),
+                component: ComponentCreator('/technical-knowledge/coding-interview-prep/sliding-window/', '864'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/technical-knowledge/coding-interview-prep/sorting/',
-                component: ComponentCreator('/technical-knowledge/coding-interview-prep/sorting/', '0bc'),
+                component: ComponentCreator('/technical-knowledge/coding-interview-prep/sorting/', 'f16'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/technical-knowledge/coding-interview-prep/stack/',
-                component: ComponentCreator('/technical-knowledge/coding-interview-prep/stack/', '627'),
+                component: ComponentCreator('/technical-knowledge/coding-interview-prep/stack/', '914'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/technical-knowledge/coding-interview-prep/tree/',
-                component: ComponentCreator('/technical-knowledge/coding-interview-prep/tree/', '278'),
+                component: ComponentCreator('/technical-knowledge/coding-interview-prep/tree/', '540'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/technical-knowledge/coding-interview-prep/trie/',
-                component: ComponentCreator('/technical-knowledge/coding-interview-prep/trie/', 'a9d'),
+                component: ComponentCreator('/technical-knowledge/coding-interview-prep/trie/', '584'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/technical-knowledge/coding-interview-prep/two-pointers/',
-                component: ComponentCreator('/technical-knowledge/coding-interview-prep/two-pointers/', '272'),
+                component: ComponentCreator('/technical-knowledge/coding-interview-prep/two-pointers/', 'd48'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/technical-knowledge/coding-interview-prep/union-find/',
-                component: ComponentCreator('/technical-knowledge/coding-interview-prep/union-find/', 'a9a'),
+                component: ComponentCreator('/technical-knowledge/coding-interview-prep/union-find/', '354'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
@@ -11498,7 +11755,7 @@ export default [
               },
               {
                 path: '/technical-knowledge/database/acid',
-                component: ComponentCreator('/technical-knowledge/database/acid', 'f32'),
+                component: ComponentCreator('/technical-knowledge/database/acid', 'ff6'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
@@ -11522,19 +11779,19 @@ export default [
               },
               {
                 path: '/technical-knowledge/database/data-warehousing-olap',
-                component: ComponentCreator('/technical-knowledge/database/data-warehousing-olap', '05b'),
+                component: ComponentCreator('/technical-knowledge/database/data-warehousing-olap', '8d2'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/technical-knowledge/database/database-design',
-                component: ComponentCreator('/technical-knowledge/database/database-design', '24c'),
+                component: ComponentCreator('/technical-knowledge/database/database-design', '9fe'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/technical-knowledge/database/database-patterns-microservices',
-                component: ComponentCreator('/technical-knowledge/database/database-patterns-microservices', '158'),
+                component: ComponentCreator('/technical-knowledge/database/database-patterns-microservices', '17d'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
@@ -11552,43 +11809,43 @@ export default [
               },
               {
                 path: '/technical-knowledge/database/full-text-search',
-                component: ComponentCreator('/technical-knowledge/database/full-text-search', '503'),
+                component: ComponentCreator('/technical-knowledge/database/full-text-search', '7cd'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/technical-knowledge/database/indexing-query-optimization',
-                component: ComponentCreator('/technical-knowledge/database/indexing-query-optimization', '179'),
+                component: ComponentCreator('/technical-knowledge/database/indexing-query-optimization', '91f'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/technical-knowledge/database/isolation-levels',
-                component: ComponentCreator('/technical-knowledge/database/isolation-levels', 'c93'),
+                component: ComponentCreator('/technical-knowledge/database/isolation-levels', '597'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/technical-knowledge/database/long-transactions-undo-mdl-meltdown',
-                component: ComponentCreator('/technical-knowledge/database/long-transactions-undo-mdl-meltdown', 'f62'),
+                component: ComponentCreator('/technical-knowledge/database/long-transactions-undo-mdl-meltdown', '6ba'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/technical-knowledge/database/mysql-deadlocks-gap-locks-internals',
-                component: ComponentCreator('/technical-knowledge/database/mysql-deadlocks-gap-locks-internals', 'cd2'),
+                component: ComponentCreator('/technical-knowledge/database/mysql-deadlocks-gap-locks-internals', 'a73'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/technical-knowledge/database/mysql-indexing-beyond-equality',
-                component: ComponentCreator('/technical-knowledge/database/mysql-indexing-beyond-equality', '1d0'),
+                component: ComponentCreator('/technical-knowledge/database/mysql-indexing-beyond-equality', '833'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/technical-knowledge/database/nosql-distributed',
-                component: ComponentCreator('/technical-knowledge/database/nosql-distributed', 'e93'),
+                component: ComponentCreator('/technical-knowledge/database/nosql-distributed', '32f'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
@@ -11600,7 +11857,7 @@ export default [
               },
               {
                 path: '/technical-knowledge/database/optimistic-vs-pessimistic-lock-deep-dive',
-                component: ComponentCreator('/technical-knowledge/database/optimistic-vs-pessimistic-lock-deep-dive', '15a'),
+                component: ComponentCreator('/technical-knowledge/database/optimistic-vs-pessimistic-lock-deep-dive', 'b75'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
@@ -11612,31 +11869,31 @@ export default [
               },
               {
                 path: '/technical-knowledge/database/postgresql-brin-index-guide',
-                component: ComponentCreator('/technical-knowledge/database/postgresql-brin-index-guide', '088'),
+                component: ComponentCreator('/technical-knowledge/database/postgresql-brin-index-guide', '3af'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/technical-knowledge/database/postgresql-checkpoint-wal-tuning',
-                component: ComponentCreator('/technical-knowledge/database/postgresql-checkpoint-wal-tuning', '448'),
+                component: ComponentCreator('/technical-knowledge/database/postgresql-checkpoint-wal-tuning', '5ee'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/technical-knowledge/database/postgresql-heap-storage-architecture',
-                component: ComponentCreator('/technical-knowledge/database/postgresql-heap-storage-architecture', '6f7'),
+                component: ComponentCreator('/technical-knowledge/database/postgresql-heap-storage-architecture', 'ab6'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/technical-knowledge/database/postgresql-update-locking-mechanics',
-                component: ComponentCreator('/technical-knowledge/database/postgresql-update-locking-mechanics', 'e3e'),
+                component: ComponentCreator('/technical-knowledge/database/postgresql-update-locking-mechanics', 'eaa'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/technical-knowledge/database/postgresql-wal-replication-lag-playbook',
-                component: ComponentCreator('/technical-knowledge/database/postgresql-wal-replication-lag-playbook', '108'),
+                component: ComponentCreator('/technical-knowledge/database/postgresql-wal-replication-lag-playbook', '3c0'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
@@ -11648,13 +11905,13 @@ export default [
               },
               {
                 path: '/technical-knowledge/database/query-optimization-beyond-indexes-upsert-traps',
-                component: ComponentCreator('/technical-knowledge/database/query-optimization-beyond-indexes-upsert-traps', '442'),
+                component: ComponentCreator('/technical-knowledge/database/query-optimization-beyond-indexes-upsert-traps', '9ca'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/technical-knowledge/database/query-planner-optimizer',
-                component: ComponentCreator('/technical-knowledge/database/query-planner-optimizer', 'fcc'),
+                component: ComponentCreator('/technical-knowledge/database/query-planner-optimizer', 'e11'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
@@ -11666,7 +11923,7 @@ export default [
               },
               {
                 path: '/technical-knowledge/database/replication-partitioning',
-                component: ComponentCreator('/technical-knowledge/database/replication-partitioning', '077'),
+                component: ComponentCreator('/technical-knowledge/database/replication-partitioning', 'c00'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
@@ -11678,19 +11935,19 @@ export default [
               },
               {
                 path: '/technical-knowledge/database/storage-engines-data-structures',
-                component: ComponentCreator('/technical-knowledge/database/storage-engines-data-structures', '5f6'),
+                component: ComponentCreator('/technical-knowledge/database/storage-engines-data-structures', '26e'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/technical-knowledge/database/time-series-databases',
-                component: ComponentCreator('/technical-knowledge/database/time-series-databases', 'de9'),
+                component: ComponentCreator('/technical-knowledge/database/time-series-databases', 'b5f'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/technical-knowledge/database/transactions-concurrency',
-                component: ComponentCreator('/technical-knowledge/database/transactions-concurrency', '1ce'),
+                component: ComponentCreator('/technical-knowledge/database/transactions-concurrency', 'c53'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
@@ -11749,8 +12006,14 @@ export default [
                 sidebar: "tutorialSidebar"
               },
               {
+                path: '/technical-knowledge/design-patterns/design-patterns-interview-questions',
+                component: ComponentCreator('/technical-knowledge/design-patterns/design-patterns-interview-questions', 'af4'),
+                exact: true,
+                sidebar: "tutorialSidebar"
+              },
+              {
                 path: '/technical-knowledge/design-patterns/design-patterns-overview',
-                component: ComponentCreator('/technical-knowledge/design-patterns/design-patterns-overview', '95c'),
+                component: ComponentCreator('/technical-knowledge/design-patterns/design-patterns-overview', '936'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
@@ -11864,7 +12127,7 @@ export default [
               },
               {
                 path: '/technical-knowledge/devops/devops-observability',
-                component: ComponentCreator('/technical-knowledge/devops/devops-observability', '057'),
+                component: ComponentCreator('/technical-knowledge/devops/devops-observability', 'a0d'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
@@ -11888,7 +12151,7 @@ export default [
               },
               {
                 path: '/technical-knowledge/devops/docker-networking',
-                component: ComponentCreator('/technical-knowledge/devops/docker-networking', '6b7'),
+                component: ComponentCreator('/technical-knowledge/devops/docker-networking', 'a69'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
@@ -11942,7 +12205,7 @@ export default [
               },
               {
                 path: '/technical-knowledge/devops/kubernetes-networking',
-                component: ComponentCreator('/technical-knowledge/devops/kubernetes-networking', 'f17'),
+                component: ComponentCreator('/technical-knowledge/devops/kubernetes-networking', 'fb0'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
@@ -15932,85 +16195,85 @@ export default [
               },
               {
                 path: '/technical-knowledge/dsa/week-1-arrays-strings-prefix-sums',
-                component: ComponentCreator('/technical-knowledge/dsa/week-1-arrays-strings-prefix-sums', '68a'),
+                component: ComponentCreator('/technical-knowledge/dsa/week-1-arrays-strings-prefix-sums', '5e3'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/technical-knowledge/dsa/week-10-recursion-backtracking',
-                component: ComponentCreator('/technical-knowledge/dsa/week-10-recursion-backtracking', 'd7a'),
+                component: ComponentCreator('/technical-knowledge/dsa/week-10-recursion-backtracking', 'ef4'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/technical-knowledge/dsa/week-11-intervals-sweep-line',
-                component: ComponentCreator('/technical-knowledge/dsa/week-11-intervals-sweep-line', 'dcf'),
+                component: ComponentCreator('/technical-knowledge/dsa/week-11-intervals-sweep-line', '683'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/technical-knowledge/dsa/week-12-heaps-greedy',
-                component: ComponentCreator('/technical-knowledge/dsa/week-12-heaps-greedy', 'd52'),
+                component: ComponentCreator('/technical-knowledge/dsa/week-12-heaps-greedy', 'ae1'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/technical-knowledge/dsa/week-13-dynamic-programming-1d',
-                component: ComponentCreator('/technical-knowledge/dsa/week-13-dynamic-programming-1d', '7c3'),
+                component: ComponentCreator('/technical-knowledge/dsa/week-13-dynamic-programming-1d', 'bf5'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/technical-knowledge/dsa/week-14-dynamic-programming-2d',
-                component: ComponentCreator('/technical-knowledge/dsa/week-14-dynamic-programming-2d', '90d'),
+                component: ComponentCreator('/technical-knowledge/dsa/week-14-dynamic-programming-2d', '890'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/technical-knowledge/dsa/week-15-advanced-sliding-windows',
-                component: ComponentCreator('/technical-knowledge/dsa/week-15-advanced-sliding-windows', '3b4'),
+                component: ComponentCreator('/technical-knowledge/dsa/week-15-advanced-sliding-windows', 'be8'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/technical-knowledge/dsa/week-16-tries-prefix-trees',
-                component: ComponentCreator('/technical-knowledge/dsa/week-16-tries-prefix-trees', 'a35'),
+                component: ComponentCreator('/technical-knowledge/dsa/week-16-tries-prefix-trees', '143'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/technical-knowledge/dsa/week-17-shortest-paths-mst',
-                component: ComponentCreator('/technical-knowledge/dsa/week-17-shortest-paths-mst', 'd06'),
+                component: ComponentCreator('/technical-knowledge/dsa/week-17-shortest-paths-mst', 'e2d'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/technical-knowledge/dsa/week-18-disjoint-set-union',
-                component: ComponentCreator('/technical-knowledge/dsa/week-18-disjoint-set-union', '269'),
+                component: ComponentCreator('/technical-knowledge/dsa/week-18-disjoint-set-union', '87e'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/technical-knowledge/dsa/week-19-bit-manipulation-math',
-                component: ComponentCreator('/technical-knowledge/dsa/week-19-bit-manipulation-math', '2e6'),
+                component: ComponentCreator('/technical-knowledge/dsa/week-19-bit-manipulation-math', 'f94'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/technical-knowledge/dsa/week-2-two-pointers-sliding-window',
-                component: ComponentCreator('/technical-knowledge/dsa/week-2-two-pointers-sliding-window', 'de3'),
+                component: ComponentCreator('/technical-knowledge/dsa/week-2-two-pointers-sliding-window', 'ad6'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/technical-knowledge/dsa/week-20-comprehensive-review-systems',
-                component: ComponentCreator('/technical-knowledge/dsa/week-20-comprehensive-review-systems', 'be7'),
+                component: ComponentCreator('/technical-knowledge/dsa/week-20-comprehensive-review-systems', '7b3'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/technical-knowledge/dsa/week-3-linked-lists-pointers',
-                component: ComponentCreator('/technical-knowledge/dsa/week-3-linked-lists-pointers', 'fd7'),
+                component: ComponentCreator('/technical-knowledge/dsa/week-3-linked-lists-pointers', 'b08'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
@@ -16022,49 +16285,49 @@ export default [
               },
               {
                 path: '/technical-knowledge/dsa/week-5-stacks-queues-monotonic',
-                component: ComponentCreator('/technical-knowledge/dsa/week-5-stacks-queues-monotonic', '321'),
+                component: ComponentCreator('/technical-knowledge/dsa/week-5-stacks-queues-monotonic', 'd9a'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/technical-knowledge/dsa/week-6-binary-trees-bst',
-                component: ComponentCreator('/technical-knowledge/dsa/week-6-binary-trees-bst', '304'),
+                component: ComponentCreator('/technical-knowledge/dsa/week-6-binary-trees-bst', '93a'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/technical-knowledge/dsa/week-7-graph-foundations',
-                component: ComponentCreator('/technical-knowledge/dsa/week-7-graph-foundations', '972'),
+                component: ComponentCreator('/technical-knowledge/dsa/week-7-graph-foundations', 'c18'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/technical-knowledge/dsa/week-8-advanced-graph-concepts',
-                component: ComponentCreator('/technical-knowledge/dsa/week-8-advanced-graph-concepts', 'ee9'),
+                component: ComponentCreator('/technical-knowledge/dsa/week-8-advanced-graph-concepts', '405'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/technical-knowledge/dsa/week-9-binary-search',
-                component: ComponentCreator('/technical-knowledge/dsa/week-9-binary-search', '084'),
+                component: ComponentCreator('/technical-knowledge/dsa/week-9-binary-search', '3ab'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/technical-knowledge/elasticsearch/elasticsearch-internals',
-                component: ComponentCreator('/technical-knowledge/elasticsearch/elasticsearch-internals', '7ea'),
+                component: ComponentCreator('/technical-knowledge/elasticsearch/elasticsearch-internals', 'af5'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/technical-knowledge/elasticsearch/elasticsearch-overview',
-                component: ComponentCreator('/technical-knowledge/elasticsearch/elasticsearch-overview', '81c'),
+                component: ComponentCreator('/technical-knowledge/elasticsearch/elasticsearch-overview', '500'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/technical-knowledge/elasticsearch/elasticsearch-senior-deep-dive',
-                component: ComponentCreator('/technical-knowledge/elasticsearch/elasticsearch-senior-deep-dive', '80c'),
+                component: ComponentCreator('/technical-knowledge/elasticsearch/elasticsearch-senior-deep-dive', 'bc4'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
@@ -16298,7 +16561,7 @@ export default [
               },
               {
                 path: '/technical-knowledge/interview-questions/genz-career/java-collections-interview-questions',
-                component: ComponentCreator('/technical-knowledge/interview-questions/genz-career/java-collections-interview-questions', '58a'),
+                component: ComponentCreator('/technical-knowledge/interview-questions/genz-career/java-collections-interview-questions', '628'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
@@ -16316,7 +16579,7 @@ export default [
               },
               {
                 path: '/technical-knowledge/interview-questions/genz-career/java-multithreading-interview-guide',
-                component: ComponentCreator('/technical-knowledge/interview-questions/genz-career/java-multithreading-interview-guide', '675'),
+                component: ComponentCreator('/technical-knowledge/interview-questions/genz-career/java-multithreading-interview-guide', '474'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
@@ -16364,7 +16627,7 @@ export default [
               },
               {
                 path: '/technical-knowledge/interview-questions/genz-career/mock/paytm-java-developer-interview-first-round',
-                component: ComponentCreator('/technical-knowledge/interview-questions/genz-career/mock/paytm-java-developer-interview-first-round', 'cfe'),
+                component: ComponentCreator('/technical-knowledge/interview-questions/genz-career/mock/paytm-java-developer-interview-first-round', '161'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
@@ -16400,7 +16663,7 @@ export default [
               },
               {
                 path: '/technical-knowledge/interview-questions/genz-career/spring-boot/spring-boot-tricky-interview-questions',
-                component: ComponentCreator('/technical-knowledge/interview-questions/genz-career/spring-boot/spring-boot-tricky-interview-questions', 'e3c'),
+                component: ComponentCreator('/technical-knowledge/interview-questions/genz-career/spring-boot/spring-boot-tricky-interview-questions', '27c'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
@@ -16454,19 +16717,19 @@ export default [
               },
               {
                 path: '/technical-knowledge/interview-questions/java/concurrent-collections-interview',
-                component: ComponentCreator('/technical-knowledge/interview-questions/java/concurrent-collections-interview', 'c44'),
+                component: ComponentCreator('/technical-knowledge/interview-questions/java/concurrent-collections-interview', '810'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/technical-knowledge/interview-questions/java/concurrent-collections-tricky',
-                component: ComponentCreator('/technical-knowledge/interview-questions/java/concurrent-collections-tricky', 'fe7'),
+                component: ComponentCreator('/technical-knowledge/interview-questions/java/concurrent-collections-tricky', '2aa'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/technical-knowledge/interview-questions/java/exception-handling-advanced',
-                component: ComponentCreator('/technical-knowledge/interview-questions/java/exception-handling-advanced', '37e'),
+                component: ComponentCreator('/technical-knowledge/interview-questions/java/exception-handling-advanced', '3f7'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
@@ -16490,19 +16753,19 @@ export default [
               },
               {
                 path: '/technical-knowledge/interview-questions/java/java-collections-differences',
-                component: ComponentCreator('/technical-knowledge/interview-questions/java/java-collections-differences', '0b7'),
+                component: ComponentCreator('/technical-knowledge/interview-questions/java/java-collections-differences', '335'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/technical-knowledge/interview-questions/java/java-collections-interview',
-                component: ComponentCreator('/technical-knowledge/interview-questions/java/java-collections-interview', '5fa'),
+                component: ComponentCreator('/technical-knowledge/interview-questions/java/java-collections-interview', '592'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/technical-knowledge/interview-questions/java/java-collections-interview-p2',
-                component: ComponentCreator('/technical-knowledge/interview-questions/java/java-collections-interview-p2', '8e8'),
+                component: ComponentCreator('/technical-knowledge/interview-questions/java/java-collections-interview-p2', '0dc'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
@@ -16538,7 +16801,7 @@ export default [
               },
               {
                 path: '/technical-knowledge/interview-questions/java/java-multithreading-interview',
-                component: ComponentCreator('/technical-knowledge/interview-questions/java/java-multithreading-interview', '3a4'),
+                component: ComponentCreator('/technical-knowledge/interview-questions/java/java-multithreading-interview', '7c3'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
@@ -16568,13 +16831,13 @@ export default [
               },
               {
                 path: '/technical-knowledge/interview-questions/java/spring-boot-interview',
-                component: ComponentCreator('/technical-knowledge/interview-questions/java/spring-boot-interview', '60f'),
+                component: ComponentCreator('/technical-knowledge/interview-questions/java/spring-boot-interview', '945'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/technical-knowledge/interview-questions/java/spring-boot-real-time-questions',
-                component: ComponentCreator('/technical-knowledge/interview-questions/java/spring-boot-real-time-questions', '950'),
+                component: ComponentCreator('/technical-knowledge/interview-questions/java/spring-boot-real-time-questions', '9b1'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
@@ -16603,6 +16866,54 @@ export default [
                 sidebar: "tutorialSidebar"
               },
               {
+                path: '/technical-knowledge/java/interviews/core-java-revision-practice',
+                component: ComponentCreator('/technical-knowledge/java/interviews/core-java-revision-practice', 'c60'),
+                exact: true,
+                sidebar: "tutorialSidebar"
+              },
+              {
+                path: '/technical-knowledge/java/interviews/java-13-advanced-concepts-interview',
+                component: ComponentCreator('/technical-knowledge/java/interviews/java-13-advanced-concepts-interview', '5f7'),
+                exact: true,
+                sidebar: "tutorialSidebar"
+              },
+              {
+                path: '/technical-knowledge/java/interviews/java-30-days-interview-plan',
+                component: ComponentCreator('/technical-knowledge/java/interviews/java-30-days-interview-plan', 'aca'),
+                exact: true,
+                sidebar: "tutorialSidebar"
+              },
+              {
+                path: '/technical-knowledge/java/interviews/java-8-tricky-interview-questions',
+                component: ComponentCreator('/technical-knowledge/java/interviews/java-8-tricky-interview-questions', 'e21'),
+                exact: true,
+                sidebar: "tutorialSidebar"
+              },
+              {
+                path: '/technical-knowledge/java/interviews/java-82-tricky-interview-questions',
+                component: ComponentCreator('/technical-knowledge/java/interviews/java-82-tricky-interview-questions', '261'),
+                exact: true,
+                sidebar: "tutorialSidebar"
+              },
+              {
+                path: '/technical-knowledge/java/interviews/java-fundamentals-interview-questions',
+                component: ComponentCreator('/technical-knowledge/java/interviews/java-fundamentals-interview-questions', '212'),
+                exact: true,
+                sidebar: "tutorialSidebar"
+              },
+              {
+                path: '/technical-knowledge/java/interviews/java-project-explanation-interview',
+                component: ComponentCreator('/technical-knowledge/java/interviews/java-project-explanation-interview', '54a'),
+                exact: true,
+                sidebar: "tutorialSidebar"
+              },
+              {
+                path: '/technical-knowledge/java/interviews/jdk-jre-jvm-interview-questions',
+                component: ComponentCreator('/technical-knowledge/java/interviews/jdk-jre-jvm-interview-questions', 'fba'),
+                exact: true,
+                sidebar: "tutorialSidebar"
+              },
+              {
                 path: '/technical-knowledge/java/java-aqs-internals',
                 component: ComponentCreator('/technical-knowledge/java/java-aqs-internals', '63b'),
                 exact: true,
@@ -16616,13 +16927,13 @@ export default [
               },
               {
                 path: '/technical-knowledge/java/java-collections',
-                component: ComponentCreator('/technical-knowledge/java/java-collections', 'de9'),
+                component: ComponentCreator('/technical-knowledge/java/java-collections', '0cc'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/technical-knowledge/java/java-concurrency',
-                component: ComponentCreator('/technical-knowledge/java/java-concurrency', '6e0'),
+                component: ComponentCreator('/technical-knowledge/java/java-concurrency', 'ce0'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
@@ -16676,7 +16987,7 @@ export default [
               },
               {
                 path: '/technical-knowledge/java/java-interview-questions',
-                component: ComponentCreator('/technical-knowledge/java/java-interview-questions', 'b5b'),
+                component: ComponentCreator('/technical-knowledge/java/java-interview-questions', '77f'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
@@ -16694,7 +17005,7 @@ export default [
               },
               {
                 path: '/technical-knowledge/java/java-jmm-memory-model',
-                component: ComponentCreator('/technical-knowledge/java/java-jmm-memory-model', '934'),
+                component: ComponentCreator('/technical-knowledge/java/java-jmm-memory-model', 'c6e'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
@@ -16718,7 +17029,7 @@ export default [
               },
               {
                 path: '/technical-knowledge/java/java-locks',
-                component: ComponentCreator('/technical-knowledge/java/java-locks', '1f7'),
+                component: ComponentCreator('/technical-knowledge/java/java-locks', '756'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
@@ -16754,7 +17065,7 @@ export default [
               },
               {
                 path: '/technical-knowledge/java/java-oop',
-                component: ComponentCreator('/technical-knowledge/java/java-oop', '669'),
+                component: ComponentCreator('/technical-knowledge/java/java-oop', '2a5'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
@@ -16784,13 +17095,205 @@ export default [
               },
               {
                 path: '/technical-knowledge/java/java-virtual-threads',
-                component: ComponentCreator('/technical-knowledge/java/java-virtual-threads', 'f66'),
+                component: ComponentCreator('/technical-knowledge/java/java-virtual-threads', '9c7'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/technical-knowledge/java/java-zero-copy-serialization',
                 component: ComponentCreator('/technical-knowledge/java/java-zero-copy-serialization', '569'),
+                exact: true,
+                sidebar: "tutorialSidebar"
+              },
+              {
+                path: '/technical-knowledge/java/mock-interviews/fresher-1-2-years/fresher-1-2-yrs-vol-1',
+                component: ComponentCreator('/technical-knowledge/java/mock-interviews/fresher-1-2-years/fresher-1-2-yrs-vol-1', 'df2'),
+                exact: true,
+                sidebar: "tutorialSidebar"
+              },
+              {
+                path: '/technical-knowledge/java/mock-interviews/fresher-1-2-years/fresher-1-2-yrs-vol-2',
+                component: ComponentCreator('/technical-knowledge/java/mock-interviews/fresher-1-2-years/fresher-1-2-yrs-vol-2', '48a'),
+                exact: true,
+                sidebar: "tutorialSidebar"
+              },
+              {
+                path: '/technical-knowledge/java/mock-interviews/fresher-1-2-years/fresher-1-2-yrs-vol-3',
+                component: ComponentCreator('/technical-knowledge/java/mock-interviews/fresher-1-2-years/fresher-1-2-yrs-vol-3', 'b43'),
+                exact: true,
+                sidebar: "tutorialSidebar"
+              },
+              {
+                path: '/technical-knowledge/java/mock-interviews/mid-level-3-years/mid-level-3-yrs-vol-1',
+                component: ComponentCreator('/technical-knowledge/java/mock-interviews/mid-level-3-years/mid-level-3-yrs-vol-1', '4d0'),
+                exact: true,
+                sidebar: "tutorialSidebar"
+              },
+              {
+                path: '/technical-knowledge/java/mock-interviews/mid-level-3-years/mid-level-3-yrs-vol-2',
+                component: ComponentCreator('/technical-knowledge/java/mock-interviews/mid-level-3-years/mid-level-3-yrs-vol-2', 'ef4'),
+                exact: true,
+                sidebar: "tutorialSidebar"
+              },
+              {
+                path: '/technical-knowledge/java/mock-interviews/mid-level-3-years/mid-level-3-yrs-vol-3',
+                component: ComponentCreator('/technical-knowledge/java/mock-interviews/mid-level-3-years/mid-level-3-yrs-vol-3', 'aa0'),
+                exact: true,
+                sidebar: "tutorialSidebar"
+              },
+              {
+                path: '/technical-knowledge/java/mock-interviews/mid-level-3-years/mid-level-3-yrs-vol-4',
+                component: ComponentCreator('/technical-knowledge/java/mock-interviews/mid-level-3-years/mid-level-3-yrs-vol-4', 'a25'),
+                exact: true,
+                sidebar: "tutorialSidebar"
+              },
+              {
+                path: '/technical-knowledge/java/mock-interviews/mid-level-3-years/mid-level-3-yrs-vol-5',
+                component: ComponentCreator('/technical-knowledge/java/mock-interviews/mid-level-3-years/mid-level-3-yrs-vol-5', 'a20'),
+                exact: true,
+                sidebar: "tutorialSidebar"
+              },
+              {
+                path: '/technical-knowledge/java/mock-interviews/mid-level-3-years/mid-level-3-yrs-vol-6',
+                component: ComponentCreator('/technical-knowledge/java/mock-interviews/mid-level-3-years/mid-level-3-yrs-vol-6', '937'),
+                exact: true,
+                sidebar: "tutorialSidebar"
+              },
+              {
+                path: '/technical-knowledge/java/mock-interviews/mid-senior-4-years/mid-senior-4-yrs-vol-1',
+                component: ComponentCreator('/technical-knowledge/java/mock-interviews/mid-senior-4-years/mid-senior-4-yrs-vol-1', 'a21'),
+                exact: true,
+                sidebar: "tutorialSidebar"
+              },
+              {
+                path: '/technical-knowledge/java/mock-interviews/mid-senior-4-years/mid-senior-4-yrs-vol-2',
+                component: ComponentCreator('/technical-knowledge/java/mock-interviews/mid-senior-4-years/mid-senior-4-yrs-vol-2', 'b56'),
+                exact: true,
+                sidebar: "tutorialSidebar"
+              },
+              {
+                path: '/technical-knowledge/java/mock-interviews/mid-senior-4-years/mid-senior-4-yrs-vol-3',
+                component: ComponentCreator('/technical-knowledge/java/mock-interviews/mid-senior-4-years/mid-senior-4-yrs-vol-3', '238'),
+                exact: true,
+                sidebar: "tutorialSidebar"
+              },
+              {
+                path: '/technical-knowledge/java/mock-interviews/mid-senior-4-years/mid-senior-4-yrs-vol-4',
+                component: ComponentCreator('/technical-knowledge/java/mock-interviews/mid-senior-4-years/mid-senior-4-yrs-vol-4', '154'),
+                exact: true,
+                sidebar: "tutorialSidebar"
+              },
+              {
+                path: '/technical-knowledge/java/mock-interviews/senior-5-7-years/senior-5-7-yrs-vol-1',
+                component: ComponentCreator('/technical-knowledge/java/mock-interviews/senior-5-7-years/senior-5-7-yrs-vol-1', 'db0'),
+                exact: true,
+                sidebar: "tutorialSidebar"
+              },
+              {
+                path: '/technical-knowledge/java/mock-interviews/senior-5-7-years/senior-5-7-yrs-vol-2',
+                component: ComponentCreator('/technical-knowledge/java/mock-interviews/senior-5-7-years/senior-5-7-yrs-vol-2', 'a22'),
+                exact: true,
+                sidebar: "tutorialSidebar"
+              },
+              {
+                path: '/technical-knowledge/java/mock-interviews/senior-5-7-years/senior-5-7-yrs-vol-3',
+                component: ComponentCreator('/technical-knowledge/java/mock-interviews/senior-5-7-years/senior-5-7-yrs-vol-3', '022'),
+                exact: true,
+                sidebar: "tutorialSidebar"
+              },
+              {
+                path: '/technical-knowledge/java/mock-interviews/senior-5-7-years/senior-5-7-yrs-vol-4',
+                component: ComponentCreator('/technical-knowledge/java/mock-interviews/senior-5-7-years/senior-5-7-yrs-vol-4', '7f2'),
+                exact: true,
+                sidebar: "tutorialSidebar"
+              },
+              {
+                path: '/technical-knowledge/java/mock-interviews/senior-8-plus-years/senior-10-yrs-best-skills-marathon',
+                component: ComponentCreator('/technical-knowledge/java/mock-interviews/senior-8-plus-years/senior-10-yrs-best-skills-marathon', '7ae'),
+                exact: true,
+                sidebar: "tutorialSidebar"
+              },
+              {
+                path: '/technical-knowledge/java/mock-interviews/senior-8-plus-years/senior-10-yrs-lead-developer-interview',
+                component: ComponentCreator('/technical-knowledge/java/mock-interviews/senior-8-plus-years/senior-10-yrs-lead-developer-interview', 'e4a'),
+                exact: true,
+                sidebar: "tutorialSidebar"
+              },
+              {
+                path: '/technical-knowledge/java/mock-interviews/senior-8-plus-years/senior-10-yrs-mock-interview-1',
+                component: ComponentCreator('/technical-knowledge/java/mock-interviews/senior-8-plus-years/senior-10-yrs-mock-interview-1', '036'),
+                exact: true,
+                sidebar: "tutorialSidebar"
+              },
+              {
+                path: '/technical-knowledge/java/mock-interviews/senior-8-plus-years/senior-10-yrs-mock-interview-2-dont-miss',
+                component: ComponentCreator('/technical-knowledge/java/mock-interviews/senior-8-plus-years/senior-10-yrs-mock-interview-2-dont-miss', '31e'),
+                exact: true,
+                sidebar: "tutorialSidebar"
+              },
+              {
+                path: '/technical-knowledge/java/mock-interviews/senior-8-plus-years/senior-11-5-yrs-mock-interview',
+                component: ComponentCreator('/technical-knowledge/java/mock-interviews/senior-8-plus-years/senior-11-5-yrs-mock-interview', '302'),
+                exact: true,
+                sidebar: "tutorialSidebar"
+              },
+              {
+                path: '/technical-knowledge/java/mock-interviews/senior-8-plus-years/senior-11-yrs-mock-interview-1',
+                component: ComponentCreator('/technical-knowledge/java/mock-interviews/senior-8-plus-years/senior-11-yrs-mock-interview-1', '90c'),
+                exact: true,
+                sidebar: "tutorialSidebar"
+              },
+              {
+                path: '/technical-knowledge/java/mock-interviews/senior-8-plus-years/senior-11-yrs-mock-interview-2',
+                component: ComponentCreator('/technical-knowledge/java/mock-interviews/senior-8-plus-years/senior-11-yrs-mock-interview-2', '08e'),
+                exact: true,
+                sidebar: "tutorialSidebar"
+              },
+              {
+                path: '/technical-knowledge/java/mock-interviews/senior-8-plus-years/senior-13-yrs-mock-interview',
+                component: ComponentCreator('/technical-knowledge/java/mock-interviews/senior-8-plus-years/senior-13-yrs-mock-interview', '036'),
+                exact: true,
+                sidebar: "tutorialSidebar"
+              },
+              {
+                path: '/technical-knowledge/java/mock-interviews/senior-8-plus-years/senior-15-yrs-tricky-spring-boot',
+                component: ComponentCreator('/technical-knowledge/java/mock-interviews/senior-8-plus-years/senior-15-yrs-tricky-spring-boot', '26e'),
+                exact: true,
+                sidebar: "tutorialSidebar"
+              },
+              {
+                path: '/technical-knowledge/java/mock-interviews/senior-8-plus-years/senior-18-yrs-architect-interview',
+                component: ComponentCreator('/technical-knowledge/java/mock-interviews/senior-8-plus-years/senior-18-yrs-architect-interview', '70d'),
+                exact: true,
+                sidebar: "tutorialSidebar"
+              },
+              {
+                path: '/technical-knowledge/java/mock-interviews/senior-8-plus-years/senior-8-yrs-mock-interview',
+                component: ComponentCreator('/technical-knowledge/java/mock-interviews/senior-8-plus-years/senior-8-yrs-mock-interview', 'fc4'),
+                exact: true,
+                sidebar: "tutorialSidebar"
+              },
+              {
+                path: '/technical-knowledge/java/mock-interviews/senior-8-plus-years/senior-9-5-yrs-mock-interview',
+                component: ComponentCreator('/technical-knowledge/java/mock-interviews/senior-8-plus-years/senior-9-5-yrs-mock-interview', '0c1'),
+                exact: true,
+                sidebar: "tutorialSidebar"
+              },
+              {
+                path: '/technical-knowledge/java/mock-interviews/senior-8-plus-years/senior-9-yrs-mock-interview-1',
+                component: ComponentCreator('/technical-knowledge/java/mock-interviews/senior-8-plus-years/senior-9-yrs-mock-interview-1', '27d'),
+                exact: true,
+                sidebar: "tutorialSidebar"
+              },
+              {
+                path: '/technical-knowledge/java/mock-interviews/senior-8-plus-years/senior-9-yrs-mock-interview-2',
+                component: ComponentCreator('/technical-knowledge/java/mock-interviews/senior-8-plus-years/senior-9-yrs-mock-interview-2', '8b8'),
+                exact: true,
+                sidebar: "tutorialSidebar"
+              },
+              {
+                path: '/technical-knowledge/java/mock-interviews/senior-8-plus-years/senior-9-yrs-mock-interview-3-dont-miss',
+                component: ComponentCreator('/technical-knowledge/java/mock-interviews/senior-8-plus-years/senior-9-yrs-mock-interview-3-dont-miss', '9c7'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
@@ -16808,31 +17311,31 @@ export default [
               },
               {
                 path: '/technical-knowledge/kafka/advanced/exactly-once-vs-dedup',
-                component: ComponentCreator('/technical-knowledge/kafka/advanced/exactly-once-vs-dedup', '16b'),
+                component: ComponentCreator('/technical-knowledge/kafka/advanced/exactly-once-vs-dedup', 'ad3'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/technical-knowledge/kafka/advanced/kafka-connect',
-                component: ComponentCreator('/technical-knowledge/kafka/advanced/kafka-connect', '408'),
+                component: ComponentCreator('/technical-knowledge/kafka/advanced/kafka-connect', '1f5'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/technical-knowledge/kafka/advanced/kafka-connect-smts',
-                component: ComponentCreator('/technical-knowledge/kafka/advanced/kafka-connect-smts', 'bc7'),
+                component: ComponentCreator('/technical-knowledge/kafka/advanced/kafka-connect-smts', '890'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/technical-knowledge/kafka/advanced/kafka-data-governance',
-                component: ComponentCreator('/technical-knowledge/kafka/advanced/kafka-data-governance', '3d7'),
+                component: ComponentCreator('/technical-knowledge/kafka/advanced/kafka-data-governance', '53f'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/technical-knowledge/kafka/advanced/kafka-exactly-once',
-                component: ComponentCreator('/technical-knowledge/kafka/advanced/kafka-exactly-once', 'a90'),
+                component: ComponentCreator('/technical-knowledge/kafka/advanced/kafka-exactly-once', '36a'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
@@ -16850,25 +17353,25 @@ export default [
               },
               {
                 path: '/technical-knowledge/kafka/advanced/kafka-performance-tuning',
-                component: ComponentCreator('/technical-knowledge/kafka/advanced/kafka-performance-tuning', 'f7c'),
+                component: ComponentCreator('/technical-knowledge/kafka/advanced/kafka-performance-tuning', 'fb5'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/technical-knowledge/kafka/advanced/kafka-security-acls',
-                component: ComponentCreator('/technical-knowledge/kafka/advanced/kafka-security-acls', 'ebb'),
+                component: ComponentCreator('/technical-knowledge/kafka/advanced/kafka-security-acls', '375'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/technical-knowledge/kafka/advanced/kafka-security-authentication',
-                component: ComponentCreator('/technical-knowledge/kafka/advanced/kafka-security-authentication', 'afc'),
+                component: ComponentCreator('/technical-knowledge/kafka/advanced/kafka-security-authentication', '03c'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/technical-knowledge/kafka/advanced/kafka-security-best-practices',
-                component: ComponentCreator('/technical-knowledge/kafka/advanced/kafka-security-best-practices', '650'),
+                component: ComponentCreator('/technical-knowledge/kafka/advanced/kafka-security-best-practices', '915'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
@@ -16880,7 +17383,7 @@ export default [
               },
               {
                 path: '/technical-knowledge/kafka/advanced/kafka-throughput-optimization',
-                component: ComponentCreator('/technical-knowledge/kafka/advanced/kafka-throughput-optimization', 'b86'),
+                component: ComponentCreator('/technical-knowledge/kafka/advanced/kafka-throughput-optimization', 'a7f'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
@@ -16892,13 +17395,13 @@ export default [
               },
               {
                 path: '/technical-knowledge/kafka/advanced/order-messages',
-                component: ComponentCreator('/technical-knowledge/kafka/advanced/order-messages', '26f'),
+                component: ComponentCreator('/technical-knowledge/kafka/advanced/order-messages', '855'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/technical-knowledge/kafka/advanced/processing-and-ordering',
-                component: ComponentCreator('/technical-knowledge/kafka/advanced/processing-and-ordering', '890'),
+                component: ComponentCreator('/technical-knowledge/kafka/advanced/processing-and-ordering', '539'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
@@ -16910,7 +17413,7 @@ export default [
               },
               {
                 path: '/technical-knowledge/kafka/advanced/schema-registry',
-                component: ComponentCreator('/technical-knowledge/kafka/advanced/schema-registry', '36c'),
+                component: ComponentCreator('/technical-knowledge/kafka/advanced/schema-registry', 'e0e'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
@@ -16928,7 +17431,7 @@ export default [
               },
               {
                 path: '/technical-knowledge/kafka/consumer/consumer-overview',
-                component: ComponentCreator('/technical-knowledge/kafka/consumer/consumer-overview', '84d'),
+                component: ComponentCreator('/technical-knowledge/kafka/consumer/consumer-overview', '9b0'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
@@ -16946,25 +17449,25 @@ export default [
               },
               {
                 path: '/technical-knowledge/kafka/core/kafka-overview',
-                component: ComponentCreator('/technical-knowledge/kafka/core/kafka-overview', '55c'),
+                component: ComponentCreator('/technical-knowledge/kafka/core/kafka-overview', '42c'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/technical-knowledge/kafka/core/kafka-partitioning-strategies',
-                component: ComponentCreator('/technical-knowledge/kafka/core/kafka-partitioning-strategies', '64f'),
+                component: ComponentCreator('/technical-knowledge/kafka/core/kafka-partitioning-strategies', '3e7'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/technical-knowledge/kafka/core/kafka-producers-consumers',
-                component: ComponentCreator('/technical-knowledge/kafka/core/kafka-producers-consumers', '9aa'),
+                component: ComponentCreator('/technical-knowledge/kafka/core/kafka-producers-consumers', '099'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/technical-knowledge/kafka/core/kafka-vs-rabbitmq',
-                component: ComponentCreator('/technical-knowledge/kafka/core/kafka-vs-rabbitmq', '2c1'),
+                component: ComponentCreator('/technical-knowledge/kafka/core/kafka-vs-rabbitmq', 'de9'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
@@ -17029,8 +17532,14 @@ export default [
                 sidebar: "tutorialSidebar"
               },
               {
+                path: '/technical-knowledge/kafka/interview/kafka-scenario-based-interview-questions',
+                component: ComponentCreator('/technical-knowledge/kafka/interview/kafka-scenario-based-interview-questions', '71c'),
+                exact: true,
+                sidebar: "tutorialSidebar"
+              },
+              {
                 path: '/technical-knowledge/kafka/intro',
-                component: ComponentCreator('/technical-knowledge/kafka/intro', 'dbd'),
+                component: ComponentCreator('/technical-knowledge/kafka/intro', 'aba'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
@@ -17048,19 +17557,19 @@ export default [
               },
               {
                 path: '/technical-knowledge/kafka/producer/producer-idempotency',
-                component: ComponentCreator('/technical-knowledge/kafka/producer/producer-idempotency', 'e8c'),
+                component: ComponentCreator('/technical-knowledge/kafka/producer/producer-idempotency', '409'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/technical-knowledge/kafka/producer/producer-overview',
-                component: ComponentCreator('/technical-knowledge/kafka/producer/producer-overview', 'ce8'),
+                component: ComponentCreator('/technical-knowledge/kafka/producer/producer-overview', '385'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/technical-knowledge/kafka/producer/producer-transactions',
-                component: ComponentCreator('/technical-knowledge/kafka/producer/producer-transactions', '1df'),
+                component: ComponentCreator('/technical-knowledge/kafka/producer/producer-transactions', 'ebd'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
@@ -17126,55 +17635,55 @@ export default [
               },
               {
                 path: '/technical-knowledge/low-level-design/concurrency/coordination',
-                component: ComponentCreator('/technical-knowledge/low-level-design/concurrency/coordination', '67f'),
+                component: ComponentCreator('/technical-knowledge/low-level-design/concurrency/coordination', '835'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/technical-knowledge/low-level-design/concurrency/correctness',
-                component: ComponentCreator('/technical-knowledge/low-level-design/concurrency/correctness', '78b'),
+                component: ComponentCreator('/technical-knowledge/low-level-design/concurrency/correctness', 'cdb'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/technical-knowledge/low-level-design/concurrency/scarcity',
-                component: ComponentCreator('/technical-knowledge/low-level-design/concurrency/scarcity', '099'),
+                component: ComponentCreator('/technical-knowledge/low-level-design/concurrency/scarcity', '502'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/technical-knowledge/low-level-design/design-patterns/behavioral',
-                component: ComponentCreator('/technical-knowledge/low-level-design/design-patterns/behavioral', 'ac4'),
+                component: ComponentCreator('/technical-knowledge/low-level-design/design-patterns/behavioral', '1a6'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/technical-knowledge/low-level-design/design-patterns/creational',
-                component: ComponentCreator('/technical-knowledge/low-level-design/design-patterns/creational', 'cfa'),
+                component: ComponentCreator('/technical-knowledge/low-level-design/design-patterns/creational', 'cd8'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/technical-knowledge/low-level-design/design-patterns/overview',
-                component: ComponentCreator('/technical-knowledge/low-level-design/design-patterns/overview', 'b25'),
+                component: ComponentCreator('/technical-knowledge/low-level-design/design-patterns/overview', '23c'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/technical-knowledge/low-level-design/design-patterns/structural',
-                component: ComponentCreator('/technical-knowledge/low-level-design/design-patterns/structural', 'd31'),
+                component: ComponentCreator('/technical-knowledge/low-level-design/design-patterns/structural', 'dc0'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/technical-knowledge/low-level-design/oop/concepts',
-                component: ComponentCreator('/technical-knowledge/low-level-design/oop/concepts', '77b'),
+                component: ComponentCreator('/technical-knowledge/low-level-design/oop/concepts', '91c'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/technical-knowledge/low-level-design/oop/principles',
-                component: ComponentCreator('/technical-knowledge/low-level-design/oop/principles', '6bf'),
+                component: ComponentCreator('/technical-knowledge/low-level-design/oop/principles', '6f7'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
@@ -17234,7 +17743,7 @@ export default [
               },
               {
                 path: '/technical-knowledge/networking/api-authentication-security',
-                component: ComponentCreator('/technical-knowledge/networking/api-authentication-security', '1e4'),
+                component: ComponentCreator('/technical-knowledge/networking/api-authentication-security', '35f'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
@@ -17258,7 +17767,7 @@ export default [
               },
               {
                 path: '/technical-knowledge/networking/ip-addressing-routing',
-                component: ComponentCreator('/technical-knowledge/networking/ip-addressing-routing', 'dd0'),
+                component: ComponentCreator('/technical-knowledge/networking/ip-addressing-routing', 'fc3'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
@@ -17300,7 +17809,7 @@ export default [
               },
               {
                 path: '/technical-knowledge/networking/proxies-nat-firewalls',
-                component: ComponentCreator('/technical-knowledge/networking/proxies-nat-firewalls', '4ad'),
+                component: ComponentCreator('/technical-knowledge/networking/proxies-nat-firewalls', '3ee'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
@@ -17372,13 +17881,13 @@ export default [
               },
               {
                 path: '/technical-knowledge/operating-systems/processes-and-threads',
-                component: ComponentCreator('/technical-knowledge/operating-systems/processes-and-threads', '2b1'),
+                component: ComponentCreator('/technical-knowledge/operating-systems/processes-and-threads', '422'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/technical-knowledge/operating-systems/synchronization-and-deadlocks',
-                component: ComponentCreator('/technical-knowledge/operating-systems/synchronization-and-deadlocks', '901'),
+                component: ComponentCreator('/technical-knowledge/operating-systems/synchronization-and-deadlocks', 'cab'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
@@ -17402,7 +17911,7 @@ export default [
               },
               {
                 path: '/technical-knowledge/redis/redis-clustering-replication',
-                component: ComponentCreator('/technical-knowledge/redis/redis-clustering-replication', 'e28'),
+                component: ComponentCreator('/technical-knowledge/redis/redis-clustering-replication', '355'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
@@ -17414,19 +17923,19 @@ export default [
               },
               {
                 path: '/technical-knowledge/redis/redis-distributed-cache',
-                component: ComponentCreator('/technical-knowledge/redis/redis-distributed-cache', '73e'),
+                component: ComponentCreator('/technical-knowledge/redis/redis-distributed-cache', 'ff8'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/technical-knowledge/redis/redis-distributed-lock',
-                component: ComponentCreator('/technical-knowledge/redis/redis-distributed-lock', '4fe'),
+                component: ComponentCreator('/technical-knowledge/redis/redis-distributed-lock', '815'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/technical-knowledge/redis/redis-eviction-policies',
-                component: ComponentCreator('/technical-knowledge/redis/redis-eviction-policies', '587'),
+                component: ComponentCreator('/technical-knowledge/redis/redis-eviction-policies', 'd58'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
@@ -17444,7 +17953,7 @@ export default [
               },
               {
                 path: '/technical-knowledge/redis/redis-overview',
-                component: ComponentCreator('/technical-knowledge/redis/redis-overview', 'd62'),
+                component: ComponentCreator('/technical-knowledge/redis/redis-overview', 'e5a'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
@@ -17468,7 +17977,7 @@ export default [
               },
               {
                 path: '/technical-knowledge/redis/redis-rate-limiting',
-                component: ComponentCreator('/technical-knowledge/redis/redis-rate-limiting', '892'),
+                component: ComponentCreator('/technical-knowledge/redis/redis-rate-limiting', '680'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
@@ -17498,13 +18007,13 @@ export default [
               },
               {
                 path: '/technical-knowledge/security/authentication-authorization',
-                component: ComponentCreator('/technical-knowledge/security/authentication-authorization', 'eef'),
+                component: ComponentCreator('/technical-knowledge/security/authentication-authorization', 'dc8'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/technical-knowledge/security/cookies-vs-sessions-vs-jwt',
-                component: ComponentCreator('/technical-knowledge/security/cookies-vs-sessions-vs-jwt', 'd0e'),
+                component: ComponentCreator('/technical-knowledge/security/cookies-vs-sessions-vs-jwt', '01c'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
@@ -17534,7 +18043,7 @@ export default [
               },
               {
                 path: '/technical-knowledge/security/jwt-oauth2-oidc-deep-dive',
-                component: ComponentCreator('/technical-knowledge/security/jwt-oauth2-oidc-deep-dive', '42b'),
+                component: ComponentCreator('/technical-knowledge/security/jwt-oauth2-oidc-deep-dive', '1a3'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
@@ -17558,7 +18067,7 @@ export default [
               },
               {
                 path: '/technical-knowledge/security/refresh-token-security-invalidation',
-                component: ComponentCreator('/technical-knowledge/security/refresh-token-security-invalidation', '770'),
+                component: ComponentCreator('/technical-knowledge/security/refresh-token-security-invalidation', '984'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
@@ -17582,37 +18091,37 @@ export default [
               },
               {
                 path: '/technical-knowledge/solid',
-                component: ComponentCreator('/technical-knowledge/solid', '1ba'),
+                component: ComponentCreator('/technical-knowledge/solid', 'fc0'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/technical-knowledge/solid/dependency-inversion',
-                component: ComponentCreator('/technical-knowledge/solid/dependency-inversion', 'ae5'),
+                component: ComponentCreator('/technical-knowledge/solid/dependency-inversion', 'f73'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/technical-knowledge/solid/interface-segregation',
-                component: ComponentCreator('/technical-knowledge/solid/interface-segregation', 'f3b'),
+                component: ComponentCreator('/technical-knowledge/solid/interface-segregation', '597'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/technical-knowledge/solid/liskov-substitution',
-                component: ComponentCreator('/technical-knowledge/solid/liskov-substitution', 'ea0'),
+                component: ComponentCreator('/technical-knowledge/solid/liskov-substitution', '363'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/technical-knowledge/solid/open-closed',
-                component: ComponentCreator('/technical-knowledge/solid/open-closed', '275'),
+                component: ComponentCreator('/technical-knowledge/solid/open-closed', '521'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/technical-knowledge/solid/single-responsibility',
-                component: ComponentCreator('/technical-knowledge/solid/single-responsibility', '63a'),
+                component: ComponentCreator('/technical-knowledge/solid/single-responsibility', '0ed'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
@@ -17636,7 +18145,7 @@ export default [
               },
               {
                 path: '/technical-knowledge/splunk/splunk-fundamentals',
-                component: ComponentCreator('/technical-knowledge/splunk/splunk-fundamentals', '7d2'),
+                component: ComponentCreator('/technical-knowledge/splunk/splunk-fundamentals', '709'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
@@ -17665,14 +18174,26 @@ export default [
                 sidebar: "tutorialSidebar"
               },
               {
+                path: '/technical-knowledge/spring/spring-aop-proxies-interview-questions',
+                component: ComponentCreator('/technical-knowledge/spring/spring-aop-proxies-interview-questions', '3e7'),
+                exact: true,
+                sidebar: "tutorialSidebar"
+              },
+              {
                 path: '/technical-knowledge/spring/spring-batch',
                 component: ComponentCreator('/technical-knowledge/spring/spring-batch', '48a'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
+                path: '/technical-knowledge/spring/spring-beans-interview-questions',
+                component: ComponentCreator('/technical-knowledge/spring/spring-beans-interview-questions', '251'),
+                exact: true,
+                sidebar: "tutorialSidebar"
+              },
+              {
                 path: '/technical-knowledge/spring/spring-boot',
-                component: ComponentCreator('/technical-knowledge/spring/spring-boot', 'ea6'),
+                component: ComponentCreator('/technical-knowledge/spring/spring-boot', '775'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
@@ -17702,7 +18223,19 @@ export default [
               },
               {
                 path: '/technical-knowledge/spring/spring-boot-interview-questions',
-                component: ComponentCreator('/technical-knowledge/spring/spring-boot-interview-questions', 'c0b'),
+                component: ComponentCreator('/technical-knowledge/spring/spring-boot-interview-questions', '403'),
+                exact: true,
+                sidebar: "tutorialSidebar"
+              },
+              {
+                path: '/technical-knowledge/spring/spring-boot-top-40-scenarios-2-5-yrs',
+                component: ComponentCreator('/technical-knowledge/spring/spring-boot-top-40-scenarios-2-5-yrs', '53a'),
+                exact: true,
+                sidebar: "tutorialSidebar"
+              },
+              {
+                path: '/technical-knowledge/spring/spring-boot-top-40-scenarios-5-10-yrs',
+                component: ComponentCreator('/technical-knowledge/spring/spring-boot-top-40-scenarios-5-10-yrs', '229'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
@@ -17738,7 +18271,7 @@ export default [
               },
               {
                 path: '/technical-knowledge/spring/spring-exception-handling',
-                component: ComponentCreator('/technical-knowledge/spring/spring-exception-handling', 'd40'),
+                component: ComponentCreator('/technical-knowledge/spring/spring-exception-handling', '450'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
@@ -17757,6 +18290,12 @@ export default [
               {
                 path: '/technical-knowledge/spring/spring-interview-questions',
                 component: ComponentCreator('/technical-knowledge/spring/spring-interview-questions', '108'),
+                exact: true,
+                sidebar: "tutorialSidebar"
+              },
+              {
+                path: '/technical-knowledge/spring/spring-ioc-di-interview-questions',
+                component: ComponentCreator('/technical-knowledge/spring/spring-ioc-di-interview-questions', '19e'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
@@ -17786,7 +18325,7 @@ export default [
               },
               {
                 path: '/technical-knowledge/system-design/16-concurrency-concepts-master-guide',
-                component: ComponentCreator('/technical-knowledge/system-design/16-concurrency-concepts-master-guide', '3b5'),
+                component: ComponentCreator('/technical-knowledge/system-design/16-concurrency-concepts-master-guide', 'f98'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
@@ -17810,7 +18349,7 @@ export default [
               },
               {
                 path: '/technical-knowledge/system-design/api-design',
-                component: ComponentCreator('/technical-knowledge/system-design/api-design', '204'),
+                component: ComponentCreator('/technical-knowledge/system-design/api-design', '0de'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
@@ -17840,13 +18379,13 @@ export default [
               },
               {
                 path: '/technical-knowledge/system-design/bulkhead-pattern',
-                component: ComponentCreator('/technical-knowledge/system-design/bulkhead-pattern', '677'),
+                component: ComponentCreator('/technical-knowledge/system-design/bulkhead-pattern', '2b3'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/technical-knowledge/system-design/caching-strategies',
-                component: ComponentCreator('/technical-knowledge/system-design/caching-strategies', '4bd'),
+                component: ComponentCreator('/technical-knowledge/system-design/caching-strategies', 'f8b'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
@@ -17888,7 +18427,7 @@ export default [
               },
               {
                 path: '/technical-knowledge/system-design/circuit-breaker-pattern',
-                component: ComponentCreator('/technical-knowledge/system-design/circuit-breaker-pattern', 'f4a'),
+                component: ComponentCreator('/technical-knowledge/system-design/circuit-breaker-pattern', '047'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
@@ -17906,13 +18445,13 @@ export default [
               },
               {
                 path: '/technical-knowledge/system-design/concurrency-async-threading-models',
-                component: ComponentCreator('/technical-knowledge/system-design/concurrency-async-threading-models', '7d6'),
+                component: ComponentCreator('/technical-knowledge/system-design/concurrency-async-threading-models', '268'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/technical-knowledge/system-design/consistent-hashing-deep-dive',
-                component: ComponentCreator('/technical-knowledge/system-design/consistent-hashing-deep-dive', '0b6'),
+                component: ComponentCreator('/technical-knowledge/system-design/consistent-hashing-deep-dive', '9fe'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
@@ -17942,7 +18481,7 @@ export default [
               },
               {
                 path: '/technical-knowledge/system-design/data-driven-vs-event-driven',
-                component: ComponentCreator('/technical-knowledge/system-design/data-driven-vs-event-driven', 'cfb'),
+                component: ComponentCreator('/technical-knowledge/system-design/data-driven-vs-event-driven', 'f6d'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
@@ -17954,19 +18493,19 @@ export default [
               },
               {
                 path: '/technical-knowledge/system-design/database-resharding-strategies',
-                component: ComponentCreator('/technical-knowledge/system-design/database-resharding-strategies', 'd0b'),
+                component: ComponentCreator('/technical-knowledge/system-design/database-resharding-strategies', '52f'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/technical-knowledge/system-design/ddia-11-system-design-lessons',
-                component: ComponentCreator('/technical-knowledge/system-design/ddia-11-system-design-lessons', '020'),
+                component: ComponentCreator('/technical-knowledge/system-design/ddia-11-system-design-lessons', 'cf6'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/technical-knowledge/system-design/dead-letter-queue',
-                component: ComponentCreator('/technical-knowledge/system-design/dead-letter-queue', '18c'),
+                component: ComponentCreator('/technical-knowledge/system-design/dead-letter-queue', '40a'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
@@ -17990,7 +18529,7 @@ export default [
               },
               {
                 path: '/technical-knowledge/system-design/distributed-transactions',
-                component: ComponentCreator('/technical-knowledge/system-design/distributed-transactions', 'c49'),
+                component: ComponentCreator('/technical-knowledge/system-design/distributed-transactions', '0bf'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
@@ -18002,13 +18541,13 @@ export default [
               },
               {
                 path: '/technical-knowledge/system-design/envoy-proxy',
-                component: ComponentCreator('/technical-knowledge/system-design/envoy-proxy', 'cc9'),
+                component: ComponentCreator('/technical-knowledge/system-design/envoy-proxy', 'fa5'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/technical-knowledge/system-design/event-driven-microservices',
-                component: ComponentCreator('/technical-knowledge/system-design/event-driven-microservices', '89d'),
+                component: ComponentCreator('/technical-knowledge/system-design/event-driven-microservices', '9bf'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
@@ -18050,7 +18589,7 @@ export default [
               },
               {
                 path: '/technical-knowledge/system-design/kubernetes-networking',
-                component: ComponentCreator('/technical-knowledge/system-design/kubernetes-networking', 'a6e'),
+                component: ComponentCreator('/technical-knowledge/system-design/kubernetes-networking', 'bb5'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
@@ -18062,19 +18601,19 @@ export default [
               },
               {
                 path: '/technical-knowledge/system-design/load-balancing-reliability',
-                component: ComponentCreator('/technical-knowledge/system-design/load-balancing-reliability', 'ea3'),
+                component: ComponentCreator('/technical-knowledge/system-design/load-balancing-reliability', '9bf'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/technical-knowledge/system-design/log-aggregation',
-                component: ComponentCreator('/technical-knowledge/system-design/log-aggregation', '6a5'),
+                component: ComponentCreator('/technical-knowledge/system-design/log-aggregation', 'dfd'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/technical-knowledge/system-design/long-running-tasks',
-                component: ComponentCreator('/technical-knowledge/system-design/long-running-tasks', '67d'),
+                component: ComponentCreator('/technical-knowledge/system-design/long-running-tasks', '638'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
@@ -18086,7 +18625,7 @@ export default [
               },
               {
                 path: '/technical-knowledge/system-design/message-queues',
-                component: ComponentCreator('/technical-knowledge/system-design/message-queues', '414'),
+                component: ComponentCreator('/technical-knowledge/system-design/message-queues', 'a39'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
@@ -18097,26 +18636,50 @@ export default [
                 sidebar: "tutorialSidebar"
               },
               {
+                path: '/technical-knowledge/system-design/microservices-60-scenario-interview-questions',
+                component: ComponentCreator('/technical-knowledge/system-design/microservices-60-scenario-interview-questions', 'd3e'),
+                exact: true,
+                sidebar: "tutorialSidebar"
+              },
+              {
+                path: '/technical-knowledge/system-design/microservices-distributed-transactions-saga-interview',
+                component: ComponentCreator('/technical-knowledge/system-design/microservices-distributed-transactions-saga-interview', 'eb6'),
+                exact: true,
+                sidebar: "tutorialSidebar"
+              },
+              {
+                path: '/technical-knowledge/system-design/microservices-full-scenario-interview-questions',
+                component: ComponentCreator('/technical-knowledge/system-design/microservices-full-scenario-interview-questions', '19f'),
+                exact: true,
+                sidebar: "tutorialSidebar"
+              },
+              {
                 path: '/technical-knowledge/system-design/microservices-patterns',
                 component: ComponentCreator('/technical-knowledge/system-design/microservices-patterns', '6c2'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
+                path: '/technical-knowledge/system-design/microservices-tricky-scenario-interview-questions',
+                component: ComponentCreator('/technical-knowledge/system-design/microservices-tricky-scenario-interview-questions', '0fb'),
+                exact: true,
+                sidebar: "tutorialSidebar"
+              },
+              {
                 path: '/technical-knowledge/system-design/mongodb-deep-dive',
-                component: ComponentCreator('/technical-knowledge/system-design/mongodb-deep-dive', '91f'),
+                component: ComponentCreator('/technical-knowledge/system-design/mongodb-deep-dive', 'ec7'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/technical-knowledge/system-design/nginx-internals',
-                component: ComponentCreator('/technical-knowledge/system-design/nginx-internals', '6e2'),
+                component: ComponentCreator('/technical-knowledge/system-design/nginx-internals', '1e8'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/technical-knowledge/system-design/observability',
-                component: ComponentCreator('/technical-knowledge/system-design/observability', '01b'),
+                component: ComponentCreator('/technical-knowledge/system-design/observability', '3cd'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
@@ -18134,19 +18697,19 @@ export default [
               },
               {
                 path: '/technical-knowledge/system-design/opensearch-splunk-migration-guide',
-                component: ComponentCreator('/technical-knowledge/system-design/opensearch-splunk-migration-guide', 'c2a'),
+                component: ComponentCreator('/technical-knowledge/system-design/opensearch-splunk-migration-guide', '7da'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/technical-knowledge/system-design/opentelemetry-sampling-strategies',
-                component: ComponentCreator('/technical-knowledge/system-design/opentelemetry-sampling-strategies', 'e14'),
+                component: ComponentCreator('/technical-knowledge/system-design/opentelemetry-sampling-strategies', '92b'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/technical-knowledge/system-design/outbox-pattern',
-                component: ComponentCreator('/technical-knowledge/system-design/outbox-pattern', '565'),
+                component: ComponentCreator('/technical-knowledge/system-design/outbox-pattern', 'c32'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
@@ -18206,7 +18769,7 @@ export default [
               },
               {
                 path: '/technical-knowledge/system-design/problem-breakdowns/distributed-cache',
-                component: ComponentCreator('/technical-knowledge/system-design/problem-breakdowns/distributed-cache', '01a'),
+                component: ComponentCreator('/technical-knowledge/system-design/problem-breakdowns/distributed-cache', 'dd5'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
@@ -18458,7 +19021,7 @@ export default [
               },
               {
                 path: '/technical-knowledge/system-design/rate-limiting-algorithms',
-                component: ComponentCreator('/technical-knowledge/system-design/rate-limiting-algorithms', '17e'),
+                component: ComponentCreator('/technical-knowledge/system-design/rate-limiting-algorithms', '4c2'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
@@ -18470,25 +19033,25 @@ export default [
               },
               {
                 path: '/technical-knowledge/system-design/resilience-patterns-payments-ticketing',
-                component: ComponentCreator('/technical-knowledge/system-design/resilience-patterns-payments-ticketing', '9e1'),
+                component: ComponentCreator('/technical-knowledge/system-design/resilience-patterns-payments-ticketing', 'fd2'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/technical-knowledge/system-design/retry-pattern',
-                component: ComponentCreator('/technical-knowledge/system-design/retry-pattern', 'df9'),
+                component: ComponentCreator('/technical-knowledge/system-design/retry-pattern', '13a'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/technical-knowledge/system-design/reverse-proxy-load-balancer-api-gateway',
-                component: ComponentCreator('/technical-knowledge/system-design/reverse-proxy-load-balancer-api-gateway', '02f'),
+                component: ComponentCreator('/technical-knowledge/system-design/reverse-proxy-load-balancer-api-gateway', '99d'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/technical-knowledge/system-design/saga-pattern',
-                component: ComponentCreator('/technical-knowledge/system-design/saga-pattern', '589'),
+                component: ComponentCreator('/technical-knowledge/system-design/saga-pattern', '8cb'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
@@ -18500,19 +19063,19 @@ export default [
               },
               {
                 path: '/technical-knowledge/system-design/scaling-writes',
-                component: ComponentCreator('/technical-knowledge/system-design/scaling-writes', '237'),
+                component: ComponentCreator('/technical-knowledge/system-design/scaling-writes', '019'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/technical-knowledge/system-design/search-systems',
-                component: ComponentCreator('/technical-knowledge/system-design/search-systems', 'b50'),
+                component: ComponentCreator('/technical-knowledge/system-design/search-systems', '1e8'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/technical-knowledge/system-design/security-patterns',
-                component: ComponentCreator('/technical-knowledge/system-design/security-patterns', 'c03'),
+                component: ComponentCreator('/technical-knowledge/system-design/security-patterns', 'a71'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
@@ -18530,13 +19093,13 @@ export default [
               },
               {
                 path: '/technical-knowledge/system-design/service-discovery',
-                component: ComponentCreator('/technical-knowledge/system-design/service-discovery', '326'),
+                component: ComponentCreator('/technical-knowledge/system-design/service-discovery', '5b9'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/technical-knowledge/system-design/service-mesh',
-                component: ComponentCreator('/technical-knowledge/system-design/service-mesh', '137'),
+                component: ComponentCreator('/technical-knowledge/system-design/service-mesh', '9e3'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
@@ -18548,13 +19111,13 @@ export default [
               },
               {
                 path: '/technical-knowledge/system-design/sharding-partitioning',
-                component: ComponentCreator('/technical-knowledge/system-design/sharding-partitioning', '3fa'),
+                component: ComponentCreator('/technical-knowledge/system-design/sharding-partitioning', 'c64'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/technical-knowledge/system-design/sidecar-pattern',
-                component: ComponentCreator('/technical-knowledge/system-design/sidecar-pattern', 'd3d'),
+                component: ComponentCreator('/technical-knowledge/system-design/sidecar-pattern', '30a'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
@@ -18572,7 +19135,7 @@ export default [
               },
               {
                 path: '/technical-knowledge/system-design/temporal-durable-execution',
-                component: ComponentCreator('/technical-knowledge/system-design/temporal-durable-execution', 'b90'),
+                component: ComponentCreator('/technical-knowledge/system-design/temporal-durable-execution', 'a53'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
@@ -18584,7 +19147,7 @@ export default [
               },
               {
                 path: '/technical-knowledge/system-design/two-phase-commit',
-                component: ComponentCreator('/technical-knowledge/system-design/two-phase-commit', '1be'),
+                component: ComponentCreator('/technical-knowledge/system-design/two-phase-commit', 'f15'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },

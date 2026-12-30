@@ -431,8 +431,18 @@
               "sidebar": "tutorialSidebar"
             },
             {
+              "id": "company/bajaj-finserv-java-developer-interview-questions",
+              "path": "/company/bajaj-finserv-java-developer-interview-questions",
+              "sidebar": "tutorialSidebar"
+            },
+            {
               "id": "company/capgemini-java-developer-interview-questions",
               "path": "/company/capgemini-java-developer-interview-questions",
+              "sidebar": "tutorialSidebar"
+            },
+            {
+              "id": "company/citi-java-developer-interview-questions",
+              "path": "/company/citi-java-developer-interview-questions",
               "sidebar": "tutorialSidebar"
             },
             {
@@ -453,6 +463,16 @@
             {
               "id": "company/epam-java-developer-interview-22lpa",
               "path": "/company/epam-java-developer-interview-22lpa",
+              "sidebar": "tutorialSidebar"
+            },
+            {
+              "id": "company/exl-java-developer-interview-questions",
+              "path": "/company/exl-java-developer-interview-questions",
+              "sidebar": "tutorialSidebar"
+            },
+            {
+              "id": "company/genpact-java-developer-interview-questions",
+              "path": "/company/genpact-java-developer-interview-questions",
               "sidebar": "tutorialSidebar"
             },
             {
@@ -486,6 +506,16 @@
               "sidebar": "tutorialSidebar"
             },
             {
+              "id": "company/mastercard-java-developer-interview-questions",
+              "path": "/company/mastercard-java-developer-interview-questions",
+              "sidebar": "tutorialSidebar"
+            },
+            {
+              "id": "company/mphasis-java-developer-interview-questions",
+              "path": "/company/mphasis-java-developer-interview-questions",
+              "sidebar": "tutorialSidebar"
+            },
+            {
               "id": "company/nagarro-java-developer-interview-questions",
               "path": "/company/nagarro-java-developer-interview-questions",
               "sidebar": "tutorialSidebar"
@@ -506,8 +536,18 @@
               "sidebar": "tutorialSidebar"
             },
             {
+              "id": "company/photon-java-developer-interview-questions",
+              "path": "/company/photon-java-developer-interview-questions",
+              "sidebar": "tutorialSidebar"
+            },
+            {
               "id": "company/pwc-java-developer-interview-questions",
               "path": "/company/pwc-java-developer-interview-questions",
+              "sidebar": "tutorialSidebar"
+            },
+            {
+              "id": "company/sopra-steria-java-developer-interview-questions",
+              "path": "/company/sopra-steria-java-developer-interview-questions",
               "sidebar": "tutorialSidebar"
             },
             {
@@ -518,6 +558,11 @@
             {
               "id": "company/tech-mahindra-java-developer-interview",
               "path": "/company/tech-mahindra-java-developer-interview",
+              "sidebar": "tutorialSidebar"
+            },
+            {
+              "id": "company/ukg-java-developer-interview-questions",
+              "path": "/company/ukg-java-developer-interview-questions",
               "sidebar": "tutorialSidebar"
             },
             {
@@ -661,6 +706,11 @@
               "sidebar": "tutorialSidebar"
             },
             {
+              "id": "technical-knowledge/ai-agents/ai-ml-fundamentals",
+              "path": "/technical-knowledge/ai-agents/ai-ml-fundamentals",
+              "sidebar": "tutorialSidebar"
+            },
+            {
               "id": "technical-knowledge/ai-agents/ai-tools-landscape",
               "path": "/technical-knowledge/ai-agents/ai-tools-landscape",
               "sidebar": "tutorialSidebar"
@@ -673,6 +723,11 @@
             {
               "id": "technical-knowledge/ai-agents/harness",
               "path": "/technical-knowledge/ai-agents/harness",
+              "sidebar": "tutorialSidebar"
+            },
+            {
+              "id": "technical-knowledge/ai-agents/llm-internals-deep-dive",
+              "path": "/technical-knowledge/ai-agents/llm-internals-deep-dive",
               "sidebar": "tutorialSidebar"
             },
             {
@@ -708,6 +763,11 @@
             {
               "id": "technical-knowledge/ai-agents/rag-fundamentals",
               "path": "/technical-knowledge/ai-agents/rag-fundamentals",
+              "sidebar": "tutorialSidebar"
+            },
+            {
+              "id": "technical-knowledge/ai-agents/reinforcement-learning-fundamentals",
+              "path": "/technical-knowledge/ai-agents/reinforcement-learning-fundamentals",
               "sidebar": "tutorialSidebar"
             },
             {
@@ -1693,6 +1753,11 @@
             {
               "id": "technical-knowledge/design-patterns/decorator",
               "path": "/technical-knowledge/design-patterns/decorator",
+              "sidebar": "tutorialSidebar"
+            },
+            {
+              "id": "technical-knowledge/design-patterns/design-patterns-interview-questions",
+              "path": "/technical-knowledge/design-patterns/design-patterns-interview-questions",
               "sidebar": "tutorialSidebar"
             },
             {
@@ -5746,6 +5811,46 @@
               "sidebar": "tutorialSidebar"
             },
             {
+              "id": "technical-knowledge/java/interviews/core-java-revision-practice",
+              "path": "/technical-knowledge/java/interviews/core-java-revision-practice",
+              "sidebar": "tutorialSidebar"
+            },
+            {
+              "id": "technical-knowledge/java/interviews/java-13-advanced-concepts-interview",
+              "path": "/technical-knowledge/java/interviews/java-13-advanced-concepts-interview",
+              "sidebar": "tutorialSidebar"
+            },
+            {
+              "id": "technical-knowledge/java/interviews/java-30-days-interview-plan",
+              "path": "/technical-knowledge/java/interviews/java-30-days-interview-plan",
+              "sidebar": "tutorialSidebar"
+            },
+            {
+              "id": "technical-knowledge/java/interviews/java-8-tricky-interview-questions",
+              "path": "/technical-knowledge/java/interviews/java-8-tricky-interview-questions",
+              "sidebar": "tutorialSidebar"
+            },
+            {
+              "id": "technical-knowledge/java/interviews/java-82-tricky-interview-questions",
+              "path": "/technical-knowledge/java/interviews/java-82-tricky-interview-questions",
+              "sidebar": "tutorialSidebar"
+            },
+            {
+              "id": "technical-knowledge/java/interviews/java-fundamentals-interview-questions",
+              "path": "/technical-knowledge/java/interviews/java-fundamentals-interview-questions",
+              "sidebar": "tutorialSidebar"
+            },
+            {
+              "id": "technical-knowledge/java/interviews/java-project-explanation-interview",
+              "path": "/technical-knowledge/java/interviews/java-project-explanation-interview",
+              "sidebar": "tutorialSidebar"
+            },
+            {
+              "id": "technical-knowledge/java/interviews/jdk-jre-jvm-interview-questions",
+              "path": "/technical-knowledge/java/interviews/jdk-jre-jvm-interview-questions",
+              "sidebar": "tutorialSidebar"
+            },
+            {
               "id": "technical-knowledge/java/java-aqs-internals",
               "path": "/technical-knowledge/java/java-aqs-internals",
               "sidebar": "tutorialSidebar"
@@ -5903,6 +6008,166 @@
             {
               "id": "technical-knowledge/java/java-zero-copy-serialization",
               "path": "/technical-knowledge/java/java-zero-copy-serialization",
+              "sidebar": "tutorialSidebar"
+            },
+            {
+              "id": "technical-knowledge/java/mock-interviews/fresher-1-2-years/fresher-1-2-yrs-vol-1",
+              "path": "/technical-knowledge/java/mock-interviews/fresher-1-2-years/fresher-1-2-yrs-vol-1",
+              "sidebar": "tutorialSidebar"
+            },
+            {
+              "id": "technical-knowledge/java/mock-interviews/fresher-1-2-years/fresher-1-2-yrs-vol-2",
+              "path": "/technical-knowledge/java/mock-interviews/fresher-1-2-years/fresher-1-2-yrs-vol-2",
+              "sidebar": "tutorialSidebar"
+            },
+            {
+              "id": "technical-knowledge/java/mock-interviews/fresher-1-2-years/fresher-1-2-yrs-vol-3",
+              "path": "/technical-knowledge/java/mock-interviews/fresher-1-2-years/fresher-1-2-yrs-vol-3",
+              "sidebar": "tutorialSidebar"
+            },
+            {
+              "id": "technical-knowledge/java/mock-interviews/mid-level-3-years/mid-level-3-yrs-vol-1",
+              "path": "/technical-knowledge/java/mock-interviews/mid-level-3-years/mid-level-3-yrs-vol-1",
+              "sidebar": "tutorialSidebar"
+            },
+            {
+              "id": "technical-knowledge/java/mock-interviews/mid-level-3-years/mid-level-3-yrs-vol-2",
+              "path": "/technical-knowledge/java/mock-interviews/mid-level-3-years/mid-level-3-yrs-vol-2",
+              "sidebar": "tutorialSidebar"
+            },
+            {
+              "id": "technical-knowledge/java/mock-interviews/mid-level-3-years/mid-level-3-yrs-vol-3",
+              "path": "/technical-knowledge/java/mock-interviews/mid-level-3-years/mid-level-3-yrs-vol-3",
+              "sidebar": "tutorialSidebar"
+            },
+            {
+              "id": "technical-knowledge/java/mock-interviews/mid-level-3-years/mid-level-3-yrs-vol-4",
+              "path": "/technical-knowledge/java/mock-interviews/mid-level-3-years/mid-level-3-yrs-vol-4",
+              "sidebar": "tutorialSidebar"
+            },
+            {
+              "id": "technical-knowledge/java/mock-interviews/mid-level-3-years/mid-level-3-yrs-vol-5",
+              "path": "/technical-knowledge/java/mock-interviews/mid-level-3-years/mid-level-3-yrs-vol-5",
+              "sidebar": "tutorialSidebar"
+            },
+            {
+              "id": "technical-knowledge/java/mock-interviews/mid-level-3-years/mid-level-3-yrs-vol-6",
+              "path": "/technical-knowledge/java/mock-interviews/mid-level-3-years/mid-level-3-yrs-vol-6",
+              "sidebar": "tutorialSidebar"
+            },
+            {
+              "id": "technical-knowledge/java/mock-interviews/mid-senior-4-years/mid-senior-4-yrs-vol-1",
+              "path": "/technical-knowledge/java/mock-interviews/mid-senior-4-years/mid-senior-4-yrs-vol-1",
+              "sidebar": "tutorialSidebar"
+            },
+            {
+              "id": "technical-knowledge/java/mock-interviews/mid-senior-4-years/mid-senior-4-yrs-vol-2",
+              "path": "/technical-knowledge/java/mock-interviews/mid-senior-4-years/mid-senior-4-yrs-vol-2",
+              "sidebar": "tutorialSidebar"
+            },
+            {
+              "id": "technical-knowledge/java/mock-interviews/mid-senior-4-years/mid-senior-4-yrs-vol-3",
+              "path": "/technical-knowledge/java/mock-interviews/mid-senior-4-years/mid-senior-4-yrs-vol-3",
+              "sidebar": "tutorialSidebar"
+            },
+            {
+              "id": "technical-knowledge/java/mock-interviews/mid-senior-4-years/mid-senior-4-yrs-vol-4",
+              "path": "/technical-knowledge/java/mock-interviews/mid-senior-4-years/mid-senior-4-yrs-vol-4",
+              "sidebar": "tutorialSidebar"
+            },
+            {
+              "id": "technical-knowledge/java/mock-interviews/senior-5-7-years/senior-5-7-yrs-vol-1",
+              "path": "/technical-knowledge/java/mock-interviews/senior-5-7-years/senior-5-7-yrs-vol-1",
+              "sidebar": "tutorialSidebar"
+            },
+            {
+              "id": "technical-knowledge/java/mock-interviews/senior-5-7-years/senior-5-7-yrs-vol-2",
+              "path": "/technical-knowledge/java/mock-interviews/senior-5-7-years/senior-5-7-yrs-vol-2",
+              "sidebar": "tutorialSidebar"
+            },
+            {
+              "id": "technical-knowledge/java/mock-interviews/senior-5-7-years/senior-5-7-yrs-vol-3",
+              "path": "/technical-knowledge/java/mock-interviews/senior-5-7-years/senior-5-7-yrs-vol-3",
+              "sidebar": "tutorialSidebar"
+            },
+            {
+              "id": "technical-knowledge/java/mock-interviews/senior-5-7-years/senior-5-7-yrs-vol-4",
+              "path": "/technical-knowledge/java/mock-interviews/senior-5-7-years/senior-5-7-yrs-vol-4",
+              "sidebar": "tutorialSidebar"
+            },
+            {
+              "id": "technical-knowledge/java/mock-interviews/senior-8-plus-years/senior-10-yrs-best-skills-marathon",
+              "path": "/technical-knowledge/java/mock-interviews/senior-8-plus-years/senior-10-yrs-best-skills-marathon",
+              "sidebar": "tutorialSidebar"
+            },
+            {
+              "id": "technical-knowledge/java/mock-interviews/senior-8-plus-years/senior-10-yrs-lead-developer-interview",
+              "path": "/technical-knowledge/java/mock-interviews/senior-8-plus-years/senior-10-yrs-lead-developer-interview",
+              "sidebar": "tutorialSidebar"
+            },
+            {
+              "id": "technical-knowledge/java/mock-interviews/senior-8-plus-years/senior-10-yrs-mock-interview-1",
+              "path": "/technical-knowledge/java/mock-interviews/senior-8-plus-years/senior-10-yrs-mock-interview-1",
+              "sidebar": "tutorialSidebar"
+            },
+            {
+              "id": "technical-knowledge/java/mock-interviews/senior-8-plus-years/senior-10-yrs-mock-interview-2-dont-miss",
+              "path": "/technical-knowledge/java/mock-interviews/senior-8-plus-years/senior-10-yrs-mock-interview-2-dont-miss",
+              "sidebar": "tutorialSidebar"
+            },
+            {
+              "id": "technical-knowledge/java/mock-interviews/senior-8-plus-years/senior-11-5-yrs-mock-interview",
+              "path": "/technical-knowledge/java/mock-interviews/senior-8-plus-years/senior-11-5-yrs-mock-interview",
+              "sidebar": "tutorialSidebar"
+            },
+            {
+              "id": "technical-knowledge/java/mock-interviews/senior-8-plus-years/senior-11-yrs-mock-interview-1",
+              "path": "/technical-knowledge/java/mock-interviews/senior-8-plus-years/senior-11-yrs-mock-interview-1",
+              "sidebar": "tutorialSidebar"
+            },
+            {
+              "id": "technical-knowledge/java/mock-interviews/senior-8-plus-years/senior-11-yrs-mock-interview-2",
+              "path": "/technical-knowledge/java/mock-interviews/senior-8-plus-years/senior-11-yrs-mock-interview-2",
+              "sidebar": "tutorialSidebar"
+            },
+            {
+              "id": "technical-knowledge/java/mock-interviews/senior-8-plus-years/senior-13-yrs-mock-interview",
+              "path": "/technical-knowledge/java/mock-interviews/senior-8-plus-years/senior-13-yrs-mock-interview",
+              "sidebar": "tutorialSidebar"
+            },
+            {
+              "id": "technical-knowledge/java/mock-interviews/senior-8-plus-years/senior-15-yrs-tricky-spring-boot",
+              "path": "/technical-knowledge/java/mock-interviews/senior-8-plus-years/senior-15-yrs-tricky-spring-boot",
+              "sidebar": "tutorialSidebar"
+            },
+            {
+              "id": "technical-knowledge/java/mock-interviews/senior-8-plus-years/senior-18-yrs-architect-interview",
+              "path": "/technical-knowledge/java/mock-interviews/senior-8-plus-years/senior-18-yrs-architect-interview",
+              "sidebar": "tutorialSidebar"
+            },
+            {
+              "id": "technical-knowledge/java/mock-interviews/senior-8-plus-years/senior-8-yrs-mock-interview",
+              "path": "/technical-knowledge/java/mock-interviews/senior-8-plus-years/senior-8-yrs-mock-interview",
+              "sidebar": "tutorialSidebar"
+            },
+            {
+              "id": "technical-knowledge/java/mock-interviews/senior-8-plus-years/senior-9-5-yrs-mock-interview",
+              "path": "/technical-knowledge/java/mock-interviews/senior-8-plus-years/senior-9-5-yrs-mock-interview",
+              "sidebar": "tutorialSidebar"
+            },
+            {
+              "id": "technical-knowledge/java/mock-interviews/senior-8-plus-years/senior-9-yrs-mock-interview-1",
+              "path": "/technical-knowledge/java/mock-interviews/senior-8-plus-years/senior-9-yrs-mock-interview-1",
+              "sidebar": "tutorialSidebar"
+            },
+            {
+              "id": "technical-knowledge/java/mock-interviews/senior-8-plus-years/senior-9-yrs-mock-interview-2",
+              "path": "/technical-knowledge/java/mock-interviews/senior-8-plus-years/senior-9-yrs-mock-interview-2",
+              "sidebar": "tutorialSidebar"
+            },
+            {
+              "id": "technical-knowledge/java/mock-interviews/senior-8-plus-years/senior-9-yrs-mock-interview-3-dont-miss",
+              "path": "/technical-knowledge/java/mock-interviews/senior-8-plus-years/senior-9-yrs-mock-interview-3-dont-miss",
               "sidebar": "tutorialSidebar"
             },
             {
@@ -6098,6 +6363,11 @@
             {
               "id": "technical-knowledge/kafka/interview/interview-producer-consumer",
               "path": "/technical-knowledge/kafka/interview/interview-producer-consumer",
+              "sidebar": "tutorialSidebar"
+            },
+            {
+              "id": "technical-knowledge/kafka/interview/kafka-scenario-based-interview-questions",
+              "path": "/technical-knowledge/kafka/interview/kafka-scenario-based-interview-questions",
               "sidebar": "tutorialSidebar"
             },
             {
@@ -6646,8 +6916,18 @@
               "sidebar": "tutorialSidebar"
             },
             {
+              "id": "technical-knowledge/spring/spring-aop-proxies-interview-questions",
+              "path": "/technical-knowledge/spring/spring-aop-proxies-interview-questions",
+              "sidebar": "tutorialSidebar"
+            },
+            {
               "id": "technical-knowledge/spring/spring-batch",
               "path": "/technical-knowledge/spring/spring-batch",
+              "sidebar": "tutorialSidebar"
+            },
+            {
+              "id": "technical-knowledge/spring/spring-beans-interview-questions",
+              "path": "/technical-knowledge/spring/spring-beans-interview-questions",
               "sidebar": "tutorialSidebar"
             },
             {
@@ -6678,6 +6958,16 @@
             {
               "id": "technical-knowledge/spring/spring-boot-interview-questions",
               "path": "/technical-knowledge/spring/spring-boot-interview-questions",
+              "sidebar": "tutorialSidebar"
+            },
+            {
+              "id": "technical-knowledge/spring/spring-boot-top-40-scenarios-2-5-yrs",
+              "path": "/technical-knowledge/spring/spring-boot-top-40-scenarios-2-5-yrs",
+              "sidebar": "tutorialSidebar"
+            },
+            {
+              "id": "technical-knowledge/spring/spring-boot-top-40-scenarios-5-10-yrs",
+              "path": "/technical-knowledge/spring/spring-boot-top-40-scenarios-5-10-yrs",
               "sidebar": "tutorialSidebar"
             },
             {
@@ -6723,6 +7013,11 @@
             {
               "id": "technical-knowledge/spring/spring-interview-questions",
               "path": "/technical-knowledge/spring/spring-interview-questions",
+              "sidebar": "tutorialSidebar"
+            },
+            {
+              "id": "technical-knowledge/spring/spring-ioc-di-interview-questions",
+              "path": "/technical-knowledge/spring/spring-ioc-di-interview-questions",
               "sidebar": "tutorialSidebar"
             },
             {
@@ -7011,8 +7306,28 @@
               "sidebar": "tutorialSidebar"
             },
             {
+              "id": "technical-knowledge/system-design/microservices-60-scenario-interview-questions",
+              "path": "/technical-knowledge/system-design/microservices-60-scenario-interview-questions",
+              "sidebar": "tutorialSidebar"
+            },
+            {
+              "id": "technical-knowledge/system-design/microservices-distributed-transactions-saga-interview",
+              "path": "/technical-knowledge/system-design/microservices-distributed-transactions-saga-interview",
+              "sidebar": "tutorialSidebar"
+            },
+            {
+              "id": "technical-knowledge/system-design/microservices-full-scenario-interview-questions",
+              "path": "/technical-knowledge/system-design/microservices-full-scenario-interview-questions",
+              "sidebar": "tutorialSidebar"
+            },
+            {
               "id": "technical-knowledge/system-design/microservices-patterns",
               "path": "/technical-knowledge/system-design/microservices-patterns",
+              "sidebar": "tutorialSidebar"
+            },
+            {
+              "id": "technical-knowledge/system-design/microservices-tricky-scenario-interview-questions",
+              "path": "/technical-knowledge/system-design/microservices-tricky-scenario-interview-questions",
               "sidebar": "tutorialSidebar"
             },
             {

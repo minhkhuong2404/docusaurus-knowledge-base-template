@@ -117,13 +117,15 @@ Yes, you can remove it and manually add those three specific annotations to your
 **A:** Exception handling is typically centralized using the **`@ControllerAdvice`** annotation. Within this class, you define methods annotated with **`@ExceptionHandler`** to catch specific exception types globally and return formatted, consistent error response payloads to the client.
 
 ### Q: Coding Question: Merge two unsorted arrays and print the merged array in a sorted way using the Stream API.
-**A:** ```java
+**A:**
+```java
 int[] array1 = {5, 2, 9};
 int[] array2 = {1, 8, 3};
 
 int[] mergedAndSorted = IntStream.concat(Arrays.stream(array1), Arrays.stream(array2))
                                  .sorted()
                                  .toArray();
+```
 
 ---
 
@@ -304,6 +306,444 @@ List<Integer> result = numbers.stream()
     .collect(Collectors.toList());
 
 // Output: [6, 8, 10, 12]
+```
+
+---
+
+## Part 4: Accenture — Java Developer Interview Experience & Questions [22 LPA+]
+
+> **Already covered above (not duplicated here):** Basic `Collection` vs `Collections`, `HashMap`/`Hashtable`/`HashSet` contracts, `ConcurrentHashMap` basics, Functional Interfaces & `default` methods, intermediate vs terminal Stream operations, `map` vs `flatMap` (Part 1 §1 & Part 2 §3), and the introductory note on Redis for distributed Spring Boot caching (Part 1 §3).
+
+### Interview Process Overview
+
+| Round | Focus | Outcome / Cadence |
+| :--- | :--- | :--- |
+| **Round 1 — HR Screening** | Total experience, current role, notice period, current/expected CTC, reason for change | Non-technical; technical round scheduled 2 days later |
+| **Round 2 — Technical Round** | Project architecture & ownership, Java 8 usage, latency tuning, LRU cache internals, Caffeine vs Redis, cache invalidation, CDN, optimistic vs pessimistic locking, `@Transactional` proxy internals, Saga & Outbox with Kafka, 3 live coding problems | Deep-dive systems & production troubleshooting |
+| **Round 3 — Managerial Round** | Career goals, work culture fit, cross-time-zone client collaboration, compensation | Offer released within ~1 week |
+
+---
+
+### Round 2: Technical Round — Questions & Principal-Level Answers
+
+#### Q1: Explain your project architecture, the complete request flow, and your individual contribution.
+**A:** At the 5-year+ (Senior/L5) bar, interviewers reject vague team summaries (*"we built microservices using Spring Boot"*). Walk through the **physical request lifecycle** end to end and anchor your personal ownership with measurable engineering outcomes:
+
+1. **Ingress & Edge Layer:** Client request hits DNS → CDN (static assets) → WAF / API Gateway (TLS termination, JWT/OAuth2 signature validation, token-bucket rate limiting, correlation ID injection via `X-Correlation-Id`).
+2. **Service & Concurrency Layer:** Load balancer forwards to stateless Spring Boot instances (Tomcat worker pool / Java 21 virtual threads where blocking I/O dominates). Trace authentication context, request validation, and resilience boundaries (timeouts, Resilience4j circuit breaker, dependency bulkheads).
+3. **Data & Caching Layer:** Read path checks L1 local cache (Caffeine) → L2 distributed cache (Redis) → primary/read-replica SQL database (HikariCP pooled connections). Write path commits inside a local ACID transaction and writes domain events into an `outbox` table for asynchronous Kafka publication.
+4. **Individual Ownership & Trade-Offs:** Explicitly call out the modules *you* owned, *why* a given architecture was selected over an alternative (e.g., Kafka over synchronous REST to avoid cascading failures, Redis cache-aside over write-through for read-heavy skew), and one concrete production metric improved (p99 latency, throughput, error rate, or DB CPU).
+
+#### Q2: What are the main features introduced in Java 8, and where have you actually used them in production?
+**A:** *(Core definitions for Functional Interfaces, `default` methods, intermediate/terminal operations, and `map`/`flatMap` are already covered in Part 2 §3.)* At 5 YOE, interviewers expect **under-the-hood mechanics plus real usage**:
+
+| Java 8 Feature | Under-the-Hood Mechanic | Production Usage & Gotcha |
+| :--- | :--- | :--- |
+| **Lambda Expressions & Method References** | Compiled to `invokedynamic` calling `LambdaMetafactory` (no anonymous `.class` file per lambda like pre-Java 8 inner classes) | Strategy callbacks, comparators, stream predicates; avoid capturing mutable local variables |
+| **Stream API** | Lazy pull/push pipeline built via `ReferencePipeline` linked stages; executes only on terminal op | Declarative filtering/aggregation/grouping of DTOs; **never** run blocking I/O in `parallelStream()` (shares JVM-wide `ForkJoinPool.commonPool()`) |
+| **`Optional<T>`** | Immutable wrapper container holding a value or `null` | Return type for repository/lookup methods to make absence explicit; prefer `orElseGet()` over `orElse()` for expensive fallbacks |
+| **`default` / `static` Interface Methods** | Bytecode invokes resolved via class-hierarchy-wins / most-specific-interface rules | Backward-compatible API evolution (`List.sort`, `Collection.stream`); resolve diamond conflicts explicitly via `InterfaceName.super.method()` |
+| **`java.time` (JSR-310)** | Immutable, ISO-8601 value-based classes (`Instant`, `LocalDate`, `ZonedDateTime`) | Replaces non-thread-safe `SimpleDateFormat` and 0-indexed `Calendar`; inject `Clock` for deterministic unit tests |
+| **Functional Interfaces** | `@FunctionalInterface` SAM contract (`Function`, `Predicate`, `Consumer`, `Supplier`) | Composable validation chains, lazy logging, retry policies |
+| **`CompletableFuture`** | Monadic async completion stages backed by `ForkJoinPool.commonPool()` by default | Fan-out/fan-in independent downstream calls with `.allOf()` and timeouts; **always pass a dedicated bounded `Executor`** for I/O work |
+
+#### Q3: Your application is experiencing high latency under high traffic. How do you identify the bottleneck and improve performance?
+**A:** Avoid guessing ("just add more pods" or "add Redis"). Follow a structured **observe → isolate → fix → verify** methodology:
+
+1. **Quantify the Bottleneck (RED & USE Metrics):**
+   * Inspect **Grafana / Prometheus** dashboards for Rate, Errors, Duration (`p50`, `p95`, `p99` — averages hide tail-latency spikes), plus **Utilization, Saturation, Errors** across CPU, heap/GC pauses, OS load, disk IOPS, and network RTT.
+   * Check distributed traces (OpenTelemetry / Zipkin / Jaeger) to break down where wall-clock time is spent: queue wait, JVM processing, downstream HTTP, or DB query execution.
+2. **Pinpoint Saturation Layers:**
+   * **Thread Pool & Connection Pool Exhaustion:** Apply **Little's Law** (`L = λ × W`): if arrival rate `λ` is 200 req/s and a slow downstream spikes latency `W` from 50ms to 2s, you immediately require `400` concurrent threads/connections — saturating default Tomcat (`200`) and HikariCP pools.
+   * **JVM / GC Profiling:** Capture Java Flight Recorder (JFR) or thread dumps (`jstack`) and analyze GC logs (`-Xlog:gc*`) for stop-the-world pauses, lock contention (`BLOCKED` threads), or allocation storms.
+   * **Database Analysis:** Check `pg_stat_statements` / slow query log, run `EXPLAIN (ANALYZE, BUFFERS)` for sequential scans, missing composite indexes (ESR rule: Equality → Sort → Range), lock waits, and Hibernate **N+1 queries**.
+3. **Targeted Remediation:**
+   * Fix SQL/ORM first (eliminate N+1 via `JOIN FETCH` / `@EntityGraph` / `@BatchSize`, add covering indexes, disable `spring.jpa.open-in-view=false`).
+   * Right-size **HikariCP** using `(2 × CPU Cores) + Effective Spindle Count` (typically 10–20 per instance, *not* 200 — excessive connections cause context switching and WAL contention).
+   * Add explicit **bounded thread pools**, **bulkheads**, timeouts, and **circuit breakers** per downstream dependency.
+   * Introduce L1/L2 caching for read-heavy hot keys, decouple non-critical side effects via **Kafka async processing**, and scale stateless compute horizontally once stateful bottlenecks are resolved.
+
+#### Q4: How does an LRU cache work internally? Implement an LRU cache in Java with `O(1)` time complexity for both `get` and `put`.
+**A:** An **LRU (Least Recently Used)** cache achieves strict `O(1)` average lookup, promotion, and eviction by combining two complementary data structures:
+
+* **`HashMap<K, Node<K, V>>`:** Provides `O(1)` keyed lookup directly to a doubly-linked list node.
+* **Doubly-Linked List (with sentinel `head` and `tail` dummy nodes):** Maintains exact recency order without null-pointer edge cases. The **most recently used (MRU)** node sits right after `head`, and the **least recently used (LRU)** node sits right before `tail`.
+  * On `get(key)`: Lookup node in `HashMap` → unlink from current position (`O(1)`) → insert immediately after `head` (`O(1)`).
+  * On `put(key, value)`: If key exists, update value and move node to `head`. Otherwise, if `map.size() == capacity`, evict `tail.prev` from both the list and the map, then insert the new node right after `head`.
+
+**Option 1 — Explicit Custom `O(1)` Implementation (Preferred in Interviews):**
+
+```java
+import java.util.HashMap;
+import java.util.Map;
+
+public final class LruCache<K, V> {
+    private static final class Node<K, V> {
+        final K key;
+        V value;
+        Node<K, V> prev;
+        Node<K, V> next;
+
+        Node(K key, V value) {
+            this.key = key;
+            this.value = value;
+        }
+    }
+
+    private final int capacity;
+    private final Map<K, Node<K, V>> map;
+    private final Node<K, V> head = new Node<>(null, null); // MRU sentinel
+    private final Node<K, V> tail = new Node<>(null, null); // LRU sentinel
+
+    public LruCache(int capacity) {
+        if (capacity <= 0) {
+            throw new IllegalArgumentException("Capacity must be positive: " + capacity);
+        }
+        this.capacity = capacity;
+        this.map = new HashMap<>(capacity * 2);
+        head.next = tail;
+        tail.prev = head;
+    }
+
+    public V get(K key) {
+        Node<K, V> node = map.get(key);
+        if (node == null) {
+            return null;
+        }
+        moveToHead(node);
+        return node.value;
+    }
+
+    public void put(K key, V value) {
+        Node<K, V> existing = map.get(key);
+        if (existing != null) {
+            existing.value = value;
+            moveToHead(existing);
+            return;
+        }
+        if (map.size() == capacity) {
+            Node<K, V> lru = tail.prev;
+            remove(lru);
+            map.remove(lru.key);
+        }
+        Node<K, V> fresh = new Node<>(key, value);
+        addAfterHead(fresh);
+        map.put(key, fresh);
+    }
+
+    private void moveToHead(Node<K, V> node) {
+        remove(node);
+        addAfterHead(node);
+    }
+
+    private void remove(Node<K, V> node) {
+        node.prev.next = node.next;
+        node.next.prev = node.prev;
+    }
+
+    private void addAfterHead(Node<K, V> node) {
+        node.prev = head;
+        node.next = head.next;
+        head.next.prev = node;
+        head.next = node;
+    }
+}
+```
+
+**Option 2 — Concise JDK Shortcut via `LinkedHashMap` (Not Thread-Safe):**
+
+```java
+import java.util.LinkedHashMap;
+import java.util.Map;
+
+public final class LinkedHashMapLruCache<K, V> extends LinkedHashMap<K, V> {
+    private final int capacity;
+
+    public LinkedHashMapLruCache(int capacity) {
+        super(capacity, 0.75f, true); // accessOrder = true enables LRU ordering
+        this.capacity = capacity;
+    }
+
+    @Override
+    protected boolean removeEldestEntry(Map.Entry<K, V> eldest) {
+        return size() > capacity;
+    }
+}
+```
+
+> **Production Gotcha:** Neither `LruCache` nor `LinkedHashMap` is thread-safe — even `get()` **mutates** the doubly-linked list structure! Under concurrent reads, an unsynchronized `LinkedHashMap` causes infinite loops or corrupted links. Wrapping with `Collections.synchronizedMap()` serializes every read behind a single global mutex. In real Spring Boot services, use **Caffeine** (which uses **W-TinyLFU** admission/eviction, non-blocking ring buffers for read/write tracking, and near-lock-free concurrency).
+
+#### Q5: What is the difference between local caching and distributed caching? When would you choose Caffeine over Redis (and vice versa)?
+**A:** *(Brief Redis mention in Part 1 §3 is expanded below with architectural trade-offs and L1+L2 caching.)*
+
+| Dimension | Local In-Process Cache (Caffeine) | Distributed Cache (Redis) |
+| :--- | :--- | :--- |
+| **Memory Location** | Inside JVM heap (same process) | External dedicated cluster over network |
+| **Typical Read Latency** | Sub-microsecond (`~100 ns`, zero serialization) | Sub-millisecond to few ms (`~0.5–2 ms`, TCP RTT + JSON/protobuf serde) |
+| **Consistency Across Pods** | **Low** — each instance holds its own copy (drift risk) | **High** — single shared source of truth across all pods |
+| **Failure / GC Impact** | Shares JVM heap → large caches increase GC pressure; lost on pod restart | Isolated from app JVM GC; survives app pod deployments |
+| **Scalability & Capacity** | Bounded by individual pod RAM | Horizontally scalable via Redis Cluster hash slots (16,384 slots) |
+| **Best Use Cases** | Small, immutable/slow-changing hot lookups (country codes, feature flags, compiled rules, RBAC metadata) | Shared sessions, rate-limit counters, distributed locks, shopping carts, frequently mutated shared entities |
+
+**Principal Pattern — Hybrid Two-Tier Caching (L1 + L2):** For ultra-hot keys (e.g., product catalog or pricing config), combine a small, short-TTL **Caffeine L1** (absorbing 95%+ of reads in-process and protecting Redis from hot-key network saturation) with **Redis L2** as the shared tier and **event-driven invalidation** on writes.
+
+#### Q6: What is cache invalidation, and how do you maintain cache consistency across multiple microservice instances?
+**A:** Cache invalidation removes or refreshes stale cached entries whenever the authoritative database record mutates.
+
+**Core Strategies Across Multi-Instance Deployments:**
+1. **TTL-Based Expiration (Bounded Staleness):** Simplest baseline — acceptable when brief staleness (e.g., 30s–5m) is tolerable. Always add **random jitter** (`baseTtl ± 10%`) to prevent synchronized expiry spikes (cache avalanche).
+2. **Write-Through / Cache-Aside with Delete-After-Commit:** On mutation, commit to the database first, then **delete** (not overwrite) the Redis key inside `@TransactionalEventListener(phase = TransactionPhase.AFTER_COMMIT)` so a rolled-back transaction never poisons the cache and concurrent writers cannot overwrite newer values with stale snapshots.
+3. **Event-Driven Cross-Pod L1 Invalidation:** When instances keep local Caffeine caches, publish an invalidation event on data mutation via:
+   * **Redis Pub/Sub:** Ultra-low latency fan-out to all subscribed pods. *Caveat:* Redis Pub/Sub is **at-most-once / fire-and-forget** — a momentarily disconnected pod misses the message and serves stale data until TTL expires.
+   * **Apache Kafka / Debezium CDC:** Durable ordered invalidation stream backed by the database WAL; pods replay missed events after network blips (pair with a short safety TTL).
+4. **Preventing Cache Stampede (Thundering Herd):** When a hot key expires under heavy traffic, thousands of threads miss simultaneously and slam the DB. Mitigate with:
+   * **Single-flight / Request Coalescing** (Caffeine `LoadingCache` / `AsyncCache` or per-key distributed lease lock) so only *one* thread recomputes the value.
+   * **Stale-While-Revalidate:** Serve the slightly stale value while a background thread refreshes asynchronously.
+
+#### Q7: What is a CDN, how does it differ from application-level caching, and what content should you store in it?
+**A:** A **Content Delivery Network (CDN)** (e.g., CloudFront, Cloudflare, Akamai) is a globally distributed fleet of **edge Points of Presence (PoPs)** sitting in front of your origin servers.
+
+| Aspect | CDN (Edge Layer) | Application-Level Cache (Caffeine / Redis) |
+| :--- | :--- | :--- |
+| **Network Layer** | Internet edge (Anycast DNS / nearest PoP, outside VPC) | Inside application VPC / JVM heap |
+| **Primary Win** | Eliminates long-haul WAN RTT, offloads TLS handshakes & bandwidth from origin | Offloads CPU serialization, complex joins, and database read IOPS |
+| **Invalidation** | HTTP `Cache-Control` (`max-age`, `s-maxage`), `ETag`, content-hashed URLs, or edge purge APIs (propagation delay) | Instant key `DEL`, TTL, or Pub/Sub/Kafka event invalidation |
+| **What to Store** | Immutable static assets (`app.a3f9c1.js`, CSS, images, fonts, video segments), public non-personalized API responses (`GET /catalog`), virtual waiting room pages | Per-user/authenticated data, computed DTOs, session state, query results, rate-limit counters |
+
+> **Security Trap:** Never cache responses containing `Set-Cookie`, `Authorization`-scoped payloads, or PII at a CDN edge unless strictly keyed or marked `Cache-Control: private, no-store` — misconfigured edge caching leads directly to cross-user data leaks.
+
+#### Q8: Explain optimistic locking vs pessimistic locking, and in what scenarios would you use each?
+**A:** Both mechanisms prevent **lost updates** under concurrent writes, but they sit at opposite ends of contention assumptions:
+
+| Dimension | Optimistic Locking | Pessimistic Locking |
+| :--- | :--- | :--- |
+| **Core Mechanism** | No DB lock held during read; checks a `@Version` integer or timestamp column on `UPDATE` (`WHERE id = ? AND version = ?`) | Acquires an exclusive row lock immediately on read (`SELECT ... FOR UPDATE` / `LockModeType.PESSIMISTIC_WRITE`) |
+| **Failure Mode** | Affected row count is `0` → throws `OptimisticLockException` / `ObjectOptimisticLockingFailureException`; caller retries or returns `409 Conflict` | Other transactions block until lock release → risks lock-wait timeouts and **deadlocks** if lock order varies |
+| **Throughput & Contention** | High throughput under **low contention / read-heavy** workloads (no lock overhead) | Predictable serialization under **high contention** on a single hot row (prevents retry storms) |
+| **Best Scenarios** | Profile edits, CMS documents, inventory with infrequent collisions, long user think-time forms | Seat booking / ticketing, wallet balance debits, sequence counters, job queue claiming (`FOR UPDATE SKIP LOCKED`) |
+
+```java
+// Optimistic locking entity (JPA / Hibernate)
+@Entity
+public class SeatInventory {
+    @Id
+    private Long id;
+
+    private int availableSeats;
+
+    @Version
+    private Long version; // Hibernate appends "AND version = ?" to UPDATE
+}
+
+// Pessimistic locking repository method (short DB-only transaction!)
+public interface SeatInventoryRepository extends JpaRepository<SeatInventory, Long> {
+    @Lock(LockModeType.PESSIMISTIC_WRITE)
+    @QueryHints(@QueryHint(name = "jakarta.persistence.lock.timeout", value = "3000"))
+    @Query("SELECT s FROM SeatInventory s WHERE s.id = :id")
+    Optional<SeatInventory> findByIdForUpdate(@Param("id") Long id);
+}
+```
+
+> **Principal Rule:** Never hold a `PESSIMISTIC_WRITE` database row lock while calling an external HTTP service (payment gateway, email provider). A 2-second downstream stall pins the DB row lock and connection, cascading into pool exhaustion. Also enforce consistent lock ordering (e.g., always lock ascending account IDs) to prevent deadlocks.
+
+#### Q9: How does `@Transactional` work internally in Spring Boot, and what happens on self-invocation within the same class?
+**A:** Spring declarative transaction management is implemented via **Spring AOP proxies** wrapping your Spring bean:
+
+1. **Proxy Creation at Startup:** When a bean contains `@Transactional`, Spring wraps it in either a **JDK Dynamic Proxy** (interface-based) or a **CGLIB subclass proxy** (default in Spring Boot via `spring.aop.proxy-target-class=true`).
+2. **Interception Lifecycle:** When an *external* caller invokes a public method on the injected bean reference:
+   * Control enters `TransactionInterceptor` → `TransactionAspectSupport.invokeWithinTransaction()`.
+   * Spring asks `PlatformTransactionManager` (e.g., `JpaTransactionManager`) to open or join a transaction, binds the JDBC `Connection` to the current thread inside `TransactionSynchronizationManager` (`ThreadLocal`), and disables auto-commit (`conn.setAutoCommit(false)`).
+   * After method return, Spring commits; on an unchecked `RuntimeException` or `Error`, it rolls back.
+3. **The Self-Invocation Trap:** When method `A()` calls `this.B()` inside the *same* class, `this` is the **raw target object**, *not* the Spring proxy! The call completely **bypasses `TransactionInterceptor`**, so `B()`'s `@Transactional` (including `REQUIRES_NEW`, `READ_ONLY`, or rollback rules) is **silently ignored**.
+4. **Additional Gotchas:**
+   * **Checked Exceptions Do NOT Roll Back by Default:** Use `@Transactional(rollbackFor = Exception.class)` if checked exceptions should abort the transaction.
+   * **CGLIB Proxy Limitations:** `private` and `final` methods cannot be overridden by CGLIB subclasses, so `@Transactional` on them is ignored.
+
+**Clean Production Fixes for Self-Invocation:**
+* **Preferred:** Extract `B()` into a separate collaborator `@Service` bean so the call crosses a real proxy boundary (also improves cohesion and testability).
+* **Explicit Programmatic Control:** Inject `TransactionTemplate` and execute the inner block explicitly via `transactionTemplate.execute(...)`.
+* **Fallback:** Inject a lazy self-reference (`ObjectProvider<MyService>`) and invoke `self.getObject().B()` (avoid tight circular constructor injection).
+
+#### Q10: Explain the Saga pattern and the Transactional Outbox pattern, and how Kafka achieves eventual consistency across microservices.
+**A:** In microservices where each service owns its own database, **Two-Phase Commit (2PC / XA)** does not scale across HTTP/Kafka boundaries due to blocking coordinator locks and poor availability. Instead, pair **Transactional Outbox** (reliable event emission) with **Saga** (multi-service workflow + compensation).
+
+**1. The Dual-Write Problem & Transactional Outbox Pattern:**
+If a service commits to PostgreSQL and then calls `kafkaTemplate.send(...)`, a JVM crash or network blip *between* the two leaves the database updated with **no event published** (or vice versa if Kafka executes before a DB rollback).
+
+* **Fix (Atomic Local Write):** Within a **single local ACID transaction**, write the business row (e.g., `orders`) **and** an event row into an `outbox` table (`id`, `aggregate_id`, `event_type`, `payload`, `created_at`).
+* **Relay to Kafka:** A separate **CDC (Change Data Capture)** connector such as **Debezium** tails the database WAL / binlog (low latency, zero polling load) and publishes each row to Kafka.
+* **Consumer Idempotency:** Because CDC + Kafka guarantee **at-least-once** delivery to consumers, every downstream consumer must track processed `event_id` values in a durable `processed_events` table with a `UNIQUE` constraint (inside the same local transaction as its business update) for **effectively-once** processing.
+
+**2. The Saga Pattern (Choreography vs. Orchestration):**
+A Saga breaks a distributed transaction into a sequence of **local ACID transactions**. If Step `k` fails, the Saga executes **semantic compensating transactions** (`C_{k-1}, ..., C_1`) to logically undo prior work (e.g., refund payment, release reserved inventory) — note there is **no isolation** between steps until completion (countermeasures like "Pending" states prevent user-visible anomalies).
+
+| Style | How It Works | Pros | Cons |
+| :--- | :--- | :--- | :--- |
+| **Choreography** | Services publish domain events to Kafka; downstream services react independently | Loose coupling, no central bottleneck, great for 2–4 step flows | Hard to visualize end-to-end state, cyclic event risk, brittle error tracking as flows grow |
+| **Orchestration** | A central **Saga Orchestrator** (state machine / Temporal) sends commands and awaits replies | Single source of truth for workflow state, explicit timeout/compensation logic, easier observability | Extra coordinator component to deploy/maintain; keep business logic inside domain services |
+
+#### Q11 (Coding 1): Given a `List<Integer>`, detect whether it contains duplicate elements.
+**A:** Use a `HashSet` with **early short-circuiting** so the method stops on the very first duplicate (`O(n)` worst-case time, `O(n)` space).
+
+```java
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+
+public final class DuplicateDetector {
+    public static boolean containsDuplicate(List<Integer> numbers) {
+        if (numbers == null || numbers.size() < 2) {
+            return false;
+        }
+        Set<Integer> seen = new HashSet<>(numbers.size() * 2);
+        for (Integer num : numbers) {
+            if (!seen.add(num)) { // Set.add returns false if element already exists
+                return true;
+            }
+        }
+        return false;
+    }
+
+    // Stream equivalent (note: distinct().count() scans the entire list without short-circuiting)
+    public static boolean containsDuplicateStream(List<Integer> numbers) {
+        if (numbers == null || numbers.size() < 2) {
+            return false;
+        }
+        Set<Integer> seen = new HashSet<>(numbers.size() * 2);
+        return numbers.stream().anyMatch(n -> !seen.add(n)); // anyMatch DOES short-circuit
+    }
+}
+```
+
+> **Interviewer Trap:** Many candidates write `numbers.stream().distinct().count() < numbers.size()`. While concise, it **cannot short-circuit** even if index `0` and index `1` match in a 10M-element list. Prefer `anyMatch(n -> !seen.add(n))` or the plain loop (`anyMatch` also avoids boxing/pipeline overhead only in the loop).
+
+#### Q12 (Coding 2): Given a list of employees, use the Stream API to find the department with the highest total salary spent.
+**A:** Use `BigDecimal` (not `double`) for monetary precision to avoid IEEE-754 rounding drift, `Collectors.groupingBy` with `Collectors.reducing`, and return `Optional<Map.Entry<String, BigDecimal>>` to safely handle an empty input list.
+
+```java
+import java.math.BigDecimal;
+import java.util.Comparator;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+import java.util.stream.Collectors;
+
+public final class DepartmentSalaryAnalyzer {
+    public record Employee(long id, String name, String department, BigDecimal salary) {}
+
+    public static Optional<Map.Entry<String, BigDecimal>> highestSpendDepartment(List<Employee> employees) {
+        if (employees == null || employees.isEmpty()) {
+            return Optional.empty();
+        }
+        Map<String, BigDecimal> spendByDept = employees.stream()
+                .filter(e -> e.department() != null && e.salary() != null)
+                .collect(Collectors.groupingBy(
+                        Employee::department,
+                        Collectors.reducing(BigDecimal.ZERO, Employee::salary, BigDecimal::add)
+                ));
+
+        return spendByDept.entrySet().stream()
+                .max(Map.Entry.comparingByValue(Comparator.naturalOrder()));
+    }
+}
+```
+
+*Complexity:* `O(n + d)` time and `O(d)` auxiliary space, where `n` is the employee count and `d` is the number of distinct departments. *(Note: To surface **ties** when multiple departments share the max spend, compute `maxSpend` first and filter all entries where `entry.getValue().compareTo(maxSpend) == 0`.)*
+
+#### Q13 (Coding 3): Compute the sum of two numbers using the Stream API.
+**A:** Prefer primitive `IntStream` / `LongStream` to avoid unnecessary autoboxing overhead:
+
+```java
+import java.util.stream.IntStream;
+import java.util.stream.Stream;
+
+public final class StreamSumExample {
+    public static int sumTwo(int a, int b) {
+        return IntStream.of(a, b).sum();
+    }
+
+    // Boxed reduction alternative
+    public static int sumTwoReduce(int a, int b) {
+        return Stream.of(a, b).reduce(0, Integer::sum);
+    }
+
+    // Overflow-safe variant for large integers
+    public static int sumTwoExact(int a, int b) {
+        return IntStream.of(a, b).reduce(0, Math::addExact);
+    }
+}
+```
+
+---
+
+### Round 3: Managerial Round
+
+Expect behavioral and delivery-readiness questions evaluated for consulting/enterprise client engineering:
+1. **Why are you looking for a job change?** Focus on technical scope growth, distributed-systems ownership, and larger-scale client delivery (never complain about your current manager).
+2. **Where do you see yourself in the next 3 years?** Connect hands-on technical mastery (Spring Boot/cloud-native architecture, system reliability) with mentoring and technical leadership.
+3. **Comfort with cross-time-zone client collaboration:** Highlight concrete async engineering habits — clear RFCs/design docs, structured handoff notes in Jira/Slack, overlapping core standup hours, and disciplined on-call/SLA ownership.
+4. **Salary expectations:** State a researched market band anchored to your experience level, production ownership, and competing offers/timeline.
+
+---
+
+## 🧠 Senior/Staff Interview Playbook: How to Ace Accenture Java Interviews
+
+When interviewers at Accenture (especially for 16–22 LPA+ Senior Java / Backend tracks) probe Java, Spring Boot, caching, and distributed systems, they separate mid-level coders from Senior/Principal engineers by testing **under-the-hood mechanics, production failure modes, and disciplined trade-off framing**.
+
+### 1. The Four-Step "Senior Framing" Strategy
+
+Before writing code or naming frameworks, anchor your answer with these four constraints:
+
+1. **State the Core Physical Invariant:**
+   * *"Before picking Redis, Kafka, or locking modes, define the non-negotiable invariant: zero lost updates on seat booking, bounded staleness (≤30s) on read caches, atomic event emission alongside DB writes, or thread-safe proxy interception."*
+2. **Quantify the Hardware / Capacity Physics:**
+   * *"Apply Little's Law (`L = λ × W`) to tie arrival rate and downstream latency directly to thread/connection saturation. Size HikariCP using `(2 × CPU Cores) + Effective Spindle Count` (typically 10–20/pod), and contrast `~100 ns` L1 Caffeine lookups against `~1 ms` Redis network hops."*
+3. **Highlight Partial Degradation & Failure Boundaries:**
+   * *"Proactively name what breaks under real load: dual-write crashes between PostgreSQL and Kafka, `@Transactional` self-invocation silently skipping rollbacks, cache stampedes on hot-key expiry, and `ForkJoinPool.commonPool()` starvation under blocking I/O."*
+4. **Address Day-2 Operations & Observability:**
+   * *"Specify concrete SLIs/SLOs (`p99` latency, cache hit ratio, Kafka consumer lag, HikariCP pending connections), dead-letter triage for poison pills, CDC connector lag alerts, and idempotent replay/reconciliation jobs."*
+
+---
+
+### 2. Classic Interviewer Traps & Principal Rebuttals
+
+#### Trap 1: "`@Transactional` automatically makes any method atomic and rolls back on any error."
+* **Junior/Mid Answer:** *"Yes, you just annotate the method with `@Transactional` and Spring handles opening, committing, and rolling back the database transaction whenever an exception happens."*
+* **Principal Rebuttal:**
+  > *"Two silent failures bite production teams constantly. First, `@Transactional` relies on Spring AOP proxies (CGLIB/JDK). Calling `this.helperMethod()` from inside the same class **bypasses the proxy completely**, so `helperMethod`'s propagation/isolation rules never run. Second, Spring only rolls back on unchecked `RuntimeException` and `Error` by default — a checked exception commits partial changes unless you declare `rollbackFor = Exception.class`. Extract transactional boundaries into a collaborator bean or use `TransactionTemplate`."*
+
+#### Trap 2: "To build a thread-safe LRU cache in Java, just extend `LinkedHashMap` and wrap it in `synchronizedMap`."
+* **Junior/Mid Answer:** *"Override `removeEldestEntry()` on `LinkedHashMap(cap, 0.75f, true)` and it's `O(1)` and thread-safe with `Collections.synchronizedMap()`."*
+* **Principal Rebuttal:**
+  > *"In access-order mode, even `get()` mutates the internal doubly-linked list to promote the entry, so every cache read becomes a write requiring exclusive lock acquisition — turning a read-heavy cache into a global contention bottleneck. In production JVM services, prefer **Caffeine**, which uses lock-free striped ring buffers and the **W-TinyLFU** eviction algorithm for dramatically higher hit ratios and multi-core throughput."*
+
+#### Trap 3: "Just call `kafkaTemplate.send()` right after `orderRepository.save()` inside `@Transactional`."
+* **Junior/Mid Answer:** *"Since it runs at the end of the `@Transactional` method, if Kafka fails it rolls back the DB write, so both stay consistent."*
+* **Principal Rebuttal:**
+  > *"That's the classic **dual-write bug**. `kafkaTemplate.send()` is asynchronous and does not participate in the JDBC transaction: the DB can commit and the pod can OOM before Kafka acknowledges, OR Kafka can publish the event and the final DB commit can fail (leaving downstream services acting on a phantom order). Use the **Transactional Outbox Pattern** (write domain row + `outbox` row in the same local ACID transaction) relayed by **Debezium CDC** reading the WAL, paired with **idempotent consumers**."*
+
+#### Trap 4: "Our API has high latency under load — bump HikariCP from 20 to 200 connections."
+* **Junior/Mid Answer:** *"More database connections let more requests run in parallel, so latency will drop right away."*
+* **Principal Rebuttal:**
+  > *"More connections usually **worsen** p99 latency via OS context switching, CPU thrashing, and PostgreSQL/InnoDB WAL lock contention. First profile with Grafana/JFR/`EXPLAIN ANALYZE` to find slow queries, N+1 fetches, or unindexed scans. Keep pools right-sized (`(2 × cores) + spindles`), isolate slow external calls with **bulkheads** and timeouts, and offload non-critical writes asynchronously."*
+
+#### Trap 5: "Use `distinct().count() < list.size()` or `parallelStream()` to make Stream processing fast."
+* **Junior/Mid Answer:** *"Streams automatically optimize duplicate checks, and adding `.parallel()` uses all CPU cores for faster API calls."*
+* **Principal Rebuttal:**
+  > *"`distinct().count()` must traverse the entire stream and cannot short-circuit when duplicates appear early — use `anyMatch(x -> !seen.add(x))` with a pre-sized `HashSet`. Likewise, `parallelStream()` shares the JVM-wide `ForkJoinPool.commonPool()`; running blocking DB or HTTP calls inside it starves unrelated requests across the entire service. Reserve `parallelStream()` strictly for large, pure CPU-bound workloads."*
+
+---
+
+### 3. Quick Reference: Mid-Level vs. Principal Candidate Cheat Sheet
+
+| Concept / Scenario | Mid-Level Candidate Says | Principal Candidate Demonstrates |
+| :--- | :--- | :--- |
+| **Caching Architecture** | *"Use Redis because in-memory caches aren't shared."* | Hybrid L1 Caffeine (W-TinyLFU, `~100 ns`) + L2 Redis (`~1 ms`) with jittered TTLs, single-flight stampede protection, and WAL/Pub-Sub invalidation tradeoffs. |
+| **LRU Cache Implementation** | *"Extend `LinkedHashMap` and override `removeEldestEntry`."* | Builds sentinel-node `HashMap` + doubly-linked list in `O(1)`, calls out `get()` mutating list structure under concurrency, and recommends Caffeine for production. |
+| **Spring `@Transactional`** | *"It wraps the method in a database transaction."* | Explains CGLIB/JDK proxy interception, `TransactionSynchronizationManager` `ThreadLocal`, self-invocation bypass, `private`/`final` traps, and checked-exception commit default. |
+| **Database Locking** | *"Optimistic uses versions; pessimistic locks rows."* | Contrasts retry storms vs lock-wait deadlocks, uses `SKIP LOCKED` for queues, and forbids holding `FOR UPDATE` row locks across remote HTTP calls. |
+| **Distributed Consistency** | *"Save to DB and push an event to Kafka."* | Eliminates dual-writes with Transactional Outbox + Debezium CDC, pairs Choreography vs Orchestration Sagas with semantic compensations and idempotent consumer ledgers. |
+| **High-Latency Debugging** | *"Check logs, add caching, and scale up servers."* | Drives from RED/USE metrics, Little's Law (`L = λ × W`), `EXPLAIN (ANALYZE, BUFFERS)`, JFR/GC logs, HikariCP sizing, and dependency bulkheads. |
 
 ---
 
