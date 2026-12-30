@@ -218,15 +218,9 @@ export default function PromptCachingDiagram(): React.JSX.Element {
           <div className="interactive-diagram-svg-wrapper interactive-diagram-grid-bg" style={{ padding: '16px' }}>
             <svg viewBox="0 0 900 320" className="interactive-diagram-svg">
               <defs>
-                <marker id="marker-blue" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
-                  <path d="M0,0 L8,4 L0,8 Z" fill="#38bdf8" />
-                </marker>
-                <marker id="marker-green" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
-                  <path d="M0,0 L8,4 L0,8 Z" fill="#34d399" />
-                </marker>
-                <marker id="marker-purple" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
-                  <path d="M0,0 L8,4 L0,8 Z" fill="#a78bfa" />
-                </marker>
+                <marker id="marker-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38bdf8" /></marker>
+                <marker id="marker-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#34d399" /></marker>
+                <marker id="marker-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#a78bfa" /></marker>
                 <linearGradient id="cachedGradient" x1="0%" y1="0%" x2="100%" y2="0%">
                   <stop offset="0%" stopColor="#34d399" stopOpacity="0.25" />
                   <stop offset="100%" stopColor="#34d399" stopOpacity="0.08" />
@@ -363,7 +357,7 @@ export default function PromptCachingDiagram(): React.JSX.Element {
               <text x="715" y="244" fill="#34d399" fontSize="16" fontWeight="800">
                 {turn.turnNumber === 1 ? 'Cold Write' : `-${Math.round((1 - turn.costWithCache / turn.costWithoutCache) * 100)}%`}
               </text>
-              <text x="715" y="262" fill="var(--ifm-color-content-secondary)" fontSize="9">
+              <text x="715" y="262" fill="var(--ifm-color-content-secondary)" fontSize="10.5">
                 {turn.turnNumber === 1 ? 'Saved on future turns' : 'Input cost slashed by ~85-90%'}
               </text>
             </svg>

@@ -447,3 +447,15 @@ When asked *"How do you support 'Manage Devices', 'Sign Out Everywhere', and ins
 - [Authentication & Authorization](file:///Users/lukhuong/Desktop/docusaurus-knowledge-base-template/docs/technical-knowledge/security/01-authentication-authorization.md) — OAuth 2.0, OpenID Connect, and Spring Security.
 - [PostgreSQL Heap Storage & Internals](file:///Users/lukhuong/Desktop/docusaurus-knowledge-base-template/docs/technical-knowledge/database/postgresql-heap-storage-architecture.md) — How PostgreSQL stores and indexes session and token tables.
 
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [API Authentication & Authorization](/technical-knowledge/networking/api-authentication-security)
+- [Security Knowledge Base](/security)
+- [Authentication & Authorization](/technical-knowledge/security/authentication-authorization)
+- [Cookies vs Sessions vs JWT](/technical-knowledge/security/cookies-vs-sessions-vs-jwt)
+- [JWT, OAuth 2.1 & OpenID Connect (OIDC) — Principal Architecture Deep Dive](/technical-knowledge/security/jwt-oauth2-oidc-deep-dive)
+- [Security Patterns](/technical-knowledge/system-design/security-patterns)

@@ -108,15 +108,9 @@ export default function KraftVsZookeeperDiagram({ initialTab = 'architecture' }:
             <div style={{ background: 'rgba(0,0,0,0.25)', borderRadius: '10px', padding: '14px', border: '1px solid rgba(255,255,255,0.08)', marginBottom: '14px' }}>
               <svg viewBox="0 0 800 280" style={{ width: '100%', height: 'auto', display: 'block' }}>
                 <defs>
-                  <marker id="kraft-arrow-green" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#34d399" />
-                  </marker>
-                  <marker id="kraft-arrow-orange" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#f97316" />
-                  </marker>
-                  <marker id="kraft-arrow-blue" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8" />
-                  </marker>
+                  <marker id="kraft-arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#34d399" /></marker>
+                  <marker id="kraft-arrow-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#f97316" /></marker>
+                  <marker id="kraft-arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38bdf8" /></marker>
                 </defs>
 
                 {archMode === 'zookeeper' ? (
@@ -124,7 +118,7 @@ export default function KraftVsZookeeperDiagram({ initialTab = 'architecture' }:
                     {/* ZooKeeper Ensemble */}
                     <rect x="20" y="20" width="220" height="240" rx="8" fill="rgba(249,115,22,0.08)" stroke="#f97316" strokeWidth="1.2" strokeDasharray="3 3" />
                     <text x="130" y="45" textAnchor="middle" fill="#f97316" fontSize="12" fontWeight="700">ZooKeeper Ensemble</text>
-                    <text x="130" y="60" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="9">External Clustered Storage (ZAB)</text>
+                    <text x="130" y="60" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">External Clustered Storage (ZAB)</text>
 
                     {[
                       { y: 75, name: 'ZK Node 1 (Follower)' },
@@ -141,16 +135,16 @@ export default function KraftVsZookeeperDiagram({ initialTab = 'architecture' }:
                     <path d="M 240 157 L 330 157" stroke="#f97316" strokeWidth="2" strokeDasharray="3 3" markerEnd="url(#kraft-arrow-orange)" />
                     <rect x="330" y="80" width="180" height="150" rx="8" fill="rgba(251,191,36,0.15)" stroke="#fbbf24" strokeWidth="1.5" />
                     <text x="420" y="105" textAnchor="middle" fill="#fbbf24" fontSize="12" fontWeight="700">Active Controller Broker</text>
-                    <text x="420" y="125" textAnchor="middle" fill="var(--ifm-color-content)" fontSize="9">Single Broker elected by ZK</text>
-                    <text x="420" y="145" textAnchor="middle" fill="#f87171" fontSize="9">⚠️ Cold failover reload (30s+)</text>
-                    <text x="420" y="165" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="8">Reads entire ZNode tree</text>
-                    <text x="420" y="185" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="8">Capped at ~200k partitions</text>
+                    <text x="420" y="125" textAnchor="middle" fill="var(--ifm-color-content)" fontSize="10.5">Single Broker elected by ZK</text>
+                    <text x="420" y="145" textAnchor="middle" fill="#f87171" fontSize="10.5">⚠️ Cold failover reload (30s+)</text>
+                    <text x="420" y="165" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">Reads entire ZNode tree</text>
+                    <text x="420" y="185" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">Capped at ~200k partitions</text>
 
                     {/* Regular Brokers */}
                     <path d="M 510 157 L 590 157" stroke="#fbbf24" strokeWidth="2" markerEnd="url(#kraft-arrow-orange)" />
                     <rect x="590" y="20" width="190" height="240" rx="8" fill="rgba(56,189,248,0.08)" stroke="#38bdf8" strokeWidth="1.2" />
                     <text x="685" y="45" textAnchor="middle" fill="#38bdf8" fontSize="12" fontWeight="700">Kafka Data Brokers</text>
-                    <text x="685" y="60" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="9">Receive metadata via RPC push</text>
+                    <text x="685" y="60" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">Receive metadata via RPC push</text>
 
                     {[
                       { y: 75, name: 'Broker 1' },
@@ -168,24 +162,24 @@ export default function KraftVsZookeeperDiagram({ initialTab = 'architecture' }:
                     {/* KRaft Quorum Controller */}
                     <rect x="20" y="20" width="360" height="240" rx="8" fill="rgba(52,211,153,0.08)" stroke="#34d399" strokeWidth="1.5" />
                     <text x="200" y="45" textAnchor="middle" fill="#34d399" fontSize="12" fontWeight="700">KRaft Metadata Quorum (Raft Engine)</text>
-                    <text x="200" y="60" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="9">Replicates @metadata Partition Event Sourcing Log</text>
+                    <text x="200" y="60" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">Replicates @metadata Partition Event Sourcing Log</text>
 
                     {/* Active Controller */}
                     <rect x="35" y="75" width="330" height="55" rx="6" fill="rgba(52,211,153,0.25)" stroke="#34d399" strokeWidth="1.5" />
                     <text x="200" y="98" textAnchor="middle" fill="#34d399" fontSize="11" fontWeight="700">Active Controller (Leader)</text>
-                    <text x="200" y="116" textAnchor="middle" fill="var(--ifm-color-content)" fontSize="9">Appends changes instantly to @metadata log</text>
+                    <text x="200" y="116" textAnchor="middle" fill="var(--ifm-color-content)" fontSize="10.5">Appends changes instantly to @metadata log</text>
 
                     {/* Standby Controllers */}
                     <path d="M 200 130 L 200 160" stroke="#34d399" strokeWidth="2" strokeDasharray="3 3" className="interactive-diagram-flowing-path" markerEnd="url(#kraft-arrow-green)" />
                     <rect x="35" y="160" width="160" height="85" rx="6" fill="rgba(52,211,153,0.12)" stroke="#34d399" strokeWidth="1" />
                     <text x="115" y="185" textAnchor="middle" fill="#34d399" fontSize="10" fontWeight="700">Standby Controller 2</text>
-                    <text x="115" y="205" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="8">Hot In-Memory State</text>
-                    <text x="115" y="222" textAnchor="middle" fill="#38bdf8" fontSize="8">Failover &lt; 1 second!</text>
+                    <text x="115" y="205" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">Hot In-Memory State</text>
+                    <text x="115" y="222" textAnchor="middle" fill="#38bdf8" fontSize="10.5">Failover &lt; 1 second!</text>
 
                     <rect x="205" y="160" width="160" height="85" rx="6" fill="rgba(52,211,153,0.12)" stroke="#34d399" strokeWidth="1" />
                     <text x="285" y="185" textAnchor="middle" fill="#34d399" fontSize="10" fontWeight="700">Standby Controller 3</text>
-                    <text x="285" y="205" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="8">Hot In-Memory State</text>
-                    <text x="285" y="222" textAnchor="middle" fill="#38bdf8" fontSize="8">Zero-lookup standby</text>
+                    <text x="285" y="205" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">Hot In-Memory State</text>
+                    <text x="285" y="222" textAnchor="middle" fill="#38bdf8" fontSize="10.5">Zero-lookup standby</text>
 
                     {/* Streaming connection to Brokers */}
                     <path d="M 380 102 L 460 102" stroke="#38bdf8" strokeWidth="2" strokeDasharray="4 4" className="interactive-diagram-flowing-path" markerEnd="url(#kraft-arrow-blue)" />
@@ -193,7 +187,7 @@ export default function KraftVsZookeeperDiagram({ initialTab = 'architecture' }:
                     {/* Kafka Data Brokers */}
                     <rect x="460" y="20" width="320" height="240" rx="8" fill="rgba(56,189,248,0.08)" stroke="#38bdf8" strokeWidth="1.2" />
                     <text x="620" y="45" textAnchor="middle" fill="#38bdf8" fontSize="12" fontWeight="700">Kafka Data Brokers (Event Observers)</text>
-                    <text x="620" y="60" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="9">Streaming consumer pulls metadata deltas into local RAM</text>
+                    <text x="620" y="60" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">Streaming consumer pulls metadata deltas into local RAM</text>
 
                     {[
                       { y: 75, name: 'Data Broker 1 (Pod 1)', sub: 'In-Memory Metadata Cache' },
@@ -203,7 +197,7 @@ export default function KraftVsZookeeperDiagram({ initialTab = 'architecture' }:
                       <g key={idx}>
                         <rect x="475" y={b.y} width="290" height="45" rx="6" fill="rgba(56,189,248,0.15)" stroke="#38bdf8" strokeWidth="1" />
                         <text x="620" y={b.y + 20} textAnchor="middle" fill="#38bdf8" fontSize="10" fontWeight="700">{b.name}</text>
-                        <text x="620" y={b.y + 35} textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="8">{b.sub}</text>
+                        <text x="620" y={b.y + 35} textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">{b.sub}</text>
                       </g>
                     ))}
                   </g>

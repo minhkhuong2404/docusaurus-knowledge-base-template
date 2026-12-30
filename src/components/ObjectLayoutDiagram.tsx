@@ -115,39 +115,9 @@ export default function ObjectLayoutDiagram(): React.JSX.Element {
               <feComposite in="SourceGraphic" in2="blur" operator="over" />
             </filter>
 
-            <marker
-              id="arrow-down"
-              viewBox="0 0 10 10"
-              refX="5"
-              refY="6"
-              markerWidth="6"
-              markerHeight="6"
-              orient="90"
-            >
-              <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#a855f7" />
-            </marker>
-            <marker
-              id="arrow-down-green"
-              viewBox="0 0 10 10"
-              refX="5"
-              refY="6"
-              markerWidth="6"
-              markerHeight="6"
-              orient="90"
-            >
-              <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#4ade80" />
-            </marker>
-            <marker
-              id="arrow-down-gray"
-              viewBox="0 0 10 10"
-              refX="5"
-              refY="6"
-              markerWidth="6"
-              markerHeight="6"
-              orient="90"
-            >
-              <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#94a3b8" />
-            </marker>
+            <marker id="arrow-down" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#a855f7" /></marker>
+            <marker id="arrow-down-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#4ade80" /></marker>
+            <marker id="arrow-down-gray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#94a3b8" /></marker>
           </defs>
 
           {/* Main Object Layout Box */}

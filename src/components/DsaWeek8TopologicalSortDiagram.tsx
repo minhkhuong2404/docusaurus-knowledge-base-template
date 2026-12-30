@@ -35,16 +35,14 @@ export default function DsaWeek8TopologicalSortDiagram(): React.JSX.Element {
       <div style={{ background: '#090b14', border: '1px solid rgba(255,255,255,0.08)', borderRadius: '10px', padding: '16px', marginBottom: '12px', overflowX: 'auto' }}>
         <svg viewBox="0 0 540 160" style={{ width: '100%', minWidth: '420px', height: 'auto' }}>
           <defs>
-            <marker id="topo-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-              <path d="M 0 1 L 10 5 L 0 9 z" fill="#2dd4bf" />
-            </marker>
+            <marker id="topo-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2dd4bf" /></marker>
           </defs>
 
           {/* Directed Edges */}
-          <line x1="100" y1="80" x2="200" y2="40" stroke="#2dd4bf" strokeWidth="2" markerEnd="url(#topo-arrow)" />
-          <line x1="100" y1="80" x2="200" y2="120" stroke="#2dd4bf" strokeWidth="2" markerEnd="url(#topo-arrow)" />
-          <line x1="240" y1="40" x2="340" y2="80" stroke="#2dd4bf" strokeWidth="2" markerEnd="url(#topo-arrow)" />
-          <line x1="240" y1="120" x2="340" y2="80" stroke="#2dd4bf" strokeWidth="2" markerEnd="url(#topo-arrow)" />
+          <line x1="100" y1="80" x2="200" y2="40" stroke="#2dd4bf" strokeWidth="2" markerEnd="url(#topo-arrow)"  className="interactive-diagram-flowing-path"/>
+          <line x1="100" y1="80" x2="200" y2="120" stroke="#2dd4bf" strokeWidth="2" markerEnd="url(#topo-arrow)"  className="interactive-diagram-flowing-path"/>
+          <line x1="240" y1="40" x2="340" y2="80" stroke="#2dd4bf" strokeWidth="2" markerEnd="url(#topo-arrow)"  className="interactive-diagram-flowing-path"/>
+          <line x1="240" y1="120" x2="340" y2="80" stroke="#2dd4bf" strokeWidth="2" markerEnd="url(#topo-arrow)"  className="interactive-diagram-flowing-path"/>
 
           {/* DAG Nodes with In-Degrees */}
           {[

@@ -5,6 +5,8 @@ sidebar_label: Debit Posting
 description: Deep-dive into core banking debit posting — ledger mechanics, memo vs. hard post, balance contention, idempotency, locking strategies, saga compensation, and production Java/Spring implementation patterns.
 tags: [banking, ledger, debit, posting, idempotency, saga, locking, concurrency]
 ---
+import InteractiveFlowDiagram from '@site/src/components/InteractiveFlowDiagram';
+
 
 # Debit Posting
 
@@ -22,15 +24,11 @@ Debit posting is one of the **highest-risk operations in financial systems** bec
 
 ## Accounting Primer: Why Debit Decreases a Liability
 
-```
-Bank's Balance Sheet:
-  Assets      = Liabilities + Equity
-  Bank's Cash = Customer Deposits (Liability) + Bank Capital
-
-When customer withdraws $100:
-  Bank's Cash (Asset)         ← decreases by $100
-  Customer Deposit (Liability) ← decreases by $100  ← this is the "Debit Post"
-```
+<InteractiveFlowDiagram
+  title={"Accounting Primer: Why Debit Decreases a Liability"}
+  variant={"flow"}
+  nodes={[{"label":"Bank's Balance Sheet:"},{"label":"Assets = Liabilities + Equity"},{"label":"Bank's Cash = Customer Deposits (Liability) + Bank Capital"},{"label":"When customer withdraws $100:"},{"label":"Bank's Cash (Asset)","sub":"decreases by $100","detail":"Bank's Cash (Asset) ← decreases by $100"},{"label":"Customer Deposit (Liability)","sub":"decreases by $100 ← this is the \"Debit Post\"","detail":"Customer Deposit (Liability) ← decreases by $100 ← this is the \"Debit Post\""}]}
+/>
 
 In double-entry bookkeeping, every transaction touches at least two accounts:
 

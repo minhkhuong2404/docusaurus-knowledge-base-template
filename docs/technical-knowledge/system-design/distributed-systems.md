@@ -5,6 +5,8 @@ sidebar_label: Distributed Systems
 description: Core distributed systems concepts including consensus algorithms, leader election, vector clocks, distributed transactions, fault tolerance, and the fallacies of distributed computing.
 tags: [distributed-systems, consensus, raft, paxos, leader-election, vector-clocks, fault-tolerance, two-phase-commit]
 ---
+import InteractiveFlowDiagram from '@site/src/components/InteractiveFlowDiagram';
+
 
 # Distributed Systems
 
@@ -36,27 +38,25 @@ Complex, hard to implement. Foundation of many systems.
 ### Raft (Understandable)
 Used by: etcd, Consul, CockroachDB.
 
-```
-All nodes start as Followers
-If no heartbeat received → become Candidate → request votes
-Majority votes → become Leader
-Leader sends heartbeats + log entries to Followers
-```
+<InteractiveFlowDiagram
+  title={"Raft (Understandable)"}
+  variant={"flow"}
+  nodes={[{"label":"All nodes start as Followers"},{"label":"If no heartbeat received","sub":"become Candidate → request votes","detail":"If no heartbeat received → become Candidate → request votes"},{"label":"Majority votes","sub":"become Leader","detail":"Majority votes → become Leader"},{"label":"Leader sends heartbeats + log entries to Followers"}]}
+/>
 
 **Leader Election:**
-```
-Follower timeout (150–300ms) → RequestVote RPC
-First to get majority wins
-Split vote → timeout + retry with new term
-```
+<InteractiveFlowDiagram
+  title={"Raft (Understandable)"}
+  variant={"flow"}
+  nodes={[{"label":"Follower timeout (150–300ms)","sub":"RequestVote RPC","detail":"Follower timeout (150–300ms) → RequestVote RPC"},{"label":"First to get majority wins"},{"label":"Split vote","sub":"timeout + retry with new term","detail":"Split vote → timeout + retry with new term"}]}
+/>
 
 **Log Replication:**
-```
-Client → Leader (append entry to log)
-       → Send to all Followers (AppendEntries RPC)
-       → Majority ACK → Mark committed
-       → Reply to client
-```
+<InteractiveFlowDiagram
+  title={"Raft (Understandable)"}
+  variant={"flow"}
+  nodes={[{"label":"Client","sub":"Leader (append entry to log)","detail":"Client → Leader (append entry to log)"},{"label":"→ Send to all Followers","sub":"AppendEntries RPC","detail":"→ Send to all Followers (AppendEntries RPC)"},{"label":"→ Majority ACK","sub":"Mark committed","detail":"→ Majority ACK → Mark committed"},{"label":"→ Reply to client"}]}
+/>
 
 ---
 
@@ -101,17 +101,11 @@ public void onLeadershipRevoked(OnRevokedEvent event) {
 
 Track causality across distributed systems without synchronized clocks.
 
-```
-Initial: A=[0,0,0], B=[0,0,0], C=[0,0,0]
-
-A sends event:  A=[1,0,0]
-A→B message:    B receives → B=[1,1,0]
-A→C message:    C receives → C=[1,0,1]
-B→C message:    C receives → C=[max(1,1), max(0,1), max(1,1)] = [1,1,1]
-
-Causality: if VC(a) < VC(b) for all components → a happened-before b
-           if neither VC(a) < VC(b) nor VC(b) < VC(a) → concurrent
-```
+<InteractiveFlowDiagram
+  title={"Vector Clocks"}
+  variant={"flow"}
+  nodes={[{"label":"Initial: A=[0,0,0], B=[0,0,0], C=[0,0,0]"},{"label":"A sends event: A=[1,0,0]"},{"label":"A→B message: B receives","sub":"B=[1,1,0]","detail":"A→B message: B receives → B=[1,1,0]"},{"label":"A→C message: C receives","sub":"C=[1,0,1]","detail":"A→C message: C receives → C=[1,0,1]"},{"label":"B→C message: C receives","sub":"C=[max(1,1), max(0,1), max(1,1)] = [1,1,1]","detail":"B→C message: C receives → C=[max(1,1), max(0,1), max(1,1)] = [1,1,1]"},{"label":"Causality: if VC(a) < VC(b) for all components","sub":"a happened-before b","detail":"Causality: if VC(a) < VC(b) for all components → a happened-before b"},{"label":"if neither VC(a) < VC(b) nor VC(b) < VC(a)","sub":"concurrent","detail":"if neither VC(a) < VC(b) nor VC(b) < VC(a) → concurrent"}]}
+/>
 
 **Used by**: Amazon DynamoDB, Riak (for conflict detection).
 
@@ -183,11 +177,11 @@ See dedicated guide: [Advanced Consensus and BFT](./advanced-consensus-bft).
 
 Nodes periodically share information with random peers. Information spreads like a virus.
 
-```
-Round 1: A knows X → A tells B, C
-Round 2: B knows X → B tells D, E; C tells F, G
-Round 3: All nodes know X
-```
+<InteractiveFlowDiagram
+  title={"Gossip Protocol"}
+  variant={"flow"}
+  nodes={[{"label":"Round 1: A knows X","sub":"A tells B, C","detail":"Round 1: A knows X → A tells B, C"},{"label":"Round 2: B knows X","sub":"B tells D, E; C tells F, G","detail":"Round 2: B knows X → B tells D, E; C tells F, G"},{"label":"Round 3: All nodes know X"}]}
+/>
 
 **Properties**:
 - Fault-tolerant (no central coordinator)
@@ -275,14 +269,11 @@ public <T> T executeIdempotent(String key, Supplier<T> operation, Duration ttl) 
 
 ## Network Partitions & Split-Brain
 
-```
-Data Center A ←──×──→ Data Center B
-(network cut)
-
-A: "I'm the leader"
-B: "I'm the leader"
-→ Both accept writes → divergent state (split-brain)
-```
+<InteractiveFlowDiagram
+  title={"Network Partitions & Split-Brain"}
+  variant={"flow"}
+  nodes={[{"label":"Data Center A","sub":"× → Data Center B","detail":"Data Center A ← × → Data Center B"},{"label":"(network cut)"},{"label":"A: \"I'm the leader\""},{"label":"B: \"I'm the leader\""},{"label":"→ Both accept writes","sub":"divergent state (split-brain)","detail":"→ Both accept writes → divergent state (split-brain)"}]}
+/>
 
 **Solutions**:
 - **Quorum**: Only side with majority can elect leader

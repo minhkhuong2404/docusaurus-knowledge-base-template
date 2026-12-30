@@ -553,3 +553,20 @@ Khi người phỏng vấn đưa ra câu hỏi về hiệu năng, luồng, hoặ
 - **[16 Concurrency Concepts: From Hardware & Threads to Distributed Systems](./16-concurrency-concepts-master-guide.md)** — Master guide covering the 16 core concepts: Processes vs Threads, Race Conditions, Mutexes, Deadlocks (Coffman), CAS, Thread Pools (Little's Law), Event Loops, Database Pessimistic/Optimistic Locks, Distributed Locks, and Fencing Tokens.
 - **[Handling Contention in Distributed Systems](./handling-contention.md)** — Deep dive into MVCC, 2PL, distributed locks, and queue-based serialization.
 - **[Inventory Reservation & Ticketing Systems](./inventory-reservation-system.md)** — Designing high-throughput reservation pipelines under severe concurrency contention.
+
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [Java Concurrency & Utilities](/technical-knowledge/java/java-concurrency)
+- [Java Memory Model, Happens-Before & Race Conditions](/technical-knowledge/java/java-jmm-memory-model)
+- [Java Locks & Synchronization](/technical-knowledge/java/java-locks)
+- [Virtual Threads (Project Loom)](/technical-knowledge/java/java-virtual-threads)
+- [Concurrency: Coordination](/technical-knowledge/low-level-design/concurrency/coordination)
+- [Concurrency: Correctness](/technical-knowledge/low-level-design/concurrency/correctness)
+- [Concurrency: Scarcity](/technical-knowledge/low-level-design/concurrency/scarcity)
+- [Processes & Threads — Complete Guide](/technical-knowledge/operating-systems/processes-and-threads)
+- [Synchronization & Deadlocks](/technical-knowledge/operating-systems/synchronization-and-deadlocks)
+- [Concurrency Was HARD Until I Learned These 16 Concepts: From Hardware & Threads to Distributed Systems](/technical-knowledge/system-design/16-concurrency-concepts-master-guide)

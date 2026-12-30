@@ -5,6 +5,8 @@ sidebar_label: 🎯 Interview Questions
 description: Comprehensive security interview question bank for Java/Spring engineers — covering authentication, JWT, JWKS, MLE, payload signing, TLS, web vulnerabilities, cryptography, network security, cloud security, and secure design.
 tags: [security, interview-prep, jwt, jwks, mle, tls, oauth2, owasp, cryptography, spring-security, java]
 ---
+import InteractiveFlowDiagram from '@site/src/components/InteractiveFlowDiagram';
+
 
 # Security Interview Questions — Master Reference
 
@@ -130,18 +132,11 @@ tags: [security, interview-prep, jwt, jwks, mle, tls, oauth2, owasp, cryptograph
 
 ### Q12: Walk through a JWE (Message-Level Encryption) operation
 
-```
-Encryption (client):
-  1. Generate random AES-256 key (CEK — Content Encryption Key)
-  2. Encrypt payload with CEK using AES-GCM → ciphertext + auth_tag
-  3. Encrypt CEK with server's RSA public key (RSA-OAEP) → encrypted_key
-  4. Package: Base64(header).Base64(encrypted_key).Base64(iv).Base64(ciphertext).Base64(tag)
-
-Decryption (server):
-  1. Decrypt encrypted_key with server's RSA private key → CEK
-  2. Decrypt ciphertext with CEK → plaintext
-  3. Verify auth_tag (AEADBadTagException if tampered)
-```
+<InteractiveFlowDiagram
+  title={"Q12: Walk through a JWE (Message-Level Encryption) operation"}
+  variant={"flow"}
+  nodes={[{"label":"Encryption (client):"},{"label":"1. Generate random AES-256 key (CEK","sub":"Content Encryption Key)","detail":"1. Generate random AES-256 key (CEK — Content Encryption Key)"},{"label":"2. Encrypt payload with CEK using AES-GCM","sub":"ciphertext + auth_tag","detail":"2. Encrypt payload with CEK using AES-GCM → ciphertext + auth_tag"},{"label":"3. Encrypt CEK with server's RSA public key (RSA-OAEP)","sub":"encrypted_key","detail":"3. Encrypt CEK with server's RSA public key (RSA-OAEP) → encrypted_key"},{"label":"4. Package: Base64(header).Base64(encrypted_key).Base64(iv).Base64(ciphertext).Base64(tag)"},{"label":"Decryption (server):"},{"label":"1. Decrypt encrypted_key with server's RSA private key","sub":"CEK","detail":"1. Decrypt encrypted_key with server's RSA private key → CEK"},{"label":"2. Decrypt ciphertext with CEK","sub":"plaintext","detail":"2. Decrypt ciphertext with CEK → plaintext"},{"label":"3. Verify auth_tag","sub":"AEADBadTagException if tampered","detail":"3. Verify auth_tag (AEADBadTagException if tampered)"}]}
+/>
 
 - Why hybrid (RSA + AES)? RSA is slow for large payloads. AES is fast. Use RSA only to protect the AES key.
 

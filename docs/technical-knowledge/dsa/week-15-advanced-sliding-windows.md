@@ -50,7 +50,6 @@ Best for: max sum of k elements    Best for: longest/shortest substring
 
 <DsaWeek15AdvancedSlidingWindowDiagram />
 
-
 ### 2.1 The "Elastic Band" Model
 
 Imagine a rubber band stretched between two fingers on a number line. Your right hand pulls the right end forward (expanding). When the band becomes "too stretched" (window invalid), your left hand pushes the left end forward (shrinking) until the tension is acceptable again.
@@ -1105,3 +1104,13 @@ Week 15 → System Design (Rate Limiting):
 - Dijkstra's "relaxation" is structurally similar to sliding window's "expand until valid, shrink until minimum." Both maintain an invariant (shortest known distance / valid window) and greedily push the frontier forward.
 
 **The meta-skill sliding windows teach:** Whenever you see a nested loop scanning a contiguous range, ask: "Can the inner pointer remember where it left off instead of restarting?" If yes — and if both pointers only move forward — you have an $O(N^2)$ algorithm waiting to become $O(N)$. This reflex is one of the most valuable instincts you can develop for technical interviews.
+
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [Sliding Window](/technical-knowledge/coding-interview-prep/sliding-window/)
+- [Two Pointers](/technical-knowledge/coding-interview-prep/two-pointers/)
+- [Week 2: Two Pointers & Basic Sliding Window](/technical-knowledge/dsa/week-2-two-pointers-sliding-window)

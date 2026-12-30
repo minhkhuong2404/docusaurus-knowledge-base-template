@@ -203,3 +203,16 @@ Locate the `------------------------ LATEST DETECTED DEADLOCK ------------------
 - Inspect `*** (1) TRANSACTION` and `*** (2) TRANSACTION` to identify the conflicting SQL queries and connection thread IDs.
 - Check `lock_mode X waiting` vs `lock mode S waiting` to pinpoint whether the conflict was caused by an Insert Intention Lock waiting on a Gap Lock, or a lock upgrade.
 - Identify the exact index name (`idx_user_id` or `PRIMARY`) to determine whether missing indexes or asymmetric access paths caused the deadlock.
+
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [Database ACID Properties](/technical-knowledge/database/acid)
+- [Database Isolation Levels — How to Get It Right](/technical-knowledge/database/isolation-levels)
+- [How Long Transactions Kill Services: Undo Log Bloat, Rollback Traps & The MDL Cascade](/technical-knowledge/database/long-transactions-undo-mdl-meltdown)
+- [Optimistic vs Pessimistic Locking: Lock Lifespans & Why 'Retry on Conflict' Destroys Flash Sales](/technical-knowledge/database/optimistic-vs-pessimistic-lock-deep-dive)
+- [What PostgreSQL Locks on UPDATE: In-Place xmax, 4 Row Lock Modes, EvalPlanQual & SSI](/technical-knowledge/database/postgresql-update-locking-mechanics)
+- [Transactions & Concurrency Control](/technical-knowledge/database/transactions-concurrency)

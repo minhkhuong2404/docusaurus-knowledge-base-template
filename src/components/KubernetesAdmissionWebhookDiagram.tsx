@@ -100,9 +100,7 @@ export default function KubernetesAdmissionWebhookDiagram({ initialTab = 'lifecy
             <div style={{ background: 'rgba(0,0,0,0.25)', borderRadius: '10px', padding: '12px', border: '1px solid rgba(255,255,255,0.08)', marginBottom: '14px' }}>
               <svg viewBox="0 0 800 160" style={{ width: '100%', height: 'auto', display: 'block' }}>
                 <defs>
-                  <marker id="pipe-arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8" />
-                  </marker>
+                  <marker id="pipe-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38bdf8" /></marker>
                 </defs>
 
                 {/* Stage Blocks */}
@@ -127,7 +125,7 @@ export default function KubernetesAdmissionWebhookDiagram({ initialTab = 'lifecy
                     <text x={b.x + 60} y="68" textAnchor="middle" fill={activeStage === b.num ? b.color : 'var(--ifm-color-content)'} fontSize="11" fontWeight="700">
                       {b.label}
                     </text>
-                    <text x={b.x + 60} y="88" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="9">
+                    <text x={b.x + 60} y="88" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">
                       {b.sub}
                     </text>
 
@@ -157,7 +155,7 @@ export default function KubernetesAdmissionWebhookDiagram({ initialTab = 'lifecy
                   strokeWidth="1.5"
                 />
                 <text x="775" y="72" textAnchor="middle" fill="#2dd4bf" fontSize="10" fontWeight="700">etcd</text>
-                <text x="775" y="88" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="8">DB</text>
+                <text x="775" y="88" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">DB</text>
               </svg>
             </div>
 

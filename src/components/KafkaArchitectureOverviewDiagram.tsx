@@ -66,9 +66,7 @@ export default function KafkaArchitectureOverviewDiagram(): React.JSX.Element {
             <svg viewBox="0 0 560 400" style={{ width: '100%', height: 'auto' }}>
               <defs>
                 {['#38bdf8', '#34d399', '#a78bfa', '#fbbf24', '#f97316'].map(color => (
-                  <marker key={color} id={`arr-${color.slice(1)}`} markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto">
-                    <path d="M0,0 L0,6 L7,3 z" fill={color} />
-                  </marker>
+                  <marker key={color} id={`arr-${color.slice(1)}`} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill={color} /></marker>
                 ))}
               </defs>
 
@@ -88,7 +86,7 @@ export default function KafkaArchitectureOverviewDiagram(): React.JSX.Element {
                     strokeDasharray={e.dashed ? '5 3' : undefined}
                     opacity={hovered ? (isHovered ? 1 : 0.15) : 0.55}
                     markerEnd={`url(#${markerId})`}
-                    style={{ transition: 'opacity 0.3s ease, stroke-width 0.2s ease' }} />
+                    style={{ transition: 'opacity 0.3s ease, stroke-width 0.2s ease' }}  className="interactive-diagram-flowing-path"/>
                 );
               })}
 
@@ -117,13 +115,13 @@ export default function KafkaArchitectureOverviewDiagram(): React.JSX.Element {
 
               {/* Legend */}
               <line x1="30" y1="380" x2="55" y2="380" stroke="#38bdf8" strokeWidth="1.5" />
-              <text x="60" y="384" fill="#38bdf8" fontSize="9.5">Produce</text>
+              <text x="60" y="384" fill="#38bdf8" fontSize="10.5">Produce</text>
               <line x1="105" y1="380" x2="130" y2="380" stroke="#34d399" strokeWidth="1.5" strokeDasharray="4 2" />
-              <text x="135" y="384" fill="#34d399" fontSize="9.5">Replicate</text>
+              <text x="135" y="384" fill="#34d399" fontSize="10.5">Replicate</text>
               <line x1="188" y1="380" x2="213" y2="380" stroke="#a78bfa" strokeWidth="1.5" />
-              <text x="218" y="384" fill="#a78bfa" fontSize="9.5">Consume</text>
+              <text x="218" y="384" fill="#a78bfa" fontSize="10.5">Consume</text>
               <line x1="265" y1="380" x2="290" y2="380" stroke="#f97316" strokeWidth="1.5" strokeDasharray="4 2" />
-              <text x="295" y="384" fill="#f97316" fontSize="9.5">Metadata</text>
+              <text x="295" y="384" fill="#f97316" fontSize="10.5">Metadata</text>
             </svg>
           </div>
 

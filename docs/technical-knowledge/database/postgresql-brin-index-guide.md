@@ -228,3 +228,14 @@ Trong các kiến trúc dữ liệu lớn chuẩn Enterprise, các kiến trúc 
 | **Dữ liệu phân tán ngẫu nhiên (`UUID`, `Email`)** | ⭐️ **Lựa chọn duy nhất** | ❌ **Không thể dùng** |
 | **Bảng Time-Series / Audit Log (> 20M dòng)** | Tốn RAM, INSERT chậm | ⭐️ **Lựa chọn hoàn hảo** |
 | **Bảng nhỏ dưới 1 triệu dòng** | ⭐️ **Lựa chọn đơn giản** | Không thấy rõ sự khác biệt |
+
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [Indexing & Query Optimization](/technical-knowledge/database/indexing-query-optimization)
+- [MySQL Indexing Vượt Qua Dấu Bằng: ORDER BY, Range Scans, ICP & Deferred Joins](/technical-knowledge/database/mysql-indexing-beyond-equality)
+- [After Indexing is Correct: Hash Join Spills, Splitting Joins Without N+1 & 4 UPSERT Traps](/technical-knowledge/database/query-optimization-beyond-indexes-upsert-traps)
+- [Query Planner & Optimizer](/technical-knowledge/database/query-planner-optimizer)

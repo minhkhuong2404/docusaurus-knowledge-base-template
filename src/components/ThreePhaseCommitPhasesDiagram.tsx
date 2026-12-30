@@ -92,12 +92,8 @@ export default function ThreePhaseCommitPhasesDiagram(): React.JSX.Element {
         <div className="interactive-diagram-svg-wrapper interactive-diagram-grid-bg" style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
           <svg viewBox="0 0 350 160" className="interactive-diagram-svg">
             <defs>
-              <marker id="phases-arr" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="rgba(148,163,184,0.25)" />
-              </marker>
-              <marker id="phases-arr-active" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill={current.color} />
-              </marker>
+              <marker id="phases-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="rgba(148,163,184,0.25)" /></marker>
+              <marker id="phases-arr-active" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill={current.color} /></marker>
             </defs>
 
             {/* Stepper connections */}
@@ -116,10 +112,10 @@ export default function ThreePhaseCommitPhasesDiagram(): React.JSX.Element {
               <rect x="10" y="55" width="90" height="50" rx="6"
                     fill={activePhase === 'CAN_COMMIT' ? 'rgba(56,189,248,0.15)' : 'rgba(15,23,42,0.6)'}
                     stroke={activePhase === 'CAN_COMMIT' ? '#38bdf8' : 'rgba(255,255,255,0.08)'} strokeWidth="1.5" style={{ transition: 'all 0.2s' }} />
-              <text x="55" y="78" textAnchor="middle" fill="#38bdf8" fontSize="9" fontWeight="800">
+              <text x="55" y="78" textAnchor="middle" fill="#38bdf8" fontSize="10.5" fontWeight="800">
                 CanCommit
               </text>
-              <text x="55" y="90" textAnchor="middle" fill="#64748b" fontSize="7" fontStyle="italic">
+              <text x="55" y="90" textAnchor="middle" fill="#94a3b8" fontSize="7" fontStyle="italic">
                 (Voting)
               </text>
             </g>
@@ -129,10 +125,10 @@ export default function ThreePhaseCommitPhasesDiagram(): React.JSX.Element {
               <rect x="120" y="55" width="90" height="50" rx="6"
                     fill={activePhase === 'PRE_COMMIT' ? 'rgba(251,191,36,0.15)' : 'rgba(15,23,42,0.6)'}
                     stroke={activePhase === 'PRE_COMMIT' ? '#fbbf24' : 'rgba(255,255,255,0.08)'} strokeWidth="1.5" style={{ transition: 'all 0.2s' }} />
-              <text x="165" y="78" textAnchor="middle" fill="#fbbf24" fontSize="9" fontWeight="800">
+              <text x="165" y="78" textAnchor="middle" fill="#fbbf24" fontSize="10.5" fontWeight="800">
                 PreCommit
               </text>
-              <text x="165" y="90" textAnchor="middle" fill="#64748b" fontSize="7" fontStyle="italic">
+              <text x="165" y="90" textAnchor="middle" fill="#94a3b8" fontSize="7" fontStyle="italic">
                 (Lock &amp; Promise)
               </text>
             </g>
@@ -142,10 +138,10 @@ export default function ThreePhaseCommitPhasesDiagram(): React.JSX.Element {
               <rect x="250" y="55" width="90" height="50" rx="6"
                     fill={activePhase === 'DO_COMMIT' ? 'rgba(52,211,153,0.15)' : 'rgba(15,23,42,0.6)'}
                     stroke={activePhase === 'DO_COMMIT' ? '#34d399' : 'rgba(255,255,255,0.08)'} strokeWidth="1.5" style={{ transition: 'all 0.2s' }} />
-              <text x="295" y="78" textAnchor="middle" fill="#34d399" fontSize="9" fontWeight="800">
+              <text x="295" y="78" textAnchor="middle" fill="#34d399" fontSize="10.5" fontWeight="800">
                 DoCommit
               </text>
-              <text x="295" y="90" textAnchor="middle" fill="#64748b" fontSize="7" fontStyle="italic">
+              <text x="295" y="90" textAnchor="middle" fill="#94a3b8" fontSize="7" fontStyle="italic">
                 (Final Apply)
               </text>
             </g>

@@ -112,12 +112,8 @@ export default function MonolithVsMicroservicesDecisionDiagram(): React.JSX.Elem
             <div className="interactive-diagram-svg-wrapper interactive-diagram-grid-bg" style={{ borderRadius: '10px', overflow: 'hidden', marginBottom: '14px' }}>
               <svg viewBox="0 0 820 200" style={{ width: '100%', height: 'auto', display: 'block' }}>
                 <defs>
-                  <marker id="tax-arrow-green" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
-                    <path d="M 0 0 L 8 4 L 0 8 Z" fill="#34d399" />
-                  </marker>
-                  <marker id="tax-arrow-red" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
-                    <path d="M 0 0 L 8 4 L 0 8 Z" fill="#f87171" />
-                  </marker>
+                  <marker id="tax-arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#34d399" /></marker>
+                  <marker id="tax-arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#f87171" /></marker>
                 </defs>
 
                 {activeView === 'monolith' ? (
@@ -125,7 +121,7 @@ export default function MonolithVsMicroservicesDecisionDiagram(): React.JSX.Elem
                     {/* User Request */}
                     <rect x="0" y="55" width="130" height="70" rx="8" fill="rgba(56, 189, 248, 0.12)" stroke="#38bdf8" />
                     <text x="12" y="80" fill="#38bdf8" fontSize="11" fontWeight="700">Client / Browser</text>
-                    <text x="12" y="100" fill="#94a3b8" fontSize="8.5">Single HTTPS Port</text>
+                    <text x="12" y="100" fill="#94a3b8" fontSize="10.5">Single HTTPS Port</text>
 
                     <path d="M 135 90 L 195 90" fill="none" stroke="#34d399" strokeWidth="2" markerEnd="url(#tax-arrow-green)" className="interactive-diagram-flowing-path" />
 
@@ -135,7 +131,7 @@ export default function MonolithVsMicroservicesDecisionDiagram(): React.JSX.Elem
 
                     {/* Module A */}
                     <rect x="215" y="45" width="105" height="60" rx="4" fill="rgba(15, 23, 42, 0.85)" stroke="#34d399" />
-                    <text x="223" y="66" fill="#ffffff" fontSize="9.5" fontWeight="700">Order Module</text>
+                    <text x="223" y="66" fill="#ffffff" fontSize="10.5" fontWeight="700">Order Module</text>
                     <text x="223" y="82" fill="#86efac" fontSize="7.5">In-memory call</text>
 
                     {/* Direct Memory Call Arrow */}
@@ -143,7 +139,7 @@ export default function MonolithVsMicroservicesDecisionDiagram(): React.JSX.Elem
 
                     {/* Module B */}
                     <rect x="350" y="45" width="105" height="60" rx="4" fill="rgba(15, 23, 42, 0.85)" stroke="#34d399" />
-                    <text x="358" y="66" fill="#ffffff" fontSize="9.5" fontWeight="700">Payment Module</text>
+                    <text x="358" y="66" fill="#ffffff" fontSize="10.5" fontWeight="700">Payment Module</text>
                     <text x="358" y="82" fill="#86efac" fontSize="7.5">Zero network hop</text>
 
                     {/* Direct Memory Call Arrow */}
@@ -151,11 +147,11 @@ export default function MonolithVsMicroservicesDecisionDiagram(): React.JSX.Elem
 
                     {/* Module C */}
                     <rect x="485" y="45" width="75" height="60" rx="4" fill="rgba(15, 23, 42, 0.85)" stroke="#34d399" />
-                    <text x="492" y="66" fill="#ffffff" fontSize="9.5" fontWeight="700">Audit</text>
+                    <text x="492" y="66" fill="#ffffff" fontSize="10.5" fontWeight="700">Audit</text>
                     <text x="492" y="82" fill="#86efac" fontSize="7.5">Local event</text>
 
                     <rect x="215" y="115" width="345" height="32" rx="4" fill="rgba(52, 211, 153, 0.15)" />
-                    <text x="225" y="134" fill="#a7f3d0" fontSize="9" fontWeight="700">⚡ Transaction Boundary: 1 ACID DB Commit (0% Distributed Rollback)</text>
+                    <text x="225" y="134" fill="#a7f3d0" fontSize="10.5" fontWeight="700">⚡ Transaction Boundary: 1 ACID DB Commit (0% Distributed Rollback)</text>
 
                     {/* DB Arrow */}
                     <path d="M 575 90 L 635 90" fill="none" stroke="#34d399" strokeWidth="2" markerEnd="url(#tax-arrow-green)" className="interactive-diagram-flowing-path" />
@@ -163,23 +159,23 @@ export default function MonolithVsMicroservicesDecisionDiagram(): React.JSX.Elem
                     {/* Database */}
                     <rect x="640" y="35" width="140" height="100" rx="8" fill="rgba(15, 23, 42, 0.9)" stroke="#34d399" strokeWidth="1.5" />
                     <text x="655" y="65" fill="#34d399" fontSize="12" fontWeight="700">🗄️ PostgreSQL</text>
-                    <text x="655" y="85" fill="#e2e8f0" fontSize="8.5">• ACID guarantees</text>
-                    <text x="655" y="100" fill="#e2e8f0" fontSize="8.5">• Foreign keys intact</text>
-                    <text x="655" y="115" fill="#86efac" fontSize="8.5">• $20/month VPS</text>
+                    <text x="655" y="85" fill="#e2e8f0" fontSize="10.5">• ACID guarantees</text>
+                    <text x="655" y="100" fill="#e2e8f0" fontSize="10.5">• Foreign keys intact</text>
+                    <text x="655" y="115" fill="#86efac" fontSize="10.5">• $20/month VPS</text>
                   </g>
                 ) : (
                   <g transform="translate(20, 20)">
                     {/* User Request */}
                     <rect x="0" y="55" width="110" height="70" rx="8" fill="rgba(56, 189, 248, 0.12)" stroke="#38bdf8" />
                     <text x="10" y="80" fill="#38bdf8" fontSize="11" fontWeight="700">Client</text>
-                    <text x="10" y="100" fill="#94a3b8" fontSize="8">API Gateway</text>
+                    <text x="10" y="100" fill="#94a3b8" fontSize="10.5">API Gateway</text>
 
                     <path d="M 115 90 L 155 90" fill="none" stroke="#f87171" strokeWidth="2" markerEnd="url(#tax-arrow-red)" className="interactive-diagram-flowing-path" />
 
                     {/* Service 1 */}
                     <rect x="160" y="20" width="130" height="70" rx="6" fill="rgba(248, 113, 113, 0.1)" stroke="#f87171" />
                     <text x="170" y="42" fill="#f87171" fontSize="10" fontWeight="700">Order Service (K8s)</text>
-                    <text x="170" y="60" fill="#ffffff" fontSize="8">Pod 1</text>
+                    <text x="170" y="60" fill="#ffffff" fontSize="10.5">Pod 1</text>
                     <text x="170" y="74" fill="#fca5a5" fontSize="7.5">gRPC / HTTP Timeout?</text>
 
                     {/* Hop 1 */}
@@ -189,7 +185,7 @@ export default function MonolithVsMicroservicesDecisionDiagram(): React.JSX.Elem
                     {/* Service 2 */}
                     <rect x="350" y="20" width="130" height="70" rx="6" fill="rgba(248, 113, 113, 0.1)" stroke="#f87171" />
                     <text x="360" y="42" fill="#f87171" fontSize="10" fontWeight="700">Payment Service</text>
-                    <text x="360" y="60" fill="#ffffff" fontSize="8">Pod 2</text>
+                    <text x="360" y="60" fill="#ffffff" fontSize="10.5">Pod 2</text>
                     <text x="360" y="74" fill="#fca5a5" fontSize="7.5">Distributed Lock?</text>
 
                     {/* Hop to Kafka */}
@@ -198,20 +194,20 @@ export default function MonolithVsMicroservicesDecisionDiagram(): React.JSX.Elem
                     {/* Kafka Cluster */}
                     <rect x="540" y="10" width="110" height="90" rx="6" fill="rgba(251, 191, 36, 0.12)" stroke="#fbbf24" />
                     <text x="550" y="32" fill="#fbbf24" fontSize="10" fontWeight="700">Kafka Quorum</text>
-                    <text x="550" y="50" fill="#ffffff" fontSize="8">3 Brokers</text>
+                    <text x="550" y="50" fill="#ffffff" fontSize="10.5">3 Brokers</text>
                     <text x="550" y="66" fill="#fde047" fontSize="7.5">Dual-Write Trap</text>
                     <text x="550" y="82" fill="#fde047" fontSize="7.5">Outbox Worker</text>
 
                     {/* Service 3 */}
                     <rect x="660" y="20" width="130" height="70" rx="6" fill="rgba(248, 113, 113, 0.1)" stroke="#f87171" />
                     <text x="670" y="42" fill="#f87171" fontSize="10" fontWeight="700">Audit Service</text>
-                    <text x="670" y="60" fill="#ffffff" fontSize="8">Pod 3</text>
+                    <text x="670" y="60" fill="#ffffff" fontSize="10.5">Pod 3</text>
                     <text x="670" y="74" fill="#fca5a5" fontSize="7.5">Eventual Consistency</text>
 
                     {/* Distributed Overhead Bar */}
                     <rect x="160" y="115" width="630" height="40" rx="4" fill="rgba(248, 113, 113, 0.15)" stroke="#f87171" strokeDasharray="2 2" />
-                    <text x="175" y="132" fill="#fca5a5" fontSize="9" fontWeight="700">💸 Complexity Tax: 3 DBs, Istio Service Mesh, Jaeger Tracing, 3 CI/CD Pipelines</text>
-                    <text x="175" y="146" fill="#ffffff" fontSize="8.5">⚠️ If Step 2 fails after Kafka write ➔ 2PC / Saga rollback required across network!</text>
+                    <text x="175" y="132" fill="#fca5a5" fontSize="10.5" fontWeight="700">💸 Complexity Tax: 3 DBs, Istio Service Mesh, Jaeger Tracing, 3 CI/CD Pipelines</text>
+                    <text x="175" y="146" fill="#ffffff" fontSize="10.5">⚠️ If Step 2 fails after Kafka write ➔ 2PC / Saga rollback required across network!</text>
                   </g>
                 )}
               </svg>

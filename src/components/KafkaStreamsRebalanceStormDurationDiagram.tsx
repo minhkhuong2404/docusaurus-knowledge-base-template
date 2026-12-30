@@ -124,15 +124,9 @@ export default function KafkaStreamsRebalanceStormDurationDiagram(): React.JSX.E
         <div className="interactive-diagram-svg-wrapper interactive-diagram-grid-bg" style={{ borderRadius: '10px', marginBottom: '14px', overflow: 'hidden' }}>
           <svg viewBox="0 0 680 140" style={{ width: '100%', height: 'auto', display: 'block' }}>
             <defs>
-              <marker id="storm-arr-red" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-                <path d="M0,0 L0,6 L8,3 z" fill="#f87171" />
-              </marker>
-              <marker id="storm-arr-amber" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-                <path d="M0,0 L0,6 L8,3 z" fill="#fbbf24" />
-              </marker>
-              <marker id="storm-arr-green" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-                <path d="M0,0 L0,6 L8,3 z" fill="#34d399" />
-              </marker>
+              <marker id="storm-arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#f87171" /></marker>
+              <marker id="storm-arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#fbbf24" /></marker>
+              <marker id="storm-arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#34d399" /></marker>
             </defs>
 
             {maxUnavailableMode !== 'blue_green' ? (
@@ -140,7 +134,7 @@ export default function KafkaStreamsRebalanceStormDurationDiagram(): React.JSX.E
                 {/* Node 1: Pod Rolling */}
                 <rect x="25" y="40" width="130" height="60" rx="8" fill="rgba(248,113,113,0.12)" stroke="#f87171" strokeWidth="1.5" />
                 <text x="90" y="66" textAnchor="middle" fill="#f87171" fontSize="11" fontWeight="700">1. Pod v2 Starts</text>
-                <text x="90" y="83" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="9.5">Joins mixed group</text>
+                <text x="90" y="83" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">Joins mixed group</text>
 
                 {/* Moving Arrow 1 -> 2 */}
                 <line x1="155" y1="70" x2="215" y2="70" stroke="rgba(248,113,113,0.3)" strokeWidth="2" />
@@ -149,7 +143,7 @@ export default function KafkaStreamsRebalanceStormDurationDiagram(): React.JSX.E
                 {/* Node 2: Rebalance Trigger */}
                 <rect x="220" y="40" width="140" height="60" rx="8" fill="rgba(249,115,22,0.12)" stroke="#f97316" strokeWidth="1.5" />
                 <text x="290" y="66" textAnchor="middle" fill="#f97316" fontSize="11" fontWeight="700">2. Rebalance Fired</text>
-                <text x="290" y="83" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="9.5">Leader builds task map</text>
+                <text x="290" y="83" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">Leader builds task map</text>
 
                 {/* Moving Arrow 2 -> 3 */}
                 <line x1="360" y1="70" x2="420" y2="70" stroke="rgba(249,115,22,0.3)" strokeWidth="2" />
@@ -158,7 +152,7 @@ export default function KafkaStreamsRebalanceStormDurationDiagram(): React.JSX.E
                 {/* Node 3: Task Clash & Loop */}
                 <rect x="425" y="40" width="130" height="60" rx="8" fill="rgba(248,113,113,0.12)" stroke="#f87171" strokeWidth="1.5" />
                 <text x="490" y="66" textAnchor="middle" fill="#f87171" fontSize="11" fontWeight="700">3. Task Crash</text>
-                <text x="490" y="83" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="9.5">TaskAssignmentEx</text>
+                <text x="490" y="83" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">TaskAssignmentEx</text>
 
                 {/* Return Loop Moving Arrow */}
                 <path d="M 490 40 C 490 10, 90 10, 90 40" stroke="rgba(248,113,113,0.3)" strokeWidth="2" fill="none" />
@@ -167,27 +161,27 @@ export default function KafkaStreamsRebalanceStormDurationDiagram(): React.JSX.E
                 {/* Node 4: Final Wall */}
                 <rect x="580" y="40" width="85" height="60" rx="8" fill="rgba(251,191,36,0.12)" stroke="#fbbf24" strokeWidth="1.5" />
                 <text x="622" y="66" textAnchor="middle" fill="#fbbf24" fontSize="10.5" fontWeight="700">Restore</text>
-                <text x="622" y="83" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="9">Wall</text>
+                <text x="622" y="83" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">Wall</text>
               </g>
             ) : (
               <g>
                 <rect x="30" y="40" width="160" height="60" rx="8" fill="rgba(52,211,153,0.12)" stroke="#34d399" strokeWidth="1.5" />
                 <text x="110" y="66" textAnchor="middle" fill="#34d399" fontSize="11" fontWeight="700">v1 Consumer Group</text>
-                <text x="110" y="83" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="9.5">100% Live Throughput</text>
+                <text x="110" y="83" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">100% Live Throughput</text>
 
                 <line x1="190" y1="70" x2="280" y2="70" stroke="rgba(52,211,153,0.3)" strokeWidth="2" />
                 <line x1="190" y1="70" x2="280" y2="70" stroke="#34d399" strokeWidth="2" strokeDasharray="6 4" className="interactive-diagram-flowing-path" markerEnd="url(#storm-arr-green)" />
 
                 <rect x="285" y="40" width="180" height="60" rx="8" fill="rgba(56,189,248,0.12)" stroke="#38bdf8" strokeWidth="1.5" />
                 <text x="375" y="66" textAnchor="middle" fill="#38bdf8" fontSize="11" fontWeight="700">v2 (app-v2) Background</text>
-                <text x="375" y="83" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="9.5">Parallel RocksDB Catchup</text>
+                <text x="375" y="83" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">Parallel RocksDB Catchup</text>
 
                 <line x1="465" y1="70" x2="545" y2="70" stroke="rgba(52,211,153,0.3)" strokeWidth="2" />
                 <line x1="465" y1="70" x2="545" y2="70" stroke="#34d399" strokeWidth="2" strokeDasharray="6 4" className="interactive-diagram-flowing-path" markerEnd="url(#storm-arr-green)" />
 
                 <rect x="550" y="40" width="110" height="60" rx="8" fill="rgba(52,211,153,0.12)" stroke="#34d399" strokeWidth="1.5" />
                 <text x="605" y="66" textAnchor="middle" fill="#34d399" fontSize="11" fontWeight="700">0s Downtime</text>
-                <text x="605" y="83" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="9.5">Instant Cutover</text>
+                <text x="605" y="83" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">Instant Cutover</text>
               </g>
             )}
           </svg>

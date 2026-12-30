@@ -267,21 +267,11 @@ export default function GcObjectLifecycleDiagram(): React.JSX.Element {
             <div className="interactive-diagram-svg-wrapper interactive-diagram-grid-bg">
               <svg viewBox="0 0 780 360" className="interactive-diagram-svg" style={{ width: '100%', height: 'auto' }}>
                 <defs>
-                  <marker id="gc-life-arr-green" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-                    <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#34d399" />
-                  </marker>
-                  <marker id="gc-life-arr-blue" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-                    <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#38bdf8" />
-                  </marker>
-                  <marker id="gc-life-arr-teal" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-                    <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#2dd4bf" />
-                  </marker>
-                  <marker id="gc-life-arr-purple" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-                    <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#a78bfa" />
-                  </marker>
-                  <marker id="gc-life-arr-red" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-                    <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#f87171" />
-                  </marker>
+                  <marker id="gc-life-arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#34d399" /></marker>
+                  <marker id="gc-life-arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38bdf8" /></marker>
+                  <marker id="gc-life-arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2dd4bf" /></marker>
+                  <marker id="gc-life-arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#a78bfa" /></marker>
+                  <marker id="gc-life-arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#f87171" /></marker>
                 </defs>
 
                 {/* Young gen frame */}

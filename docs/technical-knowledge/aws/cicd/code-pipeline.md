@@ -14,6 +14,8 @@ tags:
   - dva-c02
   - domain-3
 ---
+import InteractiveFlowDiagram from '@site/src/components/InteractiveFlowDiagram';
+
 
 # AWS CodePipeline
 
@@ -23,17 +25,11 @@ tags:
 
 ## Pipeline Anatomy
 
-```
-Stage 1: Source          Stage 2: Build         Stage 3: Deploy
-──────────────────       ──────────────────      ──────────────────
-Action: CodeCommit    →  Action: CodeBuild    →  Action: CodeDeploy
-(output: source.zip)     (output: build.zip)     (to staging)
-                                                       ↓
-                         Stage 4: Approve       Stage 5: Deploy
-                         ──────────────────      ──────────────────
-                         Action: Manual      →  Action: CloudFormation
-                         Approval                (to production)
-```
+<InteractiveFlowDiagram
+  title={"Pipeline Anatomy"}
+  variant={"flow"}
+  nodes={[{"label":"Stage 1: Source Stage 2: Build Stage 3: Deploy"},{"label":"Action: CodeCommit","sub":"Action: CodeBuild → Action: CodeDeploy","detail":"Action: CodeCommit → Action: CodeBuild → Action: CodeDeploy"},{"label":"(output: source.zip) (output: build.zip)","sub":"to staging","detail":"(output: source.zip) (output: build.zip) (to staging)"},{"label":"Stage 4: Approve Stage 5: Deploy"},{"label":"Action: Manual","sub":"Action: CloudFormation","detail":"Action: Manual → Action: CloudFormation"},{"label":"Approval","sub":"to production","detail":"Approval (to production)"}]}
+/>
 
 ---
 
@@ -54,13 +50,11 @@ Action: CodeCommit    →  Action: CodeBuild    →  Action: CodeDeploy
 
 Every stage passes artifacts via **S3**:
 
-```
-CodeCommit source → S3 artifact (source.zip)
-                                ↓
-                     CodeBuild reads → builds → outputs build.zip
-                                                        ↓
-                                            CodeDeploy reads build.zip
-```
+<InteractiveFlowDiagram
+  title={"Artifact Store"}
+  variant={"flow"}
+  nodes={[{"label":"CodeCommit source","sub":"S3 artifact (source.zip)","detail":"CodeCommit source → S3 artifact (source.zip)"},{"label":"CodeBuild reads","detail":"CodeBuild reads → builds → outputs build.zip"},{"label":"builds","detail":"CodeBuild reads → builds → outputs build.zip"},{"label":"outputs build.zip","detail":"CodeBuild reads → builds → outputs build.zip"},{"label":"CodeDeploy reads build.zip"}]}
+/>
 
 S3 artifacts are **encrypted with KMS** for cross-account pipelines.
 

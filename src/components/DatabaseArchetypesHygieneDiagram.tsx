@@ -782,26 +782,8 @@ export default function DatabaseArchetypesHygieneDiagram(): React.JSX.Element {
 									>
 										<circle cx="2" cy="2" r="1" fill="#1e293b" />
 									</pattern>
-									<marker
-										id="arrow-red"
-										markerWidth="8"
-										markerHeight="8"
-										refX="6"
-										refY="3.5"
-										orient="auto"
-									>
-										<polygon points="0 0, 7 3.5, 0 7" fill="#f87171" />
-									</marker>
-									<marker
-										id="arrow-green"
-										markerWidth="8"
-										markerHeight="8"
-										refX="6"
-										refY="3.5"
-										orient="auto"
-									>
-										<polygon points="0 0, 7 3.5, 0 7" fill="#34d399" />
-									</marker>
+									<marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#f87171" /></marker>
+									<marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#34d399" /></marker>
 								</defs>
 
 								<rect width="460" height="210" fill="url(#grid-dots)" />
@@ -831,7 +813,7 @@ export default function DatabaseArchetypesHygieneDiagram(): React.JSX.Element {
 										y="36"
 										textAnchor="middle"
 										fill="#94a3b8"
-										fontSize="8"
+										fontSize="10.5"
 									>
 										{currentItem.svgTopology.sourceNode}
 									</text>
@@ -861,12 +843,12 @@ export default function DatabaseArchetypesHygieneDiagram(): React.JSX.Element {
 										x="10"
 										y="18"
 										fill="#fca5a5"
-										fontSize="9.5"
+										fontSize="10.5"
 										fontWeight="bold"
 									>
 										Anti-Pattern Trap:
 									</text>
-									<text x="10" y="32" fill="#cbd5e1" fontSize="8">
+									<text x="10" y="32" fill="#cbd5e1" fontSize="10.5">
 										{currentItem.svgTopology.badNode}
 									</text>
 									<text x="10" y="44" fill="#f87171" fontSize="7.5" fontStyle="italic">
@@ -898,12 +880,12 @@ export default function DatabaseArchetypesHygieneDiagram(): React.JSX.Element {
 										x="10"
 										y="18"
 										fill="#6ee7b7"
-										fontSize="9.5"
+										fontSize="10.5"
 										fontWeight="bold"
 									>
 										Production Best Practice:
 									</text>
-									<text x="10" y="32" fill="#cbd5e1" fontSize="8">
+									<text x="10" y="32" fill="#cbd5e1" fontSize="10.5">
 										{currentItem.svgTopology.goodNode}
 									</text>
 									<text x="10" y="44" fill="#34d399" fontSize="7.5" fontWeight="600">

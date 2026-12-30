@@ -762,3 +762,15 @@ From the freeCodeCamp *Design Software Systems Like a Senior Engineer* course.
 Watch for hot shards (a festival-week hotel, a celebrity group chat) and mitigate with per-key rate limits, a waiting room, or splitting the hot key.
 
 See also: [Senior Engineer Design Course](./senior-engineer-design-course.md).
+
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [Database Design & Normalization](/technical-knowledge/database/database-design)
+- [Replication & Partitioning](/technical-knowledge/database/replication-partitioning)
+- [Consistent Hashing: An Advanced Architectural Guide](/technical-knowledge/system-design/consistent-hashing-deep-dive)
+- [Database Re-Sharding: Zero-Downtime Migration Approaches & Trade-Offs](/technical-knowledge/system-design/database-resharding-strategies)
+- [Scaling Writes](/technical-knowledge/system-design/scaling-writes)

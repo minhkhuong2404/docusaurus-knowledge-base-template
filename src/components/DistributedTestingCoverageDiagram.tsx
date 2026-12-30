@@ -146,61 +146,11 @@ export default function DistributedTestingCoverageDiagram({
           aria-label="Distributed architecture test coverage flow diagram"
         >
           <defs>
-            <marker
-              id="dist-arrow-sky"
-              viewBox="0 0 10 10"
-              refX="7"
-              refY="5"
-              markerWidth="6"
-              markerHeight="6"
-              orient="auto-start-reverse"
-            >
-              <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#38bdf8" />
-            </marker>
-            <marker
-              id="dist-arrow-green"
-              viewBox="0 0 10 10"
-              refX="7"
-              refY="5"
-              markerWidth="6"
-              markerHeight="6"
-              orient="auto-start-reverse"
-            >
-              <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#34d399" />
-            </marker>
-            <marker
-              id="dist-arrow-amber"
-              viewBox="0 0 10 10"
-              refX="7"
-              refY="5"
-              markerWidth="6"
-              markerHeight="6"
-              orient="auto-start-reverse"
-            >
-              <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#fbbf24" />
-            </marker>
-            <marker
-              id="dist-arrow-purple"
-              viewBox="0 0 10 10"
-              refX="7"
-              refY="5"
-              markerWidth="6"
-              markerHeight="6"
-              orient="auto-start-reverse"
-            >
-              <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#a78bfa" />
-            </marker>
-            <marker
-              id="dist-arrow-red"
-              viewBox="0 0 10 10"
-              refX="7"
-              refY="5"
-              markerWidth="6"
-              markerHeight="6"
-              orient="auto-start-reverse"
-            >
-              <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#f87171" />
-            </marker>
+            <marker id="dist-arrow-sky" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38bdf8" /></marker>
+            <marker id="dist-arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#34d399" /></marker>
+            <marker id="dist-arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#fbbf24" /></marker>
+            <marker id="dist-arrow-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#a78bfa" /></marker>
+            <marker id="dist-arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#f87171" /></marker>
           </defs>
 
           {/* Node 1: Black-Box Test Runner (Left) */}
@@ -245,7 +195,7 @@ export default function DistributedTestingCoverageDiagram({
             className="interactive-diagram-flowing-path"
             markerEnd="url(#dist-arrow-sky)"
           />
-          <text x="212" y="85" textAnchor="middle" fill="#38bdf8" fontSize="9.5" fontWeight="600">
+          <text x="212" y="85" textAnchor="middle" fill="#38bdf8" fontSize="10.5" fontWeight="600">
             HTTP REST / Pact
           </text>
 
@@ -271,7 +221,7 @@ export default function DistributedTestingCoverageDiagram({
             <text x="365" y="100" textAnchor="middle" fill="#86efac" fontSize="10" fontFamily="monospace">
               -javaagent:jacocoagent :6300
             </text>
-            <text x="365" y="118" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="9.5">
+            <text x="365" y="118" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">
               Bytecode probes in RAM memory
             </text>
           </g>
@@ -285,7 +235,7 @@ export default function DistributedTestingCoverageDiagram({
             className="interactive-diagram-flowing-path"
             markerEnd="url(#dist-arrow-green)"
           />
-          <text x="395" y="152" textAnchor="start" fill="#34d399" fontSize="9.5" fontWeight="600">
+          <text x="395" y="152" textAnchor="start" fill="#34d399" fontSize="10.5" fontWeight="600">
             Publish Event
           </text>
 
@@ -324,7 +274,7 @@ export default function DistributedTestingCoverageDiagram({
             className="interactive-diagram-flowing-path"
             markerEnd="url(#dist-arrow-amber)"
           />
-          <text x="498" y="190" textAnchor="middle" fill="#fbbf24" fontSize="9" fontWeight="600">
+          <text x="498" y="190" textAnchor="middle" fill="#fbbf24" fontSize="10.5" fontWeight="600">
             Stream Ingest
           </text>
 
@@ -356,7 +306,7 @@ export default function DistributedTestingCoverageDiagram({
             <text x="635" y="138" textAnchor="middle" fill="#38bdf8" fontSize="10">
               • RocksDB State Store
             </text>
-            <text x="635" y="158" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="9.5">
+            <text x="635" y="158" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">
               • advanceWallClockTime()
             </text>
           </g>
@@ -378,7 +328,7 @@ export default function DistributedTestingCoverageDiagram({
             strokeDasharray={isDumpingJaCoCo ? '6 4' : 'none'}
             markerEnd="url(#dist-arrow-purple)"
           />
-          <text x="365" y="12" textAnchor="middle" fill="#a78bfa" fontSize="9.5" fontWeight="700">
+          <text x="365" y="12" textAnchor="middle" fill="#a78bfa" fontSize="10.5" fontWeight="700">
             TCP Port 6300 JaCoCo Dump Stream (jacococli dump)
           </text>
 

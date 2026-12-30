@@ -33,8 +33,8 @@ export default function SnapshotPatternDiagram(): React.JSX.Element {
       <div className="interactive-diagram-svg-wrapper interactive-diagram-grid-bg">
         <svg viewBox="0 0 680 160" className="interactive-diagram-svg">
           <defs>
-            <marker id="snap-arr" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#fbbf24" /></marker>
-            <marker id="snap-arr-green" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#34d399" /></marker>
+            <marker id="snap-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#fbbf24" /></marker>
+            <marker id="snap-arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#34d399" /></marker>
           </defs>
 
           {/* Timeline axis */}
@@ -43,12 +43,12 @@ export default function SnapshotPatternDiagram(): React.JSX.Element {
           {/* Events list */}
           {/* E1 */}
           <circle cx="50" cy="110" r="12" fill={useSnapshot ? 'rgba(255,255,255,0.05)' : 'rgba(248,113,113,0.2)'} stroke={useSnapshot ? 'rgba(255,255,255,0.2)' : '#f87171'} strokeWidth="1.5" />
-          <text x="50" y="114" textAnchor="middle" fill={useSnapshot ? 'var(--ifm-color-content-secondary)' : '#f87171'} fontSize="8.5" fontWeight="bold">E1</text>
+          <text x="50" y="114" textAnchor="middle" fill={useSnapshot ? 'var(--ifm-color-content-secondary)' : '#f87171'} fontSize="10.5" fontWeight="bold">E1</text>
           <text x="50" y="132" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="7">deposit $100</text>
 
           {/* E2 */}
           <circle cx="120" cy="110" r="12" fill={useSnapshot ? 'rgba(255,255,255,0.05)' : 'rgba(248,113,113,0.2)'} stroke={useSnapshot ? 'rgba(255,255,255,0.2)' : '#f87171'} strokeWidth="1.5" />
-          <text x="120" y="114" textAnchor="middle" fill={useSnapshot ? 'var(--ifm-color-content-secondary)' : '#f87171'} fontSize="8.5" fontWeight="bold">E2</text>
+          <text x="120" y="114" textAnchor="middle" fill={useSnapshot ? 'var(--ifm-color-content-secondary)' : '#f87171'} fontSize="10.5" fontWeight="bold">E2</text>
           <text x="120" y="132" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="7">withdraw $20</text>
 
           {/* Ellipsis */}
@@ -60,7 +60,7 @@ export default function SnapshotPatternDiagram(): React.JSX.Element {
             stroke={useSnapshot ? '#34d399' : '#f87171'}
             strokeWidth="1.5"
           />
-          <text x="300" y="114" textAnchor="middle" fill={useSnapshot ? '#34d399' : '#f87171'} fontSize="8.5" fontWeight="bold">E1000</text>
+          <text x="300" y="114" textAnchor="middle" fill={useSnapshot ? '#34d399' : '#f87171'} fontSize="10.5" fontWeight="bold">E1000</text>
           <text x="300" y="132" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="7">deposit $500</text>
 
           {/* E1001 */}
@@ -69,7 +69,7 @@ export default function SnapshotPatternDiagram(): React.JSX.Element {
             stroke={useSnapshot ? '#fbbf24' : '#f87171'}
             strokeWidth="1.5"
           />
-          <text x="430" y="114" textAnchor="middle" fill={useSnapshot ? '#fbbf24' : '#f87171'} fontSize="8.5" fontWeight="bold">E1001</text>
+          <text x="430" y="114" textAnchor="middle" fill={useSnapshot ? '#fbbf24' : '#f87171'} fontSize="10.5" fontWeight="bold">E1001</text>
           <text x="430" y="132" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="7">withdraw $50</text>
 
           {/* E1002 */}
@@ -78,7 +78,7 @@ export default function SnapshotPatternDiagram(): React.JSX.Element {
             stroke={useSnapshot ? '#fbbf24' : '#f87171'}
             strokeWidth="1.5"
           />
-          <text x="560" y="114" textAnchor="middle" fill={useSnapshot ? '#fbbf24' : '#f87171'} fontSize="8.5" fontWeight="bold">E1002</text>
+          <text x="560" y="114" textAnchor="middle" fill={useSnapshot ? '#fbbf24' : '#f87171'} fontSize="10.5" fontWeight="bold">E1002</text>
           <text x="560" y="132" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="7">deposit $15</text>
 
           {/* Snapshot Block (y: 25) */}
@@ -86,14 +86,14 @@ export default function SnapshotPatternDiagram(): React.JSX.Element {
             <g>
               <rect x="230" y="20" width="140" height="45" rx="5" fill="rgba(52,211,153,0.12)" stroke="#34d399" strokeWidth="1.5" />
               <text x="300" y="38" textAnchor="middle" fill="#34d399" fontSize="10" fontWeight="bold">Snapshot: Balance=$5480</text>
-              <text x="300" y="50" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="8">Captured at E1000</text>
+              <text x="300" y="50" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">Captured at E1000</text>
 
               {/* Arrow down to E1000 */}
               <path d="M 300 66 L 300 92" fill="none" stroke="#34d399" strokeWidth="1.5" markerEnd="url(#snap-arr-green)" />
 
               {/* Scan range indicator */}
               <path d="M 315 110 L 610 110" fill="none" stroke="#fbbf24" strokeWidth="2.5" markerEnd="url(#snap-arr)" className="interactive-diagram-flowing-path" />
-              <text x="460" y="98" textAnchor="middle" fill="#fbbf24" fontSize="9" fontWeight="bold">Replaying only 2 events</text>
+              <text x="460" y="98" textAnchor="middle" fill="#fbbf24" fontSize="10.5" fontWeight="bold">Replaying only 2 events</text>
             </g>
           )}
 

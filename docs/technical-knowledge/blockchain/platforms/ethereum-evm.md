@@ -9,6 +9,8 @@ tags:
   - ethereum
   - evm
 ---
+import InteractiveFlowDiagram from '@site/src/components/InteractiveFlowDiagram';
+
 
 # Ethereum & the EVM
 
@@ -16,15 +18,11 @@ Ethereum is a **transaction-based state machine**: `state' = STF(state, tx)`. Th
 
 ## Architecture After The Merge
 
-```
-┌──────────────────────┐   Engine API (JWT-auth RPC)   ┌──────────────────────┐
-│  Consensus client    │ <---------------------------> │  Execution client    │
-│  Prysm / Lighthouse  │   newPayload / forkchoiceUpd  │  Geth / Nethermind   │
-│  Teku / Nimbus       │                                │  Besu / Reth         │
-│  - fork choice, FFG  │                                │  - EVM, state, mempool│
-│  - validators, p2p   │                                │  - JSON-RPC for dApps │
-└──────────────────────┘                                └──────────────────────┘
-```
+<InteractiveFlowDiagram
+  title={"Architecture After The Merge"}
+  variant={"hierarchy"}
+  nodes={[{"label":"Engine API","sub":"JWT-auth RPC","detail":"Engine API (JWT-auth RPC)"},{"label":"Consensus client <---------------------------> Execution client","level":1},{"label":"Prysm / Lighthouse newPayload / forkchoiceUpd Geth / Nethermind","level":1},{"label":"Teku / Nimbus Besu / Reth","level":1},{"label":"fork choice, FFG","sub":"EVM, state, mempool","detail":"fork choice, FFG - EVM, state, mempool","level":1},{"label":"validators, p2p","sub":"JSON-RPC for dApps","detail":"validators, p2p - JSON-RPC for dApps","level":1}]}
+/>
 
 Client diversity matters: a bug in a client with > 2/3 share could finalise an invalid chain; > 1/3 share could stall finality.
 

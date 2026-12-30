@@ -35,7 +35,6 @@ A Heap is the ultimate data structure for dynamically tracking the "best", "larg
 
 <DsaWeek12HeapGreedyDiagram />
 
-
 ### 2.1 Mental Model: What Problem Does a Heap Solve?
 
 Imagine you work at a hospital emergency room. Patients arrive continuously. At any moment, you need to treat the most critical patient — but new critical cases keep arriving.
@@ -1044,3 +1043,12 @@ List<Integer> sorted = new ArrayList<>();
 while (!heap.isEmpty()) sorted.add(heap.poll()); // min-first order
 // Reverse if descending order needed
 ```
+
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [Greedy](/technical-knowledge/coding-interview-prep/greedy/)
+- [Heap (Priority Queue)](/technical-knowledge/coding-interview-prep/heap/)

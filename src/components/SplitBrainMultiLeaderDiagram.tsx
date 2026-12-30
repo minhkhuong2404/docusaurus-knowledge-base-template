@@ -128,15 +128,9 @@ export default function SplitBrainMultiLeaderDiagram(): React.JSX.Element {
             <div className="interactive-diagram-svg-wrapper interactive-diagram-grid-bg" style={{ position: 'relative', minHeight: '340px' }}>
               <svg width="100%" height="340" viewBox="0 0 760 340" style={{ overflow: 'visible' }}>
                 <defs>
-                  <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                    <path d="M 0 1 L 9 5 L 0 9 z" fill="#f87171" />
-                  </marker>
-                  <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                    <path d="M 0 1 L 9 5 L 0 9 z" fill="#34d399" />
-                  </marker>
-                  <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                    <path d="M 0 1 L 9 5 L 0 9 z" fill="#38bdf8" />
-                  </marker>
+                  <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#f87171" /></marker>
+                  <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#34d399" /></marker>
+                  <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38bdf8" /></marker>
                   <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
                     <feDropShadow dx="0" dy="0" stdDeviation="3" floodColor="#f87171" floodOpacity="0.4" />
                   </filter>
@@ -145,12 +139,12 @@ export default function SplitBrainMultiLeaderDiagram(): React.JSX.Element {
                 {/* Subnet A (DC East) */}
                 <rect x="20" y="20" width="330" height="300" rx="10" fill="#0c0e17" stroke="rgba(255, 255, 255, 0.12)" strokeWidth="1.5" />
                 <text x="35" y="45" fill="#38bdf8" fontSize="13" fontWeight="700">DC EAST (Subnet A)</text>
-                <text x="35" y="63" fill="#64748b" fontSize="11">Clients 1-500 Route Here</text>
+                <text x="35" y="63" fill="#94a3b8" fontSize="11">Clients 1-500 Route Here</text>
 
                 {/* Subnet B (DC West) */}
                 <rect x="410" y="20" width="330" height="300" rx="10" fill="#0c0e17" stroke="rgba(255, 255, 255, 0.12)" strokeWidth="1.5" />
                 <text x="425" y="45" fill="#a78bfa" fontSize="13" fontWeight="700">DC WEST (Subnet B)</text>
-                <text x="425" y="63" fill="#64748b" fontSize="11">Clients 501-1000 Route Here</text>
+                <text x="425" y="63" fill="#94a3b8" fontSize="11">Clients 501-1000 Route Here</text>
 
                 {/* Partition Cut Barrier */}
                 {partitionActive && (
@@ -158,7 +152,7 @@ export default function SplitBrainMultiLeaderDiagram(): React.JSX.Element {
                     <line x1="380" y1="20" x2="380" y2="320" stroke="#f87171" strokeWidth="3" strokeDasharray="6 4" />
                     <rect x="345" y="150" width="70" height="40" rx="6" fill="#1e131d" stroke="#f87171" strokeWidth="1.5" />
                     <text x="380" y="167" fill="#fca5a5" fontSize="10" fontWeight="700" textAnchor="middle">WAN CUT</text>
-                    <text x="380" y="181" fill="#ef4444" fontSize="9" textAnchor="middle">0% Packets</text>
+                    <text x="380" y="181" fill="#ef4444" fontSize="10.5" textAnchor="middle">0% Packets</text>
                   </g>
                 )}
 
@@ -177,7 +171,7 @@ export default function SplitBrainMultiLeaderDiagram(): React.JSX.Element {
                     {partitionActive ? "STATE: DUAL PRIMARY" : "STATE: PRIMARY"}
                   </text>
                   <text x="12" y="65" fill="#94a3b8" fontSize="10">Accepts: balance -= 100</text>
-                  <text x="12" y="80" fill="#64748b" fontSize="9">Term: 12 (Self-declared)</text>
+                  <text x="12" y="80" fill="#94a3b8" fontSize="10.5">Term: 12 (Self-declared)</text>
                 </g>
 
                 {/* Node 2 in Subnet A */}
@@ -185,7 +179,7 @@ export default function SplitBrainMultiLeaderDiagram(): React.JSX.Element {
                   <rect x="0" y="0" width="130" height="90" rx="8" fill="#131929" stroke="rgba(255, 255, 255, 0.15)" strokeWidth="1" />
                   <text x="12" y="25" fill="#ffffff" fontSize="12" fontWeight="700">Node 2 (Replica A)</text>
                   <text x="12" y="45" fill="#94a3b8" fontSize="11">Follower</text>
-                  <text x="12" y="65" fill="#64748b" fontSize="10">Acks Node 1</text>
+                  <text x="12" y="65" fill="#94a3b8" fontSize="10">Acks Node 1</text>
                 </g>
 
                 {/* Client A Write Flow */}
@@ -193,7 +187,7 @@ export default function SplitBrainMultiLeaderDiagram(): React.JSX.Element {
                 <rect x="45" y="240" width="130" height="60" rx="6" fill="#0f172a" stroke="#38bdf8" strokeWidth="1" />
                 <text x="55" y="260" fill="#38bdf8" fontSize="11" fontWeight="700">Client #128</text>
                 <text x="55" y="278" fill="#e2e8f0" fontSize="10">UPDATE acct SET bal=400</text>
-                <text x="55" y="292" fill="#22c55e" fontSize="9">✔ ACKed by Primary A</text>
+                <text x="55" y="292" fill="#22c55e" fontSize="10.5">✔ ACKed by Primary A</text>
 
                 {/* Node 3 in Subnet B */}
                 <g transform="translate(435, 90)">
@@ -203,7 +197,7 @@ export default function SplitBrainMultiLeaderDiagram(): React.JSX.Element {
                     {partitionActive ? "STATE: DUAL PRIMARY" : "STATE: REPLICA"}
                   </text>
                   <text x="12" y="65" fill="#94a3b8" fontSize="10">Accepts: balance -= 350</text>
-                  <text x="12" y="80" fill="#64748b" fontSize="9">Term: 13 (Timeout elect)</text>
+                  <text x="12" y="80" fill="#94a3b8" fontSize="10.5">Term: 13 (Timeout elect)</text>
                 </g>
 
                 {/* Node 4 in Subnet B */}
@@ -211,7 +205,7 @@ export default function SplitBrainMultiLeaderDiagram(): React.JSX.Element {
                   <rect x="0" y="0" width="130" height="90" rx="8" fill="#131929" stroke="rgba(255, 255, 255, 0.15)" strokeWidth="1" />
                   <text x="12" y="25" fill="#ffffff" fontSize="12" fontWeight="700">Node 4 (Replica B)</text>
                   <text x="12" y="45" fill="#94a3b8" fontSize="11">Follower</text>
-                  <text x="12" y="65" fill="#64748b" fontSize="10">Acks Node 3</text>
+                  <text x="12" y="65" fill="#94a3b8" fontSize="10">Acks Node 3</text>
                 </g>
 
                 {/* Client B Write Flow */}
@@ -219,7 +213,7 @@ export default function SplitBrainMultiLeaderDiagram(): React.JSX.Element {
                 <rect x="435" y="240" width="130" height="60" rx="6" fill="#0f172a" stroke="#a78bfa" strokeWidth="1" />
                 <text x="445" y="260" fill="#a78bfa" fontSize="11" fontWeight="700">Client #892</text>
                 <text x="445" y="278" fill="#e2e8f0" fontSize="10">UPDATE acct SET bal=150</text>
-                <text x="445" y="292" fill="#22c55e" fontSize="9">✔ ACKed by Primary B</text>
+                <text x="445" y="292" fill="#22c55e" fontSize="10.5">✔ ACKed by Primary B</text>
               </svg>
             </div>
 

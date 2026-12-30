@@ -8,27 +8,18 @@ tags:
   - blockchain
   - web3
 ---
+import InteractiveFlowDiagram from '@site/src/components/InteractiveFlowDiagram';
+
 
 # Web3 Architecture
 
 Web2: `Browser -> API server -> database`. Web3 swaps some of those boxes for chain + wallet + decentralized storage, but **real products are hybrid**: most latency-sensitive and private data still sit in conventional services.
 
-```
-┌─────────┐  1. connect / sign      ┌──────────────┐
-│ Browser │ <---------------------> │ Wallet       │  MetaMask, Rabby, Ledger, Safe, passkey smart account
-│ (dApp   │                         │ (holds keys) │
-│  UI)    │  2. read / write        └──────────────┘
-│         │ --------------------->  ┌──────────────┐   JSON-RPC    ┌─────────────┐
-│ ethers/ │                         │ RPC Provider │ ------------> │ Full node   │ (Geth+Prysm)
-│ viem    │                         │ Alchemy/Infura│              └─────────────┘
-│         │  3. indexed queries     └──────────────┘
-│         │ --------------------->  ┌──────────────┐  reads logs   ┌─────────────┐
-│         │  GraphQL/SQL            │ Indexer      │ <------------ │ Chain events│
-│         │                         │ Graph/Ponder │               └─────────────┘
-│         │  4. files               ┌──────────────┐
-│         │ --------------------->  │ IPFS/Arweave │  CID content addressing
-└─────────┘                         └──────────────┘
-```
+<InteractiveFlowDiagram
+  title={"Web3 Architecture"}
+  variant={"hierarchy"}
+  nodes={[{"label":"1. connect / sign"},{"label":"Browser <---------------------> Wallet MetaMask, Rabby, Ledger, Safe, passkey smart account"},{"label":"(dApp","sub":"holds keys","detail":"(dApp (holds keys)"},{"label":"UI) 2. read / write","level":1},{"label":"---------------------> JSON-RPC","level":3},{"label":"ethers/ RPC Provider ------------> Full node","sub":"Geth+Prysm","detail":"ethers/ RPC Provider ------------> Full node (Geth+Prysm)"},{"label":"viem Alchemy/Infura"},{"label":"3. indexed queries","level":3},{"label":"---------------------> reads logs","detail":"---------------------> reads logs · Additional stages: GraphQL/SQL Indexer <------------ Chain events · Graph/Ponder · 4. files · ---------------------> IPFS/Arweave CID content addressing","level":3}]}
+/>
 
 ## 1. Wallets & Key Custody
 

@@ -56,15 +56,15 @@ export default function SqsVisibilityTimeoutDiagram(): React.JSX.Element {
           {scenario === 'success' ? (
             <svg viewBox="0 0 760 220" style={{ width: '100%', height: 'auto', display: 'block' }}>
               <defs>
-                <marker id="sqs-arr-green" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto"><path d="M 0 0 L 6 3 L 0 6 Z" fill="#34d399" /></marker>
-                <marker id="sqs-arr-blue" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto"><path d="M 0 0 L 6 3 L 0 6 Z" fill="#38bdf8" /></marker>
+                <marker id="sqs-arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#34d399" /></marker>
+                <marker id="sqs-arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38bdf8" /></marker>
               </defs>
 
               {/* Producer */}
               <g transform="translate(30, 80)">
                 <rect width="110" height="50" rx="8" fill="rgba(56, 189, 248, 0.12)" stroke="#38bdf8" strokeWidth="1.5" />
                 <text x="55" y="24" textAnchor="middle" fill="#38bdf8" fontSize="11" fontWeight="700">Producer</text>
-                <text x="55" y="40" textAnchor="middle" fill="#94a3b8" fontSize="9">SendMessage</text>
+                <text x="55" y="40" textAnchor="middle" fill="#94a3b8" fontSize="10.5">SendMessage</text>
               </g>
 
               {/* SQS Queue */}
@@ -75,14 +75,14 @@ export default function SqsVisibilityTimeoutDiagram(): React.JSX.Element {
                 {/* Message in Queue */}
                 <rect x="25" y="42" width="190" height="50" rx="6" fill="rgba(52, 211, 153, 0.15)" stroke="#34d399" strokeWidth="1.5" />
                 <text x="120" y="62" textAnchor="middle" fill="#34d399" fontSize="11" fontWeight="700">Msg #101 [ReceiptHandle]</text>
-                <text x="120" y="78" textAnchor="middle" fill="#86efac" fontSize="9">Visibility Timeout Clock: 30s ⏱️</text>
+                <text x="120" y="78" textAnchor="middle" fill="#86efac" fontSize="10.5">Visibility Timeout Clock: 30s ⏱️</text>
               </g>
 
               {/* Consumer 1 */}
               <g transform="translate(580, 80)">
                 <rect width="140" height="50" rx="8" fill="rgba(52, 211, 153, 0.15)" stroke="#34d399" strokeWidth="1.5" />
                 <text x="70" y="22" textAnchor="middle" fill="#34d399" fontSize="11" fontWeight="700">Consumer Instance 1</text>
-                <text x="70" y="38" textAnchor="middle" fill="#86efac" fontSize="9">Processed in 12s ✅</text>
+                <text x="70" y="38" textAnchor="middle" fill="#86efac" fontSize="10.5">Processed in 12s ✅</text>
               </g>
 
               {/* Directed Arrows */}
@@ -91,13 +91,13 @@ export default function SqsVisibilityTimeoutDiagram(): React.JSX.Element {
               
               {/* Delete Ack Return Path */}
               <path d="M 575 120 C 530 160, 430 160, 390 160" fill="none" stroke="#34d399" strokeWidth="2" strokeDasharray="4 2" markerEnd="url(#sqs-arr-green)" />
-              <text x="480" y="178" textAnchor="middle" fill="#34d399" fontSize="9" fontWeight="600">DeleteMessage(ReceiptHandle) at t=12s</text>
+              <text x="480" y="178" textAnchor="middle" fill="#34d399" fontSize="10.5" fontWeight="600">DeleteMessage(ReceiptHandle) at t=12s</text>
             </svg>
           ) : (
             <svg viewBox="0 0 760 220" style={{ width: '100%', height: 'auto', display: 'block' }}>
               <defs>
-                <marker id="sqs-arr-red" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto"><path d="M 0 0 L 6 3 L 0 6 Z" fill="#f87171" /></marker>
-                <marker id="sqs-arr-amber" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto"><path d="M 0 0 L 6 3 L 0 6 Z" fill="#f59e0b" /></marker>
+                <marker id="sqs-arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#f87171" /></marker>
+                <marker id="sqs-arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#f59e0b" /></marker>
               </defs>
 
               {/* SQS Queue */}
@@ -107,23 +107,23 @@ export default function SqsVisibilityTimeoutDiagram(): React.JSX.Element {
                 
                 <rect x="25" y="42" width="200" height="55" rx="6" fill="rgba(248, 113, 113, 0.2)" stroke="#f87171" strokeWidth="1.5" />
                 <text x="125" y="62" textAnchor="middle" fill="#f87171" fontSize="11" fontWeight="700">Msg #101 Reappears!</text>
-                <text x="125" y="78" textAnchor="middle" fill="#fca5a5" fontSize="9">30s Elapsed ➔ Made Visible Again</text>
+                <text x="125" y="78" textAnchor="middle" fill="#fca5a5" fontSize="10.5">30s Elapsed ➔ Made Visible Again</text>
               </g>
 
               {/* Consumer 1 (Slow / Stalled) */}
               <g transform="translate(540, 30)">
                 <rect width="180" height="60" rx="8" fill="rgba(248, 113, 113, 0.15)" stroke="#f87171" strokeWidth="1.5" strokeDasharray="3 2" />
                 <text x="90" y="24" textAnchor="middle" fill="#f87171" fontSize="11" fontWeight="700">Consumer 1 (Stalled)</text>
-                <text x="90" y="40" textAnchor="middle" fill="#fca5a5" fontSize="9">Still executing at t=35s...</text>
-                <text x="90" y="52" textAnchor="middle" fill="#ef4444" fontSize="8" fontWeight="600">Failed to call ChangeMessageVisibility</text>
+                <text x="90" y="40" textAnchor="middle" fill="#fca5a5" fontSize="10.5">Still executing at t=35s...</text>
+                <text x="90" y="52" textAnchor="middle" fill="#ef4444" fontSize="10.5" fontWeight="600">Failed to call ChangeMessageVisibility</text>
               </g>
 
               {/* Consumer 2 (Picks Up Duplicate) */}
               <g transform="translate(540, 130)">
                 <rect width="180" height="60" rx="8" fill="rgba(245, 158, 11, 0.15)" stroke="#f59e0b" strokeWidth="1.5" />
                 <text x="90" y="24" textAnchor="middle" fill="#f59e0b" fontSize="11" fontWeight="700">Consumer 2 (Duplicate)</text>
-                <text x="90" y="40" textAnchor="middle" fill="#fcd34d" fontSize="9">Polls &amp; Receives Same Msg #101</text>
-                <text x="90" y="52" textAnchor="middle" fill="#fbbf24" fontSize="8" fontWeight="700">DUPLICATE EXECUTION HAZARD!</text>
+                <text x="90" y="40" textAnchor="middle" fill="#fcd34d" fontSize="10.5">Polls &amp; Receives Same Msg #101</text>
+                <text x="90" y="52" textAnchor="middle" fill="#fbbf24" fontSize="10.5" fontWeight="700">DUPLICATE EXECUTION HAZARD!</text>
               </g>
 
               {/* Arrows */}

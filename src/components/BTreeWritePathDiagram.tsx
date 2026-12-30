@@ -89,7 +89,7 @@ export default function BTreeWritePathDiagram(): React.JSX.Element {
               <text x="250" y="166" textAnchor="middle" fill={activeStep === 2 ? '#fbbf24' : 'var(--ifm-color-content)'} fontSize="10.5" fontWeight="bold">
                 Leaf: [12, 14, 15] (Full)
               </text>
-              <text x="250" y="193" textAnchor="middle" fill="#f87171" fontSize="8" fontWeight="bold">Target Page for Key 13</text>
+              <text x="250" y="193" textAnchor="middle" fill="#f87171" fontSize="10.5" fontWeight="bold">Target Page for Key 13</text>
             </g>
           ) : (
             // After Split
@@ -103,7 +103,7 @@ export default function BTreeWritePathDiagram(): React.JSX.Element {
               <text x="297" y="166" textAnchor="middle" fill="#f87171" fontSize="10" fontWeight="bold">Leaf: [14, 15]</text>
 
               <path d="M 192 105 L 297 145" stroke="#f87171" strokeWidth="1.5" strokeDasharray="3,2" />
-              <text x="245" y="200" textAnchor="middle" fill="#f87171" fontSize="8" fontWeight="bold">⚠️ Page Split: Allocated 1 new 8KB page</text>
+              <text x="245" y="200" textAnchor="middle" fill="#f87171" fontSize="10.5" fontWeight="bold">⚠️ Page Split: Allocated 1 new 8KB page</text>
             </g>
           )}
 
@@ -121,7 +121,7 @@ export default function BTreeWritePathDiagram(): React.JSX.Element {
               strokeWidth="1.5"
             />
             <text x="595" y="34" textAnchor="middle" fill={activeStep === 1 ? '#fbbf24' : 'var(--ifm-color-content-secondary)'} fontSize="10" fontWeight="700">WAL Append</text>
-            <text x="595" y="46" textAnchor="middle" fill="rgba(255,255,255,0.3)" fontSize="8">
+            <text x="595" y="46" textAnchor="middle" fill="rgba(255,255,255,0.3)" fontSize="10.5">
               {activeStep >= 1 ? '📝 LSN: key=13 inserted' : 'idle'}
             </text>
           </g>

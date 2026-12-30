@@ -384,3 +384,12 @@ SELECT add_retention_policy('metrics_5min', INTERVAL '30 days');
 - [Performance & Monitoring](./performance-monitoring.md)
 - [NoSQL & Distributed Databases](./nosql-distributed.md)
 - [Replication & Partitioning](./replication-partitioning.md)
+
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [Data Warehousing & OLAP](/technical-knowledge/database/data-warehousing-olap)
+- [11 Core System Design Lessons (DDIA Masterclass)](/technical-knowledge/system-design/ddia-11-system-design-lessons)

@@ -20,9 +20,7 @@ export default function DigitalSigningDiagram(): React.JSX.Element {
       <div className="interactive-diagram-svg-wrapper interactive-diagram-grid-bg">
         <svg viewBox="0 0 680 180" className="interactive-diagram-svg">
           <defs>
-            <marker id="ds-arr" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto">
-              <path d="M 0 2 L 8 5 L 0 8 z" fill="#94a3b8" />
-            </marker>
+            <marker id="ds-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#94a3b8" /></marker>
           </defs>
 
           {activeMode === 'signing' ? (
@@ -33,14 +31,14 @@ export default function DigitalSigningDiagram(): React.JSX.Element {
                 <text x="0" y="5" style={{ fontFamily: 'Inter', fontSize: 8.5, fill: '#a78bfa', fontWeight: 700, textAnchor: 'middle' }}>Original Payload</text>
               </g>
 
-              <path d="M 100 90 L 170 90" fill="none" stroke="#475569" strokeWidth="1.5" markerEnd="url(#ds-arr)" />
+              <path d="M 100 90 L 170 90" fill="none" stroke="#475569" strokeWidth="1.5" markerEnd="url(#ds-arr)"  className="interactive-diagram-flowing-path"/>
 
               <g transform="translate(220, 90)">
                 <rect x="-50" y="-20" width="100" height="40" rx="4" fill="#090b14" stroke="#e2e8f0" strokeWidth="1" />
                 <text x="0" y="5" style={{ fontFamily: 'Inter', fontSize: 8.5, fill: '#e2e8f0', textAnchor: 'middle' }}>SHA-256 Hash</text>
               </g>
 
-              <path d="M 270 90 L 340 90" fill="none" stroke="#475569" strokeWidth="1.5" markerEnd="url(#ds-arr)" />
+              <path d="M 270 90 L 340 90" fill="none" stroke="#475569" strokeWidth="1.5" markerEnd="url(#ds-arr)"  className="interactive-diagram-flowing-path"/>
 
               <g transform="translate(410, 90)">
                 <rect x="-70" y="-30" width="140" height="60" rx="4" fill="#0d1527" stroke="#a78bfa" strokeWidth="1.5" />
@@ -48,7 +46,7 @@ export default function DigitalSigningDiagram(): React.JSX.Element {
                 <text x="0" y="10" style={{ fontFamily: 'Inter', fontSize: 7, fill: '#94a3b8', textAnchor: 'middle' }}>(Done by Sender)</text>
               </g>
 
-              <path d="M 480 90 L 550 90" fill="none" stroke="#475569" strokeWidth="1.5" markerEnd="url(#ds-arr)" />
+              <path d="M 480 90 L 550 90" fill="none" stroke="#475569" strokeWidth="1.5" markerEnd="url(#ds-arr)"  className="interactive-diagram-flowing-path"/>
 
               <g transform="translate(600, 90)">
                 <rect x="-40" y="-20" width="80" height="40" rx="4" fill="#090b14" stroke="#4ade80" strokeWidth="1.5" />
@@ -63,7 +61,7 @@ export default function DigitalSigningDiagram(): React.JSX.Element {
                 <rect x="-40" y="-20" width="80" height="40" rx="4" fill="#090b14" stroke="#38bdf8" strokeWidth="1" />
                 <text x="0" y="5" style={{ fontFamily: 'Inter', fontSize: 8.2, fill: '#38bdf8', textAnchor: 'middle' }}>Recv Payload</text>
               </g>
-              <path d="M 100 40 L 180 40" fill="none" stroke="#475569" strokeWidth="1.2" markerEnd="url(#ds-arr)" />
+              <path d="M 100 40 L 180 40" fill="none" stroke="#475569" strokeWidth="1.2" markerEnd="url(#ds-arr)"  className="interactive-diagram-flowing-path"/>
               <g transform="translate(230, 40)">
                 <rect x="-50" y="-20" width="100" height="40" rx="4" fill="#090b14" stroke="#e2e8f0" strokeWidth="1" />
                 <text x="0" y="5" style={{ fontFamily: 'Inter', fontSize: 8, fill: '#e2e8f0', textAnchor: 'middle' }}>Computed Hash A</text>
@@ -74,7 +72,7 @@ export default function DigitalSigningDiagram(): React.JSX.Element {
                 <rect x="-40" y="-20" width="80" height="40" rx="4" fill="#090b14" stroke="#a78bfa" strokeWidth="1" />
                 <text x="0" y="5" style={{ fontFamily: 'Inter', fontSize: 8.2, fill: '#a78bfa', textAnchor: 'middle' }}>Recv Signature</text>
               </g>
-              <path d="M 100 130 L 180 130" fill="none" stroke="#475569" strokeWidth="1.2" markerEnd="url(#ds-arr)" />
+              <path d="M 100 130 L 180 130" fill="none" stroke="#475569" strokeWidth="1.2" markerEnd="url(#ds-arr)"  className="interactive-diagram-flowing-path"/>
               <g transform="translate(230, 130)">
                 <rect x="-50" y="-20" width="100" height="40" rx="4" fill="#090b14" stroke="#38bdf8" strokeWidth="1" />
                 <text x="0" y="5" style={{ fontFamily: 'Inter', fontSize: 8, fill: '#38bdf8', textAnchor: 'middle' }}>Decrypted Hash B</text>
@@ -88,8 +86,8 @@ export default function DigitalSigningDiagram(): React.JSX.Element {
                 <text x="0" y="20" style={{ fontFamily: 'Inter', fontSize: 7.2, fill: '#86efac', textAnchor: 'middle' }}>✅ Verified Authentic</text>
               </g>
 
-              <path d="M 280 40 L 420 70" fill="none" stroke="#475569" strokeWidth="1" markerEnd="url(#ds-arr)" />
-              <path d="M 280 130 L 420 100" fill="none" stroke="#475569" strokeWidth="1" markerEnd="url(#ds-arr)" />
+              <path d="M 280 40 L 420 70" fill="none" stroke="#475569" strokeWidth="1" markerEnd="url(#ds-arr)"  className="interactive-diagram-flowing-path"/>
+              <path d="M 280 130 L 420 100" fill="none" stroke="#475569" strokeWidth="1" markerEnd="url(#ds-arr)"  className="interactive-diagram-flowing-path"/>
             </>
           )}
         </svg>

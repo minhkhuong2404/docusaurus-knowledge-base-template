@@ -694,3 +694,13 @@ Mid-level candidates immediately start drawing boxes on the whiteboard (Load Bal
 | *"We retry failed network requests."* | *"We implement **Exponential Backoff with AWS Full Jitter** to break synchronization and prevent retry storms from collapsing degraded dependencies."* |
 | *"We use a distributed lock."* | *"We use atomic `SETNX ... EX` with short TTLs and explicit ownership tokens, releasing locks strictly via **Lua atomic CAS scripts** to avoid releasing locks acquired by subsequent processes."* |
 
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [Bulkhead Pattern](/technical-knowledge/system-design/bulkhead-pattern)
+- [Circuit Breaker Pattern](/technical-knowledge/system-design/circuit-breaker-pattern)
+- [Rate Limiting Algorithms](/technical-knowledge/system-design/rate-limiting-algorithms)
+- [Retry Pattern](/technical-knowledge/system-design/retry-pattern)

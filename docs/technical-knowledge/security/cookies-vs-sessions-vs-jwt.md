@@ -20,7 +20,6 @@ import JwtClientStateDiagram from '@site/src/components/JwtClientStateDiagram';
 import JwtAnatomyDiagram from '@site/src/components/JwtAnatomyDiagram';
 import RefreshTokenRotationDiagram from '@site/src/components/RefreshTokenRotationDiagram';
 
-
 # Cookies vs Sessions vs JWT
 
 Authentication answers one question: **"Who are you?"**
@@ -716,3 +715,15 @@ When asked *"Should we use Sessions or JWTs for our application?"*, never give a
 - [JWT, OAuth 2.1 & OpenID Connect (OIDC) — Principal Architecture Deep Dive](./jwt-oauth2-oidc-deep-dive.md)
 - [JWT Multi-Device Session Management & Invalidation](./refresh-token-security-invalidation.md)
 
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [API Authentication & Authorization](/technical-knowledge/networking/api-authentication-security)
+- [Security Knowledge Base](/security)
+- [Authentication & Authorization](/technical-knowledge/security/authentication-authorization)
+- [JWT, OAuth 2.1 & OpenID Connect (OIDC) — Principal Architecture Deep Dive](/technical-knowledge/security/jwt-oauth2-oidc-deep-dive)
+- [JWT Multi-Device Session Management, Invalidation & Security](/technical-knowledge/security/refresh-token-security-invalidation)
+- [Security Patterns](/technical-knowledge/system-design/security-patterns)

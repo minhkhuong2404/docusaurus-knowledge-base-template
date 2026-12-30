@@ -86,9 +86,7 @@ export default function PostgresBrinIndexDiagram({ initialTab = 'architecture' }
             <div style={{ background: 'rgba(0,0,0,0.25)', borderRadius: '10px', padding: '14px', border: '1px solid rgba(255,255,255,0.08)', marginBottom: '14px' }}>
               <svg viewBox="0 0 800 240" style={{ width: '100%', height: 'auto', display: 'block' }}>
                 <defs>
-                  <marker id="brin-arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#34d399" />
-                  </marker>
+                  <marker id="brin-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#34d399" /></marker>
                 </defs>
 
                 {/* Target Query Indicator */}

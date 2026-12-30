@@ -61,7 +61,6 @@ A **Reverse Proxy** is an intermediary server positioned in front of one or more
 
 <ProxyComparisonDiagram />
 
-
 **Step-by-step:**
 
 1. **TLS Termination:** The proxy holds the SSL certificate. It decrypts HTTPS traffic at the edge. Traffic between the proxy and backend can travel over plain HTTP within a secured private network (VPC/subnet), offloading cryptographic CPU from backend servers.
@@ -170,7 +169,6 @@ A **Load Balancer** is a specialized component designed to distribute incoming t
 
 <LoadBalancerTypesDiagram />
 
-
 | Algorithm | How it works | Best for |
 |---|---|---|
 | **Round Robin** | Distributes requests in sequential order | Stateless services with uniform request cost |
@@ -222,7 +220,6 @@ An **API Gateway** is a specialized L7 reverse proxy purpose-built for microserv
 
 <ApiGatewayOverviewDiagram />
 
-
 ### The Microservice Perimeter Problem
 
 When scaling a system from a monolith to a microservices architecture, a major architectural pain point emerges: **duplicating infrastructure concerns**. 
@@ -236,7 +233,6 @@ The API Gateway solves this by acting as the **single "front door" or perimeter 
 An API gateway processes each request through an ordered **plugin/filter pipeline** — each stage can inspect, modify, reject, or short-circuit the request.
 
 <ApiGatewayPipelineDiagram />
-
 
 ### Core Responsibilities In Depth
 
@@ -302,7 +298,6 @@ For a comprehensive architectural breakdown of rate-limiting algorithms, impleme
 
 <RateLimitingTokenBucketDiagram />
 
-
 ```java
 // Spring Cloud Gateway — Redis rate limiter
 @Bean
@@ -345,7 +340,6 @@ public KeyResolver userKeyResolver() {
 Unlike a reverse proxy with hardcoded backend IPs, an API gateway integrates with a service registry to dynamically resolve which instances are currently healthy and where they are running.
 
 <ServiceDiscoveryDiagram />
-
 
 ```yaml
 # Spring Cloud Gateway application.yml
@@ -445,7 +439,6 @@ To design scalable systems, it is vital to realize that **Reverse Proxies, Load 
 
 <CapabilitiesSpectrumDiagram />
 
-
 Each stage builds upon the foundation of the previous one:
 1. **Reverse Proxy (Foundational Layer):** Focuses on raw connection handling, TLS termination, caching, compression, and basic IP hiding.
 2. **Load Balancer (Scale Layer):** Adds horizontal scaling, backend health awareness, failover handling, and L4/L7 traffic distribution.
@@ -524,7 +517,6 @@ A **Service Mesh** (Istio, Linkerd, Consul Connect) solves a different problem t
 
 <ServiceMeshDiagram />
 
-
 **Service Mesh vs. API Gateway:**
 
 | Concern | API Gateway | Service Mesh |
@@ -545,7 +537,6 @@ They are **complementary, not alternatives.** A production Kubernetes cluster of
 ### Standard Enterprise Architecture
 
 <ProductionCoexistenceDiagram />
-
 
 ---
 
@@ -622,11 +613,9 @@ public class FallbackController {
 
 <GatewayCircuitBreakerDiagram />
 
-
 ---
 
 <SeniorArchitectureDeepDiveDiagram />
-
 
 ### Interview Questions
 
@@ -789,4 +778,16 @@ When asked to design the ingress architecture or explain where a Reverse Proxy, 
 | **Gateway Resilience** | "Put a circuit breaker on downstream calls and retry failed requests 3 times." | "Run on a **non-blocking event loop (Envoy/Netty)**, fail-open to local token buckets if Redis rate-limiting fails, and enforce a **global retry budget ($\le 10\%$)** to prevent retry storms." |
 | **Business Logic Boundary** | "Use gateway plugins to transform payloads and enrich responses from the DB." | "Keep the gateway **100% domain-agnostic** (avoiding the ESB monolith anti-pattern); any domain orchestration or persistence belongs in a dedicated microservice." |
 
+---
 
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [Proxies, Firewalls, NAT & VPNs](/technical-knowledge/networking/proxies-nat-firewalls)
+- [Envoy Proxy — Threading Model, Filter Pipeline & Dynamic xDS Control Planes](/technical-knowledge/system-design/envoy-proxy)
+- [Load Balancing & Service Reliability](/technical-knowledge/system-design/load-balancing-reliability)
+- [Nginx Internals & Architecture](/technical-knowledge/system-design/nginx-internals)
+- [Service Discovery](/technical-knowledge/system-design/service-discovery)
+- [Service Mesh](/technical-knowledge/system-design/service-mesh)
+- [Sidecar Pattern](/technical-knowledge/system-design/sidecar-pattern)

@@ -86,13 +86,13 @@ export default function PostgresUpdateLockingDiagram({
 
                 <g transform="translate(50, 85)">
                   <rect x="0" y="0" width="75" height="25" fill="#334155" rx="3" />
-                  <text x="37" y="16" fill="#f8fafc" fontSize="9" textAnchor="middle">t_xmin: 1001</text>
+                  <text x="37" y="16" fill="#f8fafc" fontSize="10.5" textAnchor="middle">t_xmin: 1001</text>
 
                   <rect x="85" y="0" width="105" height="25" fill="rgba(248, 113, 113, 0.3)" stroke="#f87171" rx="3" />
-                  <text x="137" y="16" fill="#fca5a5" fontSize="9" fontWeight="800" textAnchor="middle">t_xmax: 1005 (LOCK)</text>
+                  <text x="137" y="16" fill="#fca5a5" fontSize="10.5" fontWeight="800" textAnchor="middle">t_xmax: 1005 (LOCK)</text>
 
                   <rect x="200" y="0" width="165" height="25" fill="#334155" rx="3" />
-                  <text x="282" y="16" fill="#94a3b8" fontSize="9" textAnchor="middle">t_infomask: EXCL_LOCK</text>
+                  <text x="282" y="16" fill="#94a3b8" fontSize="10.5" textAnchor="middle">t_infomask: EXCL_LOCK</text>
                 </g>
 
                 {/* Second Transaction waiting */}
@@ -100,7 +100,7 @@ export default function PostgresUpdateLockingDiagram({
                 <text x="230" y="155" fill="#fbbf24" fontSize="10" fontWeight="700" textAnchor="middle">
                   Tx 1009 inspects xmax=1005 ➔ Active in ProcArray
                 </text>
-                <text x="230" y="168" fill="#e2e8f0" fontSize="9" textAnchor="middle">
+                <text x="230" y="168" fill="#e2e8f0" fontSize="10.5" textAnchor="middle">
                   Sleeps on virtual transaction lock: XactLockTableWait(1005)
                 </text>
               </svg>

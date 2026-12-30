@@ -89,12 +89,8 @@ export default function DockerArchitectureDiagram({ initialTab = 'internals' }: 
             <div className="interactive-diagram-svg-wrapper interactive-diagram-grid-bg" style={{ borderRadius: '10px', overflow: 'hidden', marginBottom: '14px' }}>
               <svg viewBox="0 0 820 200" style={{ width: '100%', height: 'auto', display: 'block' }}>
                 <defs>
-                  <marker id="arrow-blue" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
-                    <path d="M 0 0 L 8 4 L 0 8 Z" fill="#38bdf8" />
-                  </marker>
-                  <marker id="arrow-green" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
-                    <path d="M 0 0 L 8 4 L 0 8 Z" fill="#34d399" />
-                  </marker>
+                  <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38bdf8" /></marker>
+                  <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#34d399" /></marker>
                 </defs>
 
                 {/* Host Linux Kernel */}
@@ -110,12 +106,12 @@ export default function DockerArchitectureDiagram({ initialTab = 'internals' }: 
                   {/* Namespaces shield */}
                   <rect x="15" y="38" width="155" height="50" rx="4" fill="rgba(56, 189, 248, 0.2)" stroke="#38bdf8" />
                   <text x="25" y="58" fill="#e0f2fe" fontSize="10" fontWeight="700">🛡️ Linux Namespaces</text>
-                  <text x="25" y="75" fill="#93c5fd" fontSize="9">PID, NET, MNT, IPC</text>
+                  <text x="25" y="75" fill="#93c5fd" fontSize="10.5">PID, NET, MNT, IPC</text>
 
                   {/* Cgroups barrier */}
                   <rect x="185" y="38" width="155" height="50" rx="4" fill="rgba(52, 211, 153, 0.2)" stroke="#34d399" />
                   <text x="195" y="58" fill="#34d399" fontSize="10" fontWeight="700">⚖️ Control Groups</text>
-                  <text x="195" y="75" fill="#86efac" fontSize="9">Max 512MB RAM, 1 CPU</text>
+                  <text x="195" y="75" fill="#86efac" fontSize="10.5">Max 512MB RAM, 1 CPU</text>
 
                   <path d="M 180 106 L 180 120" fill="none" stroke="#38bdf8" strokeWidth="2" markerEnd="url(#arrow-blue)" className="interactive-diagram-flowing-path" />
                 </g>

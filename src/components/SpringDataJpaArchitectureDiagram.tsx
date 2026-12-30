@@ -83,9 +83,7 @@ export default function SpringDataJpaArchitectureDiagram(): React.JSX.Element {
         <div className="interactive-diagram-svg-wrapper interactive-diagram-grid-bg">
           <svg viewBox="0 0 320 370" className="interactive-diagram-svg">
             <defs>
-              <marker id="arch-arr" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                <path d="M 0 0 L 10 5 L 0 10 z" fill="none" stroke="rgba(148,163,184,0.5)" strokeWidth="1.5" />
-              </marker>
+              <marker id="arch-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="none" /></marker>
             </defs>
 
             {/* Path Service -> Repository */}

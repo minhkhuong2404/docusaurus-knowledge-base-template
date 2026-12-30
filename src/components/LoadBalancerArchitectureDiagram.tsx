@@ -109,22 +109,12 @@ export default function LoadBalancerArchitectureDiagram() {
         <div className="interactive-diagram-svg-wrapper interactive-diagram-grid-bg">
           <svg viewBox="0 0 600 365" className="interactive-diagram">
             <defs>
-              <marker id="arrow" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto">
-                <path d="M0,0 L0,6 L6,3 z" fill="context-fill" />
-              </marker>
+              <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="context-fill" /></marker>
               
-              <marker id="arrow-client" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto">
-                <path d="M0,0 L0,6 L6,3 z" fill="#38bdf8" />
-              </marker>
-              <marker id="arrow-dns" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto">
-                <path d="M0,0 L0,6 L6,3 z" fill="#fbbf24" />
-              </marker>
-              <marker id="arrow-global" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto">
-                <path d="M0,0 L0,6 L6,3 z" fill="#a78bfa" />
-              </marker>
-              <marker id="arrow-regional" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto">
-                <path d="M0,0 L0,6 L6,3 z" fill="#2dd4bf" />
-              </marker>
+              <marker id="arrow-client" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38bdf8" /></marker>
+              <marker id="arrow-dns" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#fbbf24" /></marker>
+              <marker id="arrow-global" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#a78bfa" /></marker>
+              <marker id="arrow-regional" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2dd4bf" /></marker>
             </defs>
 
             {/* Connection paths */}

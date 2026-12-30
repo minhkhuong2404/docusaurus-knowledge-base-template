@@ -5,6 +5,8 @@ sidebar_label: Java & Spring Mixed
 description: "Comprehensive Java and Spring interview set spanning core Java, collections, Hibernate, and Spring."
 tags: [java, interview, spring, hibernate]
 ---
+import InteractiveFlowDiagram from '@site/src/components/InteractiveFlowDiagram';
+
 
 # Java & Spring Interview Questions [Most Asked]
 
@@ -184,11 +186,11 @@ class OrderService {
 | **Field** (`@Autowired` on field) | Concise | Untestable without reflection, hides dependencies |
 
 ### Bean Lifecycle
-```
-Constructor → @PostConstruct → afterPropertiesSet() → Custom init → 
-Ready → 
-@PreDestroy → destroy() → Custom destroy
-```
+<InteractiveFlowDiagram
+  title={"Bean Lifecycle"}
+  variant={"flow"}
+  nodes={[{"label":"Constructor","detail":"Constructor → @PostConstruct → afterPropertiesSet() → Custom init →"},{"label":"@PostConstruct","detail":"Constructor → @PostConstruct → afterPropertiesSet() → Custom init →"},{"label":"afterPropertiesSet()","detail":"Constructor → @PostConstruct → afterPropertiesSet() → Custom init →"},{"label":"Custom init","detail":"Constructor → @PostConstruct → afterPropertiesSet() → Custom init →"},{"label":"Ready →"},{"label":"@PreDestroy","detail":"@PreDestroy → destroy() → Custom destroy"},{"label":"destroy()","detail":"@PreDestroy → destroy() → Custom destroy"},{"label":"Custom destroy","detail":"@PreDestroy → destroy() → Custom destroy"}]}
+/>
 
 ## 7. What is WeakHashMap?
 

@@ -98,12 +98,8 @@ export default function RagArchitectureDiagram(): React.JSX.Element {
             <div className="interactive-diagram-svg-wrapper interactive-diagram-grid-bg" style={{ borderRadius: '10px', overflow: 'hidden', marginBottom: '14px' }}>
               <svg viewBox="0 0 820 180" style={{ width: '100%', height: 'auto', display: 'block' }}>
                 <defs>
-                  <marker id="arrow-rag-blue" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
-                    <path d="M 0 0 L 8 4 L 0 8 Z" fill="#38bdf8" />
-                  </marker>
-                  <marker id="arrow-rag-green" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
-                    <path d="M 0 0 L 8 4 L 0 8 Z" fill="#34d399" />
-                  </marker>
+                  <marker id="arrow-rag-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38bdf8" /></marker>
+                  <marker id="arrow-rag-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#34d399" /></marker>
                 </defs>
 
                 {pipelineMode === 'retrieval' ? (
@@ -111,8 +107,8 @@ export default function RagArchitectureDiagram(): React.JSX.Element {
                     {/* 1. User Query */}
                     <rect x="0" y="20" width="125" height="85" rx="6" fill="rgba(56, 189, 248, 0.15)" stroke="#38bdf8" />
                     <text x="12" y="45" fill="#38bdf8" fontSize="11" fontWeight="700">1. User Query</text>
-                    <text x="12" y="65" fill="#e0f2fe" fontSize="9">"What is S3 pricing</text>
-                    <text x="12" y="80" fill="#e0f2fe" fontSize="9">after 90 days?"</text>
+                    <text x="12" y="65" fill="#e0f2fe" fontSize="10.5">"What is S3 pricing</text>
+                    <text x="12" y="80" fill="#e0f2fe" fontSize="10.5">after 90 days?"</text>
 
                     {/* Flow 1 to 2 */}
                     <path d="M 130 62 L 180 62" fill="none" stroke="#38bdf8" strokeWidth="2" markerEnd="url(#arrow-rag-blue)" className="interactive-diagram-flowing-path" />
@@ -120,8 +116,8 @@ export default function RagArchitectureDiagram(): React.JSX.Element {
                     {/* 2. Embedding Model */}
                     <rect x="185" y="20" width="135" height="85" rx="6" fill="rgba(167, 139, 250, 0.15)" stroke="#a78bfa" />
                     <text x="12" y="45" transform="translate(185, 0)" fill="#a78bfa" fontSize="11" fontWeight="700">2. Embedder</text>
-                    <text x="12" y="65" transform="translate(185, 0)" fill="#e2e8f0" fontSize="9">text-embedding-3</text>
-                    <text x="12" y="80" transform="translate(185, 0)" fill="#c4b5fd" fontSize="9">[0.21, -0.44, 0.89...]</text>
+                    <text x="12" y="65" transform="translate(185, 0)" fill="#e2e8f0" fontSize="10.5">text-embedding-3</text>
+                    <text x="12" y="80" transform="translate(185, 0)" fill="#c4b5fd" fontSize="10.5">[0.21, -0.44, 0.89...]</text>
 
                     {/* Flow 2 to 3 */}
                     <path d="M 325 62 L 375 62" fill="none" stroke="#a78bfa" strokeWidth="2" markerEnd="url(#arrow-rag-blue)" className="interactive-diagram-flowing-path" />
@@ -129,9 +125,9 @@ export default function RagArchitectureDiagram(): React.JSX.Element {
                     {/* 3. Vector DB */}
                     <rect x="380" y="10" width="155" height="105" rx="6" fill="rgba(52, 211, 153, 0.2)" stroke="#34d399" strokeWidth="1.5" />
                     <text x="12" y="32" transform="translate(380, 0)" fill="#34d399" fontSize="11" fontWeight="700">3. Vector Database</text>
-                    <text x="12" y="52" transform="translate(380, 0)" fill="#e2e8f0" fontSize="9">Qdrant / Pinecone / pgvector</text>
-                    <text x="12" y="70" transform="translate(380, 0)" fill="#86efac" fontSize="9">🔍 Top-K Cosine Similarity</text>
-                    <text x="12" y="90" transform="translate(380, 0)" fill="#86efac" fontSize="8">Fetches Chunks A & B</text>
+                    <text x="12" y="52" transform="translate(380, 0)" fill="#e2e8f0" fontSize="10.5">Qdrant / Pinecone / pgvector</text>
+                    <text x="12" y="70" transform="translate(380, 0)" fill="#86efac" fontSize="10.5">🔍 Top-K Cosine Similarity</text>
+                    <text x="12" y="90" transform="translate(380, 0)" fill="#86efac" fontSize="10.5">Fetches Chunks A & B</text>
 
                     {/* Flow 3 to 4 */}
                     <path d="M 540 62 L 590 62" fill="none" stroke="#34d399" strokeWidth="2" markerEnd="url(#arrow-rag-blue)" className="interactive-diagram-flowing-path" />
@@ -139,39 +135,39 @@ export default function RagArchitectureDiagram(): React.JSX.Element {
                     {/* 4. Augmented Prompt + LLM */}
                     <rect x="595" y="10" width="190" height="105" rx="6" fill="rgba(251, 191, 36, 0.15)" stroke="#fbbf24" strokeWidth="1.5" />
                     <text x="12" y="32" transform="translate(595, 0)" fill="#fbbf24" fontSize="11" fontWeight="700">4. LLM Generation</text>
-                    <text x="12" y="52" transform="translate(595, 0)" fill="#fef08a" fontSize="9">"Context: [Chunk A, B]"</text>
-                    <text x="12" y="70" transform="translate(595, 0)" fill="#e2e8f0" fontSize="9">"Question: S3 pricing..."</text>
-                    <text x="12" y="92" transform="translate(595, 0)" fill="#6ee7b7" fontSize="9" fontWeight="700">✨ 100% Grounded Answer</text>
+                    <text x="12" y="52" transform="translate(595, 0)" fill="#fef08a" fontSize="10.5">"Context: [Chunk A, B]"</text>
+                    <text x="12" y="70" transform="translate(595, 0)" fill="#e2e8f0" fontSize="10.5">"Question: S3 pricing..."</text>
+                    <text x="12" y="92" transform="translate(595, 0)" fill="#6ee7b7" fontSize="10.5" fontWeight="700">✨ 100% Grounded Answer</text>
                   </g>
                 ) : (
                   <g transform="translate(15, 25)">
                     {/* Ingestion Steps */}
                     <rect x="0" y="20" width="135" height="85" rx="6" fill="rgba(52, 211, 153, 0.15)" stroke="#34d399" />
                     <text x="12" y="45" fill="#34d399" fontSize="11" fontWeight="700">1. Raw Documents</text>
-                    <text x="12" y="65" fill="#e2e8f0" fontSize="9">PDFs, Markdown, Wiki</text>
-                    <text x="12" y="80" fill="#94a3b8" fontSize="9">500MB corporate data</text>
+                    <text x="12" y="65" fill="#e2e8f0" fontSize="10.5">PDFs, Markdown, Wiki</text>
+                    <text x="12" y="80" fill="#94a3b8" fontSize="10.5">500MB corporate data</text>
 
                     <path d="M 140 62 L 195 62" fill="none" stroke="#34d399" strokeWidth="2" markerEnd="url(#arrow-rag-green)" className="interactive-diagram-flowing-path" />
 
                     <rect x="200" y="20" width="145" height="85" rx="6" fill="rgba(56, 189, 248, 0.15)" stroke="#38bdf8" />
                     <text x="12" y="45" transform="translate(200, 0)" fill="#38bdf8" fontSize="11" fontWeight="700">2. Chunking Engine</text>
-                    <text x="12" y="65" transform="translate(200, 0)" fill="#e2e8f0" fontSize="9">Recursive Character Split</text>
-                    <text x="12" y="80" transform="translate(200, 0)" fill="#93c5fd" fontSize="9">512 tokens + 50 overlap</text>
+                    <text x="12" y="65" transform="translate(200, 0)" fill="#e2e8f0" fontSize="10.5">Recursive Character Split</text>
+                    <text x="12" y="80" transform="translate(200, 0)" fill="#93c5fd" fontSize="10.5">512 tokens + 50 overlap</text>
 
                     <path d="M 350 62 L 405 62" fill="none" stroke="#34d399" strokeWidth="2" markerEnd="url(#arrow-rag-green)" className="interactive-diagram-flowing-path" />
 
                     <rect x="410" y="20" width="145" height="85" rx="6" fill="rgba(167, 139, 250, 0.15)" stroke="#a78bfa" />
                     <text x="12" y="45" transform="translate(410, 0)" fill="#a78bfa" fontSize="11" fontWeight="700">3. Dense Embedder</text>
-                    <text x="12" y="65" transform="translate(410, 0)" fill="#e2e8f0" fontSize="9">Embed chunks to vectors</text>
-                    <text x="12" y="80" transform="translate(410, 0)" fill="#c4b5fd" fontSize="9">1536-dim coordinates</text>
+                    <text x="12" y="65" transform="translate(410, 0)" fill="#e2e8f0" fontSize="10.5">Embed chunks to vectors</text>
+                    <text x="12" y="80" transform="translate(410, 0)" fill="#c4b5fd" fontSize="10.5">1536-dim coordinates</text>
 
                     <path d="M 560 62 L 615 62" fill="none" stroke="#34d399" strokeWidth="2" markerEnd="url(#arrow-rag-green)" className="interactive-diagram-flowing-path" />
 
                     <rect x="620" y="10" width="165" height="105" rx="6" fill="rgba(52, 211, 153, 0.25)" stroke="#34d399" strokeWidth="1.5" />
                     <text x="12" y="32" transform="translate(620, 0)" fill="#34d399" fontSize="11" fontWeight="700">4. Vector DB Index</text>
-                    <text x="12" y="52" transform="translate(620, 0)" fill="#e2e8f0" fontSize="9">HNSW Graph Index</text>
-                    <text x="12" y="70" transform="translate(620, 0)" fill="#86efac" fontSize="9">Stores Vector + Metadata</text>
-                    <text x="12" y="90" transform="translate(620, 0)" fill="#86efac" fontSize="8">Ready for sub-ms search</text>
+                    <text x="12" y="52" transform="translate(620, 0)" fill="#e2e8f0" fontSize="10.5">HNSW Graph Index</text>
+                    <text x="12" y="70" transform="translate(620, 0)" fill="#86efac" fontSize="10.5">Stores Vector + Metadata</text>
+                    <text x="12" y="90" transform="translate(620, 0)" fill="#86efac" fontSize="10.5">Ready for sub-ms search</text>
                   </g>
                 )}
               </svg>

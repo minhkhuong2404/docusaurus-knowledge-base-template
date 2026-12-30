@@ -327,18 +327,10 @@ export default function FunctionalInterfacesFactoryDiagram({
             <div className="interactive-diagram-svg-wrapper interactive-diagram-grid-bg" style={{ borderRadius: '10px', overflow: 'hidden' }}>
               <svg viewBox="0 0 460 300" style={{ width: '100%', height: 'auto', display: 'block' }}>
                 <defs>
-                  <marker id="arr-func-cyan" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-                    <path d="M0,0 L0,6 L8,3 z" fill="#38bdf8" />
-                  </marker>
-                  <marker id="arr-func-amber" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-                    <path d="M0,0 L0,6 L8,3 z" fill="#fbbf24" />
-                  </marker>
-                  <marker id="arr-func-purple" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-                    <path d="M0,0 L0,6 L8,3 z" fill="#a78bfa" />
-                  </marker>
-                  <marker id="arr-func-green" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-                    <path d="M0,0 L0,6 L8,3 z" fill="#34d399" />
-                  </marker>
+                  <marker id="arr-func-cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38bdf8" /></marker>
+                  <marker id="arr-func-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#fbbf24" /></marker>
+                  <marker id="arr-func-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#a78bfa" /></marker>
+                  <marker id="arr-func-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#34d399" /></marker>
                 </defs>
 
                 {/* Flowing Conduits */}
@@ -355,7 +347,7 @@ export default function FunctionalInterfacesFactoryDiagram({
                   className="interactive-diagram-flowing-path"
                   markerEnd="url(#arr-func-cyan)"
                 />
-                <text x="130" y="70" textAnchor="middle" fill="#38bdf8" fontSize="9" fontFamily="monospace">emit T</text>
+                <text x="130" y="70" textAnchor="middle" fill="#38bdf8" fontSize="10.5" fontFamily="monospace">emit T</text>
 
                 {/* 2. Predicate to Function */}
                 <line x1="285" y1="80" x2="355" y2="80" stroke="rgba(251,191,36,0.25)" strokeWidth="2" />
@@ -370,7 +362,7 @@ export default function FunctionalInterfacesFactoryDiagram({
                   className="interactive-diagram-flowing-path"
                   markerEnd="url(#arr-func-amber)"
                 />
-                <text x="320" y="70" textAnchor="middle" fill="#fbbf24" fontSize="9" fontFamily="monospace">if true (T)</text>
+                <text x="320" y="70" textAnchor="middle" fill="#fbbf24" fontSize="10.5" fontFamily="monospace">if true (T)</text>
 
                 {/* 3. Function down to Consumer */}
                 <path
@@ -388,7 +380,7 @@ export default function FunctionalInterfacesFactoryDiagram({
                   className="interactive-diagram-flowing-path"
                   markerEnd="url(#arr-func-purple)"
                 />
-                <text x="365" y="172" textAnchor="middle" fill="#a78bfa" fontSize="9" fontFamily="monospace">map T -&gt; R</text>
+                <text x="365" y="172" textAnchor="middle" fill="#a78bfa" fontSize="10.5" fontFamily="monospace">map T -&gt; R</text>
 
                 {/* 4. Consumer Sink Final */}
                 <line x1="170" y1="180" x2="85" y2="180" stroke="rgba(52,211,153,0.25)" strokeWidth="2" />
@@ -403,7 +395,7 @@ export default function FunctionalInterfacesFactoryDiagram({
                   className="interactive-diagram-flowing-path"
                   markerEnd="url(#arr-func-green)"
                 />
-                <text x="127" y="172" textAnchor="middle" fill="#34d399" fontSize="9" fontFamily="monospace">consume R</text>
+                <text x="127" y="172" textAnchor="middle" fill="#34d399" fontSize="10.5" fontFamily="monospace">consume R</text>
 
                 {/* Node 1: Supplier */}
                 <g onClick={() => setSelectedNode('supplier')} style={{ cursor: 'pointer' }}>
@@ -418,7 +410,7 @@ export default function FunctionalInterfacesFactoryDiagram({
                     strokeWidth={selectedNode === 'supplier' ? 2 : 1.5}
                   />
                   <text x="55" y="75" textAnchor="middle" fill="#38bdf8" fontSize="11" fontWeight="700">Supplier</text>
-                  <text x="55" y="93" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="9" fontFamily="monospace">() -&gt; T</text>
+                  <text x="55" y="93" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5" fontFamily="monospace">() -&gt; T</text>
                 </g>
 
                 {/* Node 2: Predicate */}
@@ -434,7 +426,7 @@ export default function FunctionalInterfacesFactoryDiagram({
                     strokeWidth={selectedNode === 'predicate' ? 2 : 1.5}
                   />
                   <text x="227" y="75" textAnchor="middle" fill="#fbbf24" fontSize="11" fontWeight="700">Predicate</text>
-                  <text x="227" y="93" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="9" fontFamily="monospace">T -&gt; boolean</text>
+                  <text x="227" y="93" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5" fontFamily="monospace">T -&gt; boolean</text>
                 </g>
 
                 {/* Node 3: Function */}
@@ -450,7 +442,7 @@ export default function FunctionalInterfacesFactoryDiagram({
                     strokeWidth={selectedNode === 'function' ? 2 : 1.5}
                   />
                   <text x="405" y="75" textAnchor="middle" fill="#a78bfa" fontSize="11" fontWeight="700">Function</text>
-                  <text x="405" y="93" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="9" fontFamily="monospace">T -&gt; R</text>
+                  <text x="405" y="93" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5" fontFamily="monospace">T -&gt; R</text>
                 </g>
 
                 {/* Node 4: Consumer */}
@@ -466,20 +458,20 @@ export default function FunctionalInterfacesFactoryDiagram({
                     strokeWidth={selectedNode === 'consumer' ? 2 : 1.5}
                   />
                   <text x="230" y="175" textAnchor="middle" fill="#34d399" fontSize="11" fontWeight="700">Consumer</text>
-                  <text x="230" y="193" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="9" fontFamily="monospace">R -&gt; void</text>
+                  <text x="230" y="193" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5" fontFamily="monospace">R -&gt; void</text>
                 </g>
 
                 {/* Terminal Sink Node */}
                 <rect x="15" y="150" width="70" height="60" rx="8" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.2)" strokeWidth="1" strokeDasharray="3 3" />
                 <text x="50" y="176" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10" fontWeight="600">Terminal</text>
-                <text x="50" y="192" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="8">Side Effect</text>
+                <text x="50" y="192" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">Side Effect</text>
 
                 {/* Pipeline Legend info box */}
                 <rect x="15" y="240" width="430" height="46" rx="6" fill="rgba(0,0,0,0.3)" stroke="rgba(255,255,255,0.06)" />
                 <text x="25" y="258" fill="var(--ifm-color-content)" fontSize="10" fontWeight="600">
                   Data Stream Topology: Lazy Emitter -&gt; Predicate Gate -&gt; Pure Map -&gt; Sink Execution
                 </text>
-                <text x="25" y="274" fill="var(--ifm-color-content-secondary)" fontSize="9">
+                <text x="25" y="274" fill="var(--ifm-color-content-secondary)" fontSize="10.5">
                   Click on any node above to inspect method signatures, composition semantics, and compilable examples.
                 </text>
               </svg>
@@ -593,12 +585,8 @@ export default function FunctionalInterfacesFactoryDiagram({
               <div className="interactive-diagram-svg-wrapper interactive-diagram-grid-bg" style={{ borderRadius: '10px', overflow: 'hidden' }}>
                 <svg viewBox="0 0 450 280" style={{ width: '100%', height: 'auto', display: 'block' }}>
                   <defs>
-                    <marker id="arr-fac-green" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-                      <path d="M0,0 L0,6 L8,3 z" fill="#34d399" />
-                    </marker>
-                    <marker id="arr-fac-orange" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-                      <path d="M0,0 L0,6 L8,3 z" fill="#f97316" />
-                    </marker>
+                    <marker id="arr-fac-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#34d399" /></marker>
+                    <marker id="arr-fac-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#f97316" /></marker>
                   </defs>
 
                   {selectedFactoryMode === 'functional' ? (
@@ -607,7 +595,7 @@ export default function FunctionalInterfacesFactoryDiagram({
                       {/* Client Caller */}
                       <rect x="20" y="100" width="100" height="60" rx="8" fill="rgba(56,189,248,0.15)" stroke="#38bdf8" strokeWidth="1.5" />
                       <text x="70" y="126" textAnchor="middle" fill="#38bdf8" fontSize="11" fontWeight="700">Client Code</text>
-                      <text x="70" y="144" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="9">create("STRIPE")</text>
+                      <text x="70" y="144" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">create("STRIPE")</text>
 
                       {/* Line to Registry */}
                       <line x1="120" y1="130" x2="175" y2="130" stroke="rgba(52,211,153,0.3)" strokeWidth="2" />
@@ -622,22 +610,22 @@ export default function FunctionalInterfacesFactoryDiagram({
                         className="interactive-diagram-flowing-path"
                         markerEnd="url(#arr-fac-green)"
                       />
-                      <text x="148" y="120" textAnchor="middle" fill="#34d399" fontSize="9">lookup</text>
+                      <text x="148" y="120" textAnchor="middle" fill="#34d399" fontSize="10.5">lookup</text>
 
                       {/* Map Registry */}
                       <rect x="180" y="50" width="130" height="160" rx="8" fill="rgba(52,211,153,0.10)" stroke="#34d399" strokeWidth="2" />
                       <text x="245" y="75" textAnchor="middle" fill="#34d399" fontSize="12" fontWeight="700">Supplier Registry</text>
-                      <text x="245" y="93" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="8.5">Map&lt;String, Supplier&gt;</text>
+                      <text x="245" y="93" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">Map&lt;String, Supplier&gt;</text>
 
                       {/* Map Slots */}
                       <rect x="190" y="105" width="110" height="26" rx="4" fill="rgba(0,0,0,0.4)" stroke="rgba(52,211,153,0.3)" />
-                      <text x="245" y="122" textAnchor="middle" fill="#34d399" fontSize="9" fontFamily="monospace">"STRIPE" : Stripe::new</text>
+                      <text x="245" y="122" textAnchor="middle" fill="#34d399" fontSize="10.5" fontFamily="monospace">"STRIPE" : Stripe::new</text>
 
                       <rect x="190" y="137" width="110" height="26" rx="4" fill="rgba(0,0,0,0.4)" stroke="rgba(52,211,153,0.3)" />
-                      <text x="245" y="154" textAnchor="middle" fill="#34d399" fontSize="9" fontFamily="monospace">"PAYPAL" : PayPal::new</text>
+                      <text x="245" y="154" textAnchor="middle" fill="#34d399" fontSize="10.5" fontFamily="monospace">"PAYPAL" : PayPal::new</text>
 
                       <rect x="190" y="169" width="110" height="26" rx="4" fill="rgba(0,0,0,0.4)" stroke="rgba(52,211,153,0.3)" />
-                      <text x="245" y="186" textAnchor="middle" fill="#34d399" fontSize="9" fontFamily="monospace">"CRYPTO" : Crypto::new</text>
+                      <text x="245" y="186" textAnchor="middle" fill="#34d399" fontSize="10.5" fontFamily="monospace">"CRYPTO" : Crypto::new</text>
 
                       {/* Line to Product */}
                       <line x1="310" y1="130" x2="350" y2="130" stroke="rgba(52,211,153,0.3)" strokeWidth="2" />
@@ -652,12 +640,12 @@ export default function FunctionalInterfacesFactoryDiagram({
                         className="interactive-diagram-flowing-path"
                         markerEnd="url(#arr-fac-green)"
                       />
-                      <text x="330" y="120" textAnchor="middle" fill="#34d399" fontSize="9">get()</text>
+                      <text x="330" y="120" textAnchor="middle" fill="#34d399" fontSize="10.5">get()</text>
 
                       {/* Created Instance */}
                       <rect x="355" y="100" width="85" height="60" rx="8" fill="rgba(167,139,250,0.15)" stroke="#a78bfa" strokeWidth="1.5" />
                       <text x="397" y="126" textAnchor="middle" fill="#a78bfa" fontSize="10" fontWeight="700">Payment</text>
-                      <text x="397" y="144" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="9">Instance</text>
+                      <text x="397" y="144" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">Instance</text>
 
                       {/* Bottom Banner */}
                       <rect x="20" y="230" width="410" height="35" rx="6" fill="rgba(52,211,153,0.06)" stroke="rgba(52,211,153,0.2)" />
@@ -675,10 +663,10 @@ export default function FunctionalInterfacesFactoryDiagram({
 
                       {/* Sub-factories */}
                       <rect x="20" y="115" width="100" height="40" rx="6" fill="rgba(249,115,22,0.08)" stroke="#f97316" strokeWidth="1" />
-                      <text x="70" y="139" textAnchor="middle" fill="var(--ifm-color-content)" fontSize="9.5">StripeFactory</text>
+                      <text x="70" y="139" textAnchor="middle" fill="var(--ifm-color-content)" fontSize="10.5">StripeFactory</text>
 
                       <rect x="135" y="115" width="100" height="40" rx="6" fill="rgba(249,115,22,0.08)" stroke="#f97316" strokeWidth="1" />
-                      <text x="185" y="139" textAnchor="middle" fill="var(--ifm-color-content)" fontSize="9.5">PayPalFactory</text>
+                      <text x="185" y="139" textAnchor="middle" fill="var(--ifm-color-content)" fontSize="10.5">PayPalFactory</text>
 
                       {/* Generalization lines */}
                       <line x1="70" y1="115" x2="100" y2="75" stroke="#f97316" strokeWidth="1.5" strokeDasharray="3 3" />
@@ -691,10 +679,10 @@ export default function FunctionalInterfacesFactoryDiagram({
 
                       {/* Concrete Products */}
                       <rect x="260" y="115" width="95" height="40" rx="6" fill="rgba(56,189,248,0.08)" stroke="#38bdf8" strokeWidth="1" />
-                      <text x="307" y="139" textAnchor="middle" fill="var(--ifm-color-content)" fontSize="9.5">StripeGateway</text>
+                      <text x="307" y="139" textAnchor="middle" fill="var(--ifm-color-content)" fontSize="10.5">StripeGateway</text>
 
                       <rect x="365" y="115" width="80" height="40" rx="6" fill="rgba(56,189,248,0.08)" stroke="#38bdf8" strokeWidth="1" />
-                      <text x="405" y="139" textAnchor="middle" fill="var(--ifm-color-content)" fontSize="9.5">PayPalGw</text>
+                      <text x="405" y="139" textAnchor="middle" fill="var(--ifm-color-content)" fontSize="10.5">PayPalGw</text>
 
                       {/* Generalization to product */}
                       <line x1="307" y1="115" x2="330" y2="75" stroke="#38bdf8" strokeWidth="1.5" strokeDasharray="3 3" />
@@ -713,14 +701,14 @@ export default function FunctionalInterfacesFactoryDiagram({
                         className="interactive-diagram-flowing-path"
                         markerEnd="url(#arr-fac-orange)"
                       />
-                      <text x="190" y="130" textAnchor="middle" fill="#f97316" fontSize="9">creates</text>
+                      <text x="190" y="130" textAnchor="middle" fill="#f97316" fontSize="10.5">creates</text>
 
                       {/* Bottom Banner */}
                       <rect x="20" y="210" width="410" height="55" rx="6" fill="rgba(249,115,22,0.08)" stroke="rgba(249,115,22,0.25)" />
                       <text x="225" y="230" textAnchor="middle" fill="#f97316" fontSize="10.5" fontWeight="700">
                         Class Explosion Trap
                       </text>
-                      <text x="225" y="250" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="9">
+                      <text x="225" y="250" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">
                         Adding 1 product requires writing 2 new classes (Product + Creator subclass)
                       </text>
                     </g>
@@ -791,20 +779,16 @@ export default function FunctionalInterfacesFactoryDiagram({
               <div className="interactive-diagram-svg-wrapper interactive-diagram-grid-bg" style={{ borderRadius: '10px', overflow: 'hidden' }}>
                 <svg viewBox="0 0 450 310" style={{ width: '100%', height: 'auto', display: 'block' }}>
                   <defs>
-                    <marker id="arr-jvm-yellow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-                      <path d="M0,0 L0,6 L8,3 z" fill="#fbbf24" />
-                    </marker>
-                    <marker id="arr-jvm-cyan" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-                      <path d="M0,0 L0,6 L8,3 z" fill="#38bdf8" />
-                    </marker>
+                    <marker id="arr-jvm-yellow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#fbbf24" /></marker>
+                    <marker id="arr-jvm-cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38bdf8" /></marker>
                   </defs>
 
                   {/* Bytecode Box */}
                   <rect x="20" y="20" width="180" height="75" rx="6" fill="rgba(56,189,248,0.12)" stroke="#38bdf8" strokeWidth="1.5" />
                   <text x="110" y="40" textAnchor="middle" fill="#38bdf8" fontSize="11" fontWeight="700">Class Bytecode (.class)</text>
-                  <text x="35" y="58" fill="var(--ifm-color-content-secondary)" fontSize="9" fontFamily="monospace">invokedynamic #2 &lt;get&gt;</text>
-                  <text x="35" y="73" fill="var(--ifm-color-content-secondary)" fontSize="9" fontFamily="monospace">BSM: LambdaMetafactory</text>
-                  <text x="35" y="87" fill="#34d399" fontSize="8.5" fontFamily="monospace">static synth lambda$0()</text>
+                  <text x="35" y="58" fill="var(--ifm-color-content-secondary)" fontSize="10.5" fontFamily="monospace">invokedynamic #2 &lt;get&gt;</text>
+                  <text x="35" y="73" fill="var(--ifm-color-content-secondary)" fontSize="10.5" fontFamily="monospace">BSM: LambdaMetafactory</text>
+                  <text x="35" y="87" fill="#34d399" fontSize="10.5" fontFamily="monospace">static synth lambda$0()</text>
 
                   {/* Arrow to BSM */}
                   <line x1="200" y1="57" x2="255" y2="57" stroke="rgba(56,189,248,0.3)" strokeWidth="2" />
@@ -819,14 +803,14 @@ export default function FunctionalInterfacesFactoryDiagram({
                     className="interactive-diagram-flowing-path"
                     markerEnd="url(#arr-jvm-cyan)"
                   />
-                  <text x="228" y="50" textAnchor="middle" fill="#38bdf8" fontSize="8.5">1st exec</text>
+                  <text x="228" y="50" textAnchor="middle" fill="#38bdf8" fontSize="10.5">1st exec</text>
 
                   {/* LambdaMetafactory Runtime Node */}
                   <rect x="260" y="20" width="170" height="75" rx="6" fill="rgba(251,191,36,0.12)" stroke="#fbbf24" strokeWidth="1.5" />
                   <text x="345" y="40" textAnchor="middle" fill="#fbbf24" fontSize="11" fontWeight="700">LambdaMetafactory</text>
-                  <text x="275" y="58" fill="var(--ifm-color-content-secondary)" fontSize="8.5">InnerClassLambdaMetafactory</text>
-                  <text x="275" y="73" fill="var(--ifm-color-content-secondary)" fontSize="8.5">Generates hidden class in RAM</text>
-                  <text x="275" y="87" fill="#fbbf24" fontSize="8.5">Returns CallSite (MethodHandle)</text>
+                  <text x="275" y="58" fill="var(--ifm-color-content-secondary)" fontSize="10.5">InnerClassLambdaMetafactory</text>
+                  <text x="275" y="73" fill="var(--ifm-color-content-secondary)" fontSize="10.5">Generates hidden class in RAM</text>
+                  <text x="275" y="87" fill="#fbbf24" fontSize="10.5">Returns CallSite (MethodHandle)</text>
 
                   {/* Branching: Stateless vs Capturing */}
                   <path d="M 345 95 L 345 130" stroke="rgba(251,191,36,0.3)" strokeWidth="2" />
@@ -849,22 +833,22 @@ export default function FunctionalInterfacesFactoryDiagram({
                   {/* Stateless Box */}
                   <rect x="20" y="160" width="190" height="95" rx="6" fill="rgba(52,211,153,0.10)" stroke="#34d399" strokeWidth="1.5" />
                   <text x="115" y="180" textAnchor="middle" fill="#34d399" fontSize="11" fontWeight="700">Non-Capturing (Stateless)</text>
-                  <text x="30" y="200" fill="var(--ifm-color-content)" fontSize="9">e.g., String::length, x -&gt; x * 2</text>
-                  <text x="30" y="217" fill="#34d399" fontSize="9" fontWeight="600">Zero Heap Allocation!</text>
-                  <text x="30" y="233" fill="var(--ifm-color-content-secondary)" fontSize="8.5">JVM caches singleton instance in</text>
-                  <text x="30" y="247" fill="var(--ifm-color-content-secondary)" fontSize="8.5">ConstantCallSite across all calls.</text>
+                  <text x="30" y="200" fill="var(--ifm-color-content)" fontSize="10.5">e.g., String::length, x -&gt; x * 2</text>
+                  <text x="30" y="217" fill="#34d399" fontSize="10.5" fontWeight="600">Zero Heap Allocation!</text>
+                  <text x="30" y="233" fill="var(--ifm-color-content-secondary)" fontSize="10.5">JVM caches singleton instance in</text>
+                  <text x="30" y="247" fill="var(--ifm-color-content-secondary)" fontSize="10.5">ConstantCallSite across all calls.</text>
 
                   {/* Capturing Box */}
                   <rect x="240" y="160" width="190" height="95" rx="6" fill="rgba(248,113,113,0.10)" stroke="#f87171" strokeWidth="1.5" />
                   <text x="335" y="180" textAnchor="middle" fill="#f87171" fontSize="11" fontWeight="700">Capturing (Stateful Closure)</text>
-                  <text x="250" y="200" fill="var(--ifm-color-content)" fontSize="9">e.g., x -&gt; x + localOffset, this::call</text>
-                  <text x="250" y="217" fill="#f87171" fontSize="9" fontWeight="600">Heap Churn: New object per call</text>
-                  <text x="250" y="233" fill="var(--ifm-color-content-secondary)" fontSize="8.5">Instantiates new synthetic class</text>
-                  <text x="250" y="247" fill="var(--ifm-color-content-secondary)" fontSize="8.5">passing captured reference to &lt;init&gt;.</text>
+                  <text x="250" y="200" fill="var(--ifm-color-content)" fontSize="10.5">e.g., x -&gt; x + localOffset, this::call</text>
+                  <text x="250" y="217" fill="#f87171" fontSize="10.5" fontWeight="600">Heap Churn: New object per call</text>
+                  <text x="250" y="233" fill="var(--ifm-color-content-secondary)" fontSize="10.5">Instantiates new synthetic class</text>
+                  <text x="250" y="247" fill="var(--ifm-color-content-secondary)" fontSize="10.5">passing captured reference to &lt;init&gt;.</text>
 
                   {/* Primitive Warning Line */}
                   <rect x="20" y="270" width="410" height="30" rx="4" fill="rgba(251,191,36,0.06)" stroke="rgba(251,191,36,0.25)" />
-                  <text x="225" y="289" textAnchor="middle" fill="#fbbf24" fontSize="9.5" fontWeight="600">
+                  <text x="225" y="289" textAnchor="middle" fill="#fbbf24" fontSize="10.5" fontWeight="600">
                     Autoboxing Alert: Use IntPredicate / LongFunction to avoid boxing/unboxing GC pressure
                   </text>
                 </svg>
@@ -940,24 +924,16 @@ export default function FunctionalInterfacesFactoryDiagram({
               <div className="interactive-diagram-svg-wrapper interactive-diagram-grid-bg" style={{ borderRadius: '10px', overflow: 'hidden' }}>
                 <svg viewBox="0 0 460 320" style={{ width: '100%', height: 'auto', display: 'block' }}>
                   <defs>
-                    <marker id="arr-dec-green" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-                      <path d="M0,0 L0,6 L8,3 z" fill="#34d399" />
-                    </marker>
-                    <marker id="arr-dec-cyan" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-                      <path d="M0,0 L0,6 L8,3 z" fill="#38bdf8" />
-                    </marker>
-                    <marker id="arr-dec-amber" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-                      <path d="M0,0 L0,6 L8,3 z" fill="#fbbf24" />
-                    </marker>
-                    <marker id="arr-dec-purple" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-                      <path d="M0,0 L0,6 L8,3 z" fill="#a78bfa" />
-                    </marker>
+                    <marker id="arr-dec-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#34d399" /></marker>
+                    <marker id="arr-dec-cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38bdf8" /></marker>
+                    <marker id="arr-dec-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#fbbf24" /></marker>
+                    <marker id="arr-dec-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#a78bfa" /></marker>
                   </defs>
 
                   {/* Root Decision Box */}
                   <rect x="130" y="15" width="200" height="48" rx="8" fill="rgba(56,189,248,0.15)" stroke="#38bdf8" strokeWidth="2" />
                   <text x="230" y="34" textAnchor="middle" fill="#38bdf8" fontSize="11" fontWeight="700">Object Instantiation Need</text>
-                  <text x="230" y="50" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="9">Select creation architecture</text>
+                  <text x="230" y="50" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">Select creation architecture</text>
 
                   {/* BRANCH 1: Supplier Registry */}
                   <path d="M 180 63 L 60 115" stroke="rgba(52,211,153,0.3)" strokeWidth="2" />
@@ -982,7 +958,7 @@ export default function FunctionalInterfacesFactoryDiagram({
                     />
                     <text x="60" y="137" textAnchor="middle" fill="#34d399" fontSize="10" fontWeight="700">Supplier</text>
                     <text x="60" y="151" textAnchor="middle" fill="#34d399" fontSize="10" fontWeight="700">Registry</text>
-                    <text x="60" y="167" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="8">Dynamic OCP</text>
+                    <text x="60" y="167" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">Dynamic OCP</text>
                   </g>
 
                   {/* BRANCH 2: Builder */}
@@ -1008,7 +984,7 @@ export default function FunctionalInterfacesFactoryDiagram({
                     />
                     <text x="172" y="137" textAnchor="middle" fill="#38bdf8" fontSize="10" fontWeight="700">Builder +</text>
                     <text x="172" y="151" textAnchor="middle" fill="#38bdf8" fontSize="10" fontWeight="700">Consumer</text>
-                    <text x="172" y="167" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="8">Multi-step args</text>
+                    <text x="172" y="167" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">Multi-step args</text>
                   </g>
 
                   {/* BRANCH 3: Abstract Factory */}
@@ -1034,7 +1010,7 @@ export default function FunctionalInterfacesFactoryDiagram({
                     />
                     <text x="288" y="137" textAnchor="middle" fill="#fbbf24" fontSize="10" fontWeight="700">Abstract</text>
                     <text x="288" y="151" textAnchor="middle" fill="#fbbf24" fontSize="10" fontWeight="700">Factory</text>
-                    <text x="288" y="167" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="8">Product family</text>
+                    <text x="288" y="167" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">Product family</text>
                   </g>
 
                   {/* BRANCH 4: Lazy Memoizer */}
@@ -1060,7 +1036,7 @@ export default function FunctionalInterfacesFactoryDiagram({
                     />
                     <text x="400" y="137" textAnchor="middle" fill="#a78bfa" fontSize="10" fontWeight="700">Memoized</text>
                     <text x="400" y="151" textAnchor="middle" fill="#a78bfa" fontSize="10" fontWeight="700">Supplier</text>
-                    <text x="400" y="167" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="8">Lazy DCL</text>
+                    <text x="400" y="167" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">Lazy DCL</text>
                   </g>
 
                   {/* Criterion Summary Box below */}
@@ -1068,13 +1044,13 @@ export default function FunctionalInterfacesFactoryDiagram({
                   <text x="30" y="233" fill={currDecision.color} fontSize="11" fontWeight="700">
                     Selected Pattern: {currDecision.pattern}
                   </text>
-                  <text x="30" y="253" fill="var(--ifm-color-content)" fontSize="9.5">
+                  <text x="30" y="253" fill="var(--ifm-color-content)" fontSize="10.5">
                     Criterion: {currDecision.criterion.length > 65 ? currDecision.criterion.substring(0, 65) + '...' : currDecision.criterion}
                   </text>
-                  <text x="30" y="273" fill="var(--ifm-color-content-secondary)" fontSize="9">
+                  <text x="30" y="273" fill="var(--ifm-color-content-secondary)" fontSize="10.5">
                     Best Applied In: {currDecision.bestFor}
                   </text>
-                  <text x="30" y="291" fill="#f87171" fontSize="8.5">
+                  <text x="30" y="291" fill="#f87171" fontSize="10.5">
                     Caution: {currDecision.antiPatternWarning.length > 70 ? currDecision.antiPatternWarning.substring(0, 70) + '...' : currDecision.antiPatternWarning}
                   </text>
                 </svg>

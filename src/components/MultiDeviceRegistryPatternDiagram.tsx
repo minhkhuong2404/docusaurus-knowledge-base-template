@@ -185,25 +185,19 @@ export default function MultiDeviceRegistryPatternDiagram(): React.JSX.Element {
         <div className="interactive-diagram-svg-wrapper interactive-diagram-grid-bg" style={{ borderRadius: '10px', marginBottom: '14px', overflow: 'hidden' }}>
           <svg viewBox="0 0 680 140" style={{ width: '100%', height: 'auto', display: 'block' }}>
             <defs>
-              <marker id="reg-arr-blue" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-                <path d="M0,0 L0,6 L8,3 z" fill="#38bdf8" />
-              </marker>
-              <marker id="reg-arr-green" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-                <path d="M0,0 L0,6 L8,3 z" fill="#34d399" />
-              </marker>
-              <marker id="reg-arr-purple" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-                <path d="M0,0 L0,6 L8,3 z" fill="#a78bfa" />
-              </marker>
+              <marker id="reg-arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38bdf8" /></marker>
+              <marker id="reg-arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#34d399" /></marker>
+              <marker id="reg-arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#a78bfa" /></marker>
             </defs>
 
             {/* Devices Left Column */}
             <rect x="25" y="15" width="130" height="45" rx="6" fill="rgba(56,189,248,0.12)" stroke="#38bdf8" strokeWidth="1.5" />
             <text x="90" y="35" textAnchor="middle" fill="#38bdf8" fontSize="10.5" fontWeight="700">📱 Mobile App</text>
-            <text x="90" y="49" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="8.5">devId: mob_101</text>
+            <text x="90" y="49" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">devId: mob_101</text>
 
             <rect x="25" y="80" width="130" height="45" rx="6" fill="rgba(56,189,248,0.12)" stroke="#38bdf8" strokeWidth="1.5" />
             <text x="90" y="100" textAnchor="middle" fill="#38bdf8" fontSize="10.5" fontWeight="700">💻 Laptop Web</text>
-            <text x="90" y="114" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="8.5">devId: lap_202</text>
+            <text x="90" y="114" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">devId: lap_202</text>
 
             {/* Moving paths to Auth Gateway */}
             <path d="M 155 37 L 260 55" stroke="rgba(56,189,248,0.3)" strokeWidth="2" fill="none" />
@@ -215,7 +209,7 @@ export default function MultiDeviceRegistryPatternDiagram(): React.JSX.Element {
             {/* Auth Gateway */}
             <rect x="265" y="40" width="150" height="60" rx="8" fill="rgba(52,211,153,0.12)" stroke="#34d399" strokeWidth="1.5" />
             <text x="340" y="66" textAnchor="middle" fill="#34d399" fontSize="11" fontWeight="700">Auth Gateway</text>
-            <text x="340" y="83" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="9">Session Validator</text>
+            <text x="340" y="83" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">Session Validator</text>
 
             {/* Moving path to Registry */}
             <line x1="415" y1="70" x2="495" y2="70" stroke="rgba(167,139,250,0.3)" strokeWidth="2" />
@@ -226,7 +220,7 @@ export default function MultiDeviceRegistryPatternDiagram(): React.JSX.Element {
             <text x="577" y="66" textAnchor="middle" fill="#a78bfa" fontSize="11" fontWeight="700">
               {activePattern === 'relational' ? 'PostgreSQL Registry' : activePattern === 'redis-hash' ? 'Redis Hash Map' : 'Device KeyStore DB'}
             </text>
-            <text x="577" y="83" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="9">
+            <text x="577" y="83" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">
               {activePattern === 'relational' ? 'user_sessions table' : activePattern === 'redis-hash' ? 'O(1) HDEL / HGETALL' : 'refreshTokensUsed array'}
             </text>
           </svg>

@@ -61,34 +61,32 @@ export default function KafkaProducerInternalsDiagram(): React.JSX.Element {
             <svg viewBox="0 0 800 320" style={{ width: '100%', height: 'auto' }}>
               <defs>
                 {['#38bdf8', '#fbbf24', '#a78bfa', '#f97316', '#34d399'].map(c => (
-                  <marker key={c} id={`pi-arr-${c.slice(1)}`} markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto">
-                    <path d="M0,0 L0,6 L7,3 z" fill={c} />
-                  </marker>
+                  <marker key={c} id={`pi-arr-${c.slice(1)}`} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill={c} /></marker>
                 ))}
               </defs>
 
               {/* Static arrows (simplified) */}
               {/* app → serializer */}
-              <path d="M 170 162 L 230 88" fill="none" stroke="#38bdf8" strokeWidth="1.5" markerEnd="url(#pi-arr-38bdf8)" opacity="0.55" />
+              <path d="M 170 162 L 230 88" fill="none" stroke="#38bdf8" strokeWidth="1.5" markerEnd="url(#pi-arr-38bdf8)" opacity="0.55"  className="interactive-diagram-flowing-path"/>
               {/* app → partitioner */}
-              <path d="M 170 168 L 230 188" fill="none" stroke="#38bdf8" strokeWidth="1.5" markerEnd="url(#pi-arr-38bdf8)" opacity="0.55" />
+              <path d="M 170 168 L 230 188" fill="none" stroke="#38bdf8" strokeWidth="1.5" markerEnd="url(#pi-arr-38bdf8)" opacity="0.55"  className="interactive-diagram-flowing-path"/>
               {/* serializer → accumulator */}
-              <path d="M 370 88 L 430 140" fill="none" stroke="#fbbf24" strokeWidth="1.5" markerEnd="url(#pi-arr-fbbf24)" opacity="0.55" />
+              <path d="M 370 88 L 430 140" fill="none" stroke="#fbbf24" strokeWidth="1.5" markerEnd="url(#pi-arr-fbbf24)" opacity="0.55"  className="interactive-diagram-flowing-path"/>
               {/* partitioner → accumulator */}
-              <path d="M 370 188 L 430 168" fill="none" stroke="#a78bfa" strokeWidth="1.5" markerEnd="url(#pi-arr-a78bfa)" opacity="0.55" />
+              <path d="M 370 188 L 430 168" fill="none" stroke="#a78bfa" strokeWidth="1.5" markerEnd="url(#pi-arr-a78bfa)" opacity="0.55"  className="interactive-diagram-flowing-path"/>
               {/* accumulator → sender */}
-              <path d="M 580 130 L 640 88" fill="none" stroke="#f97316" strokeWidth="1.5" markerEnd="url(#pi-arr-f97316)" opacity="0.55" />
+              <path d="M 580 130 L 640 88" fill="none" stroke="#f97316" strokeWidth="1.5" markerEnd="url(#pi-arr-f97316)" opacity="0.55"  className="interactive-diagram-flowing-path"/>
               {/* sender → broker */}
-              <path d="M 710 116 L 710 200" fill="none" stroke="#34d399" strokeWidth="1.5" markerEnd="url(#pi-arr-34d399)" opacity="0.55" />
+              <path d="M 710 116 L 710 200" fill="none" stroke="#34d399" strokeWidth="1.5" markerEnd="url(#pi-arr-34d399)" opacity="0.55"  className="interactive-diagram-flowing-path"/>
               {/* broker → sender (response) */}
-              <path d="M 690 200 L 660 116" fill="none" stroke="#34d399" strokeWidth="1.2" markerEnd="url(#pi-arr-34d399)" opacity="0.4" strokeDasharray="4 2" />
+              <path d="M 690 200 L 660 116" fill="none" stroke="#34d399" strokeWidth="1.2" markerEnd="url(#pi-arr-34d399)" opacity="0.4" strokeDasharray="4 2"  className="interactive-diagram-flowing-path"/>
 
               {/* Labels */}
-              <text x="188" y="112" fill="#38bdf8" fontSize="8.5" transform="rotate(-30, 188, 112)">serialized bytes</text>
-              <text x="385" y="145" fill="#fbbf24" fontSize="8.5" transform="rotate(30, 385, 145)">appended to batch</text>
-              <text x="598" y="100" fill="#f97316" fontSize="8.5" transform="rotate(-20, 598, 100)">drain batches</text>
-              <text x="720" y="165" fill="#34d399" fontSize="8.5">ProduceReq</text>
-              <text x="650" y="188" fill="#34d399" fontSize="8" opacity="0.6">Response</text>
+              <text x="188" y="112" fill="#38bdf8" fontSize="10.5" transform="rotate(-30, 188, 112)">serialized bytes</text>
+              <text x="385" y="145" fill="#fbbf24" fontSize="10.5" transform="rotate(30, 385, 145)">appended to batch</text>
+              <text x="598" y="100" fill="#f97316" fontSize="10.5" transform="rotate(-20, 598, 100)">drain batches</text>
+              <text x="720" y="165" fill="#34d399" fontSize="10.5">ProduceReq</text>
+              <text x="650" y="188" fill="#34d399" fontSize="10.5" opacity="0.6">Response</text>
 
               {/* Nodes */}
               {NODES.map(node => {
@@ -104,7 +102,7 @@ export default function KafkaProducerInternalsDiagram(): React.JSX.Element {
                       opacity={selected && !isActive ? 0.3 : 1} style={{ transition: 'opacity 0.25s ease' }}>
                       {node.label}
                     </text>
-                    <text x={node.x + node.w / 2} y={node.y + 38} textAnchor="middle" fill={node.color} fontSize="8.5" opacity={(selected && !isActive) ? 0.3 : 0.65}>
+                    <text x={node.x + node.w / 2} y={node.y + 38} textAnchor="middle" fill={node.color} fontSize="10.5" opacity={(selected && !isActive) ? 0.3 : 0.65}>
                       {node.subtitle}
                     </text>
                   </g>
@@ -113,8 +111,8 @@ export default function KafkaProducerInternalsDiagram(): React.JSX.Element {
 
               {/* Thread boundary lines */}
               <line x1="420" y1="20" x2="420" y2="300" stroke="rgba(255,255,255,0.07)" strokeWidth="1" strokeDasharray="5 3" />
-              <text x="310" y="295" textAnchor="middle" fill="rgba(255,255,255,0.25)" fontSize="9">Application Thread</text>
-              <text x="625" y="295" textAnchor="middle" fill="rgba(249,115,22,0.4)" fontSize="9">Sender Thread (Background I/O)</text>
+              <text x="310" y="295" textAnchor="middle" fill="rgba(255,255,255,0.25)" fontSize="10.5">Application Thread</text>
+              <text x="625" y="295" textAnchor="middle" fill="rgba(249,115,22,0.4)" fontSize="10.5">Sender Thread (Background I/O)</text>
             </svg>
           </div>
 

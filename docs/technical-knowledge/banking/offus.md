@@ -5,6 +5,8 @@ sidebar_label: Off-Us Transactions
 description: Deep architectural guide to off-us transaction processing in banking, the 4-corner payment model, clearing vs settlement mechanics, DNS vs RTGS liquidity models, and resilient interbank gateway design.
 tags: [banking, off-us, payments, clearing, settlement, rtgs, ach, swift]
 ---
+import InteractiveFlowDiagram from '@site/src/components/InteractiveFlowDiagram';
+
 
 # Off-Us Transaction Architecture — Clearing, Settlement & Rails
 
@@ -18,35 +20,11 @@ Off-Us payments require standardized messaging rails, multi-stage clearing pipel
 
 All modern interbank payment systems—including retail wire transfers, automated clearing houses (ACH), instant payments (FedNow, SEPA Instant, NPP), and credit card schemes—are structured around the **4-Corner Model**:
 
-```
-┌────────────────────────────────────────────────────────────────────────────────────────┐
-│                              THE 4-CORNER PAYMENT MODEL                                │
-│                                                                                        │
-│   CORNER 1: PAYER (DEBTOR)                                CORNER 4: PAYEE (CREDITOR)   │
-│   ┌──────────────────────┐                                ┌────────────────────────┐   │
-│   │ Alice (Buyer)        │                                │ Bob (Merchant/Seller)  │   │
-│   └──────────┬───────────┘                                └───────────▲────────────┘   │
-│              │ 1. Initiates Transfer                                  │ 6. Account     │
-│              │    (pain.001 / Card Tap)                               │    Credited    │
-│              ▼                                                        │    (camt.054)  │
-│   CORNER 2: DEBTOR BANK (ISSUER)                          CORNER 3: CREDITOR BANK      │
-│   ┌──────────────────────┐                                ┌────────────────────────┐   │
-│   │ Debtor Bank          │                                │ Creditor Bank          │   │
-│   │ (Alice's Bank)       │                                │ (Bob's Bank)           │   │
-│   └──────────┬───────────┘                                └───────────▲────────────┘   │
-│              │                                                        │                │
-│              │ 2. Validates & Debits Alice                            │ 5. Credits Bob │
-│              │ 3. Dispatches Interbank Msg (pacs.008)                 │    Post-Settlem│
-│              ▼                                                        │                │
-│   ───────────────────────────────────────────────────────────────────────────────────  │
-│                     CLEARING & SETTLEMENT NETWORK (INTERMEDIARY)                       │
-│                     (Central Bank RTGS / ACH / SWIFT / VisaNet)                        │
-│                                                                                        │
-│                     4. Interbank Settlement across Central Bank Reserves               │
-│                        DR Debtor Bank Reserve Account    -$10,000                      │
-│                        CR Creditor Bank Reserve Account  +$10,000                      │
-└────────────────────────────────────────────────────────────────────────────────────────┘
-```
+<InteractiveFlowDiagram
+  title={"The 4-Corner Payment Model"}
+  variant={"hierarchy"}
+  nodes={[{"label":"THE 4-CORNER PAYMENT MODEL","level":3},{"label":"CORNER 1: PAYER (DEBTOR) CORNER 4: PAYEE","sub":"CREDITOR","detail":"CORNER 1: PAYER (DEBTOR) CORNER 4: PAYEE (CREDITOR)","level":1},{"label":"Alice (Buyer) Bob","sub":"Merchant/Seller","detail":"Alice (Buyer) Bob (Merchant/Seller)","level":2},{"label":"1. Initiates Transfer 6. Account","level":3},{"label":"(pain.001 / Card Tap) Credited","level":3},{"label":"(camt.054)","level":3},{"label":"CORNER 2: DEBTOR BANK (ISSUER) CORNER 3: CREDITOR BANK","level":1},{"label":"Debtor Bank Creditor Bank","level":2},{"label":"(Alice's Bank)","sub":"Bob's Bank","detail":"(Alice's Bank) (Bob's Bank) · Additional stages: 2. Validates & Debits Alice 5. Credits Bob · 3. Dispatches Interbank Msg (pacs.008) Post-Settlem · CLEARING & SETTLEMENT NETWORK (INTERMEDIARY) · (Central Bank RTGS / ACH / SWIFT / VisaNet) · 4. Interbank Settlement across Central Bank Reserves · DR Debtor Bank Reserve Account -$10,000 · CR Creditor Bank Reserve Account +$10,000","level":2}]}
+/>
 
 ---
 
@@ -54,23 +32,11 @@ All modern interbank payment systems—including retail wire transfers, automate
 
 A core tenet of payment systems engineering is that **Clearing** and **Settlement** are distinct processes that often execute at completely different times:
 
-```
-┌────────────────────────────────────────────────────────────────────────────────────────┐
-│                        CLEARING VS. SETTLEMENT DECOUPLING                              │
-│                                                                                        │
-│  CLEARING (The Exchange of Information & Obligations)                                  │
-│  ────────────────────────────────────────────────────                                  │
-│  • Message transmission, syntactic validation, and counterparty routing.              │
-│  • Computation of net obligations: Bank A owes Bank B $5M; Bank B owes Bank A $3M.     │
-│  • Result: Calculation of net balance owed ($2M). NO CENTRAL BANK MONEY MOVES YET.    │
-│                                                                                        │
-│  SETTLEMENT (The Unconditional Discharge of the Obligation)                            │
-│  ──────────────────────────────────────────────────────────                            │
-│  • Irrevocable transfer of central bank reserves from Bank A to Bank B.                │
-│  • Governed by central bank legal finality regulations (e.g. Fedwire, TARGET2).        │
-│  • Once settled, the transaction cannot be unwound or reversed by insolvency.          │
-└────────────────────────────────────────────────────────────────────────────────────────┘
-```
+<InteractiveFlowDiagram
+  title={"Fundamental Separation: Clearing vs. Settlement"}
+  variant={"hierarchy"}
+  nodes={[{"label":"CLEARING VS. SETTLEMENT DECOUPLING","level":3},{"label":"CLEARING","sub":"The Exchange of Information & Obligations","detail":"CLEARING (The Exchange of Information & Obligations)","level":1},{"label":"Message transmission, syntactic validation, and counterparty routing.","level":1},{"label":"Computation of net obligations: Bank A owes Bank B $5M; Bank B owes Bank A $3M.","level":1},{"label":"Result: Calculation of net balance owed ($2M). NO CENTRAL BANK MONEY MOVES YET.","level":1},{"label":"SETTLEMENT","sub":"The Unconditional Discharge of the Obligation","detail":"SETTLEMENT (The Unconditional Discharge of the Obligation)","level":1},{"label":"Irrevocable transfer of central bank reserves from Bank A to Bank B.","level":1},{"label":"Governed by central bank legal finality regulations (e.g. Fedwire, TARGET2).","level":1},{"label":"Once settled, the transaction cannot be unwound or reversed by insolvency.","level":1}]}
+/>
 
 ### Deferred Net Settlement (DNS) vs. Real-Time Gross Settlement (RTGS)
 
@@ -88,29 +54,11 @@ A core tenet of payment systems engineering is that **Clearing** and **Settlemen
 
 In modern ISO 20022 clearing architectures, an Off-Us payment executes through a deterministic multi-message choreography:
 
-```
-┌────────────────────────────────────────────────────────────────────────────────────────┐
-│                      OFF-US ISO 20022 MESSAGE PROTOCOL CHOREOGRAPHY                    │
-│                                                                                        │
-│  Debtor            Debtor Bank             Clearing System            Creditor Bank    │
-│    │                    │                         │                         │          │
-│    │ 1. pain.001        │                         │                         │          │
-│    │───────────────────>│                         │                         │          │
-│    │                    │ 2. Debit Customer       │                         │          │
-│    │                    │ 3. pacs.008             │                         │          │
-│    │                    │────────────────────────>│                         │          │
-│    │                    │                         │ 4. Liquidity Settlement │          │
-│    │                    │                         │ 5. pacs.008 Dispatched  │          │
-│    │                    │                         │────────────────────────>│          │
-│    │                    │                         │                         │ 6. Posts │
-│    │                    │                         │ 7. pacs.002 (ACCP)      │    Credit│
-│    │                    │                         │<────────────────────────│          │
-│    │                    │ 8. pacs.002 (ACCP)      │                         │          │
-│    │                    │<────────────────────────│                         │          │
-│    │ 9. pain.002 (ACCP) │                         │                         │          │
-│    │<───────────────────│                         │                         │          │
-└────────────────────────────────────────────────────────────────────────────────────────┘
-```
+<InteractiveFlowDiagram
+  title={"End-to-End Interbank Message Protocol Exchange"}
+  variant={"hierarchy"}
+  nodes={[{"label":"OFF-US ISO 20022 MESSAGE PROTOCOL CHOREOGRAPHY","level":3},{"label":"Debtor Debtor Bank Clearing System Creditor Bank","level":1},{"label":"1. pain.001","level":2},{"label":"2. Debit Customer","level":3},{"label":"3. pacs.008","level":3},{"label":"4. Liquidity Settlement","level":3},{"label":"5. pacs.008 Dispatched","level":3},{"label":"6. Posts","level":3},{"label":"7. pacs.002 (ACCP) Credit","detail":"7. pacs.002 (ACCP) Credit · Additional stages: 8. pacs.002 (ACCP) · 9. pain.002 (ACCP)","level":3}]}
+/>
 
 1. **Initiation (`pain.001`)**: Payer initiates a credit transfer. Debtor bank runs sanctions, AML, and balance availability checks.
 2. **Debtor Ledger Posting**: Debtor bank reserves or hard-debits the customer account, crediting an internal *Due-To Central Bank Clearing Suspense Account*.
@@ -125,27 +73,11 @@ In modern ISO 20022 clearing architectures, an Off-Us payment executes through a
 
 Communicating with external clearing networks over WAN introduces network partitions, socket timeouts, and remote crash failures.
 
-```
-┌────────────────────────────────────────────────────────────────────────────────────────┐
-│                     OUTBOX PATTERN FOR OFF-US CLEARING GATEWAYS                        │
-│                                                                                        │
-│   PAYMENT APPLICATION DATABASE                      DEBEZIUM CDC ENGINE                │
-│   ┌────────────────────────────────────────┐        ┌──────────────────────────────┐   │
-│   │ BEGIN TRANSACTION;                     │        │ Scans Postgres WAL Log       │   │
-│   │ 1. UPDATE accounts SET balance = ...;  │ ─────> │ Captures new Outbox event    │   │
-│   │ 2. INSERT INTO payments_outbox         │        │ Emits to Kafka:              │   │
-│   │    (id, pacs008_xml, status='PENDING');│        │ topic: outbox.pacs008        │   │
-│   │ COMMIT;                                │        └──────────────┬───────────────┘   │
-│   └────────────────────────────────────────┘                       │                   │
-│                                                                    ▼                   │
-│   CLEARING NETWORK (FEDNOW / SWIFT MQ)              CLEARING ADAPTER SERVICE           │
-│   ┌────────────────────────────────────────┐        ┌──────────────────────────────┐   │
-│   │ Remote Network Host Gateway            │ <───── │ Consumer Worker Pool         │   │
-│   │ Enforces Idempotency on EndToEndId     │        │ • TLS Mutual Auth / PKI Sign │   │
-│   │ Acknowledges with pacs.002 Message     │        │ • Circuit Breaker & Retries  │   │
-│   └────────────────────────────────────────┘        └──────────────────────────────┘   │
-└────────────────────────────────────────────────────────────────────────────────────────┘
-```
+<InteractiveFlowDiagram
+  title={"Resilient Gateway Design: The Transactional Outbox Pattern"}
+  variant={"hierarchy"}
+  nodes={[{"label":"OUTBOX PATTERN FOR OFF-US CLEARING GATEWAYS","level":3},{"label":"PAYMENT APPLICATION DATABASE DEBEZIUM CDC ENGINE","level":1},{"label":"BEGIN TRANSACTION; Scans Postgres WAL Log","level":2},{"label":"1. UPDATE accounts SET balance = ...; > Captures new Outbox event","level":2},{"label":"2. INSERT INTO payments_outbox Emits to Kafka:","level":2},{"label":"(id, pacs008_xml, status='PENDING'); topic: outbox.pacs008","level":3},{"label":"COMMIT;","level":2},{"label":"CLEARING NETWORK (FEDNOW / SWIFT MQ) CLEARING ADAPTER SERVICE","level":1},{"label":"Remote Network Host Gateway < Consumer Worker Pool","detail":"Remote Network Host Gateway < Consumer Worker Pool · Additional stages: Enforces Idempotency on EndToEndId • TLS Mutual Auth / PKI Sign · Acknowledges with pacs.002 Message • Circuit Breaker & Retries","level":2}]}
+/>
 
 ### Critical Gateway Invariants
 1. **Guaranteed Exactly-Once Semantics via Clearing Idempotency**:

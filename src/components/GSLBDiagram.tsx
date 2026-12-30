@@ -52,15 +52,9 @@ export default function GSLBDiagram() {
         <div className="interactive-diagram-svg-wrapper interactive-diagram-grid-bg">
           <svg viewBox="0 0 500 280" className="interactive-diagram">
             <defs>
-              <marker id="arr-blue" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto">
-                <path d="M0,0 L0,6 L6,3 z" fill="#38bdf8" />
-              </marker>
-              <marker id="arr-amber" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto">
-                <path d="M0,0 L0,6 L6,3 z" fill="#fbbf24" />
-              </marker>
-              <marker id="arr-gray" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto">
-                <path d="M0,0 L0,6 L6,3 z" fill="#64748b" />
-              </marker>
+              <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38bdf8" /></marker>
+              <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#fbbf24" /></marker>
+              <marker id="arr-gray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#64748b" /></marker>
             </defs>
 
             {/* Clients */}
@@ -79,7 +73,7 @@ export default function GSLBDiagram() {
             {/* GSLB Controller (DNS Server) */}
             <rect x="200" y="25" width="100" height="45" rx="8" fill="#a78bfa18" stroke="#a78bfa" strokeWidth="1.5" />
             <text x="250" y="47" textAnchor="middle" fill="#a78bfa" fontSize="11" fontWeight="bold">GSLB Server</text>
-            <text x="250" y="60" textAnchor="middle" fill="#94a3b8" fontSize="8">(Route 53 / DNS)</text>
+            <text x="250" y="60" textAnchor="middle" fill="#94a3b8" fontSize="10.5">(Route 53 / DNS)</text>
 
             {/* Data Centers */}
             {/* us-east Data Center */}
@@ -88,14 +82,14 @@ export default function GSLBDiagram() {
                   stroke={dcAHealthy ? '#34d399' : '#f87171'} 
                   strokeWidth="1.5" style={{ transition: 'all 0.3s' }} />
             <text x="105" y="195" textAnchor="middle" fill={dcAHealthy ? '#34d399' : '#f87171'} fontSize="11.5" fontWeight="bold">Data Center A</text>
-            <text x="105" y="212" textAnchor="middle" fill={dcAHealthy ? '#34d399' : '#f87171'} fontSize="8.5">
+            <text x="105" y="212" textAnchor="middle" fill={dcAHealthy ? '#34d399' : '#f87171'} fontSize="10.5">
               {dcAHealthy ? 'US East (203.0.113.10)' : 'OFFLINE (FAILED)'}
             </text>
 
             {/* eu-west Data Center */}
             <rect x="330" y="170" width="130" height="65" rx="8" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.15)" strokeWidth="1.5" />
             <text x="395" y="195" textAnchor="middle" fill="#94a3b8" fontSize="11.5" fontWeight="bold">Data Center B</text>
-            <text x="395" y="212" textAnchor="middle" fill="#64748b" fontSize="8.5">EU West (198.51.100.20)</text>
+            <text x="395" y="212" textAnchor="middle" fill="#94a3b8" fontSize="10.5">EU West (198.51.100.20)</text>
 
             {/* Paths */}
             {routingMode === 'latency' ? (

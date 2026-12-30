@@ -104,12 +104,8 @@ export default function FanOutStrategiesDiagram(): React.JSX.Element {
         <div className="interactive-diagram-svg-wrapper interactive-diagram-grid-bg">
           <svg viewBox="0 0 350 200" className="interactive-diagram-svg">
             <defs>
-              <marker id="fan-arr" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
-                <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="rgba(148,163,184,0.3)" />
-              </marker>
-              <marker id="fan-arr-color" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
-                <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill={current.color} />
-              </marker>
+              <marker id="fan-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="rgba(148,163,184,0.3)" /></marker>
+              <marker id="fan-arr-color" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill={current.color} /></marker>
             </defs>
 
             {/* Poster User */}
@@ -139,7 +135,7 @@ export default function FanOutStrategiesDiagram(): React.JSX.Element {
               <g>
                 {/* Pull: single write to database */}
                 <rect x="145" y="75" width="80" height="50" rx="5" fill="rgba(56,189,248,0.06)" stroke="#38bdf8" strokeWidth="1.5" />
-                <text x="185" y="98" textAnchor="middle" fill="#38bdf8" fontSize="8.5" fontWeight="bold">Post Database</text>
+                <text x="185" y="98" textAnchor="middle" fill="#38bdf8" fontSize="10.5" fontWeight="bold">Post Database</text>
                 <text x="185" y="110" textAnchor="middle" fill="#cbd5e1" fontSize="6.5">1 single write</text>
 
                 <path d="M 63 100 L 140 100" fill="none" stroke="#38bdf8" strokeWidth="1.5" className="interactive-diagram-flowing-path active-path-cyan" markerEnd="url(#fan-arr-color)" />
@@ -155,7 +151,7 @@ export default function FanOutStrategiesDiagram(): React.JSX.Element {
               <g>
                 {/* Hybrid: checks follower count */}
                 <rect x="135" y="45" width="80" height="45" rx="5" fill="rgba(52,211,153,0.1)" stroke="#34d399" strokeWidth="1.5" />
-                <text x="175" y="62" textAnchor="middle" fill="#34d399" fontSize="8" fontWeight="bold">Follower Check</text>
+                <text x="175" y="62" textAnchor="middle" fill="#34d399" fontSize="10.5" fontWeight="bold">Follower Check</text>
                 <text x="175" y="74" textAnchor="middle" fill="#cbd5e1" fontSize="6.5">&lt; 25k? Push</text>
                 <text x="175" y="83" textAnchor="middle" fill="#cbd5e1" fontSize="6.5">&gt; 25k? Pull</text>
 

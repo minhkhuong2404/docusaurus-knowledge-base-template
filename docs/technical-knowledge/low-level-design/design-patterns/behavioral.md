@@ -1197,3 +1197,13 @@ The classic GoF Visitor pattern requires intrusive double dispatch (`element.acc
 
 **Next →** [Concurrency — Correctness](../concurrency/correctness)
 
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [Java Design Patterns: Overview](/technical-knowledge/design-patterns/design-patterns-overview)
+- [Creational Patterns](/technical-knowledge/low-level-design/design-patterns/creational)
+- [Design Patterns Overview](/technical-knowledge/low-level-design/design-patterns/overview)
+- [Structural Patterns](/technical-knowledge/low-level-design/design-patterns/structural)

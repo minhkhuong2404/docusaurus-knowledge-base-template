@@ -197,7 +197,7 @@ function Obj({
   return (
     <g>
       <rect x={x} y={y} width="36" height="22" rx="4" fill={fill} stroke={stroke} strokeWidth={highlight ? 2 : 1} />
-      <text x={x + 18} y={y + 15} textAnchor="middle" fill={live ? '#0f172a' : '#cbd5e1'} fontSize="9" fontWeight="700">
+      <text x={x + 18} y={y + 15} textAnchor="middle" fill={live ? '#0f172a' : '#cbd5e1'} fontSize="10.5" fontWeight="700">
         {label}
       </text>
     </g>
@@ -316,12 +316,8 @@ export default function GcMarkCopySimulationDiagram(): React.JSX.Element {
               {mode === 'copy' ? (
                 <svg viewBox="0 0 720 280" style={{ width: '100%', height: 'auto' }}>
                   <defs>
-                    <marker id="gc-sim-arr-green" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-                      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#34d399" />
-                    </marker>
-                    <marker id="gc-sim-arr-amber" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-                      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#fbbf24" />
-                    </marker>
+                    <marker id="gc-sim-arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#34d399" /></marker>
+                    <marker id="gc-sim-arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#fbbf24" /></marker>
                   </defs>
 
                   {/* Eden */}
@@ -387,7 +383,7 @@ export default function GcMarkCopySimulationDiagram(): React.JSX.Element {
                   <text x="650" y="115" textAnchor="middle" fill="#fbbf24" fontSize="11" fontWeight="800">
                     GC Roots
                   </text>
-                  <text x="650" y="135" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="9">
+                  <text x="650" y="135" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">
                     stacks / statics
                   </text>
 
@@ -452,12 +448,8 @@ export default function GcMarkCopySimulationDiagram(): React.JSX.Element {
               ) : (
                 <svg viewBox="0 0 720 280" style={{ width: '100%', height: 'auto' }}>
                   <defs>
-                    <marker id="gc-sim-arr-purple" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-                      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#a78bfa" />
-                    </marker>
-                    <marker id="gc-sim-arr-amber2" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-                      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#fbbf24" />
-                    </marker>
+                    <marker id="gc-sim-arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#a78bfa" /></marker>
+                    <marker id="gc-sim-arr-amber2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#fbbf24" /></marker>
                   </defs>
 
                   <rect x="40" y="50" width="640" height="140" rx="12" fill="rgba(167,139,250,0.06)" stroke="#a78bfa" strokeWidth="1.5" />

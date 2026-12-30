@@ -520,3 +520,12 @@ grep "Processing ACL" /var/log/kafka/server.log
 2. [KIP-500: Replace ZooKeeper with KRaft](https://cwiki.apache.org/confluence/display/KAFKA/KIP-500) — ACL storage in KRaft metadata
 3. [Open Policy Agent Documentation](https://www.openpolicyagent.org/docs/) — Policy-based authorization framework
 4. [RFC 7628 — SASL OAuth](https://datatracker.ietf.org/doc/html/rfc7628) — OAuth SASL integration spec
+
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [Kafka Authentication — SASL, SSL & OAuth](/technical-knowledge/kafka/advanced/kafka-security-authentication)
+- [Kafka Security Best Practices](/technical-knowledge/kafka/advanced/kafka-security-best-practices)

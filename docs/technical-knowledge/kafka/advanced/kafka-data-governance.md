@@ -240,3 +240,11 @@ try {
 2. [Confluent Schema Registry Documentation](https://docs.confluent.io/platform/current/schema-registry/index.html)
 3. [NIST RBAC Standard (INCITS 359)](https://csrc.nist.gov/projects/role-based-access-control)
 4. [DAMA-DMBOK: Data Management Body of Knowledge](https://www.dama.org/cpages/body-of-knowledge)
+
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [Schema Registry](/technical-knowledge/kafka/advanced/schema-registry)

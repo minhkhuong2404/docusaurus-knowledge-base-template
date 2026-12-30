@@ -102,22 +102,18 @@ export default function DsaWeek3LinkedListDiagram(): React.JSX.Element {
       <div style={{ background: '#090b14', border: '1px solid rgba(255,255,255,0.08)', borderRadius: '10px', padding: '16px', marginBottom: '12px', overflowX: 'auto' }}>
         <svg viewBox="0 0 550 160" style={{ width: '100%', minWidth: '450px', height: 'auto' }}>
           <defs>
-            <marker id="ll-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-              <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8" />
-            </marker>
-            <marker id="cycle-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-              <path d="M 0 1 L 10 5 L 0 9 z" fill="#f87171" />
-            </marker>
+            <marker id="ll-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38bdf8" /></marker>
+            <marker id="cycle-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#f87171" /></marker>
           </defs>
 
           {algo === 'cycle' ? (
             <>
               {/* Directed edges */}
-              <line x1="105" y1="80" x2="155" y2="80" stroke="#38bdf8" strokeWidth="2" markerEnd="url(#ll-arrow)" />
-              <line x1="205" y1="80" x2="255" y2="80" stroke="#38bdf8" strokeWidth="2" markerEnd="url(#ll-arrow)" />
-              <line x1="305" y1="80" x2="355" y2="80" stroke="#38bdf8" strokeWidth="2" markerEnd="url(#ll-arrow)" />
+              <line x1="105" y1="80" x2="155" y2="80" stroke="#38bdf8" strokeWidth="2" markerEnd="url(#ll-arrow)"  className="interactive-diagram-flowing-path"/>
+              <line x1="205" y1="80" x2="255" y2="80" stroke="#38bdf8" strokeWidth="2" markerEnd="url(#ll-arrow)"  className="interactive-diagram-flowing-path"/>
+              <line x1="305" y1="80" x2="355" y2="80" stroke="#38bdf8" strokeWidth="2" markerEnd="url(#ll-arrow)"  className="interactive-diagram-flowing-path"/>
               {/* Cycle back edge */}
-              <path d="M 380 60 C 380 15, 180 15, 180 55" fill="none" stroke="#f87171" strokeWidth="2" strokeDasharray="4 3" markerEnd="url(#cycle-arrow)" />
+              <path d="M 380 60 C 380 15, 180 15, 180 55" fill="none" stroke="#f87171" strokeWidth="2" strokeDasharray="4 3" markerEnd="url(#cycle-arrow)"  className="interactive-diagram-flowing-path"/>
               <text x="280" y="25" fill="#f87171" fontSize="10" fontWeight="700" textAnchor="middle">Cycle Back Edge</text>
 
               {/* Nodes */}
@@ -136,13 +132,13 @@ export default function DsaWeek3LinkedListDiagram(): React.JSX.Element {
                     {isSlow && (
                       <g transform="translate(0, 38)">
                         <rect x="-24" y="-2" width="48" height="16" rx="4" fill="rgba(56,189,248,0.2)" stroke="#38bdf8" />
-                        <text textAnchor="middle" dy="10" fill="#38bdf8" fontSize="9" fontWeight="700">🐢 Slow</text>
+                        <text textAnchor="middle" dy="10" fill="#38bdf8" fontSize="10.5" fontWeight="700">🐢 Slow</text>
                       </g>
                     )}
                     {isFast && (
                       <g transform={`translate(0, ${isSlow ? 56 : 38})`}>
                         <rect x="-24" y="-2" width="48" height="16" rx="4" fill="rgba(248,113,113,0.2)" stroke="#f87171" />
-                        <text textAnchor="middle" dy="10" fill="#f87171" fontSize="9" fontWeight="700">🐇 Fast</text>
+                        <text textAnchor="middle" dy="10" fill="#f87171" fontSize="10.5" fontWeight="700">🐇 Fast</text>
                       </g>
                     )}
                   </g>
@@ -161,7 +157,7 @@ export default function DsaWeek3LinkedListDiagram(): React.JSX.Element {
                     <rect width="55" height="38" rx="8" fill={isCurr ? 'rgba(56,189,248,0.25)' : isPrev ? 'rgba(52,211,153,0.25)' : 'rgba(255,255,255,0.03)'} stroke={isCurr ? '#38bdf8' : isPrev ? '#34d399' : 'rgba(255,255,255,0.12)'} strokeWidth="2" />
                     <text x="27" y="24" textAnchor="middle" fill="#ffffff" fontSize="14" fontWeight="700">{v}</text>
                     {i < 3 && (
-                      <line x1="60" y1="19" x2="105" y2="19" stroke={i + 1 < (typeof s.prev === 'number' ? s.prev : 0) ? '#34d399' : '#38bdf8'} strokeWidth="2" markerEnd="url(#ll-arrow)" />
+                      <line x1="60" y1="19" x2="105" y2="19" stroke={i + 1 < (typeof s.prev === 'number' ? s.prev : 0) ? '#34d399' : '#38bdf8'} strokeWidth="2" markerEnd="url(#ll-arrow)"  className="interactive-diagram-flowing-path"/>
                     )}
                     {isPrev && <text x="27" y="-10" textAnchor="middle" fill="#34d399" fontSize="10" fontWeight="700">prev ↑</text>}
                     {isCurr && <text x="27" y="-10" textAnchor="middle" fill="#38bdf8" fontSize="10" fontWeight="700">curr ↑</text>}

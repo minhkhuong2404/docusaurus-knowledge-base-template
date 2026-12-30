@@ -72,12 +72,8 @@ export default function FailoverStrategiesDiagram() {
           <div className="interactive-diagram-svg-wrapper interactive-diagram-grid-bg">
             <svg viewBox="0 0 500 300" className="interactive-diagram">
               <defs>
-                <marker id="arr-blue" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto">
-                  <path d="M0,0 L0,6 L6,3 z" fill="#38bdf8" />
-                </marker>
-                <marker id="arr-gray" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto">
-                  <path d="M0,0 L0,6 L6,3 z" fill="#64748b" />
-                </marker>
+                <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38bdf8" /></marker>
+                <marker id="arr-gray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#64748b" /></marker>
               </defs>
 
               {/* Client Node */}
@@ -102,7 +98,7 @@ export default function FailoverStrategiesDiagram() {
                     stroke={primaryHealthy ? '#34d399' : '#f87171'} 
                     strokeWidth="1.5" style={{ transition: 'all 0.3s' }} />
               <text x="410" y="72" textAnchor="middle" fill={primaryHealthy ? '#34d399' : '#f87171'} fontSize="11" fontWeight="bold">Primary Server</text>
-              <text x="410" y="86" textAnchor="middle" fill={primaryHealthy ? '#34d399' : '#f87171'} fontSize="9" style={{ opacity: 0.8 }}>
+              <text x="410" y="86" textAnchor="middle" fill={primaryHealthy ? '#34d399' : '#f87171'} fontSize="10.5" style={{ opacity: 0.8 }}>
                 {primaryHealthy ? 'ACTIVE (100% Load)' : 'OFFLINE (CRASH)'}
               </text>
 
@@ -112,7 +108,7 @@ export default function FailoverStrategiesDiagram() {
                     stroke={passiveTriggered ? '#34d399' : '#64748b'} 
                     strokeWidth="1.5" style={{ transition: 'all 0.3s' }} />
               <text x="410" y="222" textAnchor="middle" fill={passiveTriggered ? '#34d399' : '#94a3b8'} fontSize="11" fontWeight="bold">Standby Server</text>
-              <text x="410" y="236" textAnchor="middle" fill={passiveTriggered ? '#34d399' : '#64748b'} fontSize="9">
+              <text x="410" y="236" textAnchor="middle" fill={passiveTriggered ? '#34d399' : '#64748b'} fontSize="10.5">
                 {passiveTriggered ? 'ACTIVE (Failover)' : 'IDLE (Hot Standby)'}
               </text>
 
@@ -146,7 +142,7 @@ export default function FailoverStrategiesDiagram() {
               <path d="M 410 98 L 410 192" fill="none" 
                     stroke={primaryHealthy ? '#fbbf24' : '#f87171'} 
                     strokeWidth="1.5" strokeDasharray="3 3" />
-              <text x="415" y="148" fill={primaryHealthy ? '#fbbf24' : '#f87171'} fontSize="9" fontWeight="bold">
+              <text x="415" y="148" fill={primaryHealthy ? '#fbbf24' : '#f87171'} fontSize="10.5" fontWeight="bold">
                 {primaryHealthy ? 'Heartbeat OK' : 'Heartbeat Failed'}
               </text>
             </svg>
@@ -203,12 +199,8 @@ export default function FailoverStrategiesDiagram() {
           <div className="interactive-diagram-svg-wrapper interactive-diagram-grid-bg">
             <svg viewBox="0 0 500 300" className="interactive-diagram">
               <defs>
-                <marker id="arr-blue" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto">
-                  <path d="M0,0 L0,6 L6,3 z" fill="#38bdf8" />
-                </marker>
-                <marker id="arr-gray" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto">
-                  <path d="M0,0 L0,6 L6,3 z" fill="#64748b" />
-                </marker>
+                <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38bdf8" /></marker>
+                <marker id="arr-gray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#64748b" /></marker>
               </defs>
 
               {/* Client Node */}
@@ -233,14 +225,14 @@ export default function FailoverStrategiesDiagram() {
                     stroke={instanceAHealthy ? '#34d399' : '#f87171'} 
                     strokeWidth="1.5" style={{ transition: 'all 0.3s' }} />
               <text x="410" y="72" textAnchor="middle" fill={instanceAHealthy ? '#34d399' : '#f87171'} fontSize="11" fontWeight="bold">Server Instance A</text>
-              <text x="410" y="86" textAnchor="middle" fill={instanceAHealthy ? '#34d399' : '#f87171'} fontSize="9">
+              <text x="410" y="86" textAnchor="middle" fill={instanceAHealthy ? '#34d399' : '#f87171'} fontSize="10.5">
                 {instanceAHealthy ? 'ACTIVE (50% Load)' : 'OFFLINE (CRASH)'}
               </text>
 
               {/* Instance B */}
               <rect x="360" y="200" width="100" height="45" rx="8" fill="#34d39918" stroke="#34d399" strokeWidth="1.5" />
               <text x="410" y="222" textAnchor="middle" fill="#34d399" fontSize="11" fontWeight="bold">Server Instance B</text>
-              <text x="410" y="236" textAnchor="middle" fill="#34d399" fontSize="9">
+              <text x="410" y="236" textAnchor="middle" fill="#34d399" fontSize="10.5">
                 {instanceAHealthy ? 'ACTIVE (50% Load)' : 'ACTIVE (100% Load)'}
               </text>
 

@@ -6,6 +6,8 @@ sidebar_position: 2
 description: Overview of Foreign Exchange (FX) in Payments.
 tags: [banking, fx, foreign, exchange, in, payments]
 ---
+import InteractiveFlowDiagram from '@site/src/components/InteractiveFlowDiagram';
+
 
 # Foreign Exchange (FX) in Payments
 
@@ -126,14 +128,11 @@ Step 3 — camt.054 to customer:
 
 Banks earn revenue on FX through:
 
-```
-Mid-market rate (interbank):      1 AUD = 0.6500 USD
-                                            │
-                 Bank margin:              + 0.0050 (spread)
-                                            │
-Customer buy rate (selling AUD):  1 AUD = 0.6450 USD  ← customer gets less
-Customer sell rate (buying AUD):  1 AUD = 0.6550 USD  ← customer pays more
-```
+<InteractiveFlowDiagram
+  title={"FX Rate Components"}
+  variant={"hierarchy"}
+  nodes={[{"label":"Mid-market rate (interbank): 1 AUD = 0.6500 USD"},{"label":"Bank margin: + 0.0050","sub":"spread","detail":"Bank margin: + 0.0050 (spread)","level":3},{"label":"Customer buy rate (selling AUD): 1 AUD = 0.6450 USD","sub":"customer gets less","detail":"Customer buy rate (selling AUD): 1 AUD = 0.6450 USD ← customer gets less"},{"label":"Customer sell rate (buying AUD): 1 AUD = 0.6550 USD","sub":"customer pays more","detail":"Customer sell rate (buying AUD): 1 AUD = 0.6550 USD ← customer pays more"}]}
+/>
 
 ### Transaction Fee vs Spread
 - **Spread** — Built into exchange rate (hidden cost)
@@ -176,18 +175,11 @@ IN 3 MONTHS:
 
 Banks may offer **multi-currency accounts** allowing customers to hold balances in multiple currencies:
 
-```
-Customer Account:
-├── AUD wallet: $10,000
-├── USD wallet: $5,000
-└── EUR wallet: €3,000
-
-Outbound USD payment:
-  → Debit USD wallet directly (no FX needed)
-  
-Outbound GBP payment:
-  → No GBP wallet → FX from AUD wallet → GBP settlement
-```
+<InteractiveFlowDiagram
+  title={"Multi-Currency Accounts"}
+  variant={"hierarchy"}
+  nodes={[{"label":"Customer Account:"},{"label":"AUD wallet: $10,000","level":1},{"label":"USD wallet: $5,000","level":1},{"label":"EUR wallet: €3,000","level":1},{"label":"Outbound USD payment:"},{"label":"→ Debit USD wallet directly","sub":"no FX needed","detail":"→ Debit USD wallet directly (no FX needed)"},{"label":"Outbound GBP payment:"},{"label":"→ No GBP wallet","sub":"FX from AUD wallet → GBP settlement","detail":"→ No GBP wallet → FX from AUD wallet → GBP settlement"}]}
+/>
 
 ---
 

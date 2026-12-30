@@ -79,21 +79,15 @@ export default function OpenTelemetrySamplingDiagram({ initialTab = 'tail_vs_hea
             <div style={{ background: 'rgba(0,0,0,0.25)', borderRadius: '10px', padding: '14px', border: '1px solid rgba(255,255,255,0.08)', marginBottom: '14px' }}>
               <svg viewBox="0 0 800 280" style={{ width: '100%', height: 'auto', display: 'block' }}>
                 <defs>
-                  <marker id="otel-arrow-blue" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8" />
-                  </marker>
-                  <marker id="otel-arrow-green" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#34d399" />
-                  </marker>
-                  <marker id="otel-arrow-red" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#f87171" />
-                  </marker>
+                  <marker id="otel-arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38bdf8" /></marker>
+                  <marker id="otel-arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#34d399" /></marker>
+                  <marker id="otel-arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#f87171" /></marker>
                 </defs>
 
                 {/* Microservice Pods */}
                 <rect x="20" y="30" width="160" height="220" rx="8" fill="rgba(56,189,248,0.08)" stroke="#38bdf8" strokeWidth="1.2" />
                 <text x="100" y="55" textAnchor="middle" fill="#38bdf8" fontSize="12" fontWeight="700">Microservices Fleet</text>
-                <text x="100" y="70" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="9">Java Spring Boot Pods</text>
+                <text x="100" y="70" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">Java Spring Boot Pods</text>
 
                 {[
                   { y: 85, name: 'API Gateway' },
@@ -108,33 +102,33 @@ export default function OpenTelemetrySamplingDiagram({ initialTab = 'tail_vs_hea
 
                 {/* Stream 100% Spans */}
                 <path d="M 180 140 L 270 140" stroke="#38bdf8" strokeWidth="2" strokeDasharray="4 4" className="interactive-diagram-flowing-path" markerEnd="url(#otel-arrow-blue)" />
-                <text x="225" y="130" textAnchor="middle" fill="#38bdf8" fontSize="9" fontWeight="700">100% Spans</text>
+                <text x="225" y="130" textAnchor="middle" fill="#38bdf8" fontSize="10.5" fontWeight="700">100% Spans</text>
 
                 {/* OTel Collector Buffer */}
                 <rect x="270" y="40" width="230" height="200" rx="8" fill="rgba(251,191,36,0.1)" stroke="#fbbf24" strokeWidth="1.5" />
                 <text x="385" y="65" textAnchor="middle" fill="#fbbf24" fontSize="12" fontWeight="700">OpenTelemetry Collector</text>
-                <text x="385" y="82" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="9">RAM Buffer (decision_wait: 10s)</text>
+                <text x="385" y="82" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">RAM Buffer (decision_wait: 10s)</text>
 
                 <rect x="290" y="95" width="190" height="40" rx="6" fill="rgba(251,191,36,0.2)" />
                 <text x="385" y="118" textAnchor="middle" fill="#fbbf24" fontSize="10" fontWeight="700">Holds In-Flight Trace Trees</text>
 
                 <rect x="290" y="145" width="190" height="80" rx="6" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.1)" />
                 <text x="385" y="165" textAnchor="middle" fill="var(--ifm-color-content)" fontSize="10" fontWeight="700">Tail-Sampling Policy Engine</text>
-                <text x="385" y="182" textAnchor="middle" fill="#f87171" fontSize="9">1. Error (5xx) ➔ 100% Kept</text>
-                <text x="385" y="197" textAnchor="middle" fill="#fbbf24" fontSize="9">2. Latency &gt; 2s ➔ 100% Kept</text>
-                <text x="385" y="212" textAnchor="middle" fill="#34d399" fontSize="9">3. Normal 200 ➔ 1% Sampled</text>
+                <text x="385" y="182" textAnchor="middle" fill="#f87171" fontSize="10.5">1. Error (5xx) ➔ 100% Kept</text>
+                <text x="385" y="197" textAnchor="middle" fill="#fbbf24" fontSize="10.5">2. Latency &gt; 2s ➔ 100% Kept</text>
+                <text x="385" y="212" textAnchor="middle" fill="#34d399" fontSize="10.5">3. Normal 200 ➔ 1% Sampled</text>
 
                 {/* Decision Branch: Kept */}
                 <path d="M 500 120 C 540 120, 550 80, 590 80" stroke="#f87171" strokeWidth="2" markerEnd="url(#otel-arrow-red)" />
                 <rect x="590" y="55" width="190" height="55" rx="6" fill="rgba(248,113,113,0.15)" stroke="#f87171" strokeWidth="1.2" />
                 <text x="685" y="78" textAnchor="middle" fill="#f87171" fontSize="11" fontWeight="700">100% Errors & Outliers</text>
-                <text x="685" y="96" textAnchor="middle" fill="var(--ifm-color-content)" fontSize="9">Saved to Grafana Tempo / Jaeger</text>
+                <text x="685" y="96" textAnchor="middle" fill="var(--ifm-color-content)" fontSize="10.5">Saved to Grafana Tempo / Jaeger</text>
 
                 {/* Decision Branch: Dropped */}
                 <path d="M 500 170 C 540 170, 550 200, 590 200" stroke="#34d399" strokeWidth="2" strokeDasharray="3 3" markerEnd="url(#otel-arrow-green)" />
                 <rect x="590" y="170" width="190" height="55" rx="6" fill="rgba(52,211,153,0.12)" stroke="#34d399" strokeWidth="1.2" />
                 <text x="685" y="193" textAnchor="middle" fill="#34d399" fontSize="11" fontWeight="700">99% Normal Traces Dropped</text>
-                <text x="685" y="211" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="9">Disposed in RAM (Zero disk cost)</text>
+                <text x="685" y="211" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">Disposed in RAM (Zero disk cost)</text>
               </svg>
             </div>
 
@@ -171,7 +165,7 @@ export default function OpenTelemetrySamplingDiagram({ initialTab = 'tail_vs_hea
               <svg viewBox="0 0 800 180" style={{ width: '100%', height: 'auto', display: 'block' }}>
                 <rect x="20" y="50" width="150" height="80" rx="6" fill="rgba(56,189,248,0.15)" stroke="#38bdf8" strokeWidth="1.2" />
                 <text x="95" y="85" textAnchor="middle" fill="#38bdf8" fontSize="12" fontWeight="700">App Pods</text>
-                <text x="95" y="105" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="9">OTLP gRPC Export</text>
+                <text x="95" y="105" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">OTLP gRPC Export</text>
 
                 <path d="M 170 90 L 250 90" stroke="#38bdf8" strokeWidth="2" markerEnd="url(#otel-arrow-blue)" />
 
@@ -179,8 +173,8 @@ export default function OpenTelemetrySamplingDiagram({ initialTab = 'tail_vs_hea
                 <rect x="250" y="35" width="210" height="110" rx="8" fill="rgba(167,139,250,0.15)" stroke="#a78bfa" strokeWidth="1.5" />
                 <text x="355" y="65" textAnchor="middle" fill="#a78bfa" fontSize="12" fontWeight="700">Tier 1: OTel Gateway</text>
                 <text x="355" y="85" textAnchor="middle" fill="var(--ifm-color-content)" fontSize="10">loadbalancingexporter</text>
-                <text x="355" y="102" textAnchor="middle" fill="#34d399" fontSize="9">routing_key: trace_id</text>
-                <text x="355" y="122" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="8">Consistent hash ring routing</text>
+                <text x="355" y="102" textAnchor="middle" fill="#34d399" fontSize="10.5">routing_key: trace_id</text>
+                <text x="355" y="122" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">Consistent hash ring routing</text>
 
                 <path d="M 460 70 L 550 50" stroke="#a78bfa" strokeWidth="2" markerEnd="url(#otel-arrow-blue)" />
                 <path d="M 460 110 L 550 130" stroke="#a78bfa" strokeWidth="2" markerEnd="url(#otel-arrow-blue)" />
@@ -188,11 +182,11 @@ export default function OpenTelemetrySamplingDiagram({ initialTab = 'tail_vs_hea
                 {/* Tier 2 Collectors */}
                 <rect x="550" y="25" width="220" height="55" rx="6" fill="rgba(52,211,153,0.15)" stroke="#34d399" strokeWidth="1.2" />
                 <text x="660" y="48" textAnchor="middle" fill="#34d399" fontSize="11" fontWeight="700">Tail Collector Pod 1</text>
-                <text x="660" y="65" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="9">Receives ALL Spans for Hash(TraceID) % 2 == 0</text>
+                <text x="660" y="65" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">Receives ALL Spans for Hash(TraceID) % 2 == 0</text>
 
                 <rect x="550" y="105" width="220" height="55" rx="6" fill="rgba(52,211,153,0.15)" stroke="#34d399" strokeWidth="1.2" />
                 <text x="660" y="128" textAnchor="middle" fill="#34d399" fontSize="11" fontWeight="700">Tail Collector Pod 2</text>
-                <text x="660" y="145" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="9">Receives ALL Spans for Hash(TraceID) % 2 == 1</text>
+                <text x="660" y="145" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">Receives ALL Spans for Hash(TraceID) % 2 == 1</text>
               </svg>
             </div>
           </div>

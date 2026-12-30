@@ -300,3 +300,15 @@ When constructing searches, Elasticsearch distinguishes between evaluating relev
 | **Common Operators** | `match`, `multi_match`, `query_string` | `term`, `terms`, `range`, `exists` |
 | **Logical Position** | Inside `must` or `should` clauses | Inside `filter` or `must_not` clauses |
 
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [Full-Text Search](/technical-knowledge/database/full-text-search)
+- [Elasticsearch & The ELK Stack Overview](/technical-knowledge/elasticsearch/elasticsearch-overview)
+- [Elasticsearch Senior Deep Dive: Performance & Scaling](/technical-knowledge/elasticsearch/elasticsearch-senior-deep-dive)
+- [Splunk Architecture & SPL Fundamentals](/technical-knowledge/splunk/splunk-fundamentals)
+- [OpenSearch Architecture Deep Dive & Splunk-to-OpenSearch Migration Guide](/technical-knowledge/system-design/opensearch-splunk-migration-guide)
+- [Search Systems](/technical-knowledge/system-design/search-systems)

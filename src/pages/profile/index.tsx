@@ -22,6 +22,7 @@ import { isTrackableArticle, TOTAL_TRACKABLE_ARTICLES_DEFAULT } from '../../util
 import CosmicRankBadge from '../../components/gamification/CosmicRankBadge';
 import StreakBadgeSvg, { STREAK_MILESTONES } from '../../components/gamification/StreakBadgeSvg';
 import { PROBLEMS } from '../../components/DSADashboard';
+import ProfileStudyHub from '../../components/ProfileStudyHub';
 
 export default function ProfilePage(): React.JSX.Element {
   const {
@@ -1712,6 +1713,10 @@ export default function ProfilePage(): React.JSX.Element {
                     </div>
                   </div>
                 </div>
+              )}
+
+              {!isViewingOtherUser && activeTab === 'telemetry' && (
+                <ProfileStudyHub readCount={readCount} totalArticles={totalArticles} />
               )}
             </>
           )}

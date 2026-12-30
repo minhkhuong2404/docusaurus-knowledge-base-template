@@ -11,6 +11,8 @@ tags:
   - overview
   - uncle-bob
 ---
+import InteractiveFlowDiagram from '@site/src/components/InteractiveFlowDiagram';
+
 
 # Clean Architecture: A Craftsman's Guide to Software Structure and Design
 
@@ -71,19 +73,11 @@ Each paradigm takes something **away** from the programmer:
 
 Spring applications are notorious for becoming **"big balls of mud"** where business logic is entangled with HTTP handlers, JPA entities, and Spring annotations. Clean Architecture gives you a concrete structure to fight this:
 
-```
-com.example.myapp
-├── domain/              ← Entities (pure Java, no Spring)
-│   ├── model/
-│   └── repository/      ← Interfaces only
-├── application/         ← Use Cases (orchestrates domain)
-│   └── usecase/
-├── adapter/             ← Controllers, Presenters, Gateways
-│   ├── web/             ← Spring MVC / REST controllers
-│   └── persistence/     ← Spring Data JPA implementations
-└── infrastructure/      ← Spring config, DB config, main
-    └── config/
-```
+<InteractiveFlowDiagram
+  title={"Why This Matters for Java / Spring Developers"}
+  variant={"hierarchy"}
+  nodes={[{"label":"com.example.myapp"},{"label":"domain/","sub":"Entities (pure Java, no Spring)","detail":"domain/ ← Entities (pure Java, no Spring)","level":1},{"label":"model/","level":2},{"label":"repository/","sub":"Interfaces only","detail":"repository/ ← Interfaces only","level":2},{"label":"application/","sub":"Use Cases (orchestrates domain)","detail":"application/ ← Use Cases (orchestrates domain)","level":1},{"label":"usecase/","level":2},{"label":"adapter/","sub":"Controllers, Presenters, Gateways","detail":"adapter/ ← Controllers, Presenters, Gateways","level":1},{"label":"web/","sub":"Spring MVC / REST controllers","detail":"web/ ← Spring MVC / REST controllers","level":2},{"label":"persistence/","sub":"Spring Data JPA implementations","detail":"persistence/ ← Spring Data JPA implementations · Additional stages: infrastructure/ ← Spring config, DB config, main · config/","level":2}]}
+/>
 
 The key: your `domain` and `application` packages have **zero Spring dependencies**. They are testable with plain JUnit. Spring only appears at the boundary.
 

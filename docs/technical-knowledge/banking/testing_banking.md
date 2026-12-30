@@ -10,6 +10,8 @@ tags:
 - banking
 - testing_banking
 ---
+import InteractiveFlowDiagram from '@site/src/components/InteractiveFlowDiagram';
+
 # Testing in Banking & Payments
 
 ## Overview
@@ -148,31 +150,20 @@ class Pacs008ConsumerContractTest {
 ### 5. Performance / Load Tests
 Payments must handle peak volumes (e.g., Monday morning payroll).
 
-```
-Tools: k6, Apache JMeter, Gatling
-
-Test scenarios:
-├── Steady load:   100 TPS sustained for 1 hour
-├── Ramp up:       0 → 500 TPS over 10 minutes
-├── Spike:         Sudden 5x load increase
-└── Soak test:     50 TPS for 12 hours (memory leaks, etc.)
-
-Key metrics:
-├── P99 latency < 500ms (NPP must be < 15s end-to-end)
-├── Zero errors under normal load
-└── Graceful degradation under extreme load
-```
+<InteractiveFlowDiagram
+  title={"Performance / Load Tests"}
+  variant={"hierarchy"}
+  nodes={[{"label":"Tools: k6, Apache JMeter, Gatling"},{"label":"Test scenarios:"},{"label":"Steady load: 100 TPS sustained for 1 hour","level":1},{"label":"Ramp up: 0","sub":"500 TPS over 10 minutes","detail":"Ramp up: 0 → 500 TPS over 10 minutes","level":1},{"label":"Spike: Sudden 5x load increase","level":1},{"label":"Soak test: 50 TPS for 12 hours","sub":"memory leaks, etc.","detail":"Soak test: 50 TPS for 12 hours (memory leaks, etc.)","level":1},{"label":"Key metrics:"},{"label":"P99 latency < 500ms","sub":"NPP must be < 15s end-to-end","detail":"P99 latency < 500ms (NPP must be < 15s end-to-end)","level":1},{"label":"Zero errors under normal load","detail":"Zero errors under normal load · Additional stages: Graceful degradation under extreme load","level":1}]}
+/>
 
 ### 6. Chaos / Resilience Tests
 Deliberately break things to verify the system handles failures.
 
-```
-Scenarios:
-├── CBS unavailable: Does payment queue? Does it resume on recovery?
-├── NPP network timeout: Does debit reverse? Is idempotency preserved?
-├── Database failover: Do in-flight payments complete or fail cleanly?
-└── Sanctions service down: Does payment halt (fail-safe)?
-```
+<InteractiveFlowDiagram
+  title={"Chaos / Resilience Tests"}
+  variant={"hierarchy"}
+  nodes={[{"label":"Scenarios:"},{"label":"CBS unavailable: Does payment queue? Does it resume on recovery?","level":1},{"label":"NPP network timeout: Does debit reverse? Is idempotency preserved?","level":1},{"label":"Database failover: Do in-flight payments complete or fail cleanly?","level":1},{"label":"Sanctions service down: Does payment halt (fail-safe)?","level":1}]}
+/>
 
 ---
 
@@ -180,28 +171,11 @@ Scenarios:
 
 Banks maintain multiple environments to manage risk:
 
-```
-DEV         ← Developer sandbox; often mocked dependencies
-     │
-     ▼
-SIT         ← System Integration Testing; real-ish services
-(System      Internal: CBS, fraud, sanctions all wired up
- Integration) Scheme: Stubbed or vendor sandbox
-Test)
-     │
-     ▼
-UAT         ← User Acceptance Testing; business validates
-(User         Closest to production
- Acceptance   Scheme: Vendor-provided test environments (NPP SIT, SWIFT LAU)
- Testing)
-     │
-     ▼
-PREPROD     ← Final gate; identical to production config
-(Staging)     Only hotfixes and release candidates here
-     │
-     ▼
-PROD        ← Live environment
-```
+<InteractiveFlowDiagram
+  title={"Test Environments in Banking"}
+  variant={"hierarchy"}
+  nodes={[{"label":"DEV","sub":"Developer sandbox; often mocked dependencies","detail":"DEV ← Developer sandbox; often mocked dependencies"},{"label":"SIT","sub":"System Integration Testing; real-ish services","detail":"SIT ← System Integration Testing; real-ish services"},{"label":"(System Internal: CBS, fraud, sanctions all wired up"},{"label":"Integration) Scheme: Stubbed or vendor sandbox"},{"label":"Test)"},{"label":"UAT","sub":"User Acceptance Testing; business validates","detail":"UAT ← User Acceptance Testing; business validates"},{"label":"(User Closest to production"},{"label":"Acceptance Scheme: Vendor-provided test environments","sub":"NPP SIT, SWIFT LAU","detail":"Acceptance Scheme: Vendor-provided test environments (NPP SIT, SWIFT LAU)"},{"label":"Testing)","detail":"Testing) · Additional stages: PREPROD ← Final gate; identical to production config · (Staging) Only hotfixes and release candidates here · PROD ← Live environment"}]}
+/>
 
 ---
 

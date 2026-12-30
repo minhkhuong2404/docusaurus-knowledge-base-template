@@ -105,9 +105,9 @@ export default function ConcurrencyCoordinationDiagram({ defaultTab = 'LATCH' }:
       <div className="interactive-diagram-svg-wrapper interactive-diagram-grid-bg">
         <svg viewBox="0 0 680 180" className="interactive-diagram-svg">
           <defs>
-            <marker id="arrow-purple" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#a855f7" /></marker>
-            <marker id="arrow-cyan" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#2dd4bf" /></marker>
-            <marker id="arrow-green" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#4ade80" /></marker>
+            <marker id="arrow-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#a855f7" /></marker>
+            <marker id="arrow-cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2dd4bf" /></marker>
+            <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#4ade80" /></marker>
           </defs>
 
           {tab === 'LATCH' && (
@@ -131,7 +131,7 @@ export default function ConcurrencyCoordinationDiagram({ defaultTab = 'LATCH' }:
 
               {/* Workers */}
               <text x="80" y="65" style={{ fontFamily: 'Inter', fontWeight: 800, fontSize: 9.5, fill: '#c084fc' }}>Workers (Task Active)</text>
-              <line x1="50" y1="90" x2="275" y2="90" stroke="#a855f7" strokeWidth="1.5" markerEnd="url(#arrow-purple)" strokeDasharray={latchCount === 0 ? 'none' : '3 3'} />
+              <line x1="50" y1="90" x2="275" y2="90" stroke="#a855f7" strokeWidth="1.5" markerEnd="url(#arrow-purple)" strokeDasharray={latchCount === 0 ? 'none' : '3 3'}  className="interactive-diagram-flowing-path"/>
               
               {/* Coordinator */}
               <rect x="520" y="65" width="110" height="50" rx="4" ry="4" fill="rgba(255,255,255,0.02)" stroke={latchCount === 0 ? '#4ade80' : '#94a3b8'} strokeWidth="1.5" />
@@ -140,7 +140,7 @@ export default function ConcurrencyCoordinationDiagram({ defaultTab = 'LATCH' }:
                 {latchCount === 0 ? '🔓 Released' : '🔒 await() Blocked'}
               </text>
 
-              <path d="M 400 90 L 505 90" fill="none" stroke={latchCount === 0 ? '#4ade80' : '#2e354f'} strokeWidth="1.5" markerEnd={latchCount === 0 ? 'url(#arrow-green)' : 'url(#arrow-purple)'} />
+              <path d="M 400 90 L 505 90" fill="none" stroke={latchCount === 0 ? '#4ade80' : '#2e354f'} strokeWidth="1.5" markerEnd={latchCount === 0 ? 'url(#arrow-green)' : 'url(#arrow-purple)'}  className="interactive-diagram-flowing-path"/>
             </g>
           )}
 
@@ -179,7 +179,7 @@ export default function ConcurrencyCoordinationDiagram({ defaultTab = 'LATCH' }:
 
               {/* Release vectors */}
               <g>
-                <path d="M 400 90 L 515 90" fill="none" stroke={barrierArrived === 3 ? '#4ade80' : '#2e354f'} strokeWidth="1.5" markerEnd={barrierArrived === 3 ? 'url(#arrow-green)' : 'url(#arrow-cyan)'} />
+                <path d="M 400 90 L 515 90" fill="none" stroke={barrierArrived === 3 ? '#4ade80' : '#2e354f'} strokeWidth="1.5" markerEnd={barrierArrived === 3 ? 'url(#arrow-green)' : 'url(#arrow-cyan)'}  className="interactive-diagram-flowing-path"/>
                 <rect x="530" y="65" width="115" height="50" rx="4" ry="4" fill="none" stroke={barrierArrived === 3 ? '#4ade80' : 'rgba(255,255,255,0.05)'} />
                 <text x="587.5" y="95" style={{ fontFamily: 'Inter', fontWeight: 800, fontSize: 9.5, fill: barrierArrived === 3 ? '#4ade80' : '#475569', textAnchor: 'middle' }}>
                   {barrierArrived === 3 ? '🚀 All Released!' : 'Ready'}

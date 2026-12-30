@@ -16,6 +16,8 @@ tags:
   - dva-c02
   - domain-3
 ---
+import InteractiveFlowDiagram from '@site/src/components/InteractiveFlowDiagram';
+
 
 # Lambda Layers, Versions & Aliases
 
@@ -58,14 +60,11 @@ Each runtime expects files in a specific path under `/opt`:
 | **Node.js** | `nodejs/node_modules/` | `require()` path |
 | **Custom** | `bin/`, `lib/` | `$PATH`, `$LD_LIBRARY_PATH` |
 
-```
-layer.zip
-└── java/
-    └── lib/
-        ├── commons-lang3-3.14.0.jar
-        ├── jackson-databind-2.17.0.jar
-        └── aws-lambda-powertools-1.18.0.jar
-```
+<InteractiveFlowDiagram
+  title={"Layer Directory Structure"}
+  variant={"hierarchy"}
+  nodes={[{"label":"layer.zip"},{"label":"java/","level":1},{"label":"lib/","level":2},{"label":"commons-lang3-3.14.0.jar","level":3},{"label":"jackson-databind-2.17.0.jar","level":3},{"label":"aws-lambda-powertools-1.18.0.jar","level":3}]}
+/>
 
 ### Creating and Publishing a Layer
 
@@ -182,16 +181,11 @@ aws lambda publish-version \
 
 ### Version ARN Format
 
-```
-Unqualified ARN:  arn:aws:lambda:us-east-1:123:function:my-function
-                  → Invokes $LATEST
-
-Qualified ARN:    arn:aws:lambda:us-east-1:123:function:my-function:5
-                  → Invokes version 5
-
-Alias ARN:        arn:aws:lambda:us-east-1:123:function:my-function:prod
-                  → Invokes whatever version "prod" alias points to
-```
+<InteractiveFlowDiagram
+  title={"Version ARN Format"}
+  variant={"flow"}
+  nodes={[{"label":"Unqualified ARN: arn:aws:lambda:us-east-1:123:function:my-function"},{"label":"→ Invokes $LATEST"},{"label":"Qualified ARN: arn:aws:lambda:us-east-1:123:function:my-function:5"},{"label":"→ Invokes version 5"},{"label":"Alias ARN: arn:aws:lambda:us-east-1:123:function:my-function:prod"},{"label":"→ Invokes whatever version \"prod\" alias points to"}]}
+/>
 
 :::caution[Exam Trap: $LATEST in Production]
 Never point production traffic directly at `$LATEST`. Any `UpdateFunctionCode` immediately changes what production serves. Always publish a version and use aliases.
@@ -239,11 +233,11 @@ aws lambda update-alias \
     --routing-config '{"AdditionalVersionWeights": {"6": 0.1}}'
 ```
 
-```
-Incoming requests to my-function:prod
-    ├── 90% → version 5 (stable)
-    └── 10% → version 6 (canary/testing)
-```
+<InteractiveFlowDiagram
+  title={"90% to v5 (stable), 10% to v6 (canary)"}
+  variant={"hierarchy"}
+  nodes={[{"label":"Incoming requests to my-function:prod"},{"label":"90%","sub":"version 5 (stable)","detail":"90% → version 5 (stable)","level":2},{"label":"10%","sub":"version 6 (canary/testing)","detail":"10% → version 6 (canary/testing)","level":2}]}
+/>
 
 :::tip[Senior Insight]
 Weighted routing is **random per-invocation**, not per-client. The same client may hit different versions on consecutive calls. This is fine for stateless functions but be careful with stateful patterns.
@@ -251,17 +245,11 @@ Weighted routing is **random per-invocation**, not per-client. The same client m
 
 ### Common Alias Strategy
 
-```
-Environment Mapping:
-  my-function:dev     → $LATEST   (auto-updates, for development)
-  my-function:staging → version 12 (tested, pre-production)
-  my-function:prod    → version 11 (stable, serving customers)
-  
-API Gateway Stages:
-  /dev   → Lambda alias "dev"
-  /staging → Lambda alias "staging"  
-  /prod  → Lambda alias "prod"
-```
+<InteractiveFlowDiagram
+  title={"Common Alias Strategy"}
+  variant={"flow"}
+  nodes={[{"label":"Environment Mapping:"},{"label":"my-function:dev","sub":"$LATEST (auto-updates, for development)","detail":"my-function:dev → $LATEST (auto-updates, for development)"},{"label":"my-function:staging","sub":"version 12 (tested, pre-production)","detail":"my-function:staging → version 12 (tested, pre-production)"},{"label":"my-function:prod","sub":"version 11 (stable, serving customers)","detail":"my-function:prod → version 11 (stable, serving customers)"},{"label":"API Gateway Stages:"},{"label":"/dev","sub":"Lambda alias \"dev\"","detail":"/dev → Lambda alias \"dev\""},{"label":"/staging","sub":"Lambda alias \"staging\"","detail":"/staging → Lambda alias \"staging\""},{"label":"/prod","sub":"Lambda alias \"prod\"","detail":"/prod → Lambda alias \"prod\""}]}
+/>
 
 ### Aliases + Stage Variables (API Gateway)
 

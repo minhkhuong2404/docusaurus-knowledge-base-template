@@ -9,6 +9,8 @@ tags:
   - enterprise
   - hyperledger
 ---
+import InteractiveFlowDiagram from '@site/src/components/InteractiveFlowDiagram';
+
 
 # Permissioned Ledgers (Enterprise Blockchain)
 
@@ -30,17 +32,11 @@ Many "enterprise blockchain" pilots failed because a **signed, replicated databa
 
 Traditional "order-execute" (Ethereum) forces every node to run every contract deterministically. Fabric splits the work:
 
-```
-Client app
-  1. Propose tx  ---------------->  Endorsing peers (per policy, e.g. 2-of-3 orgs)
-                                     simulate chaincode against current world state,
-                                     return signed read-write set
-  2. Collect endorsements  <-------
-  3. Submit to Ordering Service (Raft)   -> orders tx into blocks (no execution, no content visibility)
-  4. Ordered blocks delivered to all peers
-  5. Each peer VALIDATES: endorsement policy satisfied? read-set versions still current (MVCC)?
-        -> valid: apply write-set to state DB (LevelDB/CouchDB); invalid: marked invalid but kept in the block
-```
+<InteractiveFlowDiagram
+  title={"Hyperledger Fabric: Execute-Order-Validate"}
+  variant={"flow"}
+  nodes={[{"label":"Client app"},{"label":"1. Propose tx ----------------> Endorsing peers","sub":"per policy, e.g. 2-of-3 orgs","detail":"1. Propose tx ----------------> Endorsing peers (per policy, e.g. 2-of-3 orgs)"},{"label":"simulate chaincode against current world state,"},{"label":"return signed read-write set"},{"label":"2. Collect endorsements <-------"},{"label":"3. Submit to Ordering Service (Raft)","sub":"orders tx into blocks (no execution, no content visibility)","detail":"3. Submit to Ordering Service (Raft) -> orders tx into blocks (no execution, no content visibility)"},{"label":"4. Ordered blocks delivered to all peers"},{"label":"5. Each peer VALIDATES: endorsement policy satisfied? read-set versions still current (MVCC)?"},{"label":"-> valid: apply write-set to state DB (LevelDB/CouchDB); invalid: marked invalid but kept in the block"}]}
+/>
 
 | Concept | Meaning |
 |---|---|

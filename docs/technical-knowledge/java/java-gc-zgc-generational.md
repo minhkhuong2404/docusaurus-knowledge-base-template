@@ -6,6 +6,8 @@ sidebar_position: 3
 description: Comprehensive principal engineering guide to HotSpot Z Garbage Collector (ZGC) — Colored Pointers, virtual memory multi-mapping (mmap), self-healing Load Barriers, and Java 21 Generational ZGC (JEP 439) sub-millisecond pauses.
 tags: [java, jvm, gc, zgc, generational-zgc, colored-pointers, load-barriers, low-latency, java21, mmap]
 ---
+import InteractiveFlowDiagram from '@site/src/components/InteractiveFlowDiagram';
+
 
 # ⚡ ZGC & Generational ZGC: Sub-Millisecond Pause Architecture
 
@@ -17,22 +19,11 @@ In Java 21 LTS, **Generational ZGC (JEP 439)** introduced generational separatio
 
 ## 1. The Low-Latency Paradigm: ZGC vs. G1
 
-```
-┌─────────────────────────────────────────────────────────────────────────────┐
-│ STOP-THE-WORLD (STW) PAUSE COMPARISON                                       │
-│                                                                             │
-│ Traditional G1 GC:                                                          │
-│   • Young Evacuation: 20ms - 200ms (Pauses proportional to live object count│
-│   • Mixed Evacuation: 50ms - 300ms STW pause                                │
-│                                                                             │
-│ Generational ZGC (JDK 21+):                                                 │
-│   • Pause Mark Start:    < 0.1ms (STW scans GC Roots only)                  │
-│   • Concurrent Mark:     0ms STW (Mutators run at full speed)               │
-│   • Pause Mark End:      < 0.1ms (STW synchronizes thread buffers)          │
-│   • Concurrent Relocate: 0ms STW (Objects moved concurrently!)              │
-│   • Max p99.99 Pause:    < 1.0ms guaranteed regardless of heap size!       │
-└─────────────────────────────────────────────────────────────────────────────┘
-```
+<InteractiveFlowDiagram
+  title={"The Low-Latency Paradigm: ZGC vs. G1"}
+  variant={"hierarchy"}
+  nodes={[{"label":"STOP-THE-WORLD (STW) PAUSE COMPARISON"},{"label":"Traditional G1 GC:"},{"label":"Young Evacuation: 20ms","sub":"200ms (Pauses proportional to live object count","detail":"Young Evacuation: 20ms - 200ms (Pauses proportional to live object count","level":1},{"label":"Mixed Evacuation: 50ms","sub":"300ms STW pause","detail":"Mixed Evacuation: 50ms - 300ms STW pause","level":1},{"label":"Generational ZGC (JDK 21+):"},{"label":"Pause Mark Start: < 0.1ms","sub":"STW scans GC Roots only","detail":"Pause Mark Start: < 0.1ms (STW scans GC Roots only)","level":1},{"label":"Concurrent Mark: 0ms STW","sub":"Mutators run at full speed","detail":"Concurrent Mark: 0ms STW (Mutators run at full speed)","level":1},{"label":"Pause Mark End: < 0.1ms","sub":"STW synchronizes thread buffers","detail":"Pause Mark End: < 0.1ms (STW synchronizes thread buffers)","level":1},{"label":"Concurrent Relocate: 0ms STW","sub":"Objects moved concurrently!","detail":"Concurrent Relocate: 0ms STW (Objects moved concurrently!) · Additional stages: Max p99.99 Pause: < 1.0ms guaranteed regardless of heap size!","level":1}]}
+/>
 
 ---
 
@@ -55,11 +46,11 @@ On 64-bit systems, a 48-bit address space can address 256 Terabytes of RAM. ZGC 
 To allow the CPU hardware to dereference a colored pointer without paying software bitmasking penalties on every memory read:
 * The HotSpot VM invokes Linux kernel `mmap()` syscalls to map **three separate virtual memory address ranges** (`Marked0`, `Marked1`, and `Remapped`) to the **exact same underlying physical memory page**:
 
-```
-Virtual Address 1 (Marked0):   0x0001_0000_1234_5000 ──┐
-Virtual Address 2 (Marked1):   0x0002_0000_1234_5000 ──┼──► Physical RAM Page (0x45000)
-Virtual Address 3 (Remapped):  0x0004_0000_1234_5000 ──┘
-```
+<InteractiveFlowDiagram
+  title={"Virtual Memory Multi-Mapping (mmap)"}
+  variant={"flow"}
+  nodes={[{"label":"Virtual Address 1 (Marked0): 0x0001_0000_1234_5000"},{"label":"Virtual Address 2 (Marked1): 0x0002_0000_1234_5000 Physical RAM Page","sub":"0x45000","detail":"Virtual Address 2 (Marked1): 0x0002_0000_1234_5000 Physical RAM Page (0x45000)"},{"label":"Virtual Address 3 (Remapped): 0x0004_0000_1234_5000"}]}
+/>
 
 When an application thread dereferences an object pointer, the CPU memory management unit (MMU) resolves the address to the identical physical page regardless of which color bit is set!
 
@@ -69,22 +60,11 @@ When an application thread dereferences an object pointer, the CPU memory manage
 
 While G1 relies on **Write Barriers** to track modified fields, ZGC utilizes **Load Barriers** executed whenever a thread reads an object reference from the heap (`obj.field`):
 
-```
-[Application Thread Reads Reference: Object target = source.field]
-                               │
-                               ▼
-               [ZGC Load Barrier (~2 Nanoseconds)]
-                               │
-            ┌──────────────────┴──────────────────┐
-            │ Is pointer color "Remapped"?        │
-            └──────────────────┬──────────────────┘
-                      YES      │      NO (Object was relocated by GC)
-                               │      ├── Read Forwarding Table (O(1))
-                               │      ├── Update reference to new address
-                               │      └── "Heal" pointer in memory!
-                               ▼
-            [Return valid object reference immediately]
-```
+<InteractiveFlowDiagram
+  title={"The Self-Healing Load Barrier"}
+  variant={"hierarchy"}
+  nodes={[{"label":"[Application Thread Reads Reference: Object target = source.field]"},{"label":"[ZGC Load Barrier (~2 Nanoseconds)]","level":3},{"label":"Is pointer color \"Remapped\"?","level":3},{"label":"YES NO","sub":"Object was relocated by GC","detail":"YES NO (Object was relocated by GC)","level":3},{"label":"Read Forwarding Table (O(1))","level":3},{"label":"Update reference to new address","level":3},{"label":"\"Heal\" pointer in memory!","level":3},{"label":"[Return valid object reference immediately]","level":3}]}
+/>
 
 * **Self-Healing Guarantee**: Only the very first thread to read a relocated object executes the load barrier slow path. It immediately patches ("heals") the field in memory so all subsequent reads take the fast 2-nanosecond path.
 
@@ -96,17 +76,11 @@ Prior to Java 21, single-generation ZGC collected the entire heap uniformly. Und
 
 **Generational ZGC** solved this by separating the heap into **Young** and **Old** generations:
 
-```
-┌─────────────────────────────────────────────────────────────────────────────┐
-│ GENERATIONAL ZGC MEMORY LAYOUT                                              │
-│                                                                             │
-│ ┌──────────────────────────────────────┐  ┌───────────────────────────────┐ │
-│ │ Young Generation (Frequent Cycles)   │  │ Old Generation (Rare Cycles)  │ │
-│ │ • Collects request DTOs & builders   │  │ • Holds long-lived pools      │ │
-│ │ • Low CPU usage; instant recovery    │  │ • Runs concurrent background  │ │
-│ └──────────────────────────────────────┘  └───────────────────────────────┘ │
-└─────────────────────────────────────────────────────────────────────────────┘
-```
+<InteractiveFlowDiagram
+  title={"Generational ZGC Architecture (Java 21 LTS - JEP 439)"}
+  variant={"hierarchy"}
+  nodes={[{"label":"GENERATIONAL ZGC MEMORY LAYOUT"},{"label":"Young Generation (Frequent Cycles) Old Generation","sub":"Rare Cycles","detail":"Young Generation (Frequent Cycles) Old Generation (Rare Cycles)","level":1},{"label":"Collects request DTOs & builders • Holds long-lived pools","level":1},{"label":"Low CPU usage; instant recovery • Runs concurrent background","level":1}]}
+/>
 
 ### Key Innovations in Generational ZGC:
 1. **Multi-Generation Load Barriers**: Differentiates between young and old pointers using optimized color bit sequences.

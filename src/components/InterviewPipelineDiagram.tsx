@@ -115,9 +115,7 @@ export default function InterviewPipelineDiagram() {
         <svg viewBox="0 0 920 180" style={{ width: '100%', minWidth: '720px', height: 'auto', display: 'block' }}>
           <defs>
             {STAGES.map(s => (
-              <marker key={s.id} id={`arr-${s.id}`} markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-                <path d="M0,0 L0,6 L8,3 z" fill={s.color} />
-              </marker>
+              <marker key={s.id} id={`arr-${s.id}`} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill={s.color} /></marker>
             ))}
           </defs>
 
@@ -136,8 +134,8 @@ export default function InterviewPipelineDiagram() {
                   strokeWidth={isActive ? 2.5 : 1.5}
                   markerEnd={`url(#arr-${from.id})`}
                   style={{ transition: 'stroke 0.3s ease, stroke-width 0.3s ease' }}
-                />
-                <text x={mx} y={my} textAnchor="middle" fill="rgba(255,255,255,0.35)" fontSize="9" fontWeight="600">
+                 className="interactive-diagram-flowing-path"/>
+                <text x={mx} y={my} textAnchor="middle" fill="rgba(255,255,255,0.35)" fontSize="10.5" fontWeight="600">
                   {edge.label}
                 </text>
               </g>
@@ -161,7 +159,7 @@ export default function InterviewPipelineDiagram() {
                   style={{ transition: 'all 0.25s ease' }}
                 />
                 <text x={stage.x + stage.w / 2} y={stage.y + 18}
-                      textAnchor="middle" fill={stage.color} fontSize="9" fontWeight="700" opacity="0.7">
+                      textAnchor="middle" fill={stage.color} fontSize="10.5" fontWeight="700" opacity="0.7">
                   {stage.sublabel}
                 </text>
                 <text x={stage.x + stage.w / 2} y={stage.y + 34}
@@ -169,7 +167,7 @@ export default function InterviewPipelineDiagram() {
                   {stage.label}
                 </text>
                 <text x={stage.x + stage.w / 2} y={stage.y + 50}
-                      textAnchor="middle" fill="rgba(255,255,255,0.45)" fontSize="9.5">
+                      textAnchor="middle" fill="rgba(255,255,255,0.45)" fontSize="10.5">
                   {stage.duration}
                 </text>
               </g>

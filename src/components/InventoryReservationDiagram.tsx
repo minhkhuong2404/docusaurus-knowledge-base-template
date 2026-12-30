@@ -122,12 +122,8 @@ export default function InventoryReservationDiagram({ initialTab = 'mysql-skip-l
 
               <svg viewBox="0 0 440 230" className="interactive-diagram-svg">
                 <defs>
-                  <marker id="inv-arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-                    <path d="M0,0 L0,6 L6,3 z" fill="#34d399" />
-                  </marker>
-                  <marker id="inv-arrow-blue" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-                    <path d="M0,0 L0,6 L6,3 z" fill="#38bdf8" />
-                  </marker>
+                  <marker id="inv-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#34d399" /></marker>
+                  <marker id="inv-arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38bdf8" /></marker>
                 </defs>
 
                 {/* Checkout Workers */}
@@ -148,26 +144,26 @@ export default function InventoryReservationDiagram({ initialTab = 'mysql-skip-l
 
                 {/* Unit Row 1 */}
                 <rect x="195" y="45" width="220" height="32" rx="4" fill="#2d1619" stroke="#f87171" strokeWidth="1.5" />
-                <text x="205" y="65" fill="#f87171" fontSize="9" fontWeight="bold">Unit #1: [LOCKED by Thread 1]</text>
+                <text x="205" y="65" fill="#f87171" fontSize="10.5" fontWeight="bold">Unit #1: [LOCKED by Thread 1]</text>
 
                 {/* Unit Row 2 */}
                 <rect x="195" y="85" width="220" height="32" rx="4" fill="#2d1619" stroke="#f87171" strokeWidth="1.5" />
-                <text x="205" y="105" fill="#f87171" fontSize="9" fontWeight="bold">Unit #2: [LOCKED by Thread 2]</text>
+                <text x="205" y="105" fill="#f87171" fontSize="10.5" fontWeight="bold">Unit #2: [LOCKED by Thread 2]</text>
 
                 {/* Unit Row 3 (Claimed by Thread 3) */}
                 <rect x="195" y="125" width="220" height="32" rx="4" fill="#13232a" stroke="#34d399" strokeWidth="2" />
-                <text x="205" y="145" fill="#34d399" fontSize="9" fontWeight="bold">Unit #3: [CLAIMED by Thread 3]</text>
+                <text x="205" y="145" fill="#34d399" fontSize="10.5" fontWeight="bold">Unit #3: [CLAIMED by Thread 3]</text>
 
                 {/* Unit Row 4 (Available) */}
                 <rect x="195" y="165" width="220" height="32" rx="4" fill="#1e293b" stroke="#64748b" strokeWidth="1" strokeDasharray="3 3" />
-                <text x="205" y="185" fill="#94a3b8" fontSize="9">Unit #4: [available]</text>
+                <text x="205" y="185" fill="#94a3b8" fontSize="10.5">Unit #4: [available]</text>
 
                 {/* Direct Arrows */}
-                <path d="M114 47 L190 57" stroke="#38bdf8" strokeWidth="1.5" markerEnd="url(#inv-arrow-blue)" />
-                <path d="M114 102 L190 98" stroke="#38bdf8" strokeWidth="1.5" markerEnd="url(#inv-arrow-blue)" />
+                <path d="M114 47 L190 57" stroke="#38bdf8" strokeWidth="1.5" markerEnd="url(#inv-arrow-blue)"  className="interactive-diagram-flowing-path"/>
+                <path d="M114 102 L190 98" stroke="#38bdf8" strokeWidth="1.5" markerEnd="url(#inv-arrow-blue)"  className="interactive-diagram-flowing-path"/>
 
                 {/* SKIP LOCKED path: Thread 3 skips 1 & 2 */}
-                <path d="M114 157 C 150 157, 150 141, 190 141" stroke="#34d399" strokeWidth="2.5" markerEnd="url(#inv-arrow)" />
+                <path d="M114 157 C 150 157, 150 141, 190 141" stroke="#34d399" strokeWidth="2.5" markerEnd="url(#inv-arrow)"  className="interactive-diagram-flowing-path"/>
               </svg>
 
               <div style={{ fontSize: '10px', color: 'var(--ifm-color-content-secondary)', marginTop: '8px', lineHeight: 1.4 }}>
@@ -221,24 +217,24 @@ export default function InventoryReservationDiagram({ initialTab = 'mysql-skip-l
                 {/* Checkout App */}
                 <rect x="20" y="80" width="90" height="50" rx="6" fill="#1e293b" stroke="#38bdf8" strokeWidth="1.5" />
                 <text x="65" y="102" fill="#38bdf8" fontSize="10" textAnchor="middle" fontWeight="bold">Checkout Pod</text>
-                <text x="65" y="118" fill="var(--ifm-color-content-secondary)" fontSize="8" textAnchor="middle">2 Systems to Sync</text>
+                <text x="65" y="118" fill="var(--ifm-color-content-secondary)" fontSize="10.5" textAnchor="middle">2 Systems to Sync</text>
 
                 {/* Path to Redis */}
-                <path d="M114 90 L200 55" stroke="#34d399" strokeWidth="2" markerEnd="url(#inv-arrow)" />
+                <path d="M114 90 L200 55" stroke="#34d399" strokeWidth="2" markerEnd="url(#inv-arrow)"  className="interactive-diagram-flowing-path"/>
                 <rect x="205" y="30" width="190" height="50" rx="6" fill="#13232a" stroke="#34d399" strokeWidth="1.5" />
                 <text x="300" y="50" fill="#34d399" fontSize="10" textAnchor="middle" fontWeight="bold">Step 1: Redis Reservation (Fast)</text>
-                <text x="300" y="66" fill="var(--ifm-color-content-secondary)" fontSize="8" textAnchor="middle">DECR stock:101 ➔ Hold for 10 min</text>
+                <text x="300" y="66" fill="var(--ifm-color-content-secondary)" fontSize="10.5" textAnchor="middle">DECR stock:101 ➔ Hold for 10 min</text>
 
                 {/* The Seam (Red Warning) */}
                 <line x1="140" y1="95" x2="180" y2="135" stroke="#f87171" strokeWidth="3" strokeDasharray="3 3" />
                 <rect x="125" y="105" width="70" height="20" rx="4" fill="#2d1619" stroke="#f87171" strokeWidth="1" />
-                <text x="160" y="119" fill="#f87171" fontSize="8" textAnchor="middle" fontWeight="bold">THE SEAM</text>
+                <text x="160" y="119" fill="#f87171" fontSize="10.5" textAnchor="middle" fontWeight="bold">THE SEAM</text>
 
                 {/* Path to MySQL */}
-                <path d="M114 125 L200 155" stroke="#f87171" strokeWidth="2" strokeDasharray="4 3" markerEnd="url(#inv-arrow)" />
+                <path d="M114 125 L200 155" stroke="#f87171" strokeWidth="2" strokeDasharray="4 3" markerEnd="url(#inv-arrow)"  className="interactive-diagram-flowing-path"/>
                 <rect x="205" y="135" width="190" height="55" rx="6" fill="#2d1619" stroke="#f87171" strokeWidth="1.5" />
                 <text x="300" y="155" fill="#f87171" fontSize="10" textAnchor="middle" fontWeight="bold">Step 2: MySQL Ledger (Fails / Drops)</text>
-                <text x="300" y="172" fill="var(--ifm-color-content-secondary)" fontSize="8" textAnchor="middle">Timeout / Network Partition / Crash</text>
+                <text x="300" y="172" fill="var(--ifm-color-content-secondary)" fontSize="10.5" textAnchor="middle">Timeout / Network Partition / Crash</text>
               </svg>
 
               <div style={{ fontSize: '10px', color: 'var(--ifm-color-content-secondary)', marginTop: '8px', lineHeight: 1.4 }}>

@@ -105,12 +105,8 @@ export default function TwoPhaseCommitFailureModesDiagram(): React.JSX.Element {
         <div className="interactive-diagram-svg-wrapper interactive-diagram-grid-bg">
           <svg viewBox="0 0 350 220" className="interactive-diagram-svg">
             <defs>
-              <marker id="fail-arr-default" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
-                <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="rgba(148,163,184,0.25)" />
-              </marker>
-              <marker id="fail-arr-color" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
-                <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill={current.color} />
-              </marker>
+              <marker id="fail-arr-default" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="rgba(148,163,184,0.25)" /></marker>
+              <marker id="fail-arr-color" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill={current.color} /></marker>
             </defs>
 
             {/* Lines from Coordinator to nodes */}
@@ -137,7 +133,7 @@ export default function TwoPhaseCommitFailureModesDiagram(): React.JSX.Element {
               <rect x="125" y="15" width="100" height="30" rx="5"
                 fill={activeMode === 'COORD_CRASH' ? 'rgba(239,68,68,0.15)' : 'rgba(56,189,248,0.1)'}
                 stroke={activeMode === 'COORD_CRASH' ? '#ef4444' : '#38bdf8'} strokeWidth="1.5" />
-              <text x="175" y="30" textAnchor="middle" fill={activeMode === 'COORD_CRASH' ? '#ef4444' : '#38bdf8'} fontSize="9" fontWeight="800">
+              <text x="175" y="30" textAnchor="middle" fill={activeMode === 'COORD_CRASH' ? '#ef4444' : '#38bdf8'} fontSize="10.5" fontWeight="800">
                 {activeMode === 'COORD_CRASH' ? 'Coordinator 💥' : 'Coordinator'}
               </text>
               {activeMode === 'COORD_CRASH' && (
@@ -149,7 +145,7 @@ export default function TwoPhaseCommitFailureModesDiagram(): React.JSX.Element {
             <g>
               <rect x="45" y="120" width="100" height="40" rx="5"
                 fill="rgba(52,211,153,0.1)" stroke="#34d399" strokeWidth="1.5" />
-              <text x="95" y="138" textAnchor="middle" fill="#34d399" fontSize="9" fontWeight="800">Node A (Payment)</text>
+              <text x="95" y="138" textAnchor="middle" fill="#34d399" fontSize="10.5" fontWeight="800">Node A (Payment)</text>
               <text x="95" y="150" textAnchor="middle" fill="#94a3b8" fontSize="7">
                 {activeMode === 'PARTITION' ? '✅ COMMITTED' : '🔒 LOCKS ACTIVE'}
               </text>
@@ -160,7 +156,7 @@ export default function TwoPhaseCommitFailureModesDiagram(): React.JSX.Element {
               <rect x="205" y="120" width="100" height="40" rx="5"
                 fill={activeMode === 'CRASH_BEFORE' || activeMode === 'CRASH_AFTER' ? 'rgba(239,68,68,0.15)' : 'rgba(251,191,36,0.1)'}
                 stroke={activeMode === 'CRASH_BEFORE' || activeMode === 'CRASH_AFTER' ? '#ef4444' : '#fbbf24'} strokeWidth="1.5" />
-              <text x="255" y="138" textAnchor="middle" fill={activeMode === 'CRASH_BEFORE' || activeMode === 'CRASH_AFTER' ? '#ef4444' : '#fbbf24'} fontSize="9" fontWeight="800">
+              <text x="255" y="138" textAnchor="middle" fill={activeMode === 'CRASH_BEFORE' || activeMode === 'CRASH_AFTER' ? '#ef4444' : '#fbbf24'} fontSize="10.5" fontWeight="800">
                 {activeMode === 'CRASH_BEFORE' || activeMode === 'CRASH_AFTER' ? 'Node B 💥' : 'Node B (Inventory)'}
               </text>
               <text x="255" y="150" textAnchor="middle" fill="#94a3b8" fontSize="7">

@@ -150,11 +150,11 @@ export default function MessageQueueArchDiagram({ defaultTab = 'DECOUPLING' }: {
       <div className="interactive-diagram-svg-wrapper interactive-diagram-grid-bg">
         <svg viewBox="0 0 680 180" className="interactive-diagram-svg">
           <defs>
-            <marker id="arrow-purple" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#a855f7" /></marker>
-            <marker id="arrow-cyan" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#2dd4bf" /></marker>
-            <marker id="arrow-blue" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#38bdf8" /></marker>
-            <marker id="arrow-green" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#4ade80" /></marker>
-            <marker id="arrow-red" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#f87171" /></marker>
+            <marker id="arrow-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#a855f7" /></marker>
+            <marker id="arrow-cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2dd4bf" /></marker>
+            <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38bdf8" /></marker>
+            <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#4ade80" /></marker>
+            <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#f87171" /></marker>
           </defs>
 
           {tab === 'DECOUPLING' && (
@@ -163,38 +163,38 @@ export default function MessageQueueArchDiagram({ defaultTab = 'DECOUPLING' }: {
               <g transform="translate(30, 45)">
                 <rect width="160" height="90" rx="8" fill="rgba(56, 189, 248, 0.12)" stroke="#38bdf8" strokeWidth="1.5" />
                 <text x="80" y="28" fill="#38bdf8" fontSize="12" fontWeight="700" textAnchor="middle">Producer (Web App)</text>
-                <text x="80" y="48" fill="#cbd5e1" fontSize="9.5" textAnchor="middle">Upload Ingestion</text>
-                <text x="80" y="66" fill="#86efac" fontSize="9" textAnchor="middle">⚡ 100ms Response</text>
+                <text x="80" y="48" fill="#cbd5e1" fontSize="10.5" textAnchor="middle">Upload Ingestion</text>
+                <text x="80" y="66" fill="#86efac" fontSize="10.5" textAnchor="middle">⚡ 100ms Response</text>
               </g>
 
               {/* Path Producer -> Queue */}
               <path id="path-prod-q" d="M 195 90 L 265 90" fill="none" stroke="#38bdf8" strokeWidth="2" markerEnd="url(#arrow-blue)" className="interactive-diagram-flowing-path" />
-              <text x="230" y="80" fill="#38bdf8" fontSize="8" fontWeight="700" textAnchor="middle">Enqueue Job</text>
+              <text x="230" y="80" fill="#38bdf8" fontSize="10.5" fontWeight="700" textAnchor="middle">Enqueue Job</text>
 
               {/* Queue Buffer */}
               <g transform="translate(275, 35)">
                 <rect width="150" height="110" rx="8" fill="rgba(45, 212, 191, 0.15)" stroke="#2dd4bf" strokeWidth="2" />
                 <text x="75" y="26" fill="#2dd4bf" fontSize="12" fontWeight="800" textAnchor="middle">Message Queue</text>
-                <text x="75" y="42" fill="#cbd5e1" fontSize="8.5" textAnchor="middle">(Storage Buffer)</text>
+                <text x="75" y="42" fill="#cbd5e1" fontSize="10.5" textAnchor="middle">(Storage Buffer)</text>
 
                 {/* Buffered message items */}
                 <rect x="18" y="52" width="114" height="18" rx="3" fill="rgba(15, 23, 42, 0.8)" stroke="rgba(45, 212, 191, 0.4)" />
-                <text x="75" y="65" fill="#86efac" fontSize="8" textAnchor="middle">✉️ Job #456 (Pending)</text>
+                <text x="75" y="65" fill="#86efac" fontSize="10.5" textAnchor="middle">✉️ Job #456 (Pending)</text>
 
                 <rect x="18" y="76" width="114" height="18" rx="3" fill="rgba(15, 23, 42, 0.8)" stroke="rgba(45, 212, 191, 0.4)" />
-                <text x="75" y="89" fill="#94a3b8" fontSize="8" textAnchor="middle">✉️ Job #455 (Buffered)</text>
+                <text x="75" y="89" fill="#94a3b8" fontSize="10.5" textAnchor="middle">✉️ Job #455 (Buffered)</text>
               </g>
 
               {/* Path Queue -> Consumer */}
               <path id="path-q-cons" d="M 430 90 L 495 90" fill="none" stroke="#2dd4bf" strokeWidth="2" markerEnd="url(#arrow-cyan)" className="interactive-diagram-flowing-path" />
-              <text x="462" y="80" fill="#2dd4bf" fontSize="8" fontWeight="700" textAnchor="middle">Pull Job</text>
+              <text x="462" y="80" fill="#2dd4bf" fontSize="10.5" fontWeight="700" textAnchor="middle">Pull Job</text>
 
               {/* Consumer */}
               <g transform="translate(505, 45)">
                 <rect width="150" height="90" rx="8" fill="rgba(74, 222, 128, 0.12)" stroke="#4ade80" strokeWidth="1.5" />
                 <text x="75" y="28" fill="#4ade80" fontSize="12" fontWeight="700" textAnchor="middle">Consumer (Worker)</text>
-                <text x="75" y="48" fill="#cbd5e1" fontSize="9.5" textAnchor="middle">Image Resizing &amp; AI</text>
-                <text x="75" y="66" fill="#fef08a" fontSize="9" textAnchor="middle">⏳ 6,000ms Heavy Task</text>
+                <text x="75" y="48" fill="#cbd5e1" fontSize="10.5" textAnchor="middle">Image Resizing &amp; AI</text>
+                <text x="75" y="66" fill="#fef08a" fontSize="10.5" textAnchor="middle">⏳ 6,000ms Heavy Task</text>
               </g>
             </g>
           )}

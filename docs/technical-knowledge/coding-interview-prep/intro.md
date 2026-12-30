@@ -261,3 +261,12 @@ When an interviewer pastes a coding prompt into CoderPad, a Senior/Staff candida
 | **Java Data Structures** | Uses `int[]` with magic indices `cur[0]`, `Stack<>`, `(a, b) -> a - b`, and `mid = (l + r) / 2`. | Uses Java 21 `record` types, `ArrayDeque<>`, `TreeMap.floorKey()`, `Integer.compare(a, b)`, and `l + ((r - l) >>> 1)`. |
 | **Verification & Testing** | Says *"Looks good to me!"* as soon as the last closing brace is typed. | Dry-runs a 3-element trace table line-by-line, tests `[]`, `[x]`, negatives, and self-patches boundary bugs proactively. |
 | **Scale Follow-Up (Min 40)** | Freezes when asked *"What if the input doesn't fit in RAM?"* | Explains external $K$-way merge sort, streaming Min-Heap of size $K$, HyperLogLog / Count-Min Sketch, or sharded concurrency. |
+
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [DSA Patterns Handbook (Quick Reference)](/technical-knowledge/coding-interview-prep/dsa-patterns-handbook)
+- [Week 20: Comprehensive Review & System Design Mappings](/technical-knowledge/dsa/week-20-comprehensive-review-systems)

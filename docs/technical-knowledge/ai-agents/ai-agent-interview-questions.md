@@ -5,6 +5,8 @@ sidebar_label: "❓ Interview Q&A"
 description: Senior-level interview questions and comprehensive answers on AI Agents, Agent Architectures, Context Engineering, Tool Security, MCP, Sandboxing, and Production Engineering.
 tags: [ai-agents, interview-questions, agentic-systems, context-engineering, mcp, sandboxing, langgraph, system-design]
 ---
+import InteractiveFlowDiagram from '@site/src/components/InteractiveFlowDiagram';
+
 
 # AI Agents & Agentic Systems: Senior Interview Q&A
 
@@ -20,10 +22,11 @@ This guide compiles essential senior-level interview questions and comprehensive
 - **LLM Chain (Deterministic Workflow):** A hardcoded DAG (Directed Acyclic Graph) of operations where step $N$ feeds into step $N+1$. The routing decisions are made by code logic (e.g., `if-else` branches, fixed prompt sequences). The LLM is used as a text processing node, but does not control the execution flow.
 - **AI Agent (Dynamic Control Loop):** A stateful system where the LLM acts as the **decision-maker in a ReAct (Reason + Act) loop**. Given a goal and a set of tool definitions, the LLM evaluates the state, decides *which* tool to call, constructs the payload, observes the environment's response, and iteratively determines whether to loop again or output a final result.
 
-```
-Chain:  Input ──> [LLM Step 1] ──> [Hardcoded Tool] ──> [LLM Step 2] ──> Output
-Agent:  Input ──> [LLM Decides] <───> [Tool Execution] (Iterative Loop) ──> Output
-```
+<InteractiveFlowDiagram
+  title={"Q1: What is the fundamental technical difference between an LLM Chain and an AI Agent?"}
+  variant={"flow"}
+  nodes={[{"label":"Chain: Input > [LLM Step 1] > [Hardcoded Tool] > [LLM Step 2] > Output"},{"label":"Agent: Input > [LLM Decides] < > [Tool Execution] (Iterative Loop) > Output"}]}
+/>
 
 ---
 

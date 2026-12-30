@@ -83,12 +83,8 @@ export default function JavaOffHeapFfmDiagram({ initialTab = 'comparison' }: { i
               <div style={{ background: 'rgba(0,0,0,0.25)', borderRadius: '10px', padding: '12px', border: '1px solid rgba(255,255,255,0.08)' }}>
                 <svg viewBox="0 0 420 300" style={{ width: '100%', height: 'auto', display: 'block' }}>
                   <defs>
-                    <marker id="ffm-arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8" />
-                    </marker>
-                    <marker id="ffm-arrow-red" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                      <path d="M 0 1 L 10 5 L 0 9 z" fill="#f87171" />
-                    </marker>
+                    <marker id="ffm-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38bdf8" /></marker>
+                    <marker id="ffm-arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#f87171" /></marker>
                   </defs>
 
                   {/* JVM Boundary */}
@@ -98,16 +94,16 @@ export default function JavaOffHeapFfmDiagram({ initialTab = 'comparison' }: { i
                   {/* Heap box */}
                   <rect x="25" y="45" width="220" height="85" rx="6" fill="rgba(248,113,113,0.15)" stroke="#f87171" strokeWidth="1" />
                   <text x="135" y="68" textAnchor="middle" fill="#f87171" fontSize="11" fontWeight="700">JVM Heap (-Xmx)</text>
-                  <text x="135" y="86" textAnchor="middle" fill="var(--ifm-color-content)" fontSize="9">12-16B Object Headers per Box</text>
-                  <text x="135" y="102" textAnchor="middle" fill="#fbbf24" fontSize="9">Subject to GC Mark & Sweep</text>
-                  <text x="135" y="118" textAnchor="middle" fill="#f87171" fontSize="9">💥 Stop-The-World Pauses (p99 latency)</text>
+                  <text x="135" y="86" textAnchor="middle" fill="var(--ifm-color-content)" fontSize="10.5">12-16B Object Headers per Box</text>
+                  <text x="135" y="102" textAnchor="middle" fill="#fbbf24" fontSize="10.5">Subject to GC Mark & Sweep</text>
+                  <text x="135" y="118" textAnchor="middle" fill="#f87171" fontSize="10.5">💥 Stop-The-World Pauses (p99 latency)</text>
 
                   {/* GC Thread */}
                   <rect x="260" y="45" width="130" height="85" rx="6" fill="rgba(251,191,36,0.1)" stroke="#fbbf24" strokeWidth="1" />
                   <text x="325" y="70" textAnchor="middle" fill="#fbbf24" fontSize="10" fontWeight="700">Garbage Collector</text>
                   <path d="M 260 88 L 245 88" stroke="#fbbf24" strokeWidth="1.5" markerEnd="url(#ffm-arrow-red)" />
-                  <text x="325" y="92" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="8">Scanning Object Graph</text>
-                  <text x="325" y="108" textAnchor="middle" fill="#f87171" fontSize="8">High CPU overhead</text>
+                  <text x="325" y="92" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">Scanning Object Graph</text>
+                  <text x="325" y="108" textAnchor="middle" fill="#f87171" fontSize="10.5">High CPU overhead</text>
 
                   {/* Native OS Memory Boundary */}
                   <rect x="10" y="155" width="395" height="135" rx="8" fill="rgba(56,189,248,0.06)" stroke="#38bdf8" strokeWidth="1.2" />
@@ -116,16 +112,16 @@ export default function JavaOffHeapFfmDiagram({ initialTab = 'comparison' }: { i
                   {/* Off Heap MemorySegment */}
                   <rect x="25" y="190" width="220" height="85" rx="6" fill="rgba(56,189,248,0.15)" stroke="#38bdf8" strokeWidth="1" />
                   <text x="135" y="212" textAnchor="middle" fill="#38bdf8" fontSize="11" fontWeight="700">MemorySegment (Native RAM)</text>
-                  <text x="135" y="230" textAnchor="middle" fill="#34d399" fontSize="9">✅ 0-Byte Object Overhead (Pure Bytes)</text>
-                  <text x="135" y="246" textAnchor="middle" fill="#34d399" fontSize="9">✅ 100% Invisible to Garbage Collector</text>
-                  <text x="135" y="262" textAnchor="middle" fill="#34d399" fontSize="9">✅ Deterministic Scope Deallocation</text>
+                  <text x="135" y="230" textAnchor="middle" fill="#34d399" fontSize="10.5">✅ 0-Byte Object Overhead (Pure Bytes)</text>
+                  <text x="135" y="246" textAnchor="middle" fill="#34d399" fontSize="10.5">✅ 100% Invisible to Garbage Collector</text>
+                  <text x="135" y="262" textAnchor="middle" fill="#34d399" fontSize="10.5">✅ Deterministic Scope Deallocation</text>
 
                   {/* Hardware NIC / NVMe Zero Copy */}
                   <rect x="260" y="190" width="130" height="85" rx="6" fill="rgba(52,211,153,0.1)" stroke="#34d399" strokeWidth="1" />
                   <text x="325" y="215" textAnchor="middle" fill="#34d399" fontSize="10" fontWeight="700">Zero-Copy I/O</text>
                   <path d="M 260 232 L 245 232" stroke="#34d399" strokeWidth="1.5" strokeDasharray="3 3" className="interactive-diagram-flowing-path" markerEnd="url(#ffm-arrow)" />
-                  <text x="325" y="238" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="8">Direct DMA Transfer</text>
-                  <text x="325" y="254" textAnchor="middle" fill="#38bdf8" fontSize="8">NIC / NVMe direct bus</text>
+                  <text x="325" y="238" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">Direct DMA Transfer</text>
+                  <text x="325" y="254" textAnchor="middle" fill="#38bdf8" fontSize="10.5">NIC / NVMe direct bus</text>
                 </svg>
               </div>
 

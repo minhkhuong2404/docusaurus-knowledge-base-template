@@ -13,6 +13,8 @@ tags:
   - stable-dependencies
   - architecture
 ---
+import InteractiveFlowDiagram from '@site/src/components/InteractiveFlowDiagram';
+
 
 # Chapter 14: Component Coupling
 
@@ -110,19 +112,11 @@ Dependencies point inward (toward stability). The domain layer has the highest f
 
 Martin introduces the "Main Sequence" — the ideal line on a graph of Abstractness (A) vs. Instability (I):
 
-```
-A
-1 │ ●  Zone of Uselessness
-  │    (abstract but nobody depends on it)
-  │
-  │      ╲  Main Sequence
-  │       ╲  (ideal)
-  │        ╲
-  │         ╲
-0 │──────────●  Zone of Pain
-  0          1  I
-             (concrete and maximally stable = rigid)
-```
+<InteractiveFlowDiagram
+  title={"SAP Metrics and the Main Sequence"}
+  variant={"hierarchy"}
+  nodes={[{"label":"1 ● Zone of Uselessness"},{"label":"(abstract but nobody depends on it)","level":2},{"label":"╲ Main Sequence","level":3},{"label":"╲","sub":"ideal","detail":"╲ (ideal)","level":3},{"label":"0 ● Zone of Pain"},{"label":"0 1 I"},{"label":"(concrete and maximally stable = rigid)","level":3}]}
+/>
 
 Components should plot near the main sequence. Distance from the main sequence is the metric of architectural health:
 
@@ -134,25 +128,11 @@ Components should plot near the main sequence. Distance from the main sequence i
 
 A typical Spring application's component metrics:
 
-```
-Domain model (pure Java)
-  fan-in: high (used by everything)
-  fan-out: near zero
-  Abstractness: high (interfaces, value objects)
-  → I ≈ 0, A ≈ 0.7 → near main sequence ✓
-
-Spring Boot starter classes (@SpringBootApplication)
-  fan-in: near zero (nothing depends on the main class)
-  fan-out: very high (depends on all other components)
-  Abstractness: near zero (concrete configuration)
-  → I ≈ 1, A ≈ 0 → near main sequence ✓
-
-Spring @Service "God service" class
-  fan-in: high (many controllers depend on it)
-  fan-out: high (depends on many repos, clients, utils)
-  Abstractness: zero (concrete class)
-  → I ≈ 0.5, A = 0 → Zone of Pain ✗
-```
+<InteractiveFlowDiagram
+  title={"Applying These Metrics in Spring Projects"}
+  variant={"flow"}
+  nodes={[{"label":"Domain model","sub":"pure Java","detail":"Domain model (pure Java)"},{"label":"fan-in: high","sub":"used by everything","detail":"fan-in: high (used by everything)"},{"label":"fan-out: near zero"},{"label":"Abstractness: high","sub":"interfaces, value objects","detail":"Abstractness: high (interfaces, value objects)"},{"label":"→ I ≈ 0, A ≈ 0.7","sub":"near main sequence ✓","detail":"→ I ≈ 0, A ≈ 0.7 → near main sequence ✓"},{"label":"Spring Boot starter classes","sub":"@SpringBootApplication","detail":"Spring Boot starter classes (@SpringBootApplication)"},{"label":"fan-in: near zero","sub":"nothing depends on the main class","detail":"fan-in: near zero (nothing depends on the main class)"},{"label":"fan-out: very high","sub":"depends on all other components","detail":"fan-out: very high (depends on all other components)"},{"label":"Abstractness: near zero","sub":"concrete configuration","detail":"Abstractness: near zero (concrete configuration) · Additional stages: → I ≈ 1, A ≈ 0 → near main sequence ✓ · Spring @Service \"God service\" class · fan-in: high (many controllers depend on it) · fan-out: high (depends on many repos, clients, utils) · Abstractness: zero (concrete class) · → I ≈ 0.5, A = 0 → Zone of Pain ✗"}]}
+/>
 
 The God Service is architecturally dangerous: it's concrete (hard to extend) and moderately stable (hard to change without breaking callers), but not abstract enough to be extended cleanly. Breaking it up — making it depend on interfaces, extracting smaller use cases — moves it toward the main sequence.
 

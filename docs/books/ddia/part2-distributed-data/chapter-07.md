@@ -11,6 +11,8 @@ tags:
 - part2-distributed-data
 - chapter-07
 ---
+import InteractiveFlowDiagram from '@site/src/components/InteractiveFlowDiagram';
+
 # Chapter 7: Transactions
 
 ## The Big Idea
@@ -144,13 +146,11 @@ Each transaction reads something, makes a decision, then writes — but the thin
 
 **Example:** On-call scheduling. Rule: at least one doctor must be on call. Alice and Bob both check and see two doctors on call. Alice calls in sick. Bob calls in sick. Now zero doctors are on call.
 
-```
-T1: read(count of on-call doctors) = 2 → ok, call in sick
-T2: read(count of on-call doctors) = 2 → ok, call in sick
-T1: update(alice.on_call = false)
-T2: update(bob.on_call = false)
-→ Invariant violated: 0 doctors on call
-```
+<InteractiveFlowDiagram
+  title={"Write Skew"}
+  variant={"flow"}
+  nodes={[{"label":"T1: read(count of on-call doctors) = 2","sub":"ok, call in sick","detail":"T1: read(count of on-call doctors) = 2 → ok, call in sick"},{"label":"T2: read(count of on-call doctors) = 2","sub":"ok, call in sick","detail":"T2: read(count of on-call doctors) = 2 → ok, call in sick"},{"label":"T1: update(alice.on_call = false)"},{"label":"T2: update(bob.on_call = false)"},{"label":"→ Invariant violated: 0 doctors on call"}]}
+/>
 
 Write skew cannot be prevented by atomic operations on a single object. It requires **serializable isolation** or **materializing conflicts** (explicitly locking the rows read).
 
@@ -222,3 +222,16 @@ Used by: PostgreSQL (since v9.1), CockroachDB.
 | Serializable | ✅ safe | ✅ safe | ✅ safe | ✅ safe | ✅ safe | ✅ safe |
 
 Transactions are one of the most important abstractions in computing. The key takeaway: **know your isolation level and know what bugs it can and cannot prevent.**
+
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [Designing Data-Intensive Applications](/books/ddia/intro)
+- [Chapter 1: Reliable, Scalable, and Maintainable Applications](/books/ddia/part1-foundations/chapter-01)
+- [Chapter 3: Storage and Retrieval](/books/ddia/part1-foundations/chapter-03)
+- [Chapter 4: Encoding and Evolution](/books/ddia/part1-foundations/chapter-04)
+- [Storage Engines & Data Structures](/technical-knowledge/database/storage-engines-data-structures)
+- [11 Core System Design Lessons (DDIA Masterclass)](/technical-knowledge/system-design/ddia-11-system-design-lessons)

@@ -5,6 +5,7 @@ sidebar_label: Multithreading
 description: Senior-level Java multithreading interview questions covering threading models, OS context switching, thread lifecycle, and HotSpot JVM native integration.
 tags: [java, interview, multithreading, concurrency]
 ---
+import InteractiveFlowDiagram from '@site/src/components/InteractiveFlowDiagram';
 
 # Java Multithreading Interview Questions & Answers
 
@@ -66,13 +67,11 @@ tags: [java, interview, multithreading, concurrency]
 
 ## Native HotSpot JVM Execution Flow
 
-```
-Thread.start()
-  └─► JVM_StartThread() (Native C++ Call)
-        └─► os::create_thread()
-              └─► pthread_create() (Linux/macOS Kernel API)
-                    └─► Thread.run() (Executed in new OS Thread Context)
-```
+<InteractiveFlowDiagram
+  title={"Native HotSpot JVM Execution Flow"}
+  variant={"hierarchy"}
+  nodes={[{"label":"Thread.start()"},{"label":"JVM_StartThread()","sub":"Native C++ Call","detail":"JVM_StartThread() (Native C++ Call)","level":1},{"label":"os::create_thread()","level":3},{"label":"pthread_create()","sub":"Linux/macOS Kernel API","detail":"pthread_create() (Linux/macOS Kernel API)","level":3},{"label":"Thread.run()","sub":"Executed in new OS Thread Context","detail":"Thread.run() (Executed in new OS Thread Context)","level":3}]}
+/>
 
 ---
 
@@ -82,3 +81,13 @@ Thread.start()
 - [AbstractQueuedSynchronizer (AQS) Deep Dive](../../java/java-aqs-internals.md)
 - [Java Concurrent Collections](./concurrent-collection-interview.md)
 
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [40+ Java Multithreading & Concurrency Interview Questions](/technical-knowledge/interview-questions/genz-career/java-multithreading-interview-guide)
+- [Concurrent Collections (Part 2)](/technical-knowledge/interview-questions/java/concurrent-collections-tricky)
+- [Concurrent Collections (Part 1)](/technical-knowledge/interview-questions/java/concurrent-collections-interview)
+- [Java Concurrency & Utilities](/technical-knowledge/java/java-concurrency)

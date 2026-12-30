@@ -6,6 +6,8 @@ sidebar_position: 10
 description: Comprehensive principal engineering guide to GraalVM Ahead-Of-Time (AOT) Native Image compilation, Substrate VM, Closed World Assumption, build-time vs run-time initialization, reflection configuration, and cloud-native serverless trade-offs.
 tags: [java, jvm, graalvm, aot, native-image, substrate-vm, serverless, microservices, reflection-config, cloud-native]
 ---
+import InteractiveFlowDiagram from '@site/src/components/InteractiveFlowDiagram';
+
 
 # 🚀 GraalVM AOT Native Image & Substrate VM Architecture
 
@@ -17,23 +19,11 @@ While HotSpot's JIT compiler optimizes code dynamically for peak long-running se
 
 ## 1. HotSpot JIT vs. GraalVM AOT: Architectural Trade-Offs
 
-```
-┌─────────────────────────────────────────────────────────────────────────────┐
-│ JVM (JIT) vs. GRAALVM (AOT NATIVE IMAGE) ARCHITECTURAL TRADE-OFFS           │
-│                                                                             │
-│ Standard HotSpot JVM:                                                       │
-│   • Startup: 1.5s - 5.0s (Class loading, verification, interpretation)      │
-│   • Base RSS Memory: 250MB - 500MB                                          │
-│   • Peak Throughput: HIGHER (Dynamic profiling, runtime devirtualization)   │
-│   • Deployment: Requires JRE / JDK container image (~200MB)                 │
-│                                                                             │
-│ GraalVM AOT Native Image:                                                   │
-│   • Startup: < 20 milliseconds (Pre-compiled native ELF/Mach-O binary)      │
-│   • Base RSS Memory: 30MB - 80MB                                            │
-│   • Peak Throughput: Typically 5-15% LOWER (Cannot optimize on live data)   │
-│   • Deployment: Single standalone executable binary (~30-60MB)              │
-└─────────────────────────────────────────────────────────────────────────────┘
-```
+<InteractiveFlowDiagram
+  title={"HotSpot JIT vs. GraalVM AOT: Architectural Trade-Offs"}
+  variant={"hierarchy"}
+  nodes={[{"label":"JVM (JIT) vs. GRAALVM (AOT NATIVE IMAGE) ARCHITECTURAL TRADE-OFFS"},{"label":"Standard HotSpot JVM:"},{"label":"Startup: 1.5s","sub":"5.0s (Class loading, verification, interpretation)","detail":"Startup: 1.5s - 5.0s (Class loading, verification, interpretation)","level":1},{"label":"Base RSS Memory: 250MB","sub":"500MB","detail":"Base RSS Memory: 250MB - 500MB","level":1},{"label":"Peak Throughput: HIGHER","sub":"Dynamic profiling, runtime devirtualization","detail":"Peak Throughput: HIGHER (Dynamic profiling, runtime devirtualization)","level":1},{"label":"Deployment: Requires JRE / JDK container image","sub":"~200MB","detail":"Deployment: Requires JRE / JDK container image (~200MB)","level":1},{"label":"GraalVM AOT Native Image:"},{"label":"Startup: < 20 milliseconds","sub":"Pre-compiled native ELF/Mach-O binary","detail":"Startup: < 20 milliseconds (Pre-compiled native ELF/Mach-O binary)","level":1},{"label":"Base RSS Memory: 30MB","sub":"80MB","detail":"Base RSS Memory: 30MB - 80MB · Additional stages: Peak Throughput: Typically 5-15% LOWER (Cannot optimize on live data) · Deployment: Single standalone executable binary (~30-60MB)","level":1}]}
+/>
 
 ### Comparative Analysis Matrix
 
@@ -56,17 +46,11 @@ GraalVM Native Image operates under the **Closed World Assumption**:
 * Any class, method, field, or resource that is not proven to be reachable during static analysis is **stripped from the binary** (Dead Code Elimination).
 * Code cannot dynamically load or synthesize new classes at runtime (e.g. `ClassLoader.defineClass()` is disabled).
 
-```
-                      [Application main() Entry Point]
-                                     │
-                    (Points-To Static Reachability Analysis)
-                                     ▼
-        ┌────────────────────────────────────────────────────────┐
-        │ Reachable Code Tree ──► Compiled to Native Machine Code │
-        ├────────────────────────────────────────────────────────┤
-        │ Unreferenced Classes ──► Stripped Completely (Zero RSS) │
-        └────────────────────────────────────────────────────────┘
-```
+<InteractiveFlowDiagram
+  title={"The Closed World Assumption"}
+  variant={"hierarchy"}
+  nodes={[{"label":"[Application main() Entry Point]","level":3},{"label":"(Points-To Static Reachability Analysis)","level":3},{"label":"Reachable Code Tree Compiled to Native Machine Code","level":3},{"label":"Unreferenced Classes Stripped Completely","sub":"Zero RSS","detail":"Unreferenced Classes Stripped Completely (Zero RSS)","level":3}]}
+/>
 
 ---
 
@@ -131,23 +115,11 @@ The agent automatically generates `reflect-config.json`, `proxy-config.json`, `j
 
 ## 5. Architectural Guidance: When to Use AOT vs. JIT
 
-```
-┌─────────────────────────────────────────────────────────────────────────────┐
-│ DECISION MATRIX: GRAALVM AOT vs. HOTSPOT JIT                                │
-│                                                                             │
-│ CHOOSE GRAALVM AOT NATIVE IMAGE WHEN:                                       │
-│ • Serverless Functions: AWS Lambda, Google Cloud Functions (cold start SLA) │
-│ • Command-Line Tools (CLI): Fast sub-second termination is mandatory         │
-│ • Memory-Constrained Microservices: High pod density on Kubernetes clusters │
-│ • Scale-to-Zero Architecture: Instant scale-up from 0 to 100 replicas      │
-│                                                                             │
-│ CHOOSE HOTSPOT JIT WHEN:                                                    │
-│ • Long-Running Monoliths / Services: Lifetimes of days, weeks, or months    │
-│ • Maximum Peak Throughput: C2 runtime profiling outperforms static AOT      │
-│ • Heavy Dynamic Frameworks: Heavy runtime bytecode generation (legacy CGLIB)│
-│ • Ultra-Low-Latency Pauses: Requires Generational ZGC on multi-gigabyte heap│
-└─────────────────────────────────────────────────────────────────────────────┘
-```
+<InteractiveFlowDiagram
+  title={"Architectural Guidance: When to Use AOT vs. JIT"}
+  variant={"hierarchy"}
+  nodes={[{"label":"DECISION MATRIX: GRAALVM AOT vs. HOTSPOT JIT"},{"label":"CHOOSE GRAALVM AOT NATIVE IMAGE WHEN:"},{"label":"Serverless Functions: AWS Lambda, Google Cloud Functions","sub":"cold start SLA","detail":"Serverless Functions: AWS Lambda, Google Cloud Functions (cold start SLA)"},{"label":"Command-Line Tools (CLI): Fast sub-second termination is mandatory"},{"label":"Memory-Constrained Microservices: High pod density on Kubernetes clusters"},{"label":"Scale-to-Zero Architecture: Instant scale-up from 0 to 100 replicas"},{"label":"CHOOSE HOTSPOT JIT WHEN:"},{"label":"Long-Running Monoliths / Services: Lifetimes of days, weeks, or months"},{"label":"Maximum Peak Throughput: C2 runtime profiling outperforms static AOT","detail":"Maximum Peak Throughput: C2 runtime profiling outperforms static AOT · Additional stages: Heavy Dynamic Frameworks: Heavy runtime bytecode generation (legacy CGLIB) · Ultra-Low-Latency Pauses: Requires Generational ZGC on multi-gigabyte heap"}]}
+/>
 
 ---
 

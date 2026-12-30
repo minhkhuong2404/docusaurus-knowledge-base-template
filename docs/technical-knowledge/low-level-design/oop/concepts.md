@@ -498,3 +498,11 @@ public List<Item> getItems() { return List.copyOf(this.items); }
 
 **Next →** [Design Principles (SOLID)](./principles)
 
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [Object-Oriented Programming in Java](/technical-knowledge/java/java-oop)
+- [Introduction to LLD Interviews](/intro)

@@ -56,12 +56,8 @@ export default function HotKeySaturationDiagram(): React.JSX.Element {
         <div className="interactive-diagram-svg-wrapper interactive-diagram-grid-bg">
           <svg viewBox="0 0 350 200" className="interactive-diagram-svg">
             <defs>
-              <marker id="hk-arr" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
-                <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="rgba(148,163,184,0.3)" />
-              </marker>
-              <marker id="hk-arr-color" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
-                <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#ef4444" />
-              </marker>
+              <marker id="hk-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="rgba(148,163,184,0.3)" /></marker>
+              <marker id="hk-arr-color" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#ef4444" /></marker>
             </defs>
 
             {/* Requesters flow */}
@@ -72,12 +68,12 @@ export default function HotKeySaturationDiagram(): React.JSX.Element {
               <g>
                 {/* Saturated shard */}
                 <rect x="15" y="70" width="80" height="50" rx="5" fill="rgba(239,68,68,0.15)" stroke="#ef4444" strokeWidth="1.5" />
-                <text x="55" y="93" textAnchor="middle" fill="#ef4444" fontSize="8" fontWeight="bold">Redis Node A</text>
+                <text x="55" y="93" textAnchor="middle" fill="#ef4444" fontSize="10.5" fontWeight="bold">Redis Node A</text>
                 <text x="55" y="105" textAnchor="middle" fill="#cbd5e1" fontSize="6.5">CPU: 100% 💥</text>
 
                 {/* Overrun NIC bottleneck */}
                 <rect x="145" y="70" width="180" height="50" rx="5" fill="rgba(239,68,68,0.1)" stroke="#ef4444" strokeWidth="1" />
-                <text x="235" y="90" textAnchor="middle" fill="#ef4444" fontSize="8" fontWeight="bold">NIC Bandwidth Exhaustion</text>
+                <text x="235" y="90" textAnchor="middle" fill="#ef4444" fontSize="10.5" fontWeight="bold">NIC Bandwidth Exhaustion</text>
                 <text x="235" y="102" textAnchor="middle" fill="#cbd5e1" fontSize="6.5">40 Gbps limit exceeded. Packets dropped.</text>
 
                 {/* Connection links */}
@@ -87,7 +83,7 @@ export default function HotKeySaturationDiagram(): React.JSX.Element {
               <g>
                 {/* L1 Cache block */}
                 <rect x="15" y="70" width="80" height="50" rx="5" fill="rgba(52,211,153,0.15)" stroke="#34d399" strokeWidth="1.5" />
-                <text x="55" y="93" textAnchor="middle" fill="#34d399" fontSize="8" fontWeight="bold">L1 Near Cache</text>
+                <text x="55" y="93" textAnchor="middle" fill="#34d399" fontSize="10.5" fontWeight="bold">L1 Near Cache</text>
                 <text x="55" y="105" textAnchor="middle" fill="#cbd5e1" fontSize="6">9,900 reads hit (0ms)</text>
 
                 {/* Replicated Redis Shards */}

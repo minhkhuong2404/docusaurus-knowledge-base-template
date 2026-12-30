@@ -90,3 +90,12 @@ public void processPayment(PaymentEvent event) {
 ### Q: Why is idempotency critical when using parallel or async processing?
 
 > With parallel processing, crashes during a rebalance or between processing and committing can cause messages to be replayed. Without idempotent downstream systems, this leads to duplicate state (double charges, duplicate records). Always use unique constraints, upserts, or deduplication checks.
+
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [Message Ordering with Partition Keys](/technical-knowledge/kafka/advanced/order-messages)
+- [Kafka Partitioning Strategies & Best Practices](/technical-knowledge/kafka/core/kafka-partitioning-strategies)

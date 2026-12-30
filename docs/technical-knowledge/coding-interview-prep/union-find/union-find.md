@@ -200,3 +200,11 @@ public List<List<String>> accountsMerge(List<List<String>> accounts) {
 |---|---|---|
 | 685 | [Redundant Connection II](https://leetcode.com/problems/redundant-connection-ii/) | Directed graph cycle |
 | 952 | [Largest Component Size by Common Factor](https://leetcode.com/problems/largest-component-size-by-common-factor/) | Factor union |
+
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [Week 18: Disjoint Set Union (Union-Find)](/technical-knowledge/dsa/week-18-disjoint-set-union)

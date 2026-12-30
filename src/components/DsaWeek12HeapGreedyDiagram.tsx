@@ -55,7 +55,7 @@ export default function DsaWeek12HeapGreedyDiagram(): React.JSX.Element {
             <g key={`hp-${i}`} transform={`translate(${n.x}, ${n.y})`}>
               <circle r="20" fill={i === 0 ? 'rgba(249,115,22,0.3)' : 'rgba(255,255,255,0.04)'} stroke={i === 0 ? '#f97316' : '#38bdf8'} strokeWidth="2" />
               <text textAnchor="middle" dy="5" fill="#ffffff" fontSize="13" fontWeight="700">{n.val}</text>
-              <text x="0" y="32" textAnchor="middle" fill="#64748b" fontSize="9">idx={i}</text>
+              <text x="0" y="32" textAnchor="middle" fill="#94a3b8" fontSize="10.5">idx={i}</text>
             </g>
           ))}
         </svg>

@@ -181,15 +181,9 @@ export default function JavaReadWriteLockConvoyDiagram({
               <div className="interactive-diagram-svg-wrapper interactive-diagram-grid-bg" style={{ borderRadius: '10px', overflow: 'hidden', border: '1px solid rgba(255,255,255,0.08)' }}>
                 <svg viewBox="0 0 560 280" style={{ width: '100%', height: 'auto', display: 'block' }}>
                   <defs>
-                    <marker id="lc-arr-green" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-                      <path d="M0,0 L0,6 L7,3 z" fill="#34d399" />
-                    </marker>
-                    <marker id="lc-arr-red" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-                      <path d="M0,0 L0,6 L7,3 z" fill="#f87171" />
-                    </marker>
-                    <marker id="lc-arr-amber" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-                      <path d="M0,0 L0,6 L7,3 z" fill="#fbbf24" />
-                    </marker>
+                    <marker id="lc-arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#34d399" /></marker>
+                    <marker id="lc-arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#f87171" /></marker>
+                    <marker id="lc-arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#fbbf24" /></marker>
                   </defs>
 
                   {/* Lock Box */}
@@ -198,18 +192,18 @@ export default function JavaReadWriteLockConvoyDiagram({
                   <text x="447" y="72" fill="#34d399" fontSize="10" textAnchor="middle">
                     ReadLock Count: {convoyStep < 4 ? '1 (Thread R1)' : '200'}
                   </text>
-                  <text x="447" y="90" fill="#fbbf24" fontSize="9.5" textAnchor="middle">
+                  <text x="447" y="90" fill="#fbbf24" fontSize="10.5" textAnchor="middle">
                     Owner in jstack: NONE (Shared)
                   </text>
-                  <text x="447" y="108" fill="#f87171" fontSize="9.5" fontWeight="600" textAnchor="middle">
+                  <text x="447" y="108" fill="#f87171" fontSize="10.5" fontWeight="600" textAnchor="middle">
                     AQS Queue Length: {convoyStep === 0 ? 0 : convoyStep === 1 ? 1 : convoyStep < 4 ? 201 : 0}
                   </text>
 
                   {/* Reader R1 (Slow Socket) */}
                   <rect x="25" y="35" width="195" height="65" rx="8" fill="rgba(15,23,42,0.9)" stroke={convoyStep < 4 ? '#f97316' : '#34d399'} strokeWidth="1.5" />
                   <text x="122" y="55" fill="#ffffff" fontSize="10.5" fontWeight="700" textAnchor="middle">Thread R1 (config-sync)</text>
-                  <text x="122" y="73" fill="#f97316" fontSize="9.5" textAnchor="middle">SocketDispatcher.write0()</text>
-                  <text x="122" y="89" fill="#94a3b8" fontSize="9" textAnchor="middle">5MB TCP Write @ 250KB/s = 20s</text>
+                  <text x="122" y="73" fill="#f97316" fontSize="10.5" textAnchor="middle">SocketDispatcher.write0()</text>
+                  <text x="122" y="89" fill="#94a3b8" fontSize="10.5" textAnchor="middle">5MB TCP Write @ 250KB/s = 20s</text>
 
                   {/* Flowing path R1 -> Lock */}
                   <path
@@ -220,7 +214,7 @@ export default function JavaReadWriteLockConvoyDiagram({
                     className="interactive-diagram-flowing-path"
                     markerEnd={convoyStep < 4 ? 'url(#lc-arr-red)' : 'url(#lc-arr-green)'}
                   />
-                  <text x="287" y="59" fill={convoyStep < 4 ? '#f87171' : '#34d399'} fontSize="9" fontWeight="700" textAnchor="middle">
+                  <text x="287" y="59" fill={convoyStep < 4 ? '#f87171' : '#34d399'} fontSize="10.5" fontWeight="700" textAnchor="middle">
                     {convoyStep < 4 ? 'Holds ReadLock 20s' : 'Released'}
                   </text>
 
@@ -242,8 +236,8 @@ export default function JavaReadWriteLockConvoyDiagram({
                     strokeWidth="1.5"
                   />
                   <text x="112" y="196" fill="#fbbf24" fontSize="10" fontWeight="700" textAnchor="middle">HEAD: Writer W</text>
-                  <text x="112" y="212" fill="#e2e8f0" fontSize="9" textAnchor="middle">config-reload (WriteLock)</text>
-                  <text x="112" y="226" fill="#94a3b8" fontSize="8.5" textAnchor="middle">
+                  <text x="112" y="212" fill="#e2e8f0" fontSize="10.5" textAnchor="middle">config-reload (WriteLock)</text>
+                  <text x="112" y="226" fill="#94a3b8" fontSize="10.5" textAnchor="middle">
                     {convoyStep === 0 ? 'Not arrived' : convoyStep < 4 ? 'WAITING (parking)' : 'Done (5ms)'}
                   </text>
 
@@ -271,12 +265,12 @@ export default function JavaReadWriteLockConvoyDiagram({
                   <text x="383" y="196" fill={convoyStep >= 2 && convoyStep < 4 ? '#f87171' : '#34d399'} fontSize="10" fontWeight="700" textAnchor="middle">
                     Incoming Readers R2 .. R200 (http-exec-*)
                   </text>
-                  <text x="383" y="212" fill="#e2e8f0" fontSize="9" textAnchor="middle">
+                  <text x="383" y="212" fill="#e2e8f0" fontSize="10.5" textAnchor="middle">
                     {convoyStep >= 2 && convoyStep < 4
                       ? 'BLOCKED BEHIND WRITER W! (Convoy Effect)'
                       : 'Acquire Shared ReadLock Immediately'}
                   </text>
-                  <text x="383" y="226" fill="#94a3b8" fontSize="8.5" textAnchor="middle">
+                  <text x="383" y="226" fill="#94a3b8" fontSize="10.5" textAnchor="middle">
                     Tomcat Pool: {curStep.poolUsed} / 200 Threads Occupied
                   </text>
                 </svg>
@@ -342,29 +336,25 @@ export default function JavaReadWriteLockConvoyDiagram({
               <div className="interactive-diagram-svg-wrapper interactive-diagram-grid-bg" style={{ borderRadius: '10px', overflow: 'hidden', border: '1px solid rgba(255,255,255,0.08)' }}>
                 <svg viewBox="0 0 540 240" style={{ width: '100%', height: 'auto', display: 'block' }}>
                   <defs>
-                    <marker id="own-arr-ok" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-                      <path d="M0,0 L0,6 L7,3 z" fill="#34d399" />
-                    </marker>
-                    <marker id="own-arr-err" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-                      <path d="M0,0 L0,6 L7,3 z" fill="#f87171" />
-                    </marker>
+                    <marker id="own-arr-ok" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#34d399" /></marker>
+                    <marker id="own-arr-err" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#f87171" /></marker>
                   </defs>
 
                   {/* Step 1: outer() */}
                   <rect x="20" y="35" width="135" height="65" rx="8" fill="rgba(15,23,42,0.9)" stroke="#38bdf8" strokeWidth="1.5" />
                   <text x="87" y="58" fill="#ffffff" fontSize="10.5" fontWeight="700" textAnchor="middle">1. outer() Lock</text>
-                  <text x="87" y="75" fill="#38bdf8" fontSize="9.5" textAnchor="middle">Thread-1 Acquires</text>
-                  <text x="87" y="90" fill="#94a3b8" fontSize="8.5" textAnchor="middle">holdCount = 1</text>
+                  <text x="87" y="75" fill="#38bdf8" fontSize="10.5" textAnchor="middle">Thread-1 Acquires</text>
+                  <text x="87" y="90" fill="#94a3b8" fontSize="10.5" textAnchor="middle">holdCount = 1</text>
 
                   <path d="M 161 67 L 198 67" fill="none" stroke="#34d399" strokeWidth="2" className="interactive-diagram-flowing-path" markerEnd="url(#own-arr-ok)" />
 
                   {/* Step 2: inner() nested call */}
                   <rect x="206" y="35" width="145" height="65" rx="8" fill="rgba(15,23,42,0.9)" stroke={lockType === 'reentrant' ? '#34d399' : '#f87171'} strokeWidth="1.5" />
                   <text x="278" y="58" fill="#ffffff" fontSize="10.5" fontWeight="700" textAnchor="middle">2. inner() Re-Lock</text>
-                  <text x="278" y="75" fill={lockType === 'reentrant' ? '#34d399' : '#f87171'} fontSize="9.5" textAnchor="middle">
+                  <text x="278" y="75" fill={lockType === 'reentrant' ? '#34d399' : '#f87171'} fontSize="10.5" textAnchor="middle">
                     {lockType === 'reentrant' ? 'current == owner (OK)' : 'No Owner Check!'}
                   </text>
-                  <text x="278" y="90" fill="#94a3b8" fontSize="8.5" textAnchor="middle">
+                  <text x="278" y="90" fill="#94a3b8" fontSize="10.5" textAnchor="middle">
                     {lockType === 'reentrant' ? 'holdCount = 2' : 'SELF-DEADLOCK!'}
                   </text>
 
@@ -380,10 +370,10 @@ export default function JavaReadWriteLockConvoyDiagram({
                   {/* Step 3: Diagnostics */}
                   <rect x="400" y="35" width="120" height="65" rx="8" fill="rgba(15,23,42,0.9)" stroke="#a78bfa" strokeWidth="1.5" />
                   <text x="460" y="58" fill="#ffffff" fontSize="10.5" fontWeight="700" textAnchor="middle">3. jstack Dump</text>
-                  <text x="460" y="75" fill="#a78bfa" fontSize="9" textAnchor="middle">
+                  <text x="460" y="75" fill="#a78bfa" fontSize="10.5" textAnchor="middle">
                     {lockType === 'reentrant' ? 'Shows Owner Thread' : 'Owner: - None'}
                   </text>
-                  <text x="460" y="90" fill="#94a3b8" fontSize="8.5" textAnchor="middle">
+                  <text x="460" y="90" fill="#94a3b8" fontSize="10.5" textAnchor="middle">
                     {lockType === 'reentrant' ? 'Auto Cycle Detect' : 'Blind Hang'}
                   </text>
 
@@ -392,13 +382,13 @@ export default function JavaReadWriteLockConvoyDiagram({
                   <text x="35" y="152" fill="#38bdf8" fontSize="10.5" fontWeight="700">
                     The 4 Architectural Capabilities Enabled by Lock Ownership (exclusiveOwnerThread):
                   </text>
-                  <text x="35" y="172" fill="#e2e8f0" fontSize="9.5">
+                  <text x="35" y="172" fill="#e2e8f0" fontSize="10.5">
                     1. Reentrancy (Thread checks if it is already the owner and increments holdCount).
                   </text>
-                  <text x="35" y="188" fill="#e2e8f0" fontSize="9.5">
+                  <text x="35" y="188" fill="#e2e8f0" fontSize="10.5">
                     2. Thread Dump Blame (jstack -l prints exact owner thread &amp; stack line holding the lock).
                   </text>
-                  <text x="35" y="204" fill="#e2e8f0" fontSize="9.5">
+                  <text x="35" y="204" fill="#e2e8f0" fontSize="10.5">
                     3. Automatic JVM Deadlock Detection &amp; Condition.await() full holdCount save/restore.
                   </text>
                 </svg>
@@ -462,37 +452,31 @@ export default function JavaReadWriteLockConvoyDiagram({
             <div className="interactive-diagram-svg-wrapper interactive-diagram-grid-bg" style={{ borderRadius: '10px', overflow: 'hidden', border: '1px solid rgba(255,255,255,0.08)' }}>
               <svg viewBox="0 0 680 170" style={{ width: '100%', height: 'auto', display: 'block' }}>
                 <defs>
-                  <marker id="sl-arr-c" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-                    <path d="M0,0 L0,6 L7,3 z" fill="#38bdf8" />
-                  </marker>
-                  <marker id="sl-arr-g" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-                    <path d="M0,0 L0,6 L7,3 z" fill="#34d399" />
-                  </marker>
-                  <marker id="sl-arr-w" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-                    <path d="M0,0 L0,6 L7,3 z" fill="#fbbf24" />
-                  </marker>
+                  <marker id="sl-arr-c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38bdf8" /></marker>
+                  <marker id="sl-arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#34d399" /></marker>
+                  <marker id="sl-arr-w" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#fbbf24" /></marker>
                 </defs>
 
                 <rect x="20" y="45" width="140" height="70" rx="8" fill="rgba(15,23,42,0.9)" stroke="#38bdf8" strokeWidth="1.5" />
                 <text x="90" y="68" fill="#ffffff" fontSize="10.5" fontWeight="700" textAnchor="middle">1. tryOptimisticRead()</text>
-                <text x="90" y="85" fill="#38bdf8" fontSize="9.5" textAnchor="middle">Reads stamp (e.g. v=256)</text>
-                <text x="90" y="101" fill="#94a3b8" fontSize="8.5" textAnchor="middle">Zero CAS / Zero Cache Bouncing</text>
+                <text x="90" y="85" fill="#38bdf8" fontSize="10.5" textAnchor="middle">Reads stamp (e.g. v=256)</text>
+                <text x="90" y="101" fill="#94a3b8" fontSize="10.5" textAnchor="middle">Zero CAS / Zero Cache Bouncing</text>
 
                 <path d="M 166 80 L 204 80" fill="none" stroke="#38bdf8" strokeWidth="2" className="interactive-diagram-flowing-path" markerEnd="url(#sl-arr-c)" />
 
                 <rect x="212" y="45" width="140" height="70" rx="8" fill="rgba(15,23,42,0.9)" stroke="#a78bfa" strokeWidth="1.5" />
                 <text x="282" y="68" fill="#ffffff" fontSize="10.5" fontWeight="700" textAnchor="middle">2. Copy Primitives</text>
-                <text x="282" y="85" fill="#a78bfa" fontSize="9.5" textAnchor="middle">b = bid; a = ask;</text>
-                <text x="282" y="101" fill="#94a3b8" fontSize="8.5" textAnchor="middle">Local stack vars only!</text>
+                <text x="282" y="85" fill="#a78bfa" fontSize="10.5" textAnchor="middle">b = bid; a = ask;</text>
+                <text x="282" y="101" fill="#94a3b8" fontSize="10.5" textAnchor="middle">Local stack vars only!</text>
 
                 <path d="M 358 80 L 396 80" fill="none" stroke="#38bdf8" strokeWidth="2" className="interactive-diagram-flowing-path" markerEnd="url(#sl-arr-c)" />
 
                 <rect x="404" y="45" width="125" height="70" rx="8" fill="rgba(15,23,42,0.9)" stroke={stampedScenario === 'clean' ? '#34d399' : '#fbbf24'} strokeWidth="1.5" />
                 <text x="466" y="68" fill="#ffffff" fontSize="10.5" fontWeight="700" textAnchor="middle">3. validate(stamp)</text>
-                <text x="466" y="85" fill={stampedScenario === 'clean' ? '#34d399' : '#fbbf24'} fontSize="9.5" textAnchor="middle">
+                <text x="466" y="85" fill={stampedScenario === 'clean' ? '#34d399' : '#fbbf24'} fontSize="10.5" textAnchor="middle">
                   {stampedScenario === 'clean' ? 'stamp == 256 (TRUE)' : 'stamp != 258 (FALSE)'}
                 </text>
-                <text x="466" y="101" fill="#94a3b8" fontSize="8.5" textAnchor="middle">LoadFence + Version Check</text>
+                <text x="466" y="101" fill="#94a3b8" fontSize="10.5" textAnchor="middle">LoadFence + Version Check</text>
 
                 <path
                   d="M 535 80 L 568 80"
@@ -507,10 +491,10 @@ export default function JavaReadWriteLockConvoyDiagram({
                 <text x="621" y="68" fill="#ffffff" fontSize="10" fontWeight="700" textAnchor="middle">
                   {stampedScenario === 'clean' ? '4. Return Fast' : '4. Fallback'}
                 </text>
-                <text x="621" y="85" fill={stampedScenario === 'clean' ? '#34d399' : '#fbbf24'} fontSize="9" textAnchor="middle">
+                <text x="621" y="85" fill={stampedScenario === 'clean' ? '#34d399' : '#fbbf24'} fontSize="10.5" textAnchor="middle">
                   {stampedScenario === 'clean' ? 'return a - b' : 'sl.readLock()'}
                 </text>
-                <text x="621" y="101" fill="#94a3b8" fontSize="8" textAnchor="middle">
+                <text x="621" y="101" fill="#94a3b8" fontSize="10.5" textAnchor="middle">
                   {stampedScenario === 'clean' ? 'No Lock Acquired' : 'Pessimistic Retry'}
                 </text>
               </svg>

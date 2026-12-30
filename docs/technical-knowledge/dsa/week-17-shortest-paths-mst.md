@@ -37,7 +37,6 @@ This week introduces **Weighted Graphs**. You will master two of the most famous
 
 <DsaWeek17ShortestPathMstDiagram />
 
-
 ### 2.1 Mental Model: Why BFS Breaks on Weighted Graphs
 
 BFS finds the shortest path by treating every edge as having cost 1. It works perfectly on unweighted graphs because expanding level-by-level guarantees the minimum number of hops.
@@ -1249,3 +1248,15 @@ for (int d : dist) {
 }
 int maxDist = Arrays.stream(dist).max().getAsInt();
 ```
+
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [BFS (Breadth-First Search)](/technical-knowledge/coding-interview-prep/bfs/)
+- [DFS (Depth-First Search)](/technical-knowledge/coding-interview-prep/dfs/)
+- [Graph](/technical-knowledge/coding-interview-prep/graph/)
+- [Week 7: Graph Foundations](/technical-knowledge/dsa/week-7-graph-foundations)
+- [Week 8: Advanced Graph Concepts](/technical-knowledge/dsa/week-8-advanced-graph-concepts)

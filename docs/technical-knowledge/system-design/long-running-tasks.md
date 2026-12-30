@@ -1009,3 +1009,17 @@ When asked to design an async job processing or background task system, immediat
 - [Message Queues](./message-queues.md) — Kafka, SQS, RabbitMQ comparisons for job queues
 - [Transactional Outbox Pattern](./outbox-pattern.md) — Reliable job submission as an event
 - [Saga Pattern](./saga-pattern.md) — When a "job" is a multi-step distributed workflow
+
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [Database Patterns for Microservices](/technical-knowledge/database/database-patterns-microservices)
+- [Data-Driven vs Event-Driven Architecture: Deep Dive & Decision Framework](/technical-knowledge/system-design/data-driven-vs-event-driven)
+- [Distributed Transactions: 2PC vs. Saga Pattern](/technical-knowledge/system-design/distributed-transactions)
+- [Transactional Outbox Pattern](/technical-knowledge/system-design/outbox-pattern)
+- [Saga Pattern (Distributed Workflows)](/technical-knowledge/system-design/saga-pattern)
+- [Temporal & Durable Execution in System Design Interviews](/technical-knowledge/system-design/temporal-durable-execution)
+- [Two-Phase Commit (2PC) & Three-Phase Commit (3PC)](/technical-knowledge/system-design/two-phase-commit)

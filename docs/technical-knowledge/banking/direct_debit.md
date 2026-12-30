@@ -6,6 +6,8 @@ sidebar_position: 8
 description: Complete guide to direct debit in Australia — BECS DDR vs PayTo, mandate management, dishonour/return codes, timing, and engineering patterns.
 tags: [banking, direct-debit, becs, payto, mandate, ddr, dishonour]
 ---
+import InteractiveFlowDiagram from '@site/src/components/InteractiveFlowDiagram';
+
 
 # 🔁 Direct Debit — Pull Payment Mechanics
 
@@ -86,48 +88,21 @@ Unlike credit transfers where the debtor pushes funds, direct debit authorises a
 
 ### BECS DDR Mandate Lifecycle
 
-```
-Payer completes paper/digital DDR form
-         │
-         ▼
-Creditor holds mandate (no central registry)
-         │
-         ▼
-Creditor submits debit instruction via DE file
-         │
-         ▼
-Payer's bank processes debit (no mandate validation — trust model)
-         │
-         ▼
-If invalid: bank returns dishonour code
-```
+<InteractiveFlowDiagram
+  title={"BECS DDR Mandate Lifecycle"}
+  variant={"hierarchy"}
+  nodes={[{"label":"Payer completes paper/digital DDR form"},{"label":"Creditor holds mandate","sub":"no central registry","detail":"Creditor holds mandate (no central registry)"},{"label":"Creditor submits debit instruction via DE file"},{"label":"Payer's bank processes debit (no mandate validation","sub":"trust model)","detail":"Payer's bank processes debit (no mandate validation — trust model)"},{"label":"If invalid: bank returns dishonour code"}]}
+/>
 
 > ⚠️ **BECS DDR weakness:** There is no real-time mandate validation. A creditor can submit a debit even if the customer never authorised it. The customer must catch this and dispute it.
 
 ### PayTo Mandate Lifecycle
 
-```
-Creditor creates mandate request via PayTo API
-         │
-         ▼
-Mandate Management Service (MMS) routes to payer's bank
-         │
-         ▼
-Payer reviews and approves mandate in internet banking
-         │
-         ▼ (or rejects → mandate REJECTED)
-Mandate ACTIVE in MMS
-         │
-         ▼
-Creditor submits payment initiation against mandate
-         │
-         ▼
-Payer's bank validates mandate (real-time MMS lookup)
-         │
-         ▼
-If valid → NPP payment processes instantly
-If invalid → payment rejected with reason code
-```
+<InteractiveFlowDiagram
+  title={"PayTo Mandate Lifecycle"}
+  variant={"hierarchy"}
+  nodes={[{"label":"Creditor creates mandate request via PayTo API"},{"label":"Mandate Management Service (MMS) routes to payer's bank"},{"label":"Payer reviews and approves mandate in internet banking"},{"label":"(or rejects","sub":"mandate REJECTED)","detail":"(or rejects → mandate REJECTED)","level":3},{"label":"Mandate ACTIVE in MMS"},{"label":"Creditor submits payment initiation against mandate"},{"label":"Payer's bank validates mandate","sub":"real-time MMS lookup","detail":"Payer's bank validates mandate (real-time MMS lookup)"},{"label":"If valid","sub":"NPP payment processes instantly","detail":"If valid → NPP payment processes instantly"},{"label":"If invalid","sub":"payment rejected with reason code","detail":"If invalid → payment rejected with reason code"}]}
+/>
 
 #### PayTo Mandate States
 

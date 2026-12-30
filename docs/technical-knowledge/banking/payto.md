@@ -6,6 +6,8 @@ sidebar_position: 9
 description: Complete guide to PayTo — Australia's modern pull payment system built on NPP. Covers mandate lifecycle, payment initiation, PayID, agreement types, and engineering integration patterns.
 tags: [banking, payto, npp, mandate, direct-debit, pull-payment, mms]
 ---
+import InteractiveFlowDiagram from '@site/src/components/InteractiveFlowDiagram';
+
 
 # 🔗 PayTo — NPP-Based Pull Payments
 
@@ -45,21 +47,11 @@ The **MMS** is the central registry for all PayTo mandates in Australia. Every a
 
 ### Mandate Attributes
 
-```
-Mandate:
-├── mandateId (UUID — NPPA assigned)
-├── payerPayId or BSB/Account  (how payer is identified)
-├── payeeId / creditorId
-├── description (shown to customer)
-├── purpose (e.g. LOAN, UTILITY, SUBSCRIPTION)
-├── maximumAmount (optional per-transaction cap)
-├── frequency: ADHOC | DAILY | WEEKLY | FORTNIGHTLY | MONTHLY | ANNUAL
-├── startDate
-├── endDate (null = indefinite)
-├── firstPaymentDate (optional)
-├── lastPaymentDate (optional)
-└── status: CREATED | ACTIVE | PAUSED | CANCELLED | SUSPENDED | EXPIRED
-```
+<InteractiveFlowDiagram
+  title={"Mandate Attributes"}
+  variant={"hierarchy"}
+  nodes={[{"label":"Mandate:"},{"label":"mandateId (UUID","sub":"NPPA assigned)","detail":"mandateId (UUID — NPPA assigned)","level":1},{"label":"payerPayId or BSB/Account","sub":"how payer is identified","detail":"payerPayId or BSB/Account (how payer is identified)","level":1},{"label":"payeeId / creditorId","level":1},{"label":"description","sub":"shown to customer","detail":"description (shown to customer)","level":1},{"label":"purpose","sub":"e.g. LOAN, UTILITY, SUBSCRIPTION","detail":"purpose (e.g. LOAN, UTILITY, SUBSCRIPTION)","level":1},{"label":"maximumAmount","sub":"optional per-transaction cap","detail":"maximumAmount (optional per-transaction cap)","level":1},{"label":"frequency: ADHOC | DAILY | WEEKLY | FORTNIGHTLY | MONTHLY | ANNUAL","level":1},{"label":"startDate","detail":"startDate · Additional stages: endDate (null = indefinite) · firstPaymentDate (optional) · lastPaymentDate (optional) · status: CREATED | ACTIVE | PAUSED | CANCELLED | SUSPENDED | EXPIRED","level":1}]}
+/>
 
 ### Mandate Lifecycle
 
@@ -78,29 +70,11 @@ Mandate:
 
 Once a mandate is `ACTIVE`, the payee initiates individual payments:
 
-```
-Payee / Initiating Bank
-    │ Submit PayTo payment instruction (NPP pacs.008 with mandate reference)
-    ▼
-NPP Gateway
-    │ Route to Payer's Bank
-    ▼
-Payer's Bank
-    ├── Real-time MMS mandate lookup
-    ├── Validate: mandate ACTIVE? Amount ≤ max? Frequency within limits?
-    ├── Run fraud/sanctions checks
-    ├── Check balance
-    └── Debit payer account
-    │
-    ▼
-NPP Fast Settlement Service (FSS / RBA)
-    │ RTGS settlement — sub-second
-    ▼
-Payee's Bank
-    │ Credit payee account
-    ▼
-Payee notified (camt.054)
-```
+<InteractiveFlowDiagram
+  title={"Payment Initiation Flow"}
+  variant={"hierarchy"}
+  nodes={[{"label":"Payee / Initiating Bank"},{"label":"Submit PayTo payment instruction","sub":"NPP pacs.008 with mandate reference","detail":"Submit PayTo payment instruction (NPP pacs.008 with mandate reference)","level":2},{"label":"NPP Gateway"},{"label":"Route to Payer's Bank","level":2},{"label":"Payer's Bank"},{"label":"Real-time MMS mandate lookup","level":2},{"label":"Validate: mandate ACTIVE? Amount ≤ max? Frequency within limits?","level":2},{"label":"Run fraud/sanctions checks","level":2},{"label":"Check balance","detail":"Check balance · Additional stages: Debit payer account · NPP Fast Settlement Service (FSS / RBA) · RTGS settlement — sub-second · Payee's Bank · Credit payee account · Payee notified (camt.054)","level":2}]}
+/>
 
 ---
 

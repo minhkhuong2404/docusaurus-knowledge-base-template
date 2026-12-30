@@ -171,3 +171,16 @@ To prevent anomalies like Write Skew, PostgreSQL tracks read dependencies using 
 > **Principal Architect Mandate**:
 > The `could not serialize access due to read/write dependencies` error is **NOT A BUG**. It is the necessary mathematical trade-off for non-blocking serializability.
 > Any application operating under PostgreSQL `SERIALIZABLE` **must encapsulate database operations in an automated retry loop**.
+
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [Database ACID Properties](/technical-knowledge/database/acid)
+- [Database Isolation Levels — How to Get It Right](/technical-knowledge/database/isolation-levels)
+- [How Long Transactions Kill Services: Undo Log Bloat, Rollback Traps & The MDL Cascade](/technical-knowledge/database/long-transactions-undo-mdl-meltdown)
+- [Why You Deadlock Touching Only 1 Row: Gap Locks & The 3 Access Paths of WHERE](/technical-knowledge/database/mysql-deadlocks-gap-locks-internals)
+- [Optimistic vs Pessimistic Locking: Lock Lifespans & Why 'Retry on Conflict' Destroys Flash Sales](/technical-knowledge/database/optimistic-vs-pessimistic-lock-deep-dive)
+- [Transactions & Concurrency Control](/technical-knowledge/database/transactions-concurrency)

@@ -92,3 +92,13 @@ props.put(ProducerConfig.MAX_IN_FLIGHT_REQUESTS_PER_CONNECTION, 5);
 - [Producer Acknowledgements (`acks`)](./producer-acks.md)
 - [Producer Transactions & 2PC](./producer-transactions.md)
 - [Kafka Exactly-Once Semantics (EOS)](../advanced/exactly-once.md)
+
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [Deduplication in Distributed Messaging — Kafka, Kafka Streams, RabbitMQ, SQS, Redis](/technical-knowledge/kafka/advanced/exactly-once-vs-dedup)
+- [Kafka Exactly-Once Semantics (EOS)](/technical-knowledge/kafka/advanced/kafka-exactly-once)
+- [Producer Transactions](/technical-knowledge/kafka/producer/producer-transactions)

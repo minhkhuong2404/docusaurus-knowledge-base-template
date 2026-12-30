@@ -76,26 +76,22 @@ export default function TorCircuitDiagram(): React.JSX.Element {
             <div style={{ backgroundColor: 'var(--ifm-card-background-color, #f7fdf9)', borderRadius: '10px', padding: '14px', border: '1px solid rgba(152, 162, 179, 0.3)', marginBottom: '14px' }}>
               <svg viewBox="0 0 860 200" width="100%" height="auto" style={{ overflow: 'visible' }}>
                 <defs>
-                  <marker id="tor-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-                    <path d="M 0 1 L 9 5 L 0 9 z" fill="#8b5cf6" />
-                  </marker>
-                  <marker id="exit-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-                    <path d="M 0 1 L 9 5 L 0 9 z" fill="#10b981" />
-                  </marker>
+                  <marker id="tor-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#8b5cf6" /></marker>
+                  <marker id="exit-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#10b981" /></marker>
                 </defs>
 
                 {/* Tor Client */}
                 <g transform="translate(10, 45)">
                   <rect width="140" height="95" rx="8" fill="var(--ifm-background-color, #ffffff)" stroke="#0ea5e9" strokeWidth="2"/>
                   <text x="70" y="24" textAnchor="middle" fill="var(--ifm-color-content)" fontWeight="700" fontSize="12">Tor Client</text>
-                  <text x="70" y="42" textAnchor="middle" fill="#64748b" fontSize="10">Local Proxy (:9050)</text>
+                  <text x="70" y="42" textAnchor="middle" fill="#94a3b8" fontSize="10">Local Proxy (:9050)</text>
                   <rect x="10" y="52" width="120" height="32" rx="4" fill="rgba(14, 165, 233, 0.1)"/>
-                  <text x="70" y="66" textAnchor="middle" fill="#0284c7" fontSize="9" fontWeight="600">Holds 3 Keys:</text>
-                  <text x="70" y="78" textAnchor="middle" fill="#0284c7" fontSize="8" fontFamily="monospace">K_G, K_M, K_E</text>
+                  <text x="70" y="66" textAnchor="middle" fill="#0284c7" fontSize="10.5" fontWeight="600">Holds 3 Keys:</text>
+                  <text x="70" y="78" textAnchor="middle" fill="#0284c7" fontSize="10.5" fontFamily="monospace">K_G, K_M, K_E</text>
                 </g>
 
                 {/* Arrow 1: TLS 1 */}
-                <path d="M 154 90 L 206 90" fill="none" stroke="#8b5cf6" strokeWidth="2.5" markerEnd="url(#tor-arrow)" />
+                <path d="M 154 90 L 206 90" fill="none" stroke="#8b5cf6" strokeWidth="2.5" markerEnd="url(#tor-arrow)"  className="interactive-diagram-flowing-path"/>
 
                 {/* Guard Node */}
                 <g transform="translate(210, 45)">
@@ -103,12 +99,12 @@ export default function TorCircuitDiagram(): React.JSX.Element {
                   <text x="70" y="24" textAnchor="middle" fill="var(--ifm-color-content)" fontWeight="700" fontSize="12">Guard / Entry Relay</text>
                   <text x="70" y="42" textAnchor="middle" fill="#6b21a8" fontSize="10">Long-Term Pinned</text>
                   <rect x="10" y="52" width="120" height="32" rx="4" fill="rgba(139, 92, 246, 0.1)"/>
-                  <text x="70" y="66" textAnchor="middle" fill="#4c1d95" fontSize="9">Knows: Client IP</text>
-                  <text x="70" y="78" textAnchor="middle" fill="#4c1d95" fontSize="9">Blind To: Destination</text>
+                  <text x="70" y="66" textAnchor="middle" fill="#4c1d95" fontSize="10.5">Knows: Client IP</text>
+                  <text x="70" y="78" textAnchor="middle" fill="#4c1d95" fontSize="10.5">Blind To: Destination</text>
                 </g>
 
                 {/* Arrow 2: TLS 2 */}
-                <path d="M 354 90 L 406 90" fill="none" stroke="#8b5cf6" strokeWidth="2.5" markerEnd="url(#tor-arrow)" />
+                <path d="M 354 90 L 406 90" fill="none" stroke="#8b5cf6" strokeWidth="2.5" markerEnd="url(#tor-arrow)"  className="interactive-diagram-flowing-path"/>
 
                 {/* Middle Node */}
                 <g transform="translate(410, 45)">
@@ -116,12 +112,12 @@ export default function TorCircuitDiagram(): React.JSX.Element {
                   <text x="70" y="24" textAnchor="middle" fill="var(--ifm-color-content)" fontWeight="700" fontSize="12">Middle Relay</text>
                   <text x="70" y="42" textAnchor="middle" fill="#92400e" fontSize="10">Random Transit</text>
                   <rect x="10" y="52" width="120" height="32" rx="4" fill="rgba(245, 158, 11, 0.1)"/>
-                  <text x="70" y="66" textAnchor="middle" fill="#78350f" fontSize="9">Sees: Guard &amp; Exit IP</text>
-                  <text x="70" y="78" textAnchor="middle" fill="#78350f" fontSize="9">Blind To: Client &amp; Dest</text>
+                  <text x="70" y="66" textAnchor="middle" fill="#78350f" fontSize="10.5">Sees: Guard &amp; Exit IP</text>
+                  <text x="70" y="78" textAnchor="middle" fill="#78350f" fontSize="10.5">Blind To: Client &amp; Dest</text>
                 </g>
 
                 {/* Arrow 3: TLS 3 */}
-                <path d="M 554 90 L 606 90" fill="none" stroke="#8b5cf6" strokeWidth="2.5" markerEnd="url(#tor-arrow)" />
+                <path d="M 554 90 L 606 90" fill="none" stroke="#8b5cf6" strokeWidth="2.5" markerEnd="url(#tor-arrow)"  className="interactive-diagram-flowing-path"/>
 
                 {/* Exit Node */}
                 <g transform="translate(610, 45)">
@@ -129,18 +125,18 @@ export default function TorCircuitDiagram(): React.JSX.Element {
                   <text x="70" y="24" textAnchor="middle" fill="var(--ifm-color-content)" fontWeight="700" fontSize="12">Exit Relay</text>
                   <text x="70" y="42" textAnchor="middle" fill="#b91c1c" fontSize="10">Egress Gateway</text>
                   <rect x="10" y="52" width="120" height="32" rx="4" fill="rgba(239, 68, 68, 0.1)"/>
-                  <text x="70" y="66" textAnchor="middle" fill="#7f1d1d" fontSize="9">Knows: Destination</text>
-                  <text x="70" y="78" textAnchor="middle" fill="#7f1d1d" fontSize="9">Blind To: Client IP</text>
+                  <text x="70" y="66" textAnchor="middle" fill="#7f1d1d" fontSize="10.5">Knows: Destination</text>
+                  <text x="70" y="78" textAnchor="middle" fill="#7f1d1d" fontSize="10.5">Blind To: Client IP</text>
                 </g>
 
                 {/* Arrow 4: Egress to Target */}
-                <path d="M 754 90 L 786 90" fill="none" stroke="#10b981" strokeWidth="2.5" markerEnd="url(#exit-arrow)" />
+                <path d="M 754 90 L 786 90" fill="none" stroke="#10b981" strokeWidth="2.5" markerEnd="url(#exit-arrow)"  className="interactive-diagram-flowing-path"/>
 
                 {/* Web Target */}
                 <g transform="translate(790, 55)">
                   <circle cx="35" cy="35" r="30" fill="var(--ifm-background-color, #ffffff)" stroke="#10b981" strokeWidth="2"/>
                   <text x="35" y="32" textAnchor="middle" fill="var(--ifm-color-content)" fontSize="10" fontWeight="700">Target</text>
-                  <text x="35" y="46" textAnchor="middle" fill="#15803d" fontSize="9">Web Server</text>
+                  <text x="35" y="46" textAnchor="middle" fill="#15803d" fontSize="10.5">Web Server</text>
                 </g>
               </svg>
             </div>

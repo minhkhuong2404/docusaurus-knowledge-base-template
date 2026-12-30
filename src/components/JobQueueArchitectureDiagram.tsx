@@ -93,9 +93,7 @@ export default function JobQueueArchitectureDiagram(): React.JSX.Element {
         <div className="interactive-diagram-svg-wrapper interactive-diagram-grid-bg">
           <svg viewBox="0 0 340 300" className="interactive-diagram-svg">
             <defs>
-              <marker id="job-arr" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                <path d="M 0 1 L 10 5 L 0 9 z" fill="none" stroke="rgba(148,163,184,0.5)" strokeWidth="1.5" />
-              </marker>
+              <marker id="job-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="none" /></marker>
             </defs>
 
             {/* Paths */}
@@ -124,7 +122,7 @@ export default function JobQueueArchitectureDiagram(): React.JSX.Element {
               <rect x="20" y="20" width="100" height="30" rx="5"
                     fill={selectedNode === 'API' ? 'rgba(56,189,248,0.15)' : 'rgba(15,23,42,0.6)'}
                     stroke={selectedNode === 'API' ? '#38bdf8' : 'rgba(255,255,255,0.08)'} strokeWidth="1.5" style={{ transition: 'all 0.2s' }} />
-              <text x="70" y="38" textAnchor="middle" fill="#38bdf8" fontSize="9.5" fontWeight="800">
+              <text x="70" y="38" textAnchor="middle" fill="#38bdf8" fontSize="10.5" fontWeight="800">
                 API Server
               </text>
             </g>
@@ -134,7 +132,7 @@ export default function JobQueueArchitectureDiagram(): React.JSX.Element {
               <rect x="20" y="90" width="100" height="30" rx="5"
                     fill={selectedNode === 'DB' ? 'rgba(52,211,153,0.15)' : 'rgba(15,23,42,0.6)'}
                     stroke={selectedNode === 'DB' ? '#34d399' : 'rgba(255,255,255,0.08)'} strokeWidth="1.5" style={{ transition: 'all 0.2s' }} />
-              <text x="70" y="108" textAnchor="middle" fill="#34d399" fontSize="9.5" fontWeight="800">
+              <text x="70" y="108" textAnchor="middle" fill="#34d399" fontSize="10.5" fontWeight="800">
                 Metadata DB
               </text>
             </g>
@@ -144,7 +142,7 @@ export default function JobQueueArchitectureDiagram(): React.JSX.Element {
               <rect x="220" y="20" width="100" height="30" rx="5"
                     fill={selectedNode === 'QUEUE' ? 'rgba(251,191,36,0.15)' : 'rgba(15,23,42,0.6)'}
                     stroke={selectedNode === 'QUEUE' ? '#fbbf24' : 'rgba(255,255,255,0.08)'} strokeWidth="1.5" style={{ transition: 'all 0.2s' }} />
-              <text x="270" y="38" textAnchor="middle" fill="#fbbf24" fontSize="9.5" fontWeight="800">
+              <text x="270" y="38" textAnchor="middle" fill="#fbbf24" fontSize="10.5" fontWeight="800">
                 Message Queue
               </text>
             </g>
@@ -154,10 +152,10 @@ export default function JobQueueArchitectureDiagram(): React.JSX.Element {
               <rect x="220" y="90" width="100" height="40" rx="5"
                     fill={selectedNode === 'WORKER' ? 'rgba(167,135,250,0.15)' : 'rgba(15,23,42,0.6)'}
                     stroke={selectedNode === 'WORKER' ? '#a78bfa' : 'rgba(255,255,255,0.08)'} strokeWidth="1.5" style={{ transition: 'all 0.2s' }} />
-              <text x="270" y="110" textAnchor="middle" fill="#a78bfa" fontSize="9.5" fontWeight="800">
+              <text x="270" y="110" textAnchor="middle" fill="#a78bfa" fontSize="10.5" fontWeight="800">
                 Worker Pool
               </text>
-              <text x="270" y="121" textAnchor="middle" fill="#475569" fontSize="7" fontStyle="italic">
+              <text x="270" y="121" textAnchor="middle" fill="#cbd5e1" fontSize="7" fontStyle="italic">
                 Stateless Workers
               </text>
             </g>
@@ -167,7 +165,7 @@ export default function JobQueueArchitectureDiagram(): React.JSX.Element {
               <rect x="20" y="160" width="100" height="30" rx="5"
                     fill={selectedNode === 'REDIS' ? 'rgba(45,212,191,0.15)' : 'rgba(15,23,42,0.6)'}
                     stroke={selectedNode === 'REDIS' ? '#2dd4bf' : 'rgba(255,255,255,0.08)'} strokeWidth="1.5" style={{ transition: 'all 0.2s' }} />
-              <text x="70" y="178" textAnchor="middle" fill="#2dd4bf" fontSize="9.5" fontWeight="800">
+              <text x="70" y="178" textAnchor="middle" fill="#2dd4bf" fontSize="10.5" fontWeight="800">
                 Progress (Redis)
               </text>
             </g>
@@ -177,7 +175,7 @@ export default function JobQueueArchitectureDiagram(): React.JSX.Element {
               <rect x="220" y="170" width="100" height="30" rx="5"
                     fill={selectedNode === 'S3' ? 'rgba(248,113,113,0.15)' : 'rgba(15,23,42,0.6)'}
                     stroke={selectedNode === 'S3' ? '#f87171' : 'rgba(255,255,255,0.08)'} strokeWidth="1.5" style={{ transition: 'all 0.2s' }} />
-              <text x="270" y="188" textAnchor="middle" fill="#f87171" fontSize="9.5" fontWeight="800">
+              <text x="270" y="188" textAnchor="middle" fill="#f87171" fontSize="10.5" fontWeight="800">
                 Result Store (S3)
               </text>
             </g>

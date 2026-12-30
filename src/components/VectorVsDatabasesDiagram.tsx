@@ -306,9 +306,7 @@ export default function VectorVsDatabasesDiagram(): React.JSX.Element {
 
           <svg viewBox="0 0 780 180" className="interactive-diagram-svg" style={{ maxHeight: '200px' }}>
             <defs>
-              <marker id="arrow-flow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                <path d="M 0 1 L 10 5 L 0 9 z" fill={active.color} />
-              </marker>
+              <marker id="arrow-flow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill={active.color} /></marker>
               <filter id="glowAccent" x="-20%" y="-20%" width="140%" height="140%">
                 <feGaussianBlur stdDeviation="3" result="blur" />
                 <feComposite in="SourceGraphic" in2="blur" operator="over" />
@@ -376,7 +374,7 @@ export default function VectorVsDatabasesDiagram(): React.JSX.Element {
                   {active.querySteps[0].desc}
                 </div>
               </foreignObject>
-              <text x="195" y="94" textAnchor="end" fill={active.color} fontSize="9.5" fontWeight="700">
+              <text x="195" y="94" textAnchor="end" fill={active.color} fontSize="10.5" fontWeight="700">
                 {active.querySteps[0].metric}
               </text>
             </g>
@@ -405,7 +403,7 @@ export default function VectorVsDatabasesDiagram(): React.JSX.Element {
                   {active.querySteps[1].desc}
                 </div>
               </foreignObject>
-              <text x="195" y="94" textAnchor="end" fill={active.color} fontSize="9.5" fontWeight="700">
+              <text x="195" y="94" textAnchor="end" fill={active.color} fontSize="10.5" fontWeight="700">
                 {active.querySteps[1].metric}
               </text>
             </g>
@@ -434,7 +432,7 @@ export default function VectorVsDatabasesDiagram(): React.JSX.Element {
                   {active.querySteps[2].desc}
                 </div>
               </foreignObject>
-              <text x="165" y="94" textAnchor="end" fill={active.color} fontSize="9.5" fontWeight="700">
+              <text x="165" y="94" textAnchor="end" fill={active.color} fontSize="10.5" fontWeight="700">
                 {active.querySteps[2].metric}
               </text>
             </g>

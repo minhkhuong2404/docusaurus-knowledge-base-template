@@ -189,7 +189,7 @@ const PROTOCOLS: ProtocolInfo[] = [
     port: '80 (WS) / 443 (WSS)',
     transport: 'TCP',
     category: 'web',
-    color: '#0369a1',
+    color: '#38bdf8',
     badgeBg: '#e0f2fe',
     rfc: 'RFC 6455',
     tagline: 'Bidirectional, full-duplex persistent TCP connection over a single socket initiated via HTTP upgrade.',
@@ -216,7 +216,7 @@ const PROTOCOLS: ProtocolInfo[] = [
     port: '22 (TCP)',
     transport: 'TCP',
     category: 'remote_file',
-    color: '#475569',
+    color: '#94a3b8',
     badgeBg: '#f1f5f9',
     rfc: 'RFC 4251 / 4253',
     tagline: 'Encrypted network protocol for secure remote command-line login, tunneling, and file management.',
@@ -243,7 +243,7 @@ const PROTOCOLS: ProtocolInfo[] = [
     port: '21 (FTP Control), 20 (Data), 22 (SFTP)',
     transport: 'TCP',
     category: 'remote_file',
-    color: '#991b1b',
+    color: '#f87171',
     badgeBg: '#fee2e2',
     rfc: 'RFC 959 (FTP) / RFC 4251 (SFTP)',
     tagline: 'Legacy dual-port file transfer protocol vs modern SSH-subsystem secure file transfer.',
@@ -427,10 +427,10 @@ export default function ApplicationProtocolsDiagram(): React.JSX.Element {
             style={{
               padding: '6px 10px',
               borderRadius: '6px',
-              border: '1px solid #98A2B3',
-              background: '#ffffff',
+              border: '1px solid rgba(148, 163, 184, 0.28)',
+              background: '#111827',
               fontSize: '11.5px',
-              color: '#0f172a',
+              color: '#f8fafc',
               outline: 'none',
               minWidth: '200px',
             }}
@@ -457,7 +457,7 @@ export default function ApplicationProtocolsDiagram(): React.JSX.Element {
                   }}
                 >
                   <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '2px' }}>
-                    <span style={{ fontSize: '12px', fontWeight: 700, color: '#0f172a' }}>
+                    <span style={{ fontSize: '12px', fontWeight: 700, color: '#f8fafc' }}>
                       {p.name.split(' ')[0]}
                     </span>
                     <span
@@ -465,7 +465,7 @@ export default function ApplicationProtocolsDiagram(): React.JSX.Element {
                         fontSize: '9.5px',
                         fontWeight: 700,
                         color: p.color,
-                        background: '#ffffff',
+                        background: '#111827',
                         border: `1px solid ${p.color}40`,
                         padding: '1px 6px',
                         borderRadius: '4px',
@@ -474,7 +474,7 @@ export default function ApplicationProtocolsDiagram(): React.JSX.Element {
                       Port {p.port}
                     </span>
                   </div>
-                  <div style={{ fontSize: '10.5px', color: '#475569', lineHeight: 1.35, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                  <div style={{ fontSize: '10.5px', color: '#94a3b8', lineHeight: 1.35, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                     {p.tagline}
                   </div>
                 </div>
@@ -488,11 +488,11 @@ export default function ApplicationProtocolsDiagram(): React.JSX.Element {
           </div>
 
           {/* Right Column: Active Protocol Deep-Dive Panel */}
-          <div style={{ background: '#F7FDF9', border: '1px solid #98A2B3', borderRadius: '10px', padding: '14px' }}>
+          <div style={{ background: '#0c0e17', border: '1px solid rgba(148, 163, 184, 0.28)', borderRadius: '10px', padding: '14px' }}>
             {/* Title & Metadata Badges */}
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '6px', marginBottom: '8px' }}>
               <div>
-                <h4 style={{ margin: 0, fontSize: '14px', fontWeight: 700, color: '#0f172a' }}>
+                <h4 style={{ margin: 0, fontSize: '14px', fontWeight: 700, color: '#f8fafc' }}>
                   {activeProto.name}
                 </h4>
                 <div style={{ fontSize: '10px', color: '#64748b', marginTop: '2px' }}>
@@ -503,22 +503,22 @@ export default function ApplicationProtocolsDiagram(): React.JSX.Element {
                 <span style={{ background: activeProto.badgeBg, color: activeProto.color, fontSize: '10px', fontWeight: 700, padding: '2px 8px', borderRadius: '4px', border: `1px solid ${activeProto.color}30` }}>
                   Transport: {activeProto.transport}
                 </span>
-                <span style={{ background: '#F2F2F2', color: '#334155', fontSize: '10px', fontWeight: 700, padding: '2px 8px', borderRadius: '4px', border: '1px solid #D9D9D9' }}>
+                <span style={{ background: 'rgba(148, 163, 184, 0.14)', color: '#cbd5e1', fontSize: '10px', fontWeight: 700, padding: '2px 8px', borderRadius: '4px', border: '1px solid rgba(148, 163, 184, 0.22)' }}>
                   Port {activeProto.port}
                 </span>
               </div>
             </div>
 
-            <p style={{ fontSize: '12px', color: '#1e293b', lineHeight: 1.5, margin: '0 0 12px 0', fontStyle: 'italic' }}>
+            <p style={{ fontSize: '12px', color: '#e2e8f0', lineHeight: 1.5, margin: '0 0 12px 0', fontStyle: 'italic' }}>
               "{activeProto.tagline}"
             </p>
 
             {/* Core Mechanics */}
             <div style={{ marginBottom: '12px' }}>
-              <div style={{ fontSize: '10.5px', fontWeight: 700, color: '#475569', textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: '5px' }}>
+              <div style={{ fontSize: '10.5px', fontWeight: 700, color: '#94a3b8', textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: '5px' }}>
                 Core Protocol Mechanics
               </div>
-              <ul style={{ margin: 0, paddingLeft: '18px', fontSize: '11.5px', color: '#334155', lineHeight: 1.5 }}>
+              <ul style={{ margin: 0, paddingLeft: '18px', fontSize: '11.5px', color: '#cbd5e1', lineHeight: 1.5 }}>
                 {activeProto.mechanics.map((m, idx) => (
                   <li key={idx} style={{ marginBottom: '3px' }}>{m}</li>
                 ))}
@@ -526,13 +526,13 @@ export default function ApplicationProtocolsDiagram(): React.JSX.Element {
             </div>
 
             {/* Protocol Handshake / Lifecycle Flow */}
-            <div style={{ background: '#ffffff', border: '1px solid #D9D9D9', borderRadius: '8px', padding: '10px', marginBottom: '12px' }}>
+            <div style={{ background: '#111827', border: '1px solid rgba(148, 163, 184, 0.22)', borderRadius: '8px', padding: '10px', marginBottom: '12px' }}>
               <div style={{ fontSize: '10.5px', fontWeight: 700, color: activeProto.color, textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: '6px' }}>
                 Protocol Lifecycle &amp; Packet Flow
               </div>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '5px' }}>
                 {activeProto.flowSteps.map((step, idx) => (
-                  <div key={idx} style={{ display: 'flex', alignItems: 'flex-start', gap: '8px', fontSize: '11px', color: '#1e293b' }}>
+                  <div key={idx} style={{ display: 'flex', alignItems: 'flex-start', gap: '8px', fontSize: '11px', color: '#e2e8f0' }}>
                     <span style={{ background: activeProto.color, color: '#ffffff', borderRadius: '50%', width: '16px', height: '16px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '9px', fontWeight: 700, flexShrink: 0, marginTop: '1px' }}>
                       {idx + 1}
                     </span>
@@ -544,7 +544,7 @@ export default function ApplicationProtocolsDiagram(): React.JSX.Element {
 
             {/* Production Gotcha Alert */}
             <div style={{ background: '#fee2e2', border: '1px solid #fca5a5', borderRadius: '8px', padding: '10px', marginBottom: '10px' }}>
-              <div style={{ fontSize: '10.5px', fontWeight: 700, color: '#991b1b', textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: '3px' }}>
+              <div style={{ fontSize: '10.5px', fontWeight: 700, color: '#f87171', textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: '3px' }}>
                 ⚠️ Production Gotcha &amp; Security Trap
               </div>
               <div style={{ fontSize: '11px', color: '#7f1d1d', lineHeight: 1.45 }}>

@@ -459,3 +459,16 @@ Next up: [Open/Closed Principle →](./open-closed)
 
 ### Q: How does SRP relate to observability?
 **A:** Focused components emit clearer logs/metrics per concern, making troubleshooting faster during incidents.
+
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [Design Principles (SOLID + More)](/technical-knowledge/low-level-design/oop/principles)
+- [Dependency Inversion Principle](/technical-knowledge/solid/dependency-inversion)
+- [Interface Segregation Principle](/technical-knowledge/solid/interface-segregation)
+- [Introduction to SOLID Principles](/technical-knowledge/solid)
+- [Liskov Substitution Principle](/technical-knowledge/solid/liskov-substitution)
+- [Open/Closed Principle](/technical-knowledge/solid/open-closed)

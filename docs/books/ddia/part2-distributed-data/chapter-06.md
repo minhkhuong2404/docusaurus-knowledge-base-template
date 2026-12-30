@@ -11,6 +11,8 @@ tags:
 - part2-distributed-data
 - chapter-06
 ---
+import InteractiveFlowDiagram from '@site/src/components/InteractiveFlowDiagram';
+
 # Chapter 6: Partitioning
 
 ## The Big Idea
@@ -75,10 +77,11 @@ Used by: Cassandra, MongoDB (hash sharding), Riak, Voldemort.
 
 Cassandra uses a hybrid: the **first column** is hashed (to select partition), the **remaining columns** form an SSTable-style sort key within the partition. This allows efficient range queries within one user's data:
 
-```
-PARTITION KEY: (user_id)          ← hashed to select node
-CLUSTERING KEY: (update_timestamp) ← sorted within partition
-```
+<InteractiveFlowDiagram
+  title={"Cassandra's Compound Primary Key"}
+  variant={"flow"}
+  nodes={[{"label":"PARTITION KEY: (user_id)","sub":"hashed to select node","detail":"PARTITION KEY: (user_id) ← hashed to select node"},{"label":"CLUSTERING KEY: (update_timestamp)","sub":"sorted within partition","detail":"CLUSTERING KEY: (update_timestamp) ← sorted within partition"}]}
+/>
 
 Query: "Give me the last 10 posts for user 42" — goes to one partition and does a range scan. Efficient!
 
@@ -102,15 +105,11 @@ Secondary indexes don't map neatly to partitions. Two main approaches:
 
 Each partition maintains its own secondary index — only covering documents in that partition.
 
-```
-Partition 0 (cars with id 0-499):
-  color:red → [id:12, id:58, id:100]
-  make:honda → [id:22, id:199]
-
-Partition 1 (cars with id 500-999):
-  color:red → [id:512, id:788]
-  make:honda → [id:600]
-```
+<InteractiveFlowDiagram
+  title={"Document-Based Partitioning (Local Indexes)"}
+  variant={"flow"}
+  nodes={[{"label":"Partition 0 (cars with id 0-499):"},{"label":"color:red","sub":"[id:12, id:58, id:100]","detail":"color:red → [id:12, id:58, id:100]"},{"label":"make:honda","sub":"[id:22, id:199]","detail":"make:honda → [id:22, id:199]"},{"label":"Partition 1 (cars with id 500-999):"},{"label":"color:red","sub":"[id:512, id:788]","detail":"color:red → [id:512, id:788]"},{"label":"make:honda","sub":"[id:600]","detail":"make:honda → [id:600]"}]}
+/>
 
 ✅ Simple writes — only update the local index
 ❌ **Scatter/gather reads** — a query for "red cars" must go to ALL partitions and merge results; prone to tail latency amplification
@@ -121,12 +120,11 @@ Used by: MongoDB, Cassandra, Riak, Elasticsearch, SolrCloud.
 
 One global index, also partitioned — but by the index term, not by document ID.
 
-```
-Index for 'color':
-  Partition 0: color:black → [car:id:523, car:id:904, ...]
-  Partition 1: color:red   → [car:id:12, car:id:512, ...]
-  Partition 2: color:white → [car:id:77, ...]
-```
+<InteractiveFlowDiagram
+  title={"Term-Based Partitioning (Global Indexes)"}
+  variant={"flow"}
+  nodes={[{"label":"Index for 'color':"},{"label":"Partition 0: color:black","sub":"[car:id:523, car:id:904, ...]","detail":"Partition 0: color:black → [car:id:523, car:id:904, ...]"},{"label":"Partition 1: color:red","sub":"[car:id:12, car:id:512, ...]","detail":"Partition 1: color:red → [car:id:12, car:id:512, ...]"},{"label":"Partition 2: color:white","sub":"[car:id:77, ...]","detail":"Partition 2: color:white → [car:id:77, ...]"}]}
+/>
 
 ✅ Reads are efficient — query goes to just the index partition(s) for the term
 ❌ Writes are slower — a single document write may update multiple index partitions

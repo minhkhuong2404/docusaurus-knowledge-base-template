@@ -6,6 +6,8 @@ sidebar_position: 3
 description: Overview of Bank Account Types.
 tags: [banking, account, types, bank]
 ---
+import InteractiveFlowDiagram from '@site/src/components/InteractiveFlowDiagram';
+
 
 # Bank Account Types
 
@@ -21,16 +23,11 @@ Banks offer a range of **account types** tailored to different customer needs �
 
 The **primary account for everyday banking** — deposits, withdrawals, and payments.
 
-```
-Characteristics:
-├── No restrictions on number of transactions
-├── Debit card and internet banking access
-├── Direct debit and credit authority
-├── BSB + Account Number (AU) / IBAN (international)
-├── Typically low or no interest
-├── May have monthly fee (waived on minimum balance)
-└── Used as: Debtor or Creditor account in payments
-```
+<InteractiveFlowDiagram
+  title={"Transaction / Current Account (Cheque Account)"}
+  variant={"hierarchy"}
+  nodes={[{"label":"Characteristics:"},{"label":"No restrictions on number of transactions","level":1},{"label":"Debit card and internet banking access","level":1},{"label":"Direct debit and credit authority","level":1},{"label":"BSB + Account Number (AU) / IBAN","sub":"international","detail":"BSB + Account Number (AU) / IBAN (international)","level":1},{"label":"Typically low or no interest","level":1},{"label":"May have monthly fee","sub":"waived on minimum balance","detail":"May have monthly fee (waived on minimum balance)","level":1},{"label":"Used as: Debtor or Creditor account in payments","level":1}]}
+/>
 
 **Payment types supported:** All — NPP, BECS, RTGS, SWIFT, BPAY, Direct Debit
 
@@ -38,15 +35,11 @@ Characteristics:
 
 An account designed to **accumulate funds** with interest.
 
-```
-Characteristics:
-├── Higher interest rate than transaction accounts
-├── May have withdrawal limits (e.g., 6 per month)
-├── Some restrict outbound payments (no direct debit allowed)
-├── Linked to transaction account for transfers
-├── Balance-dependent bonus interest tiers
-└── Term conditions may apply (e.g., no withdrawals for bonus)
-```
+<InteractiveFlowDiagram
+  title={"Savings Account"}
+  variant={"hierarchy"}
+  nodes={[{"label":"Characteristics:"},{"label":"Higher interest rate than transaction accounts","level":1},{"label":"May have withdrawal limits","sub":"e.g., 6 per month","detail":"May have withdrawal limits (e.g., 6 per month)","level":1},{"label":"Some restrict outbound payments","sub":"no direct debit allowed","detail":"Some restrict outbound payments (no direct debit allowed)","level":1},{"label":"Linked to transaction account for transfers","level":1},{"label":"Balance-dependent bonus interest tiers","level":1},{"label":"Term conditions may apply","sub":"e.g., no withdrawals for bonus","detail":"Term conditions may apply (e.g., no withdrawals for bonus)","level":1}]}
+/>
 
 **Important for payments:** Some savings accounts **cannot be the debtor account** for outgoing payments or direct debits.
 
@@ -54,15 +47,11 @@ Characteristics:
 
 Funds **locked in for a fixed term** at a fixed interest rate.
 
-```
-Characteristics:
-├── Fixed term: 1 month to 5 years
-├── Fixed interest rate agreed at opening
-├── Cannot withdraw before maturity without penalty
-├── Interest paid at maturity or periodically
-├── Automatically rolls over (or matures) at end of term
-└── Secure, APRA-guaranteed up to $250,000 (FCS)
-```
+<InteractiveFlowDiagram
+  title={"Term Deposit (Fixed Deposit)"}
+  variant={"hierarchy"}
+  nodes={[{"label":"Characteristics:"},{"label":"Fixed term: 1 month to 5 years","level":1},{"label":"Fixed interest rate agreed at opening","level":1},{"label":"Cannot withdraw before maturity without penalty","level":1},{"label":"Interest paid at maturity or periodically","level":1},{"label":"Automatically rolls over (or matures) at end of term","level":1},{"label":"Secure, APRA-guaranteed up to $250,000 (FCS)","level":1}]}
+/>
 
 **Payment relevance:** Cannot be used as source of funds for payments during the term.
 
@@ -143,17 +132,11 @@ Payment validation: Check available balance = Balance + Overdraft limit
 
 A single account has multiple balance views:
 
-```
-LEDGER BALANCE          All posted entries (booked)
-      │
-      - HOLDS / RESERVED  Funds reserved for pending authorisations
-      │
-      = AVAILABLE BALANCE  What the customer can actually spend
-      
-CLEARED BALANCE         Subset of ledger that has cleared (no reversal risk)
-
-VALUE-DATED BALANCE     Balance as of a specific value date (for interest)
-```
+<InteractiveFlowDiagram
+  title={"Account Balance Types"}
+  variant={"hierarchy"}
+  nodes={[{"label":"LEDGER BALANCE All posted entries","sub":"booked","detail":"LEDGER BALANCE All posted entries (booked)"},{"label":"HOLDS / RESERVED Funds reserved for pending authorisations","level":2},{"label":"= AVAILABLE BALANCE What the customer can actually spend","level":2},{"label":"CLEARED BALANCE Subset of ledger that has cleared","sub":"no reversal risk","detail":"CLEARED BALANCE Subset of ledger that has cleared (no reversal risk)"},{"label":"VALUE-DATED BALANCE Balance as of a specific value date","sub":"for interest","detail":"VALUE-DATED BALANCE Balance as of a specific value date (for interest)"}]}
+/>
 
 ```java
 @Entity

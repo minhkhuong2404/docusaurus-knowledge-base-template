@@ -176,27 +176,13 @@ export default function KnowledgeBaseHubDiagram(): React.JSX.Element {
           >
             <svg viewBox="0 0 595 270" style={{ width: '100%', height: 'auto', display: 'block' }}>
               <defs>
-                <marker id="hub-arr-cyan" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
-                  <path d="M0,0 L0,6 L6,3 z" fill="#38bdf8" />
-                </marker>
-                <marker id="hub-arr-amber" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
-                  <path d="M0,0 L0,6 L6,3 z" fill="#fbbf24" />
-                </marker>
-                <marker id="hub-arr-green" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
-                  <path d="M0,0 L0,6 L6,3 z" fill="#34d399" />
-                </marker>
-                <marker id="hub-arr-teal" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
-                  <path d="M0,0 L0,6 L6,3 z" fill="#2dd4bf" />
-                </marker>
-                <marker id="hub-arr-purple" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
-                  <path d="M0,0 L0,6 L6,3 z" fill="#a855f7" />
-                </marker>
-                <marker id="hub-arr-orange" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
-                  <path d="M0,0 L0,6 L6,3 z" fill="#f97316" />
-                </marker>
-                <marker id="hub-arr-pink" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
-                  <path d="M0,0 L0,6 L6,3 z" fill="#f472b6" />
-                </marker>
+                <marker id="hub-arr-cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38bdf8" /></marker>
+                <marker id="hub-arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#fbbf24" /></marker>
+                <marker id="hub-arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#34d399" /></marker>
+                <marker id="hub-arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2dd4bf" /></marker>
+                <marker id="hub-arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#a855f7" /></marker>
+                <marker id="hub-arr-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#f97316" /></marker>
+                <marker id="hub-arr-pink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#f472b6" /></marker>
               </defs>
 
               {/* Central Hub Root Node */}
@@ -230,7 +216,7 @@ export default function KnowledgeBaseHubDiagram(): React.JSX.Element {
                   y="52"
                   textAnchor="middle"
                   fill="var(--ifm-color-content-secondary)"
-                  fontSize="9.5"
+                  fontSize="10.5"
                   fontWeight="500"
                 >
                   Production Hub & Interactive Practice Platform
@@ -246,7 +232,7 @@ export default function KnowledgeBaseHubDiagram(): React.JSX.Element {
                 strokeWidth={selectedId === 'interview' ? 2 : 1.2}
                 strokeDasharray={selectedId === 'interview' ? '4 3' : 'none'}
                 markerEnd="url(#hub-arr-amber)"
-              />
+               className="interactive-diagram-flowing-path"/>
               <path
                 d="M 297 65 L 297 104"
                 fill="none"
@@ -254,7 +240,7 @@ export default function KnowledgeBaseHubDiagram(): React.JSX.Element {
                 strokeWidth={selectedId === 'dsa' ? 2 : 1.2}
                 strokeDasharray={selectedId === 'dsa' ? '4 3' : 'none'}
                 markerEnd="url(#hub-arr-green)"
-              />
+               className="interactive-diagram-flowing-path"/>
               <path
                 d="M 365 65 C 365 85, 482 85, 482 104"
                 fill="none"
@@ -262,7 +248,7 @@ export default function KnowledgeBaseHubDiagram(): React.JSX.Element {
                 strokeWidth={selectedId === 'banking' ? 2 : 1.2}
                 strokeDasharray={selectedId === 'banking' ? '4 3' : 'none'}
                 markerEnd="url(#hub-arr-teal)"
-              />
+               className="interactive-diagram-flowing-path"/>
 
               {/* Row 2 Conduits */}
               <path
@@ -272,7 +258,7 @@ export default function KnowledgeBaseHubDiagram(): React.JSX.Element {
                 strokeWidth={selectedId === 'ai-agents' ? 2 : 1.2}
                 strokeDasharray={selectedId === 'ai-agents' ? '4 3' : 'none'}
                 markerEnd="url(#hub-arr-purple)"
-              />
+               className="interactive-diagram-flowing-path"/>
               <path
                 d="M 297 168 L 297 184"
                 fill="none"
@@ -280,7 +266,7 @@ export default function KnowledgeBaseHubDiagram(): React.JSX.Element {
                 strokeWidth={selectedId === 'devops' ? 2 : 1.2}
                 strokeDasharray={selectedId === 'devops' ? '4 3' : 'none'}
                 markerEnd="url(#hub-arr-orange)"
-              />
+               className="interactive-diagram-flowing-path"/>
               <path
                 d="M 482 168 L 482 184"
                 fill="none"
@@ -288,7 +274,7 @@ export default function KnowledgeBaseHubDiagram(): React.JSX.Element {
                 strokeWidth={selectedId === 'books' ? 2 : 1.2}
                 strokeDasharray={selectedId === 'books' ? '4 3' : 'none'}
                 markerEnd="url(#hub-arr-pink)"
-              />
+               className="interactive-diagram-flowing-path"/>
 
               {/* Domain Nodes */}
               {DOMAIN_NODES.map((node) => {
@@ -336,7 +322,7 @@ export default function KnowledgeBaseHubDiagram(): React.JSX.Element {
                       x={node.x + 18}
                       y={node.y + 42}
                       fill="var(--ifm-color-content-secondary)"
-                      fontSize="9"
+                      fontSize="10.5"
                       fontWeight="500"
                     >
                       {node.subtitle}

@@ -8,6 +8,8 @@ tags:
 - clean-code
 - chapter-08-boundaries
 ---
+import InteractiveFlowDiagram from '@site/src/components/InteractiveFlowDiagram';
+
 # Chapter 8: Boundaries
 
 ## The Challenge at the Edge of Your System
@@ -94,11 +96,11 @@ Sometimes you need to write code that depends on a module that hasn't been built
 
 Define the interface you *wish* you had. Use it in your code. Write a fake/stub implementation for testing. When the real module is complete, write an Adapter that translates between your ideal interface and the real API.
 
-```
-Your Code → [Your Interface] → [Adapter] → [Real Third-Party API]
-                                    ↑
-                        Written when real API is available
-```
+<InteractiveFlowDiagram
+  title={"Using Code That Doesn't Exist Yet"}
+  variant={"flow"}
+  nodes={[{"label":"Your Code","detail":"Your Code → [Your Interface] → [Adapter] → [Real Third-Party API]"},{"label":"[Your Interface]","detail":"Your Code → [Your Interface] → [Adapter] → [Real Third-Party API]"},{"label":"[Adapter]","detail":"Your Code → [Your Interface] → [Adapter] → [Real Third-Party API]"},{"label":"[Real Third-Party API]","detail":"Your Code → [Your Interface] → [Adapter] → [Real Third-Party API]"},{"label":"Written when real API is available"}]}
+/>
 
 This keeps your code clean and testable while decoupling it from external dependencies.
 

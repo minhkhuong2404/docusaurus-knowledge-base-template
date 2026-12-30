@@ -693,3 +693,16 @@ Next up: [Dependency Inversion Principle →](./dependency-inversion)
 
 ### Q: What migration path do you use when splitting a fat interface?
 **A:** Introduce small interfaces, adapt existing implementation to support both temporarily, move consumers incrementally, then remove the old interface.
+
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [Design Principles (SOLID + More)](/technical-knowledge/low-level-design/oop/principles)
+- [Dependency Inversion Principle](/technical-knowledge/solid/dependency-inversion)
+- [Introduction to SOLID Principles](/technical-knowledge/solid)
+- [Liskov Substitution Principle](/technical-knowledge/solid/liskov-substitution)
+- [Open/Closed Principle](/technical-knowledge/solid/open-closed)
+- [Single Responsibility Principle](/technical-knowledge/solid/single-responsibility)

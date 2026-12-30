@@ -621,3 +621,15 @@ When asked to design or review an authentication and authorization architecture,
 | **MFA Architecture** | "Use SMS OTP or Google Authenticator TOTP." | "Deprecate SMS OTP (vulnerable to SIM swapping & SS7 interception). Support RFC 6238 TOTP ($\pm 1$ window skew tolerance + replay cache of used OTPs) and prioritize **WebAuthn / FIDO2 Passkeys** (origin-bound asymmetric cryptography immune to real-time adversary-in-the-middle phishing)." |
 | **Multi-Service Authorization** | "Put the user's roles in the JWT and check `@PreAuthorize`." | "Keep JWTs lean (identity + coarse scopes) to avoid Fat-JWT header bloat (`>8KB`), and evaluate fine-grained resource relationships using **ABAC (`PermissionEvaluator`)** or **ReBAC (Google Zanzibar / OpenFGA)**." |
 
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [API Authentication & Authorization](/technical-knowledge/networking/api-authentication-security)
+- [Security Knowledge Base](/security)
+- [Cookies vs Sessions vs JWT](/technical-knowledge/security/cookies-vs-sessions-vs-jwt)
+- [JWT, OAuth 2.1 & OpenID Connect (OIDC) — Principal Architecture Deep Dive](/technical-knowledge/security/jwt-oauth2-oidc-deep-dive)
+- [JWT Multi-Device Session Management, Invalidation & Security](/technical-knowledge/security/refresh-token-security-invalidation)
+- [Security Patterns](/technical-knowledge/system-design/security-patterns)

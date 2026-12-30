@@ -4,6 +4,7 @@ title: Array
 sidebar_position: 1
 description: Master array manipulation patterns used in coding interviews
 ---
+import InteractiveFlowDiagram from '@site/src/components/InteractiveFlowDiagram';
 
 # 📦 Array
 
@@ -221,13 +222,11 @@ public int findDuplicate(int[] nums) {
 ```
 
 **Trace** for `[1, 3, 4, 2, 2]`:
-```
-i=0: idx=1, nums[1]=3 → negate → [-,−3,4,2,2]
-i=1: idx=3, nums[3]=2 → negate → [-,−3,4,−2,2]
-i=2: idx=4, nums[4]=2 → negate → [-,−3,4,−2,−2]
-i=3: idx=2, nums[2]=4 → negate → [-,−3,−4,−2,−2]
-i=4: idx=2, nums[2]=-4 → NEGATIVE! Return 2 ✓
-```
+<InteractiveFlowDiagram
+  title={"Worked Example: Find Duplicate Number"}
+  variant={"flow"}
+  nodes={[{"label":"i=0: idx=1, nums[1]=3","sub":"negate → [-,−3,4,2,2]","detail":"i=0: idx=1, nums[1]=3 → negate → [-,−3,4,2,2]"},{"label":"i=1: idx=3, nums[3]=2","sub":"negate → [-,−3,4,−2,2]","detail":"i=1: idx=3, nums[3]=2 → negate → [-,−3,4,−2,2]"},{"label":"i=2: idx=4, nums[4]=2","sub":"negate → [-,−3,4,−2,−2]","detail":"i=2: idx=4, nums[4]=2 → negate → [-,−3,4,−2,−2]"},{"label":"i=3: idx=2, nums[2]=4","sub":"negate → [-,−3,−4,−2,−2]","detail":"i=3: idx=2, nums[2]=4 → negate → [-,−3,−4,−2,−2]"},{"label":"i=4: idx=2, nums[2]=-4","sub":"NEGATIVE! Return 2 ✓","detail":"i=4: idx=2, nums[2]=-4 → NEGATIVE! Return 2 ✓"}]}
+/>
 
 **Time**: O(n) | **Space**: O(1)
 
@@ -265,3 +264,14 @@ i=4: idx=2, nums[2]=-4 → NEGATIVE! Return 2 ✓
 | 41 | [First Missing Positive](https://leetcode.com/problems/first-missing-positive/) | Cyclic sort / swap to correct index |
 | 84 | [Largest Rectangle in Histogram](https://leetcode.com/problems/largest-rectangle-in-histogram/) | Monotonic stack |
 | 85 | [Maximal Rectangle](https://leetcode.com/problems/maximal-rectangle/) | Build histogram row by row |
+
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [Matrices (2D Arrays)](/technical-knowledge/coding-interview-prep/matrices/)
+- [Prefix Sum](/technical-knowledge/coding-interview-prep/prefix-sum/)
+- [Sorting](/technical-knowledge/coding-interview-prep/sorting/)
+- [Week 1: Arrays, Strings & Prefix Sums](/technical-knowledge/dsa/week-1-arrays-strings-prefix-sums)

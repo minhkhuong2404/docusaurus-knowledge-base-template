@@ -10,6 +10,8 @@ tags:
 - phases
 - development
 ---
+import InteractiveFlowDiagram from '@site/src/components/InteractiveFlowDiagram';
+
 # Phase 4 — Development
 
 ## Overview
@@ -42,15 +44,11 @@ The goal is not just to write working code — it is to write **maintainable, te
 
 ### Branching Strategy (Git Flow)
 
-```
-main                    ← Production-ready code only
-  └── release/1.2.0     ← Release preparation branch
-        └── develop     ← Integration branch
-              └── feature/JIRA-123-add-transaction-filter
-              └── feature/JIRA-124-export-csv
-              └── bugfix/JIRA-200-fix-null-pointer
-              └── hotfix/JIRA-999-critical-payment-issue (from main)
-```
+<InteractiveFlowDiagram
+  title={"Branching Strategy (Git Flow)"}
+  variant={"hierarchy"}
+  nodes={[{"label":"main","sub":"Production-ready code only","detail":"main ← Production-ready code only"},{"label":"release/1.2.0","sub":"Release preparation branch","detail":"release/1.2.0 ← Release preparation branch","level":2},{"label":"develop","sub":"Integration branch","detail":"develop ← Integration branch","level":3},{"label":"feature/JIRA-123-add-transaction-filter","level":3},{"label":"feature/JIRA-124-export-csv","level":3},{"label":"bugfix/JIRA-200-fix-null-pointer","level":3},{"label":"hotfix/JIRA-999-critical-payment-issue","sub":"from main","detail":"hotfix/JIRA-999-critical-payment-issue (from main)","level":3}]}
+/>
 
 **Branch naming convention:**
 - `feature/TICKET-ID-short-description`

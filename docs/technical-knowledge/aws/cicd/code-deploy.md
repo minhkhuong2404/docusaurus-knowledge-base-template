@@ -17,6 +17,8 @@ tags:
   - dva-c02
   - domain-3
 ---
+import InteractiveFlowDiagram from '@site/src/components/InteractiveFlowDiagram';
+
 
 # AWS CodeDeploy
 
@@ -84,31 +86,19 @@ CodeDeploy is like a smart deployment manager. Instead of manually updating your
 
 ### EC2/On-Premises Hook Order
 
-```
-ApplicationStop        ← Stop current app
-    ↓
-DownloadBundle         ← Download new revision from S3/GitHub
-    ↓
-BeforeInstall          ← Pre-install tasks (backup, decrypt)
-    ↓
-Install                ← Copy files to destination
-    ↓
-AfterInstall           ← Post-install (set permissions, config)
-    ↓
-ApplicationStart       ← Start the application
-    ↓
-ValidateService        ← Run health checks ← MOST IMPORTANT
-```
+<InteractiveFlowDiagram
+  title={"EC2/On-Premises Hook Order"}
+  variant={"flow"}
+  nodes={[{"label":"ApplicationStop","sub":"Stop current app","detail":"ApplicationStop ← Stop current app"},{"label":"DownloadBundle","sub":"Download new revision from S3/GitHub","detail":"DownloadBundle ← Download new revision from S3/GitHub"},{"label":"BeforeInstall","sub":"Pre-install tasks (backup, decrypt)","detail":"BeforeInstall ← Pre-install tasks (backup, decrypt)"},{"label":"Install","sub":"Copy files to destination","detail":"Install ← Copy files to destination"},{"label":"AfterInstall","sub":"Post-install (set permissions, config)","detail":"AfterInstall ← Post-install (set permissions, config)"},{"label":"ApplicationStart","sub":"Start the application","detail":"ApplicationStart ← Start the application"},{"label":"ValidateService","sub":"Run health checks ← MOST IMPORTANT","detail":"ValidateService ← Run health checks ← MOST IMPORTANT"}]}
+/>
 
 ### Lambda Hook Order
 
-```
-BeforeAllowTraffic     ← Run pre-traffic validation Lambda
-    ↓
-AllowTraffic           ← Traffic shifted to new version
-    ↓
-AfterAllowTraffic      ← Run post-traffic validation Lambda
-```
+<InteractiveFlowDiagram
+  title={"Lambda Hook Order"}
+  variant={"flow"}
+  nodes={[{"label":"BeforeAllowTraffic","sub":"Run pre-traffic validation Lambda","detail":"BeforeAllowTraffic ← Run pre-traffic validation Lambda"},{"label":"AllowTraffic","sub":"Traffic shifted to new version","detail":"AllowTraffic ← Traffic shifted to new version"},{"label":"AfterAllowTraffic","sub":"Run post-traffic validation Lambda","detail":"AfterAllowTraffic ← Run post-traffic validation Lambda"}]}
+/>
 
 ### Pre-Traffic Hook Example (Lambda)
 

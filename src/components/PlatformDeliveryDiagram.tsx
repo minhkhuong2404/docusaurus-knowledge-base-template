@@ -76,28 +76,8 @@ export default function PlatformDeliveryDiagram(): React.JSX.Element {
           aria-label="Platform delivery and deployment pipeline"
         >
           <defs>
-            <marker
-              id="arrow-cyan-del"
-              viewBox="0 0 10 10"
-              refX="7"
-              refY="5"
-              markerWidth="6"
-              markerHeight="6"
-              orient="auto-start-reverse"
-            >
-              <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#38bdf8" />
-            </marker>
-            <marker
-              id="arrow-green-del"
-              viewBox="0 0 10 10"
-              refX="7"
-              refY="5"
-              markerWidth="6"
-              markerHeight="6"
-              orient="auto-start-reverse"
-            >
-              <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#34d399" />
-            </marker>
+            <marker id="arrow-cyan-del" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38bdf8" /></marker>
+            <marker id="arrow-green-del" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#34d399" /></marker>
           </defs>
 
           {/* Node 1: Edge CDN / Anycast Point of Presence */}
@@ -107,7 +87,7 @@ export default function PlatformDeliveryDiagram(): React.JSX.Element {
             <text x="55" y="77" textAnchor="middle" fill="#38bdf8" fontSize="12" fontWeight="800">1</text>
             <text x="115" y="70" textAnchor="middle" fill="var(--ifm-color-content)" fontSize="12" fontWeight="700">Anycast PoP</text>
             <text x="115" y="88" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10">Cloudflare / CloudFront</text>
-            <text x="115" y="112" textAnchor="middle" fill="#38bdf8" fontSize="9.5" fontWeight="600">Surrogate Key Purge</text>
+            <text x="115" y="112" textAnchor="middle" fill="#38bdf8" fontSize="10.5" fontWeight="600">Surrogate Key Purge</text>
           </g>
 
           {/* Flow Line 1 to 2 */}
@@ -130,7 +110,7 @@ export default function PlatformDeliveryDiagram(): React.JSX.Element {
             <text x="310" y="77" textAnchor="middle" fill="#fbbf24" fontSize="12" fontWeight="800">2</text>
             <text x="375" y="70" textAnchor="middle" fill="var(--ifm-color-content)" fontSize="12" fontWeight="700">Origin Shield</text>
             <text x="375" y="88" textAnchor="middle" fill="#fbbf24" fontSize="10">Thundering Herd Shield</text>
-            <text x="375" y="112" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="9.5">Stale-While-Revalidate</text>
+            <text x="375" y="112" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">Stale-While-Revalidate</text>
           </g>
 
           {/* Flow Line 2 to 3 */}
@@ -153,7 +133,7 @@ export default function PlatformDeliveryDiagram(): React.JSX.Element {
             <text x="570" y="77" textAnchor="middle" fill="#34d399" fontSize="12" fontWeight="800">3</text>
             <text x="640" y="70" textAnchor="middle" fill="var(--ifm-color-content)" fontSize="12" fontWeight="700">Canary Gate (5%)</text>
             <text x="640" y="88" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10">Automated Rollback</text>
-            <text x="640" y="112" textAnchor="middle" fill="#34d399" fontSize="9.5" fontWeight="600">SLO Error Budget Lock</text>
+            <text x="640" y="112" textAnchor="middle" fill="#34d399" fontSize="10.5" fontWeight="600">SLO Error Budget Lock</text>
           </g>
 
           {/* Flow Line 3 to 4 */}
@@ -175,8 +155,8 @@ export default function PlatformDeliveryDiagram(): React.JSX.Element {
             <circle cx="828" cy="72" r="14" fill="#34d39922" stroke="#34d399" strokeWidth="1.5" />
             <text x="828" y="77" textAnchor="middle" fill="#34d399" fontSize="12" fontWeight="800">✓</text>
             <text x="868" y="70" textAnchor="middle" fill="var(--ifm-color-content)" fontSize="11" fontWeight="700">Prod Fleet</text>
-            <text x="868" y="88" textAnchor="middle" fill="#34d399" fontSize="9.5">100% Traffic</text>
-            <text x="868" y="112" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="9">Green Active</text>
+            <text x="868" y="88" textAnchor="middle" fill="#34d399" fontSize="10.5">100% Traffic</text>
+            <text x="868" y="112" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">Green Active</text>
           </g>
         </svg>
       </div>

@@ -10,6 +10,8 @@ tags:
   - metrics
   - velocity
 ---
+import InteractiveFlowDiagram from '@site/src/components/InteractiveFlowDiagram';
+
 
 # Estimation, Velocity & Agile Delivery Metrics
 
@@ -42,20 +44,11 @@ A Story Point is a function of three distinct variables:
 
 $$\text{Story Points} = f(\text{Complexity}, \text{Effort / Volume of Work}, \text{Uncertainty / Risk})$$
 
-```
-          ┌────────────────────────────────────────────────────────┐
-          │             ANATOMY OF A STORY POINT                   │
-          └──────────────────────────┬─────────────────────────────┘
-                                     │
-            ┌────────────────────────┼────────────────────────┐
-            ▼                        ▼                        ▼
-     ┌──────────────┐         ┌──────────────┐         ┌──────────────┐
-     │  COMPLEXITY  │         │ EFFORT / VOL │         │ RISK / UNK   │
-     └──────────────┘         └──────────────┘         └──────────────┘
-      Algorithm design         Number of screens        Untested APIs
-      State machines           Database tables          Legacy code
-      Concurrency / locks      Repetitive plumbing      Third-party SDK
-```
+<InteractiveFlowDiagram
+  title={"Relative Sizing & Story Points"}
+  variant={"hierarchy"}
+  nodes={[{"label":"ANATOMY OF A STORY POINT","level":3},{"label":"COMPLEXITY EFFORT / VOL RISK / UNK","level":2},{"label":"Algorithm design Number of screens Untested APIs","level":2},{"label":"State machines Database tables Legacy code","level":2},{"label":"Concurrency / locks Repetitive plumbing Third-party SDK","level":2}]}
+/>
 
 ### The Modified Fibonacci Scale
 
@@ -87,17 +80,11 @@ Every team establishes a shared mental calibration by picking **Anchor Stories**
 
 **Planning Poker** is a consensus-based gamified estimation technique designed to prevent anchoring bias:
 
-```
-PLANNING POKER PROTOCOL:
-1. Product Owner reads the user story & explains Acceptance Criteria.
-2. Developers ask clarifying questions on architecture, UI, and edge cases.
-3. Each developer secretly selects a card from their Fibonacci deck.
-4. "1, 2, 3... REVEAL": All cards are shown simultaneously.
-5. IF unanimous ➔ Record estimate and move to next ticket.
-6. IF divergence (e.g., dev A picks 2, dev B picks 8):
-   - Outliers speak: Dev A explains why it's trivial; Dev B reveals hidden landmines.
-   - 2-minute discussion ➔ Re-vote until consensus is reached.
-```
+<InteractiveFlowDiagram
+  title={"Planning Poker Facilitation"}
+  variant={"flow"}
+  nodes={[{"label":"PLANNING POKER PROTOCOL:"},{"label":"1. Product Owner reads the user story & explains Acceptance Criteria."},{"label":"2. Developers ask clarifying questions on architecture, UI, and edge cases."},{"label":"3. Each developer secretly selects a card from their Fibonacci deck."},{"label":"4. \"1, 2, 3... REVEAL\": All cards are shown simultaneously."},{"label":"5. IF unanimous","sub":"Record estimate and move to next ticket.","detail":"5. IF unanimous ➔ Record estimate and move to next ticket."},{"label":"6. IF divergence (e.g., dev A picks 2, dev B picks 8):"},{"label":"Outliers speak: Dev A explains why it's trivial; Dev B reveals hidden landmines."},{"label":"2-minute discussion","sub":"Re-vote until consensus is reached.","detail":"2-minute discussion ➔ Re-vote until consensus is reached."}]}
+/>
 
 :::tip[Preventing Anchoring Bias]
 Never let a senior architect or tech lead say *"This is an easy 2-pointer"* before cards are revealed. Anchoring immediately suppresses the voice of junior engineers who may foresee implementation pitfalls or lack familiarity with the subsystem.
@@ -139,18 +126,11 @@ High-performing teams rely on objective flow metrics rather than subjective gut 
 ### 1. Sprint Burndown Chart
 The Burndown chart visualizes the amount of estimated work remaining in the Sprint Backlog across each day of the sprint.
 
-```
-STORY POINTS
-35 │ ╲ 
-30 │  ╲           Ideal Trend Line (Consistent burn)
-25 │   ╲. . . . .
-20 │    ╲        \  Actual Burndown
-15 │     ╲        \__
-10 │      ╲          \___
- 5 │       ╲             \___ (Sprint Goal Achieved)
- 0 └────────┴────────┴────────┴────────┴───────▶
-   Day 1   Day 3    Day 6    Day 8   Day 10   DAYS
-```
+<InteractiveFlowDiagram
+  title={"Sprint Burndown Chart"}
+  variant={"hierarchy"}
+  nodes={[{"label":"STORY POINTS"},{"label":"35 ╲"},{"label":"30 ╲ Ideal Trend Line","sub":"Consistent burn","detail":"30 ╲ Ideal Trend Line (Consistent burn)"},{"label":"25 ╲. . . . ."},{"label":"20 ╲ \\ Actual Burndown"},{"label":"15 ╲ \\__"},{"label":"10 ╲ \\___"},{"label":"5 ╲ \\___","sub":"Sprint Goal Achieved","detail":"5 ╲ \\___ (Sprint Goal Achieved)"},{"label":"0 ▶","detail":"0 ▶ · Additional stages: Day 1 Day 3 Day 6 Day 8 Day 10 DAYS"}]}
+/>
 
 * **Healthy Pattern**: A steady downward slope reflecting small, continuously finished stories.
 * **Anti-Pattern 1: The Cliff (Flatline until Day 9)**: The line stays at 30 points until the last 24 hours, then drops. Indicates massive batch sizing, monolithic code drops, and delayed testing.
@@ -163,17 +143,11 @@ Unlike the Burndown chart, the **Burnup Chart** tracks two lines:
 1. **Total Scope (Total Backlog Points)**
 2. **Completed Work (Delivered Points)**
 
-```
-POINTS
-80 │                   ┌───────────────────── Total Scope (Increased!)
-70 │         ┌─────────┘
-60 │ ────────┘
-50 │                    /──────────────────── Completed Work
-40 │              /────/
-30 │        /────/
-20 │  /────/
- 0 └─────────────────────────────────────────▶ SPRINT WEEKS
-```
+<InteractiveFlowDiagram
+  title={"Sprint Burnup Chart"}
+  variant={"hierarchy"}
+  nodes={[{"label":"POINTS"},{"label":"80 Total Scope","sub":"Increased!","detail":"80 Total Scope (Increased!)"},{"label":"70"},{"label":"60"},{"label":"50 / Completed Work"},{"label":"40 / /"},{"label":"30 / /"},{"label":"20 / /"},{"label":"0 ▶ SPRINT WEEKS"}]}
+/>
 
 * **Why Burnup is Superior for Stakeholders**: If a team fails to deliver all planned work, a Burndown chart makes it look like the team was slow. A Burnup chart clearly shows: *"The team delivered 40 points as forecasted, but the product manager increased total scope from 50 to 75 points mid-sprint."*
 
@@ -182,16 +156,11 @@ POINTS
 ### 3. Cumulative Flow Diagram (CFD)
 The **Cumulative Flow Diagram (CFD)** is the single most powerful tool for analyzing organizational flow in Kanban and Scrum boards. It charts the cumulative number of items in each board state over time.
 
-```
-TICKETS
-60 │                                          /  [DONE]
-50 │                                   /─────/
-40 │                            /─────/      ← [TESTING]
-30 │                     /─────/             ← [IN PROGRESS] ─── (WIP Band)
-20 │              /─────/                    ← [READY FOR DEV]
-10 │       /─────/                           ← [ANALYSIS]
- 0 └─────────────────────────────────────────▶ TIME (WEEKS)
-```
+<InteractiveFlowDiagram
+  title={"Cumulative Flow Diagram (CFD)"}
+  variant={"hierarchy"}
+  nodes={[{"label":"TICKETS"},{"label":"60 / [DONE]"},{"label":"50 / /"},{"label":"40 / /","sub":"[TESTING]","detail":"40 / / ← [TESTING]"},{"label":"30 / /","sub":"[IN PROGRESS] (WIP Band)","detail":"30 / / ← [IN PROGRESS] (WIP Band)"},{"label":"20 / /","sub":"[READY FOR DEV]","detail":"20 / / ← [READY FOR DEV]"},{"label":"10 / /","sub":"[ANALYSIS]","detail":"10 / / ← [ANALYSIS]"},{"label":"0 ▶ TIME","sub":"WEEKS","detail":"0 ▶ TIME (WEEKS)"}]}
+/>
 
 * **Horizontal Distance = Cycle Time**: The time taken for an item to travel from entry to completion.
 * **Vertical Distance = Work In Progress (WIP)**: The total number of items currently in the system.
@@ -203,17 +172,11 @@ TICKETS
 
 ### 4. Lead Time vs. Cycle Time vs. Flow Efficiency
 
-```
-┌───────────────────────────────────────────────────────────────────────────┐
-│                                 LEAD TIME                                 │
-│  (From ticket creation in backlog until customer receives it in prod)     │
-└─────────────────────────────────────┬─────────────────────────────────────┘
-                                      │
-                   ┌──────────────────┴──────────────────┐
-                   │             CYCLE TIME              │
-                   │ (From start of coding until deployed│
-                   └─────────────────────────────────────┘
-```
+<InteractiveFlowDiagram
+  title={"Lead Time vs. Cycle Time vs. Flow Efficiency"}
+  variant={"hierarchy"}
+  nodes={[{"label":"LEAD TIME","level":3},{"label":"(From ticket creation in backlog until customer receives it in prod)","level":1},{"label":"CYCLE TIME","level":3},{"label":"(From start of coding until deployed","level":3}]}
+/>
 
 | Metric | Definition | Target Benchmark |
 |---|---|---|

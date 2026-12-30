@@ -152,21 +152,11 @@ export default function WebhookDeliveryDiagram(): React.JSX.Element {
         <div className="interactive-diagram-svg-wrapper interactive-diagram-grid-bg">
           <svg viewBox="0 0 400 230" className="interactive-diagram-svg">
             <defs>
-              <marker id="webhook-arr-default" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="rgba(148,163,184,0.25)" />
-              </marker>
-              <marker id="webhook-arr-cyan" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#38bdf8" />
-              </marker>
-              <marker id="webhook-arr-green" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#34d399" />
-              </marker>
-              <marker id="webhook-arr-yellow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#fbbf24" />
-              </marker>
-              <marker id="webhook-arr-purple" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#a78bfa" />
-              </marker>
+              <marker id="webhook-arr-default" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="rgba(148,163,184,0.25)" /></marker>
+              <marker id="webhook-arr-cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38bdf8" /></marker>
+              <marker id="webhook-arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#34d399" /></marker>
+              <marker id="webhook-arr-yellow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#fbbf24" /></marker>
+              <marker id="webhook-arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#a78bfa" /></marker>
             </defs>
 
             {/* Vertical Lifelines */}
@@ -178,19 +168,19 @@ export default function WebhookDeliveryDiagram(): React.JSX.Element {
             {/* Actor Boxes */}
             <g>
               <rect x="15" y="10" width="70" height="25" rx="4" fill="rgba(56,189,248,0.1)" stroke="#38bdf8" strokeWidth="1.2" />
-              <text x="50" y="26" textAnchor="middle" fill="#38bdf8" fontSize="8" fontWeight="bold">Client</text>
+              <text x="50" y="26" textAnchor="middle" fill="#38bdf8" fontSize="10.5" fontWeight="bold">Client</text>
             </g>
             <g>
               <rect x="115" y="10" width="70" height="25" rx="4" fill="rgba(52,211,153,0.1)" stroke="#34d399" strokeWidth="1.2" />
-              <text x="150" y="26" textAnchor="middle" fill="#34d399" fontSize="8" fontWeight="bold">API Server</text>
+              <text x="150" y="26" textAnchor="middle" fill="#34d399" fontSize="10.5" fontWeight="bold">API Server</text>
             </g>
             <g>
               <rect x="215" y="10" width="70" height="25" rx="4" fill="rgba(167,135,250,0.1)" stroke="#a78bfa" strokeWidth="1.2" />
-              <text x="250" y="26" textAnchor="middle" fill="#a78bfa" fontSize="8" fontWeight="bold">Worker</text>
+              <text x="250" y="26" textAnchor="middle" fill="#a78bfa" fontSize="10.5" fontWeight="bold">Worker</text>
             </g>
             <g>
               <rect x="315" y="10" width="70" height="25" rx="4" fill="rgba(251,191,36,0.1)" stroke="#fbbf24" strokeWidth="1.2" />
-              <text x="350" y="26" textAnchor="middle" fill="#fbbf24" fontSize="8" fontWeight="bold">Callback Url</text>
+              <text x="350" y="26" textAnchor="middle" fill="#fbbf24" fontSize="10.5" fontWeight="bold">Callback Url</text>
             </g>
 
             {/* Steps Timeline Arrows */}

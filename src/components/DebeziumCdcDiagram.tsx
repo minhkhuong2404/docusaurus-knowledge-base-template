@@ -100,21 +100,11 @@ export default function DebeziumCdcDiagram(): React.JSX.Element {
         <div className="interactive-diagram-svg-wrapper interactive-diagram-grid-bg">
           <svg viewBox="0 0 350 280" className="interactive-diagram-svg">
             <defs>
-              <marker id="cdc-arr-default" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="rgba(148,163,184,0.25)" />
-              </marker>
-              <marker id="cdc-arr-cyan" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#38bdf8" />
-              </marker>
-              <marker id="cdc-arr-green" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#34d399" />
-              </marker>
-              <marker id="cdc-arr-yellow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#fbbf24" />
-              </marker>
-              <marker id="cdc-arr-purple" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#a78bfa" />
-              </marker>
+              <marker id="cdc-arr-default" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="rgba(148,163,184,0.25)" /></marker>
+              <marker id="cdc-arr-cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38bdf8" /></marker>
+              <marker id="cdc-arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#34d399" /></marker>
+              <marker id="cdc-arr-yellow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#fbbf24" /></marker>
+              <marker id="cdc-arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#a78bfa" /></marker>
             </defs>
 
             {/* Paths */}
@@ -171,7 +161,7 @@ export default function DebeziumCdcDiagram(): React.JSX.Element {
               <rect x="20" y="20" width="120" height="30" rx="6"
                     fill={selectedComp === 'APP' ? 'rgba(56,189,248,0.15)' : 'rgba(15,23,42,0.6)'}
                     stroke={selectedComp === 'APP' ? '#38bdf8' : 'rgba(255,255,255,0.08)'} strokeWidth="1.5" style={{ transition: 'all 0.2s' }} />
-              <text x="80" y="38" textAnchor="middle" fill="#38bdf8" fontSize="9" fontWeight="800">
+              <text x="80" y="38" textAnchor="middle" fill="#38bdf8" fontSize="10.5" fontWeight="800">
                 Application Service
               </text>
             </g>
@@ -181,10 +171,10 @@ export default function DebeziumCdcDiagram(): React.JSX.Element {
               <rect x="20" y="120" width="120" height="40" rx="6"
                     fill={selectedComp === 'WAL' ? 'rgba(52,211,153,0.15)' : 'rgba(15,23,42,0.6)'}
                     stroke={selectedComp === 'WAL' ? '#34d399' : 'rgba(255,255,255,0.08)'} strokeWidth="1.5" style={{ transition: 'all 0.2s' }} />
-              <text x="80" y="140" textAnchor="middle" fill="#34d399" fontSize="9.5" fontWeight="800">
+              <text x="80" y="140" textAnchor="middle" fill="#34d399" fontSize="10.5" fontWeight="800">
                 PostgreSQL WAL
               </text>
-              <text x="80" y="151" textAnchor="middle" fill="#475569" fontSize="7" fontStyle="italic">
+              <text x="80" y="151" textAnchor="middle" fill="#cbd5e1" fontSize="7" fontStyle="italic">
                 wal_level = logical
               </text>
             </g>
@@ -194,10 +184,10 @@ export default function DebeziumCdcDiagram(): React.JSX.Element {
               <rect x="210" y="120" width="120" height="40" rx="6"
                     fill={selectedComp === 'DEBEZIUM' ? 'rgba(251,191,36,0.15)' : 'rgba(15,23,42,0.6)'}
                     stroke={selectedComp === 'DEBEZIUM' ? '#fbbf24' : 'rgba(255,255,255,0.08)'} strokeWidth="1.5" style={{ transition: 'all 0.2s' }} />
-              <text x="270" y="140" textAnchor="middle" fill="#fbbf24" fontSize="9.5" fontWeight="800">
+              <text x="270" y="140" textAnchor="middle" fill="#fbbf24" fontSize="10.5" fontWeight="800">
                 Debezium Connector
               </text>
-              <text x="270" y="151" textAnchor="middle" fill="#475569" fontSize="7" fontStyle="italic">
+              <text x="270" y="151" textAnchor="middle" fill="#cbd5e1" fontSize="7" fontStyle="italic">
                 Kafka Connect Source
               </text>
             </g>
@@ -207,10 +197,10 @@ export default function DebeziumCdcDiagram(): React.JSX.Element {
               <rect x="210" y="200" width="120" height="40" rx="6"
                     fill={selectedComp === 'ROUTER' ? 'rgba(167,135,250,0.15)' : 'rgba(15,23,42,0.6)'}
                     stroke={selectedComp === 'ROUTER' ? '#a78bfa' : 'rgba(255,255,255,0.08)'} strokeWidth="1.5" style={{ transition: 'all 0.2s' }} />
-              <text x="270" y="220" textAnchor="middle" fill="#a78bfa" fontSize="9.5" fontWeight="800">
+              <text x="270" y="220" textAnchor="middle" fill="#a78bfa" fontSize="10.5" fontWeight="800">
                 EventRouter SMT
               </text>
-              <text x="270" y="231" textAnchor="middle" fill="#475569" fontSize="7" fontStyle="italic">
+              <text x="270" y="231" textAnchor="middle" fill="#cbd5e1" fontSize="7" fontStyle="italic">
                 Extracts &amp; Routes topic
               </text>
             </g>
@@ -220,10 +210,10 @@ export default function DebeziumCdcDiagram(): React.JSX.Element {
               <rect x="20" y="200" width="120" height="40" rx="6"
                     fill={selectedComp === 'KAFKA' ? 'rgba(244,114,182,0.15)' : 'rgba(15,23,42,0.6)'}
                     stroke={selectedComp === 'KAFKA' ? '#f472b6' : 'rgba(255,255,255,0.08)'} strokeWidth="1.5" style={{ transition: 'all 0.2s' }} />
-              <text x="80" y="220" textAnchor="middle" fill="#f472b6" fontSize="9.5" fontWeight="800">
+              <text x="80" y="220" textAnchor="middle" fill="#f472b6" fontSize="10.5" fontWeight="800">
                 Kafka Topic Partitions
               </text>
-              <text x="80" y="231" textAnchor="middle" fill="#475569" fontSize="7" fontStyle="italic">
+              <text x="80" y="231" textAnchor="middle" fill="#cbd5e1" fontSize="7" fontStyle="italic">
                 order-events topic
               </text>
             </g>

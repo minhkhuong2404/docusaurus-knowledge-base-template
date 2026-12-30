@@ -5,6 +5,8 @@ sidebar_label: kubectl Commands
 description: Complete kubectl command reference — get, describe, apply, delete, exec, logs, port-forward, rollout, debug, and every flag you need for daily Kubernetes operations.
 tags: [kubectl, kubernetes, commands, reference, cli, intermediate]
 ---
+import InteractiveFlowDiagram from '@site/src/components/InteractiveFlowDiagram';
+
 
 # kubectl Command Reference
 
@@ -95,14 +97,11 @@ kubectl describe ingress my-ingress
 ```
 
 ### What to Look for in `describe pod`
-```
-Events section — shows WHY a pod is failing:
-  FailedScheduling     → Not enough resources on nodes, affinity issues
-  Failed               → Image pull error, container crash
-  BackOff              → Container keeps crashing (CrashLoopBackOff)
-  OOMKilled            → Exceeded memory limit
-  Unhealthy            → Probe failing
-```
+<InteractiveFlowDiagram
+  title={"What to Look for in describe pod"}
+  variant={"flow"}
+  nodes={[{"label":"Events section","sub":"shows WHY a pod is failing:","detail":"Events section — shows WHY a pod is failing:"},{"label":"FailedScheduling","sub":"Not enough resources on nodes, affinity issues","detail":"FailedScheduling → Not enough resources on nodes, affinity issues"},{"label":"Failed","sub":"Image pull error, container crash","detail":"Failed → Image pull error, container crash"},{"label":"BackOff","sub":"Container keeps crashing (CrashLoopBackOff)","detail":"BackOff → Container keeps crashing (CrashLoopBackOff)"},{"label":"OOMKilled","sub":"Exceeded memory limit","detail":"OOMKilled → Exceeded memory limit"},{"label":"Unhealthy","sub":"Probe failing","detail":"Unhealthy → Probe failing"}]}
+/>
 
 ---
 

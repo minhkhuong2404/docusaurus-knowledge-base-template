@@ -56,25 +56,21 @@ export default function CacheCoherenceCoreProblemDiagram(): React.JSX.Element {
         <div className="interactive-diagram-svg-wrapper interactive-diagram-grid-bg">
           <svg viewBox="0 0 350 200" className="interactive-diagram-svg">
             <defs>
-              <marker id="coh-arr" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
-                <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="rgba(148,163,184,0.3)" />
-              </marker>
-              <marker id="coh-arr-color" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
-                <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill={mode === 'PROBLEM' ? '#ef4444' : '#34d399'} />
-              </marker>
+              <marker id="coh-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="rgba(148,163,184,0.3)" /></marker>
+              <marker id="coh-arr-color" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill={mode === 'PROBLEM' ? '#ef4444' : '#34d399'} /></marker>
             </defs>
 
             {/* Node A (Writer) */}
             <g>
               <rect x="25" y="20" width="80" height="45" rx="4" fill="rgba(56,189,248,0.06)" stroke="#38bdf8" strokeWidth="1.2" />
-              <text x="65" y="38" textAnchor="middle" fill="#38bdf8" fontSize="8" fontWeight="bold">Node A (Write)</text>
+              <text x="65" y="38" textAnchor="middle" fill="#38bdf8" fontSize="10.5" fontWeight="bold">Node A (Write)</text>
               <text x="65" y="48" textAnchor="middle" fill="#cbd5e1" fontSize="6.5">L1 Cache: v2</text>
             </g>
 
             {/* Node B (Reader) */}
             <g>
               <rect x="135" y="20" width="80" height="45" rx="4" fill="rgba(255,255,255,0.02)" stroke="rgba(255,255,255,0.15)" strokeWidth="1" />
-              <text x="175" y="38" textAnchor="middle" fill="#cbd5e1" fontSize="8" fontWeight="bold">Node B (Read)</text>
+              <text x="175" y="38" textAnchor="middle" fill="#cbd5e1" fontSize="10.5" fontWeight="bold">Node B (Read)</text>
               <text x="175" y="48" textAnchor="middle" fill={mode === 'PROBLEM' ? '#ef4444' : '#34d399'} fontSize="6.5" fontWeight="bold">
                 {mode === 'PROBLEM' ? 'L1 Cache: v1 ❌' : 'L1: Evicted ✅'}
               </text>
@@ -83,7 +79,7 @@ export default function CacheCoherenceCoreProblemDiagram(): React.JSX.Element {
             {/* Node C (Reader) */}
             <g>
               <rect x="245" y="20" width="80" height="45" rx="4" fill="rgba(255,255,255,0.02)" stroke="rgba(255,255,255,0.15)" strokeWidth="1" />
-              <text x="285" y="38" textAnchor="middle" fill="#cbd5e1" fontSize="8" fontWeight="bold">Node C (Read)</text>
+              <text x="285" y="38" textAnchor="middle" fill="#cbd5e1" fontSize="10.5" fontWeight="bold">Node C (Read)</text>
               <text x="285" y="48" textAnchor="middle" fill={mode === 'PROBLEM' ? '#ef4444' : '#34d399'} fontSize="6.5" fontWeight="bold">
                 {mode === 'PROBLEM' ? 'L1 Cache: v1 ❌' : 'L1: Evicted ✅'}
               </text>
@@ -92,7 +88,7 @@ export default function CacheCoherenceCoreProblemDiagram(): React.JSX.Element {
             {/* Shared L2 Cache (Redis) */}
             <g>
               <rect x="110" y="125" width="130" height="45" rx="5" fill="rgba(251,191,36,0.1)" stroke="#fbbf24" strokeWidth="1.5" />
-              <text x="175" y="145" textAnchor="middle" fill="#fbbf24" fontSize="8.5" fontWeight="bold">Shared Redis (L2)</text>
+              <text x="175" y="145" textAnchor="middle" fill="#fbbf24" fontSize="10.5" fontWeight="bold">Shared Redis (L2)</text>
               <text x="175" y="157" textAnchor="middle" fill="#cbd5e1" fontSize="7.5" fontFamily="monospace">Value: v2</text>
             </g>
 

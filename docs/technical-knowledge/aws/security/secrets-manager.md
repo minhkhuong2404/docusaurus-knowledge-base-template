@@ -15,6 +15,8 @@ tags:
   - dva-c02
   - domain-2
 ---
+import InteractiveFlowDiagram from '@site/src/components/InteractiveFlowDiagram';
+
 
 # Secrets Manager vs SSM Parameter Store
 
@@ -48,13 +50,11 @@ tags:
 
 ### Secret Rotation Lifecycle
 
-```
-1. createSecret    → Generate new credentials (AWSPENDING stage)
-2. setSecret       → Update database with new credentials
-3. testSecret      → Verify new credentials work against database
-4. finishSecret    → Promote AWSPENDING → AWSCURRENT
-                     Demote old AWSCURRENT → AWSPREVIOUS
-```
+<InteractiveFlowDiagram
+  title={"Secret Rotation Lifecycle"}
+  variant={"flow"}
+  nodes={[{"label":"1. createSecret","sub":"Generate new credentials (AWSPENDING stage)","detail":"1. createSecret → Generate new credentials (AWSPENDING stage)"},{"label":"2. setSecret","sub":"Update database with new credentials","detail":"2. setSecret → Update database with new credentials"},{"label":"3. testSecret","sub":"Verify new credentials work against database","detail":"3. testSecret → Verify new credentials work against database"},{"label":"4. finishSecret","sub":"Promote AWSPENDING → AWSCURRENT","detail":"4. finishSecret → Promote AWSPENDING → AWSCURRENT"},{"label":"Demote old AWSCURRENT","sub":"AWSPREVIOUS","detail":"Demote old AWSCURRENT → AWSPREVIOUS"}]}
+/>
 
 ### Supported Auto-Rotation
 
@@ -163,13 +163,11 @@ HttpResponse<String> response = client.send(
 
 ### Hierarchical Naming
 
-```
-/prod/myapp/db-url          ← String
-/prod/myapp/db-password     ← SecureString
-/prod/myapp/feature-flags   ← StringList
-/dev/myapp/db-url           ← String
-/shared/certificates/ssl    ← SecureString
-```
+<InteractiveFlowDiagram
+  title={"Hierarchical Naming"}
+  variant={"flow"}
+  nodes={[{"label":"/prod/myapp/db-url","sub":"String","detail":"/prod/myapp/db-url ← String"},{"label":"/prod/myapp/db-password","sub":"SecureString","detail":"/prod/myapp/db-password ← SecureString"},{"label":"/prod/myapp/feature-flags","sub":"StringList","detail":"/prod/myapp/feature-flags ← StringList"},{"label":"/dev/myapp/db-url","sub":"String","detail":"/dev/myapp/db-url ← String"},{"label":"/shared/certificates/ssl","sub":"SecureString","detail":"/shared/certificates/ssl ← SecureString"}]}
+/>
 
 ```java
 // Get all parameters under a path

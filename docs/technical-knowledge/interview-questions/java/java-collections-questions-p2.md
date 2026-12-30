@@ -291,3 +291,14 @@ Set<DayOfWeek> workDays = EnumSet.range(DayOfWeek.MONDAY, DayOfWeek.FRIDAY);
 ```
 
 ---
+
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [50+ Real & Tricky Java Collection Framework Interview Questions](/technical-knowledge/interview-questions/genz-career/java-collections-interview-questions)
+- [Array vs. ArrayList vs. Vector vs. LinkedList](/technical-knowledge/interview-questions/java/java-collections-differences)
+- [Java Collections Framework Interview Questions](/technical-knowledge/interview-questions/java/java-collections-interview)
+- [Java Collections Framework: Deep Dive](/technical-knowledge/java/java-collections)

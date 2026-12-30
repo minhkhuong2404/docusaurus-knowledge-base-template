@@ -252,21 +252,11 @@ export default function ThreePhaseCommitDiagram(): React.JSX.Element {
         <div className="interactive-diagram-svg-wrapper interactive-diagram-grid-bg">
           <svg viewBox="0 0 380 410" className="interactive-diagram-svg">
             <defs>
-              <marker id="three-pc-arr-default" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="rgba(148,163,184,0.25)" />
-              </marker>
-              <marker id="three-pc-arr-cyan" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#38bdf8" />
-              </marker>
-              <marker id="three-pc-arr-green" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#34d399" />
-              </marker>
-              <marker id="three-pc-arr-yellow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#fbbf24" />
-              </marker>
-              <marker id="three-pc-arr-purple" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#a78bfa" />
-              </marker>
+              <marker id="three-pc-arr-default" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="rgba(148,163,184,0.25)" /></marker>
+              <marker id="three-pc-arr-cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38bdf8" /></marker>
+              <marker id="three-pc-arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#34d399" /></marker>
+              <marker id="three-pc-arr-yellow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#fbbf24" /></marker>
+              <marker id="three-pc-arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#a78bfa" /></marker>
             </defs>
 
             {/* Vertical Lifelines */}
@@ -277,15 +267,15 @@ export default function ThreePhaseCommitDiagram(): React.JSX.Element {
             {/* Actor Boxes */}
             <g>
               <rect x="15" y="10" width="70" height="25" rx="4" fill="rgba(56,189,248,0.1)" stroke="#38bdf8" strokeWidth="1.2" />
-              <text x="50" y="26" textAnchor="middle" fill="#38bdf8" fontSize="8" fontWeight="bold">Coordinator</text>
+              <text x="50" y="26" textAnchor="middle" fill="#38bdf8" fontSize="10.5" fontWeight="bold">Coordinator</text>
             </g>
             <g>
               <rect x="150" y="10" width="80" height="25" rx="4" fill="rgba(52,211,153,0.1)" stroke="#34d399" strokeWidth="1.2" />
-              <text x="190" y="26" textAnchor="middle" fill="#34d399" fontSize="8" fontWeight="bold">Participant A</text>
+              <text x="190" y="26" textAnchor="middle" fill="#34d399" fontSize="10.5" fontWeight="bold">Participant A</text>
             </g>
             <g>
               <rect x="290" y="10" width="80" height="25" rx="4" fill="rgba(251,191,36,0.1)" stroke="#fbbf24" strokeWidth="1.2" />
-              <text x="330" y="26" textAnchor="middle" fill="#fbbf24" fontSize="8" fontWeight="bold">Participant B</text>
+              <text x="330" y="26" textAnchor="middle" fill="#fbbf24" fontSize="10.5" fontWeight="bold">Participant B</text>
             </g>
 
             {/* Step lines */}

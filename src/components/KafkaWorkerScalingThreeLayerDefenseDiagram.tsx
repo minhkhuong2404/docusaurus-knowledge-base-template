@@ -158,12 +158,8 @@ export default function KafkaWorkerScalingThreeLayerDefenseDiagram({
             <div style={{ background: '#0d0f1e', borderRadius: '10px', border: '1px solid rgba(255,255,255,0.08)', padding: '12px' }}>
               <svg viewBox="0 0 540 300" style={{ width: '100%', height: 'auto', display: 'block' }}>
                 <defs>
-                  <marker id="kws-red" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#f87171" />
-                  </marker>
-                  <marker id="kws-amber" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#fbbf24" />
-                  </marker>
+                  <marker id="kws-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#f87171" /></marker>
+                  <marker id="kws-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#fbbf24" /></marker>
                 </defs>
 
                 <text x="14" y="22" fill="#f87171" fontSize="11.5" fontWeight="700">
@@ -173,9 +169,9 @@ export default function KafkaWorkerScalingThreeLayerDefenseDiagram({
                 {/* Kafka Partitions */}
                 <rect x="14" y="42" width="135" height="92" rx="8" fill="#0c0e17" stroke="#fbbf24" strokeWidth="1.5" />
                 <text x="81" y="62" textAnchor="middle" fill="#fbbf24" fontSize="11" fontWeight="700">Kafka Topic</text>
-                <text x="81" y="80" textAnchor="middle" fill="#e2e8f0" fontSize="9.5">P0: Ticket #1 (U01, $50)</text>
-                <text x="81" y="96" textAnchor="middle" fill="#e2e8f0" fontSize="9.5">P1: Ticket #2 (U01, $70)</text>
-                <text x="81" y="116" textAnchor="middle" fill="#f87171" fontSize="9">(No UserCode Key!)</text>
+                <text x="81" y="80" textAnchor="middle" fill="#e2e8f0" fontSize="10.5">P0: Ticket #1 (U01, $50)</text>
+                <text x="81" y="96" textAnchor="middle" fill="#e2e8f0" fontSize="10.5">P1: Ticket #2 (U01, $70)</text>
+                <text x="81" y="116" textAnchor="middle" fill="#f87171" fontSize="10.5">(No UserCode Key!)</text>
 
                 {/* Arrows to Pods */}
                 <path d="M 155 68 L 205 68" stroke="#fbbf24" strokeWidth="2" className="interactive-diagram-flowing-path" markerEnd="url(#kws-amber)" />
@@ -184,14 +180,14 @@ export default function KafkaWorkerScalingThreeLayerDefenseDiagram({
                 {/* Pod 1 */}
                 <rect x="215" y="38" width="135" height="65" rx="8" fill="#0c0e17" stroke="#f87171" strokeWidth="1.5" />
                 <text x="282" y="58" textAnchor="middle" fill="#ffffff" fontSize="11" fontWeight="700">Worker Pod 1</text>
-                <text x="282" y="74" textAnchor="middle" fill="#94a3b8" fontSize="9.5">1. SELECT Doc &rarr; NULL</text>
-                <text x="282" y="90" textAnchor="middle" fill="#f87171" fontSize="9.5">2. INSERT Doc ($50)</text>
+                <text x="282" y="74" textAnchor="middle" fill="#94a3b8" fontSize="10.5">1. SELECT Doc &rarr; NULL</text>
+                <text x="282" y="90" textAnchor="middle" fill="#f87171" fontSize="10.5">2. INSERT Doc ($50)</text>
 
                 {/* Pod 2 */}
                 <rect x="215" y="138" width="135" height="65" rx="8" fill="#0c0e17" stroke="#f87171" strokeWidth="1.5" />
                 <text x="282" y="158" textAnchor="middle" fill="#ffffff" fontSize="11" fontWeight="700">Worker Pod 2</text>
-                <text x="282" y="174" textAnchor="middle" fill="#94a3b8" fontSize="9.5">1. SELECT Doc &rarr; NULL</text>
-                <text x="282" y="190" textAnchor="middle" fill="#f87171" fontSize="9.5">2. INSERT Doc ($70)</text>
+                <text x="282" y="174" textAnchor="middle" fill="#94a3b8" fontSize="10.5">1. SELECT Doc &rarr; NULL</text>
+                <text x="282" y="190" textAnchor="middle" fill="#f87171" fontSize="10.5">2. INSERT Doc ($70)</text>
 
                 {/* Arrows to DB */}
                 <path d="M 356 72 L 398 98" stroke="#f87171" strokeWidth="2" className="interactive-diagram-flowing-path" markerEnd="url(#kws-red)" />
@@ -200,21 +196,21 @@ export default function KafkaWorkerScalingThreeLayerDefenseDiagram({
                 {/* Corrupted DB State */}
                 <rect x="408" y="56" width="118" height="126" rx="8" fill="rgba(248,113,113,0.12)" stroke="#f87171" strokeWidth="1.5" />
                 <text x="467" y="76" textAnchor="middle" fill="#f87171" fontSize="10.5" fontWeight="700">Relational DB</text>
-                <text x="467" y="96" textAnchor="middle" fill="#ffffff" fontSize="9" fontFamily="monospace">Doc #1: U01 $50</text>
-                <text x="467" y="112" textAnchor="middle" fill="#ffffff" fontSize="9" fontFamily="monospace">Doc #2: U01 $70</text>
-                <text x="467" y="134" textAnchor="middle" fill="#fca5a5" fontSize="9" fontWeight="700">DUPLICATE DOCS!</text>
-                <text x="467" y="150" textAnchor="middle" fill="#fbbf24" fontSize="8.5">Or Lost Update:</text>
-                <text x="467" y="166" textAnchor="middle" fill="#fbbf24" fontSize="8.5">$100 &rarr; $170 (&ne; $220)</text>
+                <text x="467" y="96" textAnchor="middle" fill="#ffffff" fontSize="10.5" fontFamily="monospace">Doc #1: U01 $50</text>
+                <text x="467" y="112" textAnchor="middle" fill="#ffffff" fontSize="10.5" fontFamily="monospace">Doc #2: U01 $70</text>
+                <text x="467" y="134" textAnchor="middle" fill="#fca5a5" fontSize="10.5" fontWeight="700">DUPLICATE DOCS!</text>
+                <text x="467" y="150" textAnchor="middle" fill="#fbbf24" fontSize="10.5">Or Lost Update:</text>
+                <text x="467" y="166" textAnchor="middle" fill="#fbbf24" fontSize="10.5">$100 &rarr; $170 (&ne; $220)</text>
 
                 {/* Pre-check GroupId warning box */}
                 <rect x="14" y="220" width="512" height="66" rx="8" fill="#0c0e17" stroke="rgba(251,191,36,0.4)" strokeWidth="1" />
                 <text x="26" y="240" fill="#fbbf24" fontSize="10.5" fontWeight="700">
                   STEP 0 PRE-CHECK: Are Both Pods Sharing the Exact Same Fixed GroupId?
                 </text>
-                <text x="26" y="257" fill="#cbd5e1" fontSize="9.5">
+                <text x="26" y="257" fill="#cbd5e1" fontSize="10.5">
                   • If GroupId appends Environment.MachineName or Guid.NewGuid(), every pod is a separate Consumer Group!
                 </text>
-                <text x="26" y="273" fill="#94a3b8" fontSize="9.5">
+                <text x="26" y="273" fill="#94a3b8" fontSize="10.5">
                   • Symptom: Topic has only 1 partition yet BOTH pods process messages, creating 2 Transactions for every ticket.
                 </text>
               </svg>
@@ -269,15 +265,9 @@ export default function KafkaWorkerScalingThreeLayerDefenseDiagram({
             <div style={{ background: '#0d0f1e', borderRadius: '10px', border: '1px solid rgba(255,255,255,0.08)', padding: '12px', marginBottom: '14px' }}>
               <svg viewBox="0 0 780 220" style={{ width: '100%', height: 'auto', display: 'block' }}>
                 <defs>
-                  <marker id="kws-cyan" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8" />
-                  </marker>
-                  <marker id="kws-emerald" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#34d399" />
-                  </marker>
-                  <marker id="kws-purple" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#a78bfa" />
-                  </marker>
+                  <marker id="kws-cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38bdf8" /></marker>
+                  <marker id="kws-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#34d399" /></marker>
+                  <marker id="kws-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#a78bfa" /></marker>
                 </defs>
 
                 <text x="16" y="22" fill="#34d399" fontSize="11.5" fontWeight="700">
@@ -288,11 +278,11 @@ export default function KafkaWorkerScalingThreeLayerDefenseDiagram({
                 <rect x="16" y="38" width="220" height="162" rx="10" fill="#0c0e17" stroke="#38bdf8" strokeWidth="1.5" />
                 <text x="126" y="60" textAnchor="middle" fill="#38bdf8" fontSize="12" fontWeight="700">LAYER 1: Partition by UserCode</text>
                 <text x="126" y="80" textAnchor="middle" fill="#e2e8f0" fontSize="10">murmur2(UserCode) % numPartitions</text>
-                <text x="126" y="102" textAnchor="middle" fill="#94a3b8" fontSize="9.5">• All tickets of U01 &rarr; Partition 0</text>
-                <text x="126" y="118" textAnchor="middle" fill="#94a3b8" fontSize="9.5">• Single active consumer pod per key</text>
-                <text x="126" y="134" textAnchor="middle" fill="#94a3b8" fontSize="9.5">• Re-key worker if upstream key is null</text>
-                <text x="126" y="156" textAnchor="middle" fill="#fbbf24" fontSize="9.5" fontWeight="600">Still has gap during Rebalance!</text>
-                <text x="126" y="174" textAnchor="middle" fill="#38bdf8" fontSize="9" fontFamily="monospace">EnableAutoOffsetStore = false</text>
+                <text x="126" y="102" textAnchor="middle" fill="#94a3b8" fontSize="10.5">• All tickets of U01 &rarr; Partition 0</text>
+                <text x="126" y="118" textAnchor="middle" fill="#94a3b8" fontSize="10.5">• Single active consumer pod per key</text>
+                <text x="126" y="134" textAnchor="middle" fill="#94a3b8" fontSize="10.5">• Re-key worker if upstream key is null</text>
+                <text x="126" y="156" textAnchor="middle" fill="#fbbf24" fontSize="10.5" fontWeight="600">Still has gap during Rebalance!</text>
+                <text x="126" y="174" textAnchor="middle" fill="#38bdf8" fontSize="10.5" fontFamily="monospace">EnableAutoOffsetStore = false</text>
 
                 <path d="M 242 119 L 274 119" stroke="#38bdf8" strokeWidth="2" className="interactive-diagram-flowing-path" markerEnd="url(#kws-cyan)" />
 
@@ -300,11 +290,11 @@ export default function KafkaWorkerScalingThreeLayerDefenseDiagram({
                 <rect x="284" y="38" width="220" height="162" rx="10" fill="#0c0e17" stroke="#a78bfa" strokeWidth="1.5" />
                 <text x="394" y="60" textAnchor="middle" fill="#a78bfa" fontSize="12" fontWeight="700">LAYER 2: Unique Document Key</text>
                 <text x="394" y="80" textAnchor="middle" fill="#ffffff" fontSize="10" fontFamily="monospace">UNIQUE(UserCode, DateOfIssue)</text>
-                <text x="394" y="102" textAnchor="middle" fill="#94a3b8" fontSize="9.5">• DateOfIssue MUST be DATE (not datetime)</text>
-                <text x="394" y="118" textAnchor="middle" fill="#94a3b8" fontSize="9.5">• Rejects 2nd Document during rebalance</text>
-                <text x="394" y="134" textAnchor="middle" fill="#94a3b8" fontSize="9.5">• Loser rolls back &amp; retries UPDATE branch</text>
-                <text x="394" y="156" textAnchor="middle" fill="#34d399" fontSize="9.5" fontWeight="600">Zero Redis Lock Needed!</text>
-                <text x="394" y="174" textAnchor="middle" fill="#a78bfa" fontSize="9" fontFamily="monospace">Online DDL / DocumentKey table</text>
+                <text x="394" y="102" textAnchor="middle" fill="#94a3b8" fontSize="10.5">• DateOfIssue MUST be DATE (not datetime)</text>
+                <text x="394" y="118" textAnchor="middle" fill="#94a3b8" fontSize="10.5">• Rejects 2nd Document during rebalance</text>
+                <text x="394" y="134" textAnchor="middle" fill="#94a3b8" fontSize="10.5">• Loser rolls back &amp; retries UPDATE branch</text>
+                <text x="394" y="156" textAnchor="middle" fill="#34d399" fontSize="10.5" fontWeight="600">Zero Redis Lock Needed!</text>
+                <text x="394" y="174" textAnchor="middle" fill="#a78bfa" fontSize="10.5" fontFamily="monospace">Online DDL / DocumentKey table</text>
 
                 <path d="M 510 119 L 542 119" stroke="#a78bfa" strokeWidth="2" className="interactive-diagram-flowing-path" markerEnd="url(#kws-purple)" />
 
@@ -312,11 +302,11 @@ export default function KafkaWorkerScalingThreeLayerDefenseDiagram({
                 <rect x="552" y="38" width="212" height="162" rx="10" fill="#0c0e17" stroke="#34d399" strokeWidth="1.5" />
                 <text x="658" y="60" textAnchor="middle" fill="#34d399" fontSize="12" fontWeight="700">LAYER 3: Ticket Deduplication</text>
                 <text x="658" y="80" textAnchor="middle" fill="#ffffff" fontSize="10" fontFamily="monospace">UNIQUE(TicketNumber)</text>
-                <text x="658" y="102" textAnchor="middle" fill="#94a3b8" fontSize="9.5">• Dedup in-batch + SELECT existing first</text>
-                <text x="658" y="118" textAnchor="middle" fill="#94a3b8" fontSize="9.5">• Compute new TotalAmount from net-new</text>
-                <text x="658" y="134" textAnchor="middle" fill="#94a3b8" fontSize="9.5">• UNIQUE(TicketNumber) catches races</text>
-                <text x="658" y="156" textAnchor="middle" fill="#34d399" fontSize="9.5" fontWeight="600">Immune to Replay &amp; Producer Retry</text>
-                <text x="658" y="174" textAnchor="middle" fill="#34d399" fontSize="9" fontFamily="monospace">WHERE TotalAmount = @oldTotal</text>
+                <text x="658" y="102" textAnchor="middle" fill="#94a3b8" fontSize="10.5">• Dedup in-batch + SELECT existing first</text>
+                <text x="658" y="118" textAnchor="middle" fill="#94a3b8" fontSize="10.5">• Compute new TotalAmount from net-new</text>
+                <text x="658" y="134" textAnchor="middle" fill="#94a3b8" fontSize="10.5">• UNIQUE(TicketNumber) catches races</text>
+                <text x="658" y="156" textAnchor="middle" fill="#34d399" fontSize="10.5" fontWeight="600">Immune to Replay &amp; Producer Retry</text>
+                <text x="658" y="174" textAnchor="middle" fill="#34d399" fontSize="10.5" fontFamily="monospace">WHERE TotalAmount = @oldTotal</text>
               </svg>
             </div>
 
@@ -395,12 +385,8 @@ export default function KafkaWorkerScalingThreeLayerDefenseDiagram({
             <div style={{ background: '#0d0f1e', borderRadius: '10px', border: '1px solid rgba(255,255,255,0.08)', padding: '12px', marginBottom: '12px' }}>
               <svg viewBox="0 0 780 185" style={{ width: '100%', height: 'auto', display: 'block' }}>
                 <defs>
-                  <marker id="kws-step-arrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8" />
-                  </marker>
-                  <marker id="kws-commit-arrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#34d399" />
-                  </marker>
+                  <marker id="kws-step-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38bdf8" /></marker>
+                  <marker id="kws-commit-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#34d399" /></marker>
                 </defs>
 
                 <text x="14" y="22" fill="#38bdf8" fontSize="11.5" fontWeight="700">
@@ -410,42 +396,42 @@ export default function KafkaWorkerScalingThreeLayerDefenseDiagram({
                 {/* Step 1 */}
                 <rect x="14" y="38" width="168" height="125" rx="8" fill="#0c0e17" stroke="#38bdf8" strokeWidth="1.5" />
                 <text x="98" y="58" textAnchor="middle" fill="#38bdf8" fontSize="11" fontWeight="700">1. In-App Batch Dedup</text>
-                <text x="98" y="78" textAnchor="middle" fill="#cbd5e1" fontSize="9.5">Deduplicate identical</text>
-                <text x="98" y="93" textAnchor="middle" fill="#cbd5e1" fontSize="9.5">TicketNumber inside</text>
-                <text x="98" y="108" textAnchor="middle" fill="#cbd5e1" fontSize="9.5">fetched batch + validate</text>
-                <text x="98" y="142" textAnchor="middle" fill="#94a3b8" fontSize="9">(No DB Tx Open)</text>
+                <text x="98" y="78" textAnchor="middle" fill="#cbd5e1" fontSize="10.5">Deduplicate identical</text>
+                <text x="98" y="93" textAnchor="middle" fill="#cbd5e1" fontSize="10.5">TicketNumber inside</text>
+                <text x="98" y="108" textAnchor="middle" fill="#cbd5e1" fontSize="10.5">fetched batch + validate</text>
+                <text x="98" y="142" textAnchor="middle" fill="#94a3b8" fontSize="10.5">(No DB Tx Open)</text>
 
                 <path d="M 188 100 L 204 100" stroke="#38bdf8" strokeWidth="2" className="interactive-diagram-flowing-path" markerEnd="url(#kws-step-arrow)" />
 
                 {/* Step 2 */}
                 <rect x="212" y="38" width="174" height="125" rx="8" fill="#0c0e17" stroke="#38bdf8" strokeWidth="1.5" />
                 <text x="299" y="58" textAnchor="middle" fill="#38bdf8" fontSize="11" fontWeight="700">2. Filter Processed DB</text>
-                <text x="299" y="78" textAnchor="middle" fill="#ffffff" fontSize="9" fontFamily="monospace">SELECT TicketNumber</text>
-                <text x="299" y="93" textAnchor="middle" fill="#ffffff" fontSize="9" fontFamily="monospace">WHERE TicketNumber IN (..)</text>
-                <text x="299" y="112" textAnchor="middle" fill="#cbd5e1" fontSize="9.5">Remove already-stored</text>
-                <text x="299" y="142" textAnchor="middle" fill="#94a3b8" fontSize="9">(If 0 left &rarr; StoreOffset)</text>
+                <text x="299" y="78" textAnchor="middle" fill="#ffffff" fontSize="10.5" fontFamily="monospace">SELECT TicketNumber</text>
+                <text x="299" y="93" textAnchor="middle" fill="#ffffff" fontSize="10.5" fontFamily="monospace">WHERE TicketNumber IN (..)</text>
+                <text x="299" y="112" textAnchor="middle" fill="#cbd5e1" fontSize="10.5">Remove already-stored</text>
+                <text x="299" y="142" textAnchor="middle" fill="#94a3b8" fontSize="10.5">(If 0 left &rarr; StoreOffset)</text>
 
                 <path d="M 392 100 L 408 100" stroke="#38bdf8" strokeWidth="2" className="interactive-diagram-flowing-path" markerEnd="url(#kws-step-arrow)" />
 
                 {/* Step 3 */}
                 <rect x="416" y="38" width="168" height="125" rx="8" fill="#0c0e17" stroke="#a78bfa" strokeWidth="1.5" />
                 <text x="500" y="58" textAnchor="middle" fill="#a78bfa" fontSize="11" fontWeight="700">3. Compute New Totals</text>
-                <text x="500" y="78" textAnchor="middle" fill="#cbd5e1" fontSize="9.5">Group remaining by</text>
-                <text x="500" y="93" textAnchor="middle" fill="#ffffff" fontSize="9" fontFamily="monospace">(UserCode, DateOfIssue)</text>
-                <text x="500" y="110" textAnchor="middle" fill="#cbd5e1" fontSize="9.5">Read current Document &amp;</text>
-                <text x="500" y="125" textAnchor="middle" fill="#cbd5e1" fontSize="9.5">compute new TotalAmount</text>
-                <text x="500" y="142" textAnchor="middle" fill="#94a3b8" fontSize="9">(After Step 2 filter!)</text>
+                <text x="500" y="78" textAnchor="middle" fill="#cbd5e1" fontSize="10.5">Group remaining by</text>
+                <text x="500" y="93" textAnchor="middle" fill="#ffffff" fontSize="10.5" fontFamily="monospace">(UserCode, DateOfIssue)</text>
+                <text x="500" y="110" textAnchor="middle" fill="#cbd5e1" fontSize="10.5">Read current Document &amp;</text>
+                <text x="500" y="125" textAnchor="middle" fill="#cbd5e1" fontSize="10.5">compute new TotalAmount</text>
+                <text x="500" y="142" textAnchor="middle" fill="#94a3b8" fontSize="10.5">(After Step 2 filter!)</text>
 
                 <path d="M 590 100 L 606 100" stroke="#34d399" strokeWidth="2" className="interactive-diagram-flowing-path" markerEnd="url(#kws-commit-arrow)" />
 
                 {/* Step 4 */}
                 <rect x="614" y="38" width="152" height="125" rx="8" fill="rgba(52,211,153,0.12)" stroke="#34d399" strokeWidth="1.5" />
                 <text x="690" y="58" textAnchor="middle" fill="#34d399" fontSize="11" fontWeight="700">4. Short DB Tx + Offset</text>
-                <text x="690" y="76" textAnchor="middle" fill="#ffffff" fontSize="9">BEGIN TX</text>
-                <text x="690" y="91" textAnchor="middle" fill="#cbd5e1" fontSize="9">• INSERT Transactions</text>
-                <text x="690" y="106" textAnchor="middle" fill="#cbd5e1" fontSize="9">• INSERT/UPDATE Doc</text>
-                <text x="690" y="121" textAnchor="middle" fill="#34d399" fontSize="9" fontWeight="700">COMMIT &rarr; StoreOffset()</text>
-                <text x="690" y="142" textAnchor="middle" fill="#fbbf24" fontSize="8.5">On Unique Err: Retry Step 2</text>
+                <text x="690" y="76" textAnchor="middle" fill="#ffffff" fontSize="10.5">BEGIN TX</text>
+                <text x="690" y="91" textAnchor="middle" fill="#cbd5e1" fontSize="10.5">• INSERT Transactions</text>
+                <text x="690" y="106" textAnchor="middle" fill="#cbd5e1" fontSize="10.5">• INSERT/UPDATE Doc</text>
+                <text x="690" y="121" textAnchor="middle" fill="#34d399" fontSize="10.5" fontWeight="700">COMMIT &rarr; StoreOffset()</text>
+                <text x="690" y="142" textAnchor="middle" fill="#fbbf24" fontSize="10.5">On Unique Err: Retry Step 2</text>
               </svg>
             </div>
 

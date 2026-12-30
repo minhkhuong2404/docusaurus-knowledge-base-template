@@ -76,9 +76,7 @@ export default function ReplicationConsistentHashingDiagram(): React.JSX.Element
         <div className="interactive-diagram-svg-wrapper interactive-diagram-grid-bg">
           <svg viewBox="0 0 360 230" className="interactive-diagram-svg">
             <defs>
-              <marker id="rch-arr" viewBox="0 0 10 10" refX="6" refY="3" orient="auto" markerWidth="6" markerHeight="6">
-                <path d="M0,0 L0,6 L8,3 z" fill="context-fill" />
-              </marker>
+              <marker id="rch-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="context-fill" /></marker>
             </defs>
 
             {/* Circular Ring */}
@@ -86,19 +84,19 @@ export default function ReplicationConsistentHashingDiagram(): React.JSX.Element
 
             {/* Primary Node A */}
             <circle cx={posA.x} cy={posA.y} r="9" fill={active ? '#34d399' : 'rgba(255,255,255,0.3)'} stroke="#090b14" strokeWidth="1.5" style={{ transition: 'fill 0.3s' }} />
-            <text x={posA.x + 14} y={posA.y + 3} textAnchor="start" fill="#34d399" fontSize="8.5" fontWeight="800">Node A (Primary)</text>
+            <text x={posA.x + 14} y={posA.y + 3} textAnchor="start" fill="#34d399" fontSize="10.5" fontWeight="800">Node A (Primary)</text>
 
             {/* Replica Node B */}
             <circle cx={posB.x} cy={posB.y} r="9" fill={active ? '#38bdf8' : 'rgba(255,255,255,0.3)'} stroke="#090b14" strokeWidth="1.5" style={{ transition: 'fill 0.3s' }} />
-            <text x={posB.x - 14} y={posB.y + 3} textAnchor="end" fill="#38bdf8" fontSize="8.5" fontWeight="800">Node B (Replica 1)</text>
+            <text x={posB.x - 14} y={posB.y + 3} textAnchor="end" fill="#38bdf8" fontSize="10.5" fontWeight="800">Node B (Replica 1)</text>
 
             {/* Replica Node C */}
             <circle cx={posC.x} cy={posC.y} r="9" fill={active ? '#a78bfa' : 'rgba(255,255,255,0.3)'} stroke="#090b14" strokeWidth="1.5" style={{ transition: 'fill 0.3s' }} />
-            <text x={posC.x} y={posC.y - 14} textAnchor="middle" fill="#a78bfa" fontSize="8.5" fontWeight="800">Node C (Replica 2)</text>
+            <text x={posC.x} y={posC.y - 14} textAnchor="middle" fill="#a78bfa" fontSize="10.5" fontWeight="800">Node C (Replica 2)</text>
 
             {/* Key Dot */}
             <circle cx={posKey.x} cy={posKey.y} r="5.5" fill="#fbbf24" stroke="#090b14" strokeWidth="1" />
-            <text x={posKey.x + 8} y={posKey.y - 4} fill="#fbbf24" fontSize="8" fontWeight="700">key "usr_99"</text>
+            <text x={posKey.x + 8} y={posKey.y - 4} fill="#fbbf24" fontSize="10.5" fontWeight="700">key "usr_99"</text>
 
             {/* Flow Path 1: Key to Primary Node A */}
             <path

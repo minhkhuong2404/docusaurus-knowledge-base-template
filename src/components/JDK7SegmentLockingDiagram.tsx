@@ -33,12 +33,8 @@ export default function JDK7SegmentLockingDiagram(): React.JSX.Element {
       <div className="interactive-diagram-svg-wrapper interactive-diagram-grid-bg">
         <svg viewBox="0 0 680 230" className="interactive-diagram-svg">
           <defs>
-            <marker id="jdk7-arrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto">
-              <path d="M 0 2 L 8 5 L 0 8 z" fill="#38bdf8" />
-            </marker>
-            <marker id="jdk7-arrow-locked" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto">
-              <path d="M 0 2 L 8 5 L 0 8 z" fill="#f87171" />
-            </marker>
+            <marker id="jdk7-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38bdf8" /></marker>
+            <marker id="jdk7-arrow-locked" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#f87171" /></marker>
           </defs>
 
           {/* ConcurrentHashMap label */}
@@ -46,7 +42,7 @@ export default function JDK7SegmentLockingDiagram(): React.JSX.Element {
           <text x="340" y="27" style={{ fontFamily: 'Inter', fontWeight: 800, fontSize: 11, fill: '#38bdf8', textAnchor: 'middle' }}>ConcurrentHashMap</text>
 
           {/* Arrow down to segments */}
-          <line x1="340" y1="36" x2="340" y2="55" stroke="rgba(56,189,248,0.3)" strokeWidth="1" markerEnd="url(#jdk7-arrow)" />
+          <line x1="340" y1="36" x2="340" y2="55" stroke="rgba(56,189,248,0.3)" strokeWidth="1" markerEnd="url(#jdk7-arrow)"  className="interactive-diagram-flowing-path"/>
 
           {/* Segments row */}
           {SEGMENTS.map((seg, i) => {
@@ -78,7 +74,7 @@ export default function JDK7SegmentLockingDiagram(): React.JSX.Element {
                   strokeWidth={isActive ? 1.5 : 1}
                   markerEnd={isActive ? 'url(#jdk7-arrow-locked)' : 'url(#jdk7-arrow)'}
                   style={{ transition: 'stroke 0.15s' }}
-                />
+                 className="interactive-diagram-flowing-path"/>
 
                 {/* HashEntry box */}
                 <rect x={x} y={118} width={segW} height={22} rx={3} fill="rgba(15,23,42,0.6)" stroke={isActive ? 'rgba(248,113,113,0.4)' : 'rgba(255,255,255,0.05)'} />

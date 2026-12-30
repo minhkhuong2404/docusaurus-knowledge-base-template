@@ -225,3 +225,13 @@ Combining `sendOffsetsToTransaction` with produce ensures exactly-once: if the t
 ### Q: How does `isolation.level=read_committed` affect consumer performance?
 
 > The consumer must buffer and skip records from open transactions (records written but not yet committed). This increases memory usage and introduces latency proportional to the longest open transaction. A producer that takes a long time to commit will delay how far a `read_committed` consumer can advance.
+
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [Deduplication in Distributed Messaging — Kafka, Kafka Streams, RabbitMQ, SQS, Redis](/technical-knowledge/kafka/advanced/exactly-once-vs-dedup)
+- [Kafka Exactly-Once Semantics (EOS)](/technical-knowledge/kafka/advanced/kafka-exactly-once)
+- [Idempotent Producer](/technical-knowledge/kafka/producer/producer-idempotency)

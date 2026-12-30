@@ -378,3 +378,17 @@ Count the steps and the complexity of failure handling, not just the service cou
 - [Transactional Outbox Pattern](./outbox-pattern.md) — Preventing dual writes with Change Data Capture (CDC).
 - [Database ACID Properties](../database/acid.md) — Atomicity, Consistency, Isolation, and Durability under the hood.
 - [PostgreSQL Heap Storage Architecture](../database/postgresql-heap-storage-architecture.md) — 8KB slotted page layout, CTID, and MVCC.
+
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [Database Patterns for Microservices](/technical-knowledge/database/database-patterns-microservices)
+- [Data-Driven vs Event-Driven Architecture: Deep Dive & Decision Framework](/technical-knowledge/system-design/data-driven-vs-event-driven)
+- [Managing Long-Running Tasks](/technical-knowledge/system-design/long-running-tasks)
+- [Transactional Outbox Pattern](/technical-knowledge/system-design/outbox-pattern)
+- [Saga Pattern (Distributed Workflows)](/technical-knowledge/system-design/saga-pattern)
+- [Temporal & Durable Execution in System Design Interviews](/technical-knowledge/system-design/temporal-durable-execution)
+- [Two-Phase Commit (2PC) & Three-Phase Commit (3PC)](/technical-knowledge/system-design/two-phase-commit)

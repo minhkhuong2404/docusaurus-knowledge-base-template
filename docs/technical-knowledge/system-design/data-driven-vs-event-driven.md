@@ -339,3 +339,17 @@ START: What is the primary operational requirement of the feature?
 - [Transactional Outbox Pattern](/technical-knowledge/system-design/outbox-pattern) - Detailed engine implementation of the outbox table and CDC pipeline.
 - [Kafka Architecture & Log Internals](/technical-knowledge/kafka/architecture) - Zero-copy `sendfile()`, partition segment mechanics, and consumer group rebalances.
 - [CQRS Architecture Pattern](/technical-knowledge/system-design/cqrs) - Command Query Responsibility Segregation with denormalized read views.
+
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [Database Patterns for Microservices](/technical-knowledge/database/database-patterns-microservices)
+- [Distributed Transactions: 2PC vs. Saga Pattern](/technical-knowledge/system-design/distributed-transactions)
+- [Managing Long-Running Tasks](/technical-knowledge/system-design/long-running-tasks)
+- [Transactional Outbox Pattern](/technical-knowledge/system-design/outbox-pattern)
+- [Saga Pattern (Distributed Workflows)](/technical-knowledge/system-design/saga-pattern)
+- [Temporal & Durable Execution in System Design Interviews](/technical-knowledge/system-design/temporal-durable-execution)
+- [Two-Phase Commit (2PC) & Three-Phase Commit (3PC)](/technical-knowledge/system-design/two-phase-commit)

@@ -36,8 +36,8 @@
   },
   "sidebar": "tutorialSidebar",
   "previous": {
-    "title": "Advanced Topics Q&A",
-    "permalink": "/technical-knowledge/kafka/interview/interview-advanced"
+    "title": "Kafka Scenario Based Interview Question for experienced candidates",
+    "permalink": "/technical-knowledge/kafka/interview/kafka-scenario-based-interview-questions"
   },
   "next": {
     "title": "Relational Fundamentals",

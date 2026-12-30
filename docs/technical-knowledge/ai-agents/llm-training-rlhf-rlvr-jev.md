@@ -16,6 +16,8 @@ Modern Artificial Intelligence has evolved beyond monolithic, autoregressive tex
 
 This guide provides a comprehensive architectural deep-dive into the training mechanics, mathematical foundations, alignment paradigms (**RLHF**, **RLVR**, **RLCD**), and the emerging hybrid architectures pairing fast decision models with deep reasoning LLMs.
 
+> **New to Transformer internals, KV caching, or Reinforcement Learning?** Start with our interactive foundation guides: [AI & ML Fundamentals](./ai-ml-fundamentals), [LLM Internals & Serving](./llm-internals-deep-dive), and [Reinforcement Learning Fundamentals](./reinforcement-learning-fundamentals).
+
 ---
 
 ## 1. The End-to-End LLM Lifecycle

@@ -12,7 +12,6 @@ import ParticipantPrepareWalDiagram from '@site/src/components/ParticipantPrepar
 import ThreePhaseCommitPhasesDiagram from '@site/src/components/ThreePhaseCommitPhasesDiagram';
 import CoordinatorTransactionLogDiagram from '@site/src/components/CoordinatorTransactionLogDiagram';
 
-
 # Two-Phase Commit (2PC) & Three-Phase Commit (3PC)
 
 :::info[Who this guide is for]
@@ -320,3 +319,16 @@ This is possible because PreCommit is a quorum acknowledgment — every particip
 - [Scaling Reads](./scaling-reads.md) — Understand how replication lag and data consistency relate to scaling read throughput
 - [Scaling Writes](./scaling-writes.md) — Explore sharding, partitioning, write pipelines, and how distributed transactions fit into write-scaling architectures
 
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [Database Patterns for Microservices](/technical-knowledge/database/database-patterns-microservices)
+- [Data-Driven vs Event-Driven Architecture: Deep Dive & Decision Framework](/technical-knowledge/system-design/data-driven-vs-event-driven)
+- [Distributed Transactions: 2PC vs. Saga Pattern](/technical-knowledge/system-design/distributed-transactions)
+- [Managing Long-Running Tasks](/technical-knowledge/system-design/long-running-tasks)
+- [Transactional Outbox Pattern](/technical-knowledge/system-design/outbox-pattern)
+- [Saga Pattern (Distributed Workflows)](/technical-knowledge/system-design/saga-pattern)
+- [Temporal & Durable Execution in System Design Interviews](/technical-knowledge/system-design/temporal-durable-execution)

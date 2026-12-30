@@ -258,3 +258,12 @@ kafka-console-producer.sh --bootstrap-server localhost:9092 \
 3. [NIST Zero Trust Architecture (SP 800-207)](https://csrc.nist.gov/publications/detail/sp/800-207/final)
 4. [NIST Cybersecurity Framework](https://www.nist.gov/cyberframework)
 5. [Strimzi OAuth 2.0 Documentation](https://github.com/strimzi/strimzi-kafka-oauth)
+
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [Kafka ACLs & Authorization Patterns](/technical-knowledge/kafka/advanced/kafka-security-acls)
+- [Kafka Authentication — SASL, SSL & OAuth](/technical-knowledge/kafka/advanced/kafka-security-authentication)

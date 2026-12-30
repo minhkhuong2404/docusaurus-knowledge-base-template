@@ -6,6 +6,8 @@ sidebar_position: 13
 description: Intraday liquidity management for payment banks — ESA balance monitoring, RBA repo, payment queuing, liquidity stress, Basel III LCR/NSFR, and engineering patterns.
 tags: [banking, liquidity, rtgs, esa, intraday, lcr, nsfr, rba, treasury]
 ---
+import InteractiveFlowDiagram from '@site/src/components/InteractiveFlowDiagram';
+
 
 # 💧 Liquidity Management in Payment Systems
 
@@ -53,15 +55,11 @@ The bank prefunds its ESA before markets open:
 
 Banks can borrow against eligible collateral from the RBA at **zero interest** intraday:
 
-```
-Bank posts $500M in CGS (Commonwealth Government Securities) to RBA
-    ↓
-RBA credits bank's ESA with $500M (intraday)
-    ↓
-Bank uses $500M to settle outgoing payments
-    ↓
-End of day: Bank buys back CGS, returning $500M to RBA
-```
+<InteractiveFlowDiagram
+  title={"RBA Intraday Repo"}
+  variant={"flow"}
+  nodes={[{"label":"Bank posts $500M in CGS (Commonwealth Government Securities) to RBA"},{"label":"RBA credits bank's ESA with $500M","sub":"intraday","detail":"RBA credits bank's ESA with $500M (intraday)"},{"label":"Bank uses $500M to settle outgoing payments"},{"label":"End of day: Bank buys back CGS, returning $500M to RBA"}]}
+/>
 
 > Intraday repo is **interest-free** but requires eligible collateral (primarily government bonds).
 

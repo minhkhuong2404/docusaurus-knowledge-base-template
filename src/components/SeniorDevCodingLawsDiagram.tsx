@@ -403,36 +403,9 @@ export default function SeniorDevCodingLawsDiagram({ initialLawId }: { initialLa
           <svg viewBox="0 0 800 240" style={{ width: '100%', height: 'auto', display: 'block' }}>
             <defs>
               {/* Dynamic colored marker for arrowheads */}
-              <marker
-                id={`arrow-${law.id}`}
-                markerWidth="8"
-                markerHeight="8"
-                refX="6"
-                refY="4"
-                orient="auto"
-              >
-                <path d="M 0 0 L 8 4 L 0 8 Z" fill={law.accentColor} />
-              </marker>
-              <marker
-                id="arrow-red"
-                markerWidth="8"
-                markerHeight="8"
-                refX="6"
-                refY="4"
-                orient="auto"
-              >
-                <path d="M 0 0 L 8 4 L 0 8 Z" fill="#f87171" />
-              </marker>
-              <marker
-                id="arrow-green"
-                markerWidth="8"
-                markerHeight="8"
-                refX="6"
-                refY="4"
-                orient="auto"
-              >
-                <path d="M 0 0 L 8 4 L 0 8 Z" fill="#34d399" />
-              </marker>
+              <marker id={`arrow-${law.id}`} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill={law.accentColor} /></marker>
+              <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#f87171" /></marker>
+              <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#34d399" /></marker>
             </defs>
 
             {/* Left side: Junior Anti-Pattern */}
@@ -463,7 +436,7 @@ export default function SeniorDevCodingLawsDiagram({ initialLawId }: { initialLa
                   
                   {/* Leaking line straight into deep domain */}
                   <path d="M 105 40 L 220 40 L 220 110 L 320 110" fill="none" stroke="#f87171" strokeWidth="2" strokeDasharray="3 3" markerEnd="url(#arrow-red)" />
-                  <text x="120" y="32" fill="#f87171" fontSize="9" fontWeight="700">⚠️ Direct SDK Leak</text>
+                  <text x="120" y="32" fill="#f87171" fontSize="10.5" fontWeight="700">⚠️ Direct SDK Leak</text>
 
                   <rect x="220" y="95" width="120" height="50" rx="6" fill="rgba(248, 113, 113, 0.2)" stroke="#f87171" strokeWidth="1" />
                   <text x="230" y="125" fill="#fca5a5" fontSize="11">Domain Core</text>
@@ -532,7 +505,7 @@ export default function SeniorDevCodingLawsDiagram({ initialLawId }: { initialLa
                   <rect x="0" y="0" width="100" height="40" rx="4" fill="rgba(56, 189, 248, 0.2)" stroke="#38bdf8" strokeWidth="1" />
                   <text x="12" y="24" fill="#e0f2fe" fontSize="10">Guard: Valid?</text>
                   <path d="M 50 42 L 50 65" fill="none" stroke="#f87171" strokeWidth="1.5" strokeDasharray="2 2" markerEnd="url(#arrow-red)" />
-                  <text x="55" y="58" fill="#f87171" fontSize="8">Exit</text>
+                  <text x="55" y="58" fill="#f87171" fontSize="10.5">Exit</text>
 
                   {/* Flow to Guard 2 */}
                   <path d="M 105 20 L 135 20" fill="none" stroke="#38bdf8" strokeWidth="2" markerEnd="url(#arrow-law-1)" className="interactive-diagram-flowing-path" />
@@ -541,7 +514,7 @@ export default function SeniorDevCodingLawsDiagram({ initialLawId }: { initialLa
                   <rect x="140" y="0" width="100" height="40" rx="4" fill="rgba(56, 189, 248, 0.2)" stroke="#38bdf8" strokeWidth="1" />
                   <text x="152" y="24" fill="#e0f2fe" fontSize="10">Guard: Active?</text>
                   <path d="M 190 42 L 190 65" fill="none" stroke="#f87171" strokeWidth="1.5" strokeDasharray="2 2" markerEnd="url(#arrow-red)" />
-                  <text x="195" y="58" fill="#f87171" fontSize="8">Exit</text>
+                  <text x="195" y="58" fill="#f87171" fontSize="10.5">Exit</text>
 
                   {/* Flow to Happy Path */}
                   <path d="M 245 20 L 275 20" fill="none" stroke="#38bdf8" strokeWidth="2" markerEnd="url(#arrow-law-1)" className="interactive-diagram-flowing-path" />
@@ -550,7 +523,7 @@ export default function SeniorDevCodingLawsDiagram({ initialLawId }: { initialLa
                   <rect x="280" y="0" width="65" height="110" rx="6" fill="rgba(52, 211, 153, 0.25)" stroke="#34d399" strokeWidth="1.5" />
                   <text x="290" y="35" fill="#34d399" fontSize="10" fontWeight="700">Happy</text>
                   <text x="292" y="52" fill="#34d399" fontSize="10" fontWeight="700">Path</text>
-                  <text x="288" y="85" fill="#e2e8f0" fontSize="9">Linear 0-indent</text>
+                  <text x="288" y="85" fill="#e2e8f0" fontSize="10.5">Linear 0-indent</text>
                 </g>
               )}
 
@@ -565,8 +538,8 @@ export default function SeniorDevCodingLawsDiagram({ initialLawId }: { initialLa
                   {/* Anti-Corruption Layer Adapter */}
                   <rect x="125" y="10" width="105" height="80" rx="6" fill="rgba(52, 211, 153, 0.2)" stroke="#34d399" strokeWidth="1.5" />
                   <text x="135" y="35" fill="#34d399" fontSize="11" fontWeight="700">🛡️ Adapter / ACL</text>
-                  <text x="135" y="55" fill="#e2e8f0" fontSize="9">Transforms DTO</text>
-                  <text x="135" y="70" fill="#e2e8f0" fontSize="9">➔ Domain Model</text>
+                  <text x="135" y="55" fill="#e2e8f0" fontSize="10.5">Transforms DTO</text>
+                  <text x="135" y="70" fill="#e2e8f0" fontSize="10.5">➔ Domain Model</text>
 
                   {/* Flow to Domain Core */}
                   <path d="M 233 50 L 265 50" fill="none" stroke="#34d399" strokeWidth="2" markerEnd="url(#arrow-law-3)" className="interactive-diagram-flowing-path" />
@@ -597,13 +570,13 @@ export default function SeniorDevCodingLawsDiagram({ initialLawId }: { initialLa
 
                   <rect x="140" y="0" width="100" height="45" rx="6" fill="rgba(52, 211, 153, 0.2)" stroke="#34d399" strokeWidth="1.5" />
                   <text x="152" y="22" fill="#34d399" fontSize="11" fontWeight="700">Paid</text>
-                  <text x="146" y="38" fill="#e2e8f0" fontSize="9">(txId, paidAt)</text>
+                  <text x="146" y="38" fill="#e2e8f0" fontSize="10.5">(txId, paidAt)</text>
 
                   <path d="M 245 22 L 275 22" fill="none" stroke="#f97316" strokeWidth="2" markerEnd="url(#arrow-law-4)" className="interactive-diagram-flowing-path" />
 
                   <rect x="280" y="0" width="65" height="100" rx="6" fill="rgba(167, 139, 250, 0.2)" stroke="#a78bfa" strokeWidth="1" />
                   <text x="285" y="25" fill="#c4b5fd" fontSize="10" fontWeight="700">Refunded</text>
-                  <text x="285" y="45" fill="#e2e8f0" fontSize="8">(reason)</text>
+                  <text x="285" y="45" fill="#e2e8f0" fontSize="10.5">(reason)</text>
 
                   <text x="10" y="85" fill="#34d399" fontSize="11" fontWeight="600">🔒 Compiler prevents illegal transitions & states</text>
                 </g>
@@ -637,17 +610,17 @@ export default function SeniorDevCodingLawsDiagram({ initialLawId }: { initialLa
               {law.diagramType === 'pr_size' && (
                 <g transform="translate(15, 30)">
                   <rect x="0" y="0" width="80" height="40" rx="4" fill="rgba(45, 212, 191, 0.2)" stroke="#2dd4bf" strokeWidth="1" />
-                  <text x="8" y="24" fill="#5eead4" fontSize="9" fontWeight="700">PR #1 (Schema)</text>
+                  <text x="8" y="24" fill="#5eead4" fontSize="10.5" fontWeight="700">PR #1 (Schema)</text>
 
                   <path d="M 85 20 L 105 20" fill="none" stroke="#2dd4bf" strokeWidth="1.5" markerEnd="url(#arrow-green)" />
 
                   <rect x="110" y="0" width="80" height="40" rx="4" fill="rgba(45, 212, 191, 0.2)" stroke="#2dd4bf" strokeWidth="1" />
-                  <text x="118" y="24" fill="#5eead4" fontSize="9" fontWeight="700">PR #2 (Domain)</text>
+                  <text x="118" y="24" fill="#5eead4" fontSize="10.5" fontWeight="700">PR #2 (Domain)</text>
 
                   <path d="M 195 20 L 215 20" fill="none" stroke="#2dd4bf" strokeWidth="1.5" markerEnd="url(#arrow-green)" />
 
                   <rect x="220" y="0" width="125" height="40" rx="4" fill="rgba(45, 212, 191, 0.2)" stroke="#2dd4bf" strokeWidth="1" />
-                  <text x="228" y="24" fill="#5eead4" fontSize="9" fontWeight="700">PR #3 (API Endpoint)</text>
+                  <text x="228" y="24" fill="#5eead4" fontSize="10.5" fontWeight="700">PR #3 (API Endpoint)</text>
 
                   <text x="10" y="70" fill="#34d399" fontSize="11" fontWeight="600">⚡ Fast 5-minute reviews + 0-risk isolated rollbacks</text>
                   <text x="10" y="95" fill="#e2e8f0" fontSize="10">Reviewers catch 99% of edge cases; zero merge conflicts</text>

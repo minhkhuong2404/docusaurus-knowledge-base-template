@@ -76,15 +76,9 @@ export default function PostgresCheckpointWalDiagram({ initialTab = 'write_path'
             <div style={{ background: 'rgba(0,0,0,0.25)', borderRadius: '10px', padding: '12px', border: '1px solid rgba(255,255,255,0.08)', marginBottom: '14px' }}>
               <svg viewBox="0 0 800 300" style={{ width: '100%', height: 'auto', display: 'block' }}>
                 <defs>
-                  <marker id="pg-arrow-blue" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8" />
-                  </marker>
-                  <marker id="pg-arrow-green" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#34d399" />
-                  </marker>
-                  <marker id="pg-arrow-amber" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#fbbf24" />
-                  </marker>
+                  <marker id="pg-arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38bdf8" /></marker>
+                  <marker id="pg-arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#34d399" /></marker>
+                  <marker id="pg-arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#fbbf24" /></marker>
                 </defs>
 
                 {/* Client / Backend Worker */}
@@ -117,8 +111,8 @@ export default function PostgresCheckpointWalDiagram({ initialTab = 'write_path'
                 <path d="M 500 255 C 540 255, 550 210, 580 210" fill="none" stroke="#fbbf24" strokeWidth="2" strokeDasharray="4 4" className="interactive-diagram-flowing-path" markerEnd="url(#pg-arrow-amber)" />
                 <rect x="580" y="170" width="190" height="85" rx="6" fill="rgba(248,113,113,0.15)" stroke="#f87171" strokeWidth="1.2" />
                 <text x="675" y="195" textAnchor="middle" fill="#f87171" fontSize="11" fontWeight="700">Table Data Files ($PGDATA)</text>
-                <text x="675" y="215" textAnchor="middle" fill="var(--ifm-color-content)" fontSize="9">Random I/O (Heavy disk write!)</text>
-                <text x="675" y="235" textAnchor="middle" fill="#34d399" fontSize="9">Frees old WAL / Bounds Crash RTO</text>
+                <text x="675" y="215" textAnchor="middle" fill="var(--ifm-color-content)" fontSize="10.5">Random I/O (Heavy disk write!)</text>
+                <text x="675" y="235" textAnchor="middle" fill="#34d399" fontSize="10.5">Frees old WAL / Bounds Crash RTO</text>
               </svg>
             </div>
 

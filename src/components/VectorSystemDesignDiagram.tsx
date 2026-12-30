@@ -136,15 +136,9 @@ export default function VectorSystemDesignDiagram(): React.JSX.Element {
             <div style={{ background: '#0d0f1e', borderRadius: '8px', border: '1px solid #1e293b', padding: '16px', marginBottom: '16px' }}>
               <svg viewBox="0 0 760 210" style={{ width: '100%', height: 'auto', display: 'block' }}>
                 <defs>
-                  <marker id="vsd-arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-                    <path d="M 0 1 L 9 5 L 0 9 z" fill="#38bdf8" />
-                  </marker>
-                  <marker id="vsd-arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-                    <path d="M 0 1 L 9 5 L 0 9 z" fill="#34d399" />
-                  </marker>
-                  <marker id="vsd-arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-                    <path d="M 0 1 L 9 5 L 0 9 z" fill="#fbbf24" />
-                  </marker>
+                  <marker id="vsd-arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38bdf8" /></marker>
+                  <marker id="vsd-arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#34d399" /></marker>
+                  <marker id="vsd-arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#fbbf24" /></marker>
                 </defs>
 
                 {/* Input Query */}
@@ -153,37 +147,37 @@ export default function VectorSystemDesignDiagram(): React.JSX.Element {
                 <text x="80" y="118" fill="#94a3b8" fontSize="10" textAnchor="middle">"Fix ERR-4091 latency"</text>
 
                 {/* Fork to Dense & Sparse */}
-                <path d="M 145 95 L 185 95 L 185 55 L 225 55" fill="none" stroke="#38bdf8" strokeWidth="1.5" markerEnd="url(#vsd-arrow-blue)" />
-                <path d="M 145 115 L 185 115 L 185 155 L 225 155" fill="none" stroke="#34d399" strokeWidth="1.5" markerEnd="url(#vsd-arrow-green)" />
+                <path d="M 145 95 L 185 95 L 185 55 L 225 55" fill="none" stroke="#38bdf8" strokeWidth="1.5" markerEnd="url(#vsd-arrow-blue)"  className="interactive-diagram-flowing-path"/>
+                <path d="M 145 115 L 185 115 L 185 155 L 225 155" fill="none" stroke="#34d399" strokeWidth="1.5" markerEnd="url(#vsd-arrow-green)"  className="interactive-diagram-flowing-path"/>
 
                 {/* Dense Branch */}
                 <rect x="230" y="30" width="165" height="50" rx="8" fill="#0f172a" stroke="#38bdf8" strokeWidth="1.5" />
                 <text x="312" y="52" fill="#38bdf8" fontSize="11" fontWeight="700" textAnchor="middle">Dense Embedding (HNSW)</text>
-                <text x="312" y="68" fill="#94a3b8" fontSize="9.5" textAnchor="middle">Top-50 Semantic Candidates</text>
+                <text x="312" y="68" fill="#94a3b8" fontSize="10.5" textAnchor="middle">Top-50 Semantic Candidates</text>
 
                 {/* Sparse Branch */}
                 <rect x="230" y="130" width="165" height="50" rx="8" fill="#0f172a" stroke="#34d399" strokeWidth="1.5" />
                 <text x="312" y="152" fill="#34d399" fontSize="11" fontWeight="700" textAnchor="middle">Sparse Inverted Index (BM25)</text>
-                <text x="312" y="168" fill="#94a3b8" fontSize="9.5" textAnchor="middle">Top-50 Exact Lexical Match</text>
+                <text x="312" y="168" fill="#94a3b8" fontSize="10.5" textAnchor="middle">Top-50 Exact Lexical Match</text>
 
                 {/* Confluence to RRF */}
-                <path d="M 395 55 L 435 55 L 435 95 L 455 95" fill="none" stroke="#38bdf8" strokeWidth="1.5" markerEnd="url(#vsd-arrow-blue)" />
-                <path d="M 395 155 L 435 155 L 435 115 L 455 115" fill="none" stroke="#34d399" strokeWidth="1.5" markerEnd="url(#vsd-arrow-green)" />
+                <path d="M 395 55 L 435 55 L 435 95 L 455 95" fill="none" stroke="#38bdf8" strokeWidth="1.5" markerEnd="url(#vsd-arrow-blue)"  className="interactive-diagram-flowing-path"/>
+                <path d="M 395 155 L 435 155 L 435 115 L 455 115" fill="none" stroke="#34d399" strokeWidth="1.5" markerEnd="url(#vsd-arrow-green)"  className="interactive-diagram-flowing-path"/>
 
                 {/* RRF Merge Box */}
                 <rect x="460" y="75" width="135" height="60" rx="8" fill="#0f172a" stroke="#fbbf24" strokeWidth="1.5" />
                 <text x="527" y="98" fill="#fbbf24" fontSize="11" fontWeight="800" textAnchor="middle">RRF Fusion Merge</text>
-                <text x="527" y="114" fill="#cbd5e1" fontSize="9.5" textAnchor="middle">k = 60 Score Normalizer</text>
-                <text x="527" y="126" fill="#94a3b8" fontSize="9" textAnchor="middle">Top-30 Unified Ranks</text>
+                <text x="527" y="114" fill="#cbd5e1" fontSize="10.5" textAnchor="middle">k = 60 Score Normalizer</text>
+                <text x="527" y="126" fill="#94a3b8" fontSize="10.5" textAnchor="middle">Top-30 Unified Ranks</text>
 
                 {/* Arrow to Cross-Encoder */}
-                <path d="M 595 105 L 625 105" fill="none" stroke="#fbbf24" strokeWidth="1.5" markerEnd="url(#vsd-arrow-amber)" />
+                <path d="M 595 105 L 625 105" fill="none" stroke="#fbbf24" strokeWidth="1.5" markerEnd="url(#vsd-arrow-amber)"  className="interactive-diagram-flowing-path"/>
 
                 {/* Cross-Encoder Box */}
                 <rect x="630" y="75" width="115" height="60" rx="8" fill="#1e1b4b" stroke="#a78bfa" strokeWidth="1.5" />
                 <text x="687" y="98" fill="#c084fc" fontSize="11" fontWeight="800" textAnchor="middle">Cross-Encoder</text>
-                <text x="687" y="113" fill="#cbd5e1" fontSize="9" textAnchor="middle">Deep Attention Rerank</text>
-                <text x="687" y="126" fill="#4ade80" fontSize="9" fontWeight="700" textAnchor="middle">Final Top-5 to LLM</text>
+                <text x="687" y="113" fill="#cbd5e1" fontSize="10.5" textAnchor="middle">Deep Attention Rerank</text>
+                <text x="687" y="126" fill="#4ade80" fontSize="10.5" fontWeight="700" textAnchor="middle">Final Top-5 to LLM</text>
               </svg>
             </div>
 
@@ -235,55 +229,51 @@ export default function VectorSystemDesignDiagram(): React.JSX.Element {
             <div style={{ background: '#0d0f1e', borderRadius: '8px', border: '1px solid #1e293b', padding: '16px', marginBottom: '16px' }}>
               <svg viewBox="0 0 760 220" style={{ width: '100%', height: 'auto', display: 'block' }}>
                 <defs>
-                  <marker id="vsd-arrow-mint" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-                    <path d="M 0 1 L 9 5 L 0 9 z" fill="#34d399" />
-                  </marker>
-                  <marker id="vsd-arrow-cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-                    <path d="M 0 1 L 9 5 L 0 9 z" fill="#38bdf8" />
-                  </marker>
+                  <marker id="vsd-arrow-mint" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#34d399" /></marker>
+                  <marker id="vsd-arrow-cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38bdf8" /></marker>
                 </defs>
 
                 {/* Mutation Request */}
                 <rect x="15" y="80" width="115" height="50" rx="8" fill="#1e293b" stroke="#34d399" strokeWidth="1.5" />
                 <text x="72" y="103" fill="#ffffff" fontSize="11.5" fontWeight="700" textAnchor="middle">Insert / Update</text>
-                <text x="72" y="118" fill="#94a3b8" fontSize="9.5" textAnchor="middle">Vector + Metadata</text>
+                <text x="72" y="118" fill="#94a3b8" fontSize="10.5" textAnchor="middle">Vector + Metadata</text>
 
                 {/* Arrow to WAL & MemTable */}
-                <path d="M 130 95 L 165 95 L 165 50 L 195 50" fill="none" stroke="#34d399" strokeWidth="1.5" markerEnd="url(#vsd-arrow-mint)" />
-                <path d="M 130 115 L 165 115 L 165 155 L 195 155" fill="none" stroke="#34d399" strokeWidth="1.5" markerEnd="url(#vsd-arrow-mint)" />
+                <path d="M 130 95 L 165 95 L 165 50 L 195 50" fill="none" stroke="#34d399" strokeWidth="1.5" markerEnd="url(#vsd-arrow-mint)"  className="interactive-diagram-flowing-path"/>
+                <path d="M 130 115 L 165 115 L 165 155 L 195 155" fill="none" stroke="#34d399" strokeWidth="1.5" markerEnd="url(#vsd-arrow-mint)"  className="interactive-diagram-flowing-path"/>
 
                 {/* WAL */}
                 <rect x="200" y="25" width="140" height="50" rx="8" fill="#0f172a" stroke="#f87171" strokeWidth="1.5" />
                 <text x="270" y="47" fill="#f87171" fontSize="11" fontWeight="700" textAnchor="middle">Write-Ahead Log (WAL)</text>
-                <text x="270" y="63" fill="#94a3b8" fontSize="9.5" textAnchor="middle">Sequential Disk Append (Crash Durability)</text>
+                <text x="270" y="63" fill="#94a3b8" fontSize="10.5" textAnchor="middle">Sequential Disk Append (Crash Durability)</text>
 
                 {/* Active MemTable */}
                 <rect x="200" y="130" width="140" height="50" rx="8" fill="#0f172a" stroke="#34d399" strokeWidth="1.5" />
                 <text x="270" y="152" fill="#34d399" fontSize="11" fontWeight="700" textAnchor="middle">Active MemTable</text>
-                <text x="270" y="168" fill="#94a3b8" fontSize="9.5" textAnchor="middle">Unindexed Buffer (Brute-Force SIMD)</text>
+                <text x="270" y="168" fill="#94a3b8" fontSize="10.5" textAnchor="middle">Unindexed Buffer (Brute-Force SIMD)</text>
 
                 {/* Arrow to Freeze/Flush */}
-                <path d="M 340 155 L 385 155" fill="none" stroke="#34d399" strokeWidth="1.5" markerEnd="url(#vsd-arrow-mint)" />
+                <path d="M 340 155 L 385 155" fill="none" stroke="#34d399" strokeWidth="1.5" markerEnd="url(#vsd-arrow-mint)"  className="interactive-diagram-flowing-path"/>
 
                 {/* Frozen Segment */}
                 <rect x="390" y="130" width="130" height="50" rx="8" fill="#0f172a" stroke="#fbbf24" strokeWidth="1.5" />
                 <text x="455" y="152" fill="#fbbf24" fontSize="11" fontWeight="700" textAnchor="middle">Frozen Segment</text>
-                <text x="455" y="168" fill="#94a3b8" fontSize="9.5" textAnchor="middle">500k Rows (Read-Only)</text>
+                <text x="455" y="168" fill="#94a3b8" fontSize="10.5" textAnchor="middle">500k Rows (Read-Only)</text>
 
                 {/* Background Compactor Arrow */}
-                <path d="M 520 155 L 565 155" fill="none" stroke="#fbbf24" strokeWidth="1.5" markerEnd="url(#vsd-arrow-mint)" />
+                <path d="M 520 155 L 565 155" fill="none" stroke="#fbbf24" strokeWidth="1.5" markerEnd="url(#vsd-arrow-mint)"  className="interactive-diagram-flowing-path"/>
 
                 {/* Background Indexer Box */}
                 <rect x="570" y="105" width="175" height="95" rx="8" fill="#090b14" stroke="#38bdf8" strokeWidth="1.5" strokeDasharray="4 3" />
                 <text x="657" y="127" fill="#38bdf8" fontSize="11" fontWeight="800" textAnchor="middle">Async Indexing Worker</text>
-                <text x="657" y="145" fill="#cbd5e1" fontSize="9.5" textAnchor="middle">&bull; Builds Immutable HNSW Graph</text>
-                <text x="657" y="161" fill="#cbd5e1" fontSize="9.5" textAnchor="middle">&bull; Performs SQ8/PQ Quantization</text>
-                <text x="657" y="177" fill="#cbd5e1" fontSize="9.5" textAnchor="middle">&bull; Writes Final Segment to Disk</text>
+                <text x="657" y="145" fill="#cbd5e1" fontSize="10.5" textAnchor="middle">&bull; Builds Immutable HNSW Graph</text>
+                <text x="657" y="161" fill="#cbd5e1" fontSize="10.5" textAnchor="middle">&bull; Performs SQ8/PQ Quantization</text>
+                <text x="657" y="177" fill="#cbd5e1" fontSize="10.5" textAnchor="middle">&bull; Writes Final Segment to Disk</text>
 
                 {/* Query Federation Note */}
                 <rect x="390" y="25" width="355" height="55" rx="8" fill="#1e1b4b" stroke="#818cf8" strokeWidth="1" />
                 <text x="567" y="47" fill="#c7d2fe" fontSize="11" fontWeight="700" textAnchor="middle">Federated Query Execution (Scatter-Gather)</text>
-                <text x="567" y="65" fill="#94a3b8" fontSize="9.5" textAnchor="middle">Query hops across all Immutable HNSW Segments + scans live MemTable, merging candidate heaps.</text>
+                <text x="567" y="65" fill="#94a3b8" fontSize="10.5" textAnchor="middle">Query hops across all Immutable HNSW Segments + scans live MemTable, merging candidate heaps.</text>
               </svg>
             </div>
 

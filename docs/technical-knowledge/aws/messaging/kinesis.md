@@ -16,6 +16,8 @@ tags:
   - dva-c02
   - domain-1
 ---
+import InteractiveFlowDiagram from '@site/src/components/InteractiveFlowDiagram';
+
 
 # Amazon Kinesis
 
@@ -113,11 +115,11 @@ MyFunction:
 
 ## Kinesis Data Firehose
 
-```
-Data Sources → Firehose → (Optional Lambda Transform) → Destination
-                                                         ↓
-                                        S3, Redshift, OpenSearch, Splunk, HTTP
-```
+<InteractiveFlowDiagram
+  title={"Kinesis Data Firehose"}
+  variant={"flow"}
+  nodes={[{"label":"Data Sources","detail":"Data Sources → Firehose → (Optional Lambda Transform) → Destination"},{"label":"Firehose","detail":"Data Sources → Firehose → (Optional Lambda Transform) → Destination"},{"label":"(Optional Lambda Transform)","detail":"Data Sources → Firehose → (Optional Lambda Transform) → Destination"},{"label":"Destination","detail":"Data Sources → Firehose → (Optional Lambda Transform) → Destination"},{"label":"S3, Redshift, OpenSearch, Splunk, HTTP"}]}
+/>
 
 | Property | Value |
 |---|---|

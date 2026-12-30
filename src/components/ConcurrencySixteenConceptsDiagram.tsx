@@ -227,12 +227,8 @@ export default function ConcurrencySixteenConceptsDiagram({
         <pattern id="csc-grid-1" width="24" height="24" patternUnits="userSpaceOnUse">
           <circle cx="2" cy="2" r="1" fill="rgba(148, 163, 184, 0.12)" />
         </pattern>
-        <marker id="csc-arrow-cyan" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-          <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8" />
-        </marker>
-        <marker id="csc-arrow-green" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-          <path d="M 0 1 L 10 5 L 0 9 z" fill="#34d399" />
-        </marker>
+        <marker id="csc-arrow-cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38bdf8" /></marker>
+        <marker id="csc-arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#34d399" /></marker>
       </defs>
 
       <rect width="880" height="400" fill="url(#csc-grid-1)" />
@@ -338,15 +334,9 @@ export default function ConcurrencySixteenConceptsDiagram({
         <pattern id="csc-grid-2" width="24" height="24" patternUnits="userSpaceOnUse">
           <circle cx="2" cy="2" r="1" fill="rgba(148, 163, 184, 0.12)" />
         </pattern>
-        <marker id="rc-arrow-red" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-          <path d="M 0 1 L 10 5 L 0 9 z" fill="#f87171" />
-        </marker>
-        <marker id="rc-arrow-green" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-          <path d="M 0 1 L 10 5 L 0 9 z" fill="#34d399" />
-        </marker>
-        <marker id="rc-arrow-cyan" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-          <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8" />
-        </marker>
+        <marker id="rc-arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#f87171" /></marker>
+        <marker id="rc-arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#34d399" /></marker>
+        <marker id="rc-arrow-cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38bdf8" /></marker>
       </defs>
 
       <rect width="880" height="390" fill="url(#csc-grid-2)" />
@@ -372,41 +362,41 @@ export default function ConcurrencySixteenConceptsDiagram({
       <rect x="30" y="118" width="240" height="240" rx="8" fill="rgba(15, 23, 42, 0.85)" stroke="#38bdf8" strokeWidth="1.8" />
       <text x="150" y="142" textAnchor="middle" fill="#38bdf8" fontSize="12" fontWeight="700">User Alice (Thread A)</text>
       <rect x="46" y="156" width="208" height="34" rx="4" fill="rgba(30, 41, 59, 0.8)" />
-      <text x="56" y="177" fill="#e2e8f0" fontSize="9.5">T1: Read seats → Sees 1</text>
+      <text x="56" y="177" fill="#e2e8f0" fontSize="10.5">T1: Read seats → Sees 1</text>
       <rect x="46" y="200" width="208" height="34" rx="4" fill="rgba(30, 41, 59, 0.8)" />
-      <text x="56" y="221" fill="#e2e8f0" fontSize="9.5">T2: Check: (seats &gt; 0) = TRUE</text>
+      <text x="56" y="221" fill="#e2e8f0" fontSize="10.5">T2: Check: (seats &gt; 0) = TRUE</text>
       <rect x="46" y="244" width="208" height="44" rx="4" fill="rgba(30, 41, 59, 0.8)" />
-      <text x="56" y="261" fill="#e2e8f0" fontSize="9">T3: Charge Card: $150</text>
-      <text x="56" y="277" fill="#34d399" fontSize="9">Payment SUCCESS</text>
+      <text x="56" y="261" fill="#e2e8f0" fontSize="10.5">T3: Charge Card: $150</text>
+      <text x="56" y="277" fill="#34d399" fontSize="10.5">Payment SUCCESS</text>
       <rect x="46" y="298" width="208" height="44" rx="4" fill="rgba(6, 78, 59, 0.35)" stroke="#34d399" />
-      <text x="56" y="316" fill="#34d399" fontSize="9.5" fontWeight="700">T4: seats = seats - 1 (0)</text>
-      <text x="56" y="332" fill="#ffffff" fontSize="9">Alice Confirmed Seat #42</text>
+      <text x="56" y="316" fill="#34d399" fontSize="10.5" fontWeight="700">T4: seats = seats - 1 (0)</text>
+      <text x="56" y="332" fill="#ffffff" fontSize="10.5">Alice Confirmed Seat #42</text>
 
       {/* User Bob Lane */}
       <rect x="610" y="118" width="240" height="240" rx="8" fill="rgba(15, 23, 42, 0.85)" stroke="#f87171" strokeWidth="1.8" />
       <text x="730" y="142" textAnchor="middle" fill="#f87171" fontSize="12" fontWeight="700">User Bob (Thread B)</text>
       <rect x="626" y="156" width="208" height="34" rx="4" fill="rgba(30, 41, 59, 0.8)" />
-      <text x="636" y="177" fill="#e2e8f0" fontSize="9.5">T1.5: Read seats → Sees 1 !</text>
+      <text x="636" y="177" fill="#e2e8f0" fontSize="10.5">T1.5: Read seats → Sees 1 !</text>
       <rect x="626" y="200" width="208" height="34" rx="4" fill="rgba(30, 41, 59, 0.8)" />
-      <text x="636" y="221" fill="#e2e8f0" fontSize="9.5">T2.5: Check: (seats &gt; 0) = TRUE</text>
+      <text x="636" y="221" fill="#e2e8f0" fontSize="10.5">T2.5: Check: (seats &gt; 0) = TRUE</text>
       <rect x="626" y="244" width="208" height="44" rx="4" fill="rgba(30, 41, 59, 0.8)" />
-      <text x="636" y="261" fill="#e2e8f0" fontSize="9">T3.5: Charge Card: $150</text>
-      <text x="636" y="277" fill="#34d399" fontSize="9">Payment SUCCESS</text>
+      <text x="636" y="261" fill="#e2e8f0" fontSize="10.5">T3.5: Charge Card: $150</text>
+      <text x="636" y="277" fill="#34d399" fontSize="10.5">Payment SUCCESS</text>
       <rect x="626" y="298" width="208" height="44" rx="4" fill="rgba(127, 29, 29, 0.45)" stroke="#f87171" />
-      <text x="636" y="316" fill="#f87171" fontSize="9.5" fontWeight="700">T5: seats = seats - 1 (-1!)</text>
-      <text x="636" y="332" fill="#fca5a5" fontSize="9">Bob ALSO Confirmed Seat #42!</text>
+      <text x="636" y="316" fill="#f87171" fontSize="10.5" fontWeight="700">T5: seats = seats - 1 (-1!)</text>
+      <text x="636" y="332" fill="#fca5a5" fontSize="10.5">Bob ALSO Confirmed Seat #42!</text>
 
       {/* Center Interleaved Disaster Callout */}
       <rect x="290" y="130" width="300" height="228" rx="8" fill="rgba(127, 29, 29, 0.28)" stroke="#f87171" strokeWidth="2" />
       <text x="440" y="155" textAnchor="middle" fill="#f87171" fontSize="11" fontWeight="700">💥 THE CHECK-THEN-ACT HAZARD</text>
-      <text x="305" y="180" fill="#e2e8f0" fontSize="9.5">1. Between Alice checking "seats &gt; 0"</text>
-      <text x="305" y="196" fill="#e2e8f0" fontSize="9.5">   and writing "seats = 0", the thread</text>
-      <text x="305" y="212" fill="#e2e8f0" fontSize="9.5">   is context-switched out!</text>
-      <text x="305" y="234" fill="#fbbf24" fontSize="9.5">2. Bob reads the STALE value (1)</text>
-      <text x="305" y="250" fill="#fbbf24" fontSize="9.5">   and passes the eligibility check.</text>
-      <text x="305" y="272" fill="#f87171" fontSize="9.5">3. Outcome: 1 physical seat sold twice,</text>
-      <text x="305" y="288" fill="#f87171" fontSize="9.5">   two credit cards charged, system</text>
-      <text x="305" y="304" fill="#f87171" fontSize="9.5">   now has available_seats = -1!</text>
+      <text x="305" y="180" fill="#e2e8f0" fontSize="10.5">1. Between Alice checking "seats &gt; 0"</text>
+      <text x="305" y="196" fill="#e2e8f0" fontSize="10.5">   and writing "seats = 0", the thread</text>
+      <text x="305" y="212" fill="#e2e8f0" fontSize="10.5">   is context-switched out!</text>
+      <text x="305" y="234" fill="#fbbf24" fontSize="10.5">2. Bob reads the STALE value (1)</text>
+      <text x="305" y="250" fill="#fbbf24" fontSize="10.5">   and passes the eligibility check.</text>
+      <text x="305" y="272" fill="#f87171" fontSize="10.5">3. Outcome: 1 physical seat sold twice,</text>
+      <text x="305" y="288" fill="#f87171" fontSize="10.5">   two credit cards charged, system</text>
+      <text x="305" y="304" fill="#f87171" fontSize="10.5">   now has available_seats = -1!</text>
       <text x="440" y="338" textAnchor="middle" fill="#34d399" fontSize="10" fontWeight="700">Fix: Mutex / DB Lock / CAS Loop</text>
     </svg>
   );
@@ -426,15 +416,9 @@ export default function ConcurrencySixteenConceptsDiagram({
         <pattern id="csc-grid-3" width="24" height="24" patternUnits="userSpaceOnUse">
           <circle cx="2" cy="2" r="1" fill="rgba(148, 163, 184, 0.12)" />
         </pattern>
-        <marker id="dl-arrow-amber" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-          <path d="M 0 1 L 10 5 L 0 9 z" fill="#fbbf24" />
-        </marker>
-        <marker id="dl-arrow-red" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-          <path d="M 0 1 L 10 5 L 0 9 z" fill="#f87171" />
-        </marker>
-        <marker id="dl-arrow-green" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-          <path d="M 0 1 L 10 5 L 0 9 z" fill="#34d399" />
-        </marker>
+        <marker id="dl-arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#fbbf24" /></marker>
+        <marker id="dl-arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#f87171" /></marker>
+        <marker id="dl-arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#34d399" /></marker>
       </defs>
 
       <rect width="880" height="390" fill="url(#csc-grid-3)" />
@@ -447,69 +431,69 @@ export default function ConcurrencySixteenConceptsDiagram({
       {/* Thread 1 Node */}
       <circle cx="200" cy="110" r="48" fill="rgba(30, 41, 59, 0.95)" stroke="#38bdf8" strokeWidth="2.5" />
       <text x="200" y="106" textAnchor="middle" fill="#38bdf8" fontSize="12" fontWeight="700">Thread 1</text>
-      <text x="200" y="122" textAnchor="middle" fill="#94a3b8" fontSize="9">(Transfer $100)</text>
+      <text x="200" y="122" textAnchor="middle" fill="#94a3b8" fontSize="10.5">(Transfer $100)</text>
 
       {/* Resource A Node */}
       <rect x="380" y="70" width="120" height="60" rx="6" fill="rgba(6, 78, 59, 0.45)" stroke="#34d399" strokeWidth="2" />
       <text x="440" y="96" textAnchor="middle" fill="#34d399" fontSize="11" fontWeight="700">Lock Account A</text>
-      <text x="440" y="114" textAnchor="middle" fill="#e2e8f0" fontSize="9">(Held by Thread 1)</text>
+      <text x="440" y="114" textAnchor="middle" fill="#e2e8f0" fontSize="10.5">(Held by Thread 1)</text>
 
       {/* Thread 2 Node */}
       <circle cx="680" cy="110" r="48" fill="rgba(30, 41, 59, 0.95)" stroke="#f87171" strokeWidth="2.5" />
       <text x="680" y="106" textAnchor="middle" fill="#f87171" fontSize="12" fontWeight="700">Thread 2</text>
-      <text x="680" y="122" textAnchor="middle" fill="#94a3b8" fontSize="9">(Transfer $50)</text>
+      <text x="680" y="122" textAnchor="middle" fill="#94a3b8" fontSize="10.5">(Transfer $50)</text>
 
       {/* Resource B Node */}
       <rect x="380" y="170" width="120" height="60" rx="6" fill="rgba(127, 29, 29, 0.45)" stroke="#f87171" strokeWidth="2" />
       <text x="440" y="196" textAnchor="middle" fill="#f87171" fontSize="11" fontWeight="700">Lock Account B</text>
-      <text x="440" y="214" textAnchor="middle" fill="#e2e8f0" fontSize="9">(Held by Thread 2)</text>
+      <text x="440" y="214" textAnchor="middle" fill="#e2e8f0" fontSize="10.5">(Held by Thread 2)</text>
 
       {/* Directed Arrows showing Circular Wait Cycle */}
       {/* Thread 1 holds A */}
       <path d="M 248 100 L 372 100" stroke="#34d399" strokeWidth="2.5" fill="none" markerEnd="url(#dl-arrow-green)" />
-      <text x="310" y="92" fill="#34d399" fontSize="9" fontWeight="700">HOLDS</text>
+      <text x="310" y="92" fill="#34d399" fontSize="10.5" fontWeight="700">HOLDS</text>
 
       {/* Thread 1 WAITS for B */}
       <path d="M 235 145 Q 310 200 372 200" stroke="#fbbf24" strokeWidth="2" strokeDasharray="4 4" fill="none" markerEnd="url(#dl-arrow-amber)" />
       <path d="M 235 145 Q 310 200 372 200" className="interactive-diagram-flowing-path" stroke="#fbbf24" strokeWidth="2" fill="none" />
-      <text x="260" y="190" fill="#fbbf24" fontSize="9" fontWeight="700">WAITS FOR</text>
+      <text x="260" y="190" fill="#fbbf24" fontSize="10.5" fontWeight="700">WAITS FOR</text>
 
       {/* Thread 2 holds B */}
       <path d="M 632 200 L 508 200" stroke="#f87171" strokeWidth="2.5" fill="none" markerEnd="url(#dl-arrow-red)" />
-      <text x="560" y="192" fill="#f87171" fontSize="9" fontWeight="700">HOLDS</text>
+      <text x="560" y="192" fill="#f87171" fontSize="10.5" fontWeight="700">HOLDS</text>
 
       {/* Thread 2 WAITS for A */}
       <path d="M 645 100 Q 580 80 508 80" stroke="#fbbf24" strokeWidth="2" strokeDasharray="4 4" fill="none" markerEnd="url(#dl-arrow-amber)" />
       <path d="M 645 100 Q 580 80 508 80" className="interactive-diagram-flowing-path" stroke="#fbbf24" strokeWidth="2" fill="none" />
-      <text x="540" y="72" fill="#fbbf24" fontSize="9" fontWeight="700">WAITS FOR</text>
+      <text x="540" y="72" fill="#fbbf24" fontSize="10.5" fontWeight="700">WAITS FOR</text>
 
       {/* Bottom Breakdown of 4 Coffman Conditions */}
       <rect x="24" y="250" width="832" height="125" rx="8" fill="rgba(15, 23, 42, 0.85)" stroke="rgba(251, 191, 36, 0.3)" />
       <text x="38" y="272" fill="#fbbf24" fontSize="11" fontWeight="700">THE 4 COFFMAN CONDITIONS (ALL 4 REQUIRED FOR DEADLOCK)</text>
       
       <rect x="38" y="284" width="190" height="78" rx="5" fill="rgba(30, 41, 59, 0.7)" />
-      <text x="48" y="302" fill="#ffffff" fontSize="9.5" fontWeight="700">1. Mutual Exclusion</text>
-      <text x="48" y="318" fill="#94a3b8" fontSize="8.5">Resource cannot be</text>
-      <text x="48" y="332" fill="#94a3b8" fontSize="8.5">shared; only 1 thread</text>
-      <text x="48" y="346" fill="#94a3b8" fontSize="8.5">can hold it at a time.</text>
+      <text x="48" y="302" fill="#ffffff" fontSize="10.5" fontWeight="700">1. Mutual Exclusion</text>
+      <text x="48" y="318" fill="#94a3b8" fontSize="10.5">Resource cannot be</text>
+      <text x="48" y="332" fill="#94a3b8" fontSize="10.5">shared; only 1 thread</text>
+      <text x="48" y="346" fill="#94a3b8" fontSize="10.5">can hold it at a time.</text>
 
       <rect x="242" y="284" width="190" height="78" rx="5" fill="rgba(30, 41, 59, 0.7)" />
-      <text x="252" y="302" fill="#ffffff" fontSize="9.5" fontWeight="700">2. Hold and Wait</text>
-      <text x="252" y="318" fill="#94a3b8" fontSize="8.5">Thread holds 1 lock</text>
-      <text x="252" y="332" fill="#94a3b8" fontSize="8.5">while actively waiting</text>
-      <text x="252" y="346" fill="#94a3b8" fontSize="8.5">for another lock.</text>
+      <text x="252" y="302" fill="#ffffff" fontSize="10.5" fontWeight="700">2. Hold and Wait</text>
+      <text x="252" y="318" fill="#94a3b8" fontSize="10.5">Thread holds 1 lock</text>
+      <text x="252" y="332" fill="#94a3b8" fontSize="10.5">while actively waiting</text>
+      <text x="252" y="346" fill="#94a3b8" fontSize="10.5">for another lock.</text>
 
       <rect x="446" y="284" width="190" height="78" rx="5" fill="rgba(30, 41, 59, 0.7)" />
-      <text x="456" y="302" fill="#ffffff" fontSize="9.5" fontWeight="700">3. No Preemption</text>
-      <text x="456" y="318" fill="#94a3b8" fontSize="8.5">Locks cannot be</text>
-      <text x="456" y="332" fill="#94a3b8" fontSize="8.5">forcibly taken away;</text>
-      <text x="456" y="346" fill="#94a3b8" fontSize="8.5">released only voluntarily.</text>
+      <text x="456" y="302" fill="#ffffff" fontSize="10.5" fontWeight="700">3. No Preemption</text>
+      <text x="456" y="318" fill="#94a3b8" fontSize="10.5">Locks cannot be</text>
+      <text x="456" y="332" fill="#94a3b8" fontSize="10.5">forcibly taken away;</text>
+      <text x="456" y="346" fill="#94a3b8" fontSize="10.5">released only voluntarily.</text>
 
       <rect x="650" y="284" width="190" height="78" rx="5" fill="rgba(6, 78, 59, 0.35)" stroke="#34d399" />
-      <text x="660" y="302" fill="#34d399" fontSize="9.5" fontWeight="700">4. Circular Wait (Break It!)</text>
-      <text x="660" y="318" fill="#e2e8f0" fontSize="8.5">Cycle: T1→A→T2→B→T1.</text>
-      <text x="660" y="334" fill="#34d399" fontSize="8.5" fontWeight="700">Fix: Sort keys before lock!</text>
-      <text x="660" y="348" fill="#94a3b8" fontSize="8">Always lock min(A,B) first!</text>
+      <text x="660" y="302" fill="#34d399" fontSize="10.5" fontWeight="700">4. Circular Wait (Break It!)</text>
+      <text x="660" y="318" fill="#e2e8f0" fontSize="10.5">Cycle: T1→A→T2→B→T1.</text>
+      <text x="660" y="334" fill="#34d399" fontSize="10.5" fontWeight="700">Fix: Sort keys before lock!</text>
+      <text x="660" y="348" fill="#94a3b8" fontSize="10.5">Always lock min(A,B) first!</text>
     </svg>
   );
 
@@ -528,15 +512,9 @@ export default function ConcurrencySixteenConceptsDiagram({
         <pattern id="csc-grid-4" width="24" height="24" patternUnits="userSpaceOnUse">
           <circle cx="2" cy="2" r="1" fill="rgba(148, 163, 184, 0.12)" />
         </pattern>
-        <marker id="fc-arrow-green" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-          <path d="M 0 1 L 10 5 L 0 9 z" fill="#34d399" />
-        </marker>
-        <marker id="fc-arrow-red" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-          <path d="M 0 1 L 10 5 L 0 9 z" fill="#f87171" />
-        </marker>
-        <marker id="fc-arrow-cyan" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-          <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8" />
-        </marker>
+        <marker id="fc-arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#34d399" /></marker>
+        <marker id="fc-arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#f87171" /></marker>
+        <marker id="fc-arrow-cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38bdf8" /></marker>
       </defs>
 
       <rect width="880" height="390" fill="url(#csc-grid-4)" />
@@ -549,26 +527,26 @@ export default function ConcurrencySixteenConceptsDiagram({
       {/* Lock Service (Redis / ZooKeeper) */}
       <rect x="330" y="48" width="220" height="66" rx="8" fill="rgba(30, 41, 59, 0.95)" stroke="#fbbf24" strokeWidth="2" />
       <text x="440" y="70" textAnchor="middle" fill="#fbbf24" fontSize="11" fontWeight="700">Lock Service (etcd / Redis)</text>
-      <text x="440" y="88" textAnchor="middle" fill="#e2e8f0" fontSize="9.5">Issues Monotonic Fencing Token</text>
-      <text x="440" y="104" textAnchor="middle" fill="#34d399" fontSize="9" fontFamily="monospace">token = ++counter</text>
+      <text x="440" y="88" textAnchor="middle" fill="#e2e8f0" fontSize="10.5">Issues Monotonic Fencing Token</text>
+      <text x="440" y="104" textAnchor="middle" fill="#34d399" fontSize="10.5" fontFamily="monospace">token = ++counter</text>
 
       {/* Client 1 (Zombie Node after GC Pause) */}
       <rect x="30" y="140" width="235" height="140" rx="8" fill="rgba(127, 29, 29, 0.25)" stroke="#f87171" strokeWidth="1.8" />
       <text x="147" y="164" textAnchor="middle" fill="#f87171" fontSize="11" fontWeight="700">Client 1 (Zombie)</text>
-      <text x="42" y="184" fill="#e2e8f0" fontSize="9">1. Acquires lock with token = 33</text>
-      <text x="42" y="200" fill="#fca5a5" fontSize="9">2. HITS 60-SEC STOP-THE-WORLD GC!</text>
-      <text x="42" y="218" fill="#94a3b8" fontSize="8.5">   (Lock TTL of 10s silently expires)</text>
-      <text x="42" y="238" fill="#f87171" fontSize="9">3. Wakes up, believes it still has lock,</text>
-      <text x="42" y="254" fill="#f87171" fontSize="9">   sends write with token = 33!</text>
+      <text x="42" y="184" fill="#e2e8f0" fontSize="10.5">1. Acquires lock with token = 33</text>
+      <text x="42" y="200" fill="#fca5a5" fontSize="10.5">2. HITS 60-SEC STOP-THE-WORLD GC!</text>
+      <text x="42" y="218" fill="#94a3b8" fontSize="10.5">   (Lock TTL of 10s silently expires)</text>
+      <text x="42" y="238" fill="#f87171" fontSize="10.5">3. Wakes up, believes it still has lock,</text>
+      <text x="42" y="254" fill="#f87171" fontSize="10.5">   sends write with token = 33!</text>
 
       {/* Client 2 (Active Node) */}
       <rect x="615" y="140" width="235" height="140" rx="8" fill="rgba(6, 78, 59, 0.25)" stroke="#34d399" strokeWidth="1.8" />
       <text x="732" y="164" textAnchor="middle" fill="#34d399" fontSize="11" fontWeight="700">Client 2 (Healthy)</text>
-      <text x="627" y="184" fill="#e2e8f0" fontSize="9">1. Acquires lock after TTL expiry</text>
-      <text x="627" y="200" fill="#34d399" fontSize="9">2. Receives new token = 34</text>
-      <text x="627" y="218" fill="#e2e8f0" fontSize="9">3. Writes successfully to storage</text>
-      <text x="627" y="236" fill="#34d399" fontSize="9" fontWeight="700">   with token = 34</text>
-      <text x="627" y="254" fill="#94a3b8" fontSize="8.5">4. Storage records max_token = 34</text>
+      <text x="627" y="184" fill="#e2e8f0" fontSize="10.5">1. Acquires lock after TTL expiry</text>
+      <text x="627" y="200" fill="#34d399" fontSize="10.5">2. Receives new token = 34</text>
+      <text x="627" y="218" fill="#e2e8f0" fontSize="10.5">3. Writes successfully to storage</text>
+      <text x="627" y="236" fill="#34d399" fontSize="10.5" fontWeight="700">   with token = 34</text>
+      <text x="627" y="254" fill="#94a3b8" fontSize="10.5">4. Storage records max_token = 34</text>
 
       {/* Arrows from Lock Service to Clients */}
       <path d="M 360 114 L 230 144" stroke="#f87171" strokeWidth="1.8" fill="none" markerEnd="url(#fc-arrow-red)" />
@@ -577,10 +555,10 @@ export default function ConcurrencySixteenConceptsDiagram({
       {/* Storage Service in Bottom Center */}
       <rect x="300" y="270" width="280" height="106" rx="8" fill="rgba(15, 23, 42, 0.95)" stroke="#38bdf8" strokeWidth="2" />
       <text x="440" y="294" textAnchor="middle" fill="#38bdf8" fontSize="11" fontWeight="700">Storage / Database (Validation Gate)</text>
-      <text x="315" y="314" fill="#34d399" fontSize="9.5">✓ Client 2 (token=34 &gt; 0): ACCEPTED</text>
-      <text x="315" y="332" fill="#94a3b8" fontSize="9">   Storage updates last_token = 34</text>
-      <text x="315" y="352" fill="#f87171" fontSize="9.5" fontWeight="700">✗ Client 1 (token=33 &lt; 34): REJECTED!</text>
-      <text x="315" y="368" fill="#fca5a5" fontSize="8.5">   Stale token error thrown (Corrupt Write Prevented!)</text>
+      <text x="315" y="314" fill="#34d399" fontSize="10.5">✓ Client 2 (token=34 &gt; 0): ACCEPTED</text>
+      <text x="315" y="332" fill="#94a3b8" fontSize="10.5">   Storage updates last_token = 34</text>
+      <text x="315" y="352" fill="#f87171" fontSize="10.5" fontWeight="700">✗ Client 1 (token=33 &lt; 34): REJECTED!</text>
+      <text x="315" y="368" fill="#fca5a5" fontSize="10.5">   Stale token error thrown (Corrupt Write Prevented!)</text>
 
       {/* Client 1 and Client 2 writing to Storage */}
       <path d="M 265 240 L 320 274" stroke="#f87171" strokeWidth="2.2" strokeDasharray="4 4" fill="none" markerEnd="url(#fc-arrow-red)" />

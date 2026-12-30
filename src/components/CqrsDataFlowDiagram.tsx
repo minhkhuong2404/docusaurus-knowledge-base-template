@@ -71,18 +71,14 @@ export default function CqrsDataFlowDiagram(): React.JSX.Element {
         <div className="interactive-diagram-svg-wrapper interactive-diagram-grid-bg">
           <svg viewBox="0 0 350 200" className="interactive-diagram-svg">
             <defs>
-              <marker id="cqrs-arr" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
-                <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="rgba(148,163,184,0.3)" />
-              </marker>
-              <marker id="cqrs-arr-color" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
-                <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill={current.color} />
-              </marker>
+              <marker id="cqrs-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="rgba(148,163,184,0.3)" /></marker>
+              <marker id="cqrs-arr-color" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill={current.color} /></marker>
             </defs>
 
             {/* Controller */}
             <g>
               <rect x="15" y="75" width="80" height="40" rx="4" fill="rgba(255,255,255,0.02)" stroke="rgba(255,255,255,0.15)" strokeWidth="1" />
-              <text x="55" y="93" textAnchor="middle" fill="#cbd5e1" fontSize="8" fontWeight="bold">API Router</text>
+              <text x="55" y="93" textAnchor="middle" fill="#cbd5e1" fontSize="10.5" fontWeight="bold">API Router</text>
               <text x="55" y="105" textAnchor="middle" fill="#94a3b8" fontSize="6.5">Controller</text>
             </g>
 
@@ -114,7 +110,7 @@ export default function CqrsDataFlowDiagram(): React.JSX.Element {
               <text x="210" y="97" textAnchor="middle" fill={activeStage === 'CDC' ? '#fbbf24' : '#94a3b8'} fontSize="7.5" fontWeight="bold">CDC Sync Link</text>
             </g>
 
-            <text x="175" y="190" textAnchor="middle" fill="#475569" fontSize="8" fontStyle="italic">
+            <text x="175" y="190" textAnchor="middle" fill="#cbd5e1" fontSize="10.5" fontStyle="italic">
               💡 Click Command, CDC Link, or Query stages for details.
             </text>
           </svg>

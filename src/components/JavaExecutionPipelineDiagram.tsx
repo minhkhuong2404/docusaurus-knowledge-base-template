@@ -369,27 +369,13 @@ export default function JavaExecutionPipelineDiagram(): React.JSX.Element {
             <div className="interactive-diagram-svg-wrapper interactive-diagram-grid-bg">
               <svg viewBox="0 0 800 520" className="interactive-diagram-svg" style={{ width: '100%', height: 'auto' }}>
                 <defs>
-                  <marker id="jep-arr-blue" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-                    <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#38bdf8" />
-                  </marker>
-                  <marker id="jep-arr-amber" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-                    <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#fbbf24" />
-                  </marker>
-                  <marker id="jep-arr-green" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-                    <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#34d399" />
-                  </marker>
-                  <marker id="jep-arr-purple" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-                    <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#a78bfa" />
-                  </marker>
-                  <marker id="jep-arr-teal" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-                    <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#2dd4bf" />
-                  </marker>
-                  <marker id="jep-arr-violet" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-                    <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#8b5cf6" />
-                  </marker>
-                  <marker id="jep-arr-orange" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-                    <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#f97316" />
-                  </marker>
+                  <marker id="jep-arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38bdf8" /></marker>
+                  <marker id="jep-arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#fbbf24" /></marker>
+                  <marker id="jep-arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#34d399" /></marker>
+                  <marker id="jep-arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#a78bfa" /></marker>
+                  <marker id="jep-arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2dd4bf" /></marker>
+                  <marker id="jep-arr-violet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#8b5cf6" /></marker>
+                  <marker id="jep-arr-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#f97316" /></marker>
                 </defs>
 
                 {/* Compile pipeline */}
@@ -452,7 +438,7 @@ export default function JavaExecutionPipelineDiagram(): React.JSX.Element {
                   <g onClick={() => selectStep(3)} style={{ cursor: 'pointer', opacity: nodeOpacity(activeStep, 3) }}>
                     <rect x="532" y="52" width="72" height="52" rx="7" fill={activeStep === 3 ? 'rgba(167,139,250,0.22)' : 'rgba(167,139,250,0.08)'} stroke="#a78bfa" strokeWidth={activeStep === 3 ? 2.2 : 1.3} />
                     <text x="568" y="74" textAnchor="middle" fill="#a78bfa" fontSize="11" fontWeight="800">Load</text>
-                    <text x="568" y="90" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="8">bytes→meta</text>
+                    <text x="568" y="90" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">bytes→meta</text>
                   </g>
 
                   <path id="jep-e4" d="M 610 78 L 628 78" fill="none" stroke={edgeLit(4, '#2dd4bf')} strokeWidth={edgeActive(activeStep, 4) ? 2.4 : 1.2} markerEnd="url(#jep-arr-teal)" className={activeStep === 4 ? 'interactive-diagram-flowing-path' : ''} />
@@ -466,7 +452,7 @@ export default function JavaExecutionPipelineDiagram(): React.JSX.Element {
                   <g onClick={() => selectStep(4)} style={{ cursor: 'pointer', opacity: nodeOpacity(activeStep, 4) }}>
                     <rect x="636" y="52" width="72" height="52" rx="7" fill={activeStep === 4 ? 'rgba(45,212,191,0.22)' : 'rgba(45,212,191,0.08)'} stroke="#2dd4bf" strokeWidth={activeStep === 4 ? 2.2 : 1.3} />
                     <text x="672" y="74" textAnchor="middle" fill="#2dd4bf" fontSize="11" fontWeight="800">Link</text>
-                    <text x="672" y="90" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="8">V·P·R</text>
+                    <text x="672" y="90" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">V·P·R</text>
                   </g>
 
                   <path id="jep-e5" d="M 672 110 L 672 128" fill="none" stroke={edgeLit(5, '#34d399')} strokeWidth={edgeActive(activeStep, 5) ? 2.4 : 1.2} markerEnd="url(#jep-arr-green)" className={activeStep === 5 ? 'interactive-diagram-flowing-path' : ''} />
@@ -480,7 +466,7 @@ export default function JavaExecutionPipelineDiagram(): React.JSX.Element {
                   <g onClick={() => selectStep(5)} style={{ cursor: 'pointer', opacity: nodeOpacity(activeStep, 5) }}>
                     <rect x="568" y="136" width="164" height="44" rx="7" fill={activeStep === 5 ? 'rgba(52,211,153,0.22)' : 'rgba(52,211,153,0.08)'} stroke="#34d399" strokeWidth={activeStep === 5 ? 2.2 : 1.3} />
                     <text x="650" y="156" textAnchor="middle" fill="#34d399" fontSize="12" fontWeight="800">{'Init (<clinit>)'}</text>
-                    <text x="650" y="170" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="8">static blocks · real values</text>
+                    <text x="650" y="170" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">static blocks · real values</text>
                   </g>
 
                   <path id="jep-e6" d="M 650 186 L 650 204" fill="none" stroke={edgeLit(6, '#8b5cf6')} strokeWidth={edgeActive(activeStep, 6) ? 2.4 : 1.2} markerEnd="url(#jep-arr-violet)" className={activeStep === 6 ? 'interactive-diagram-flowing-path' : ''} />
@@ -494,16 +480,16 @@ export default function JavaExecutionPipelineDiagram(): React.JSX.Element {
                   <g onClick={() => selectStep(6)} style={{ cursor: 'pointer', opacity: nodeOpacity(activeStep, 6) }}>
                     <rect x="532" y="212" width="110" height="58" rx="7" fill={activeStep === 6 ? 'rgba(139,92,246,0.22)' : 'rgba(139,92,246,0.08)'} stroke="#8b5cf6" strokeWidth={activeStep === 6 ? 2.2 : 1.3} />
                     <text x="587" y="236" textAnchor="middle" fill="#8b5cf6" fontSize="12" fontWeight="800">Heap</text>
-                    <text x="587" y="252" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="8.5">Objects · GC</text>
-                    <text x="587" y="264" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="8">Shared</text>
+                    <text x="587" y="252" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">Objects · GC</text>
+                    <text x="587" y="264" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">Shared</text>
                   </g>
 
                   {/* Stack */}
                   <g onClick={() => selectStep(6)} style={{ cursor: 'pointer', opacity: nodeOpacity(activeStep, 6) }}>
                     <rect x="658" y="212" width="110" height="58" rx="7" fill={activeStep === 6 ? 'rgba(139,92,246,0.22)' : 'rgba(139,92,246,0.08)'} stroke="#8b5cf6" strokeWidth={activeStep === 6 ? 2.2 : 1.3} />
                     <text x="713" y="236" textAnchor="middle" fill="#8b5cf6" fontSize="12" fontWeight="800">Stack</text>
-                    <text x="713" y="252" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="8.5">Frames · Locals</text>
-                    <text x="713" y="264" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="8">Per-thread</text>
+                    <text x="713" y="252" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">Frames · Locals</text>
+                    <text x="713" y="264" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">Per-thread</text>
                   </g>
 
                   <path id="jep-e7" d="M 650 276 L 650 294" fill="none" stroke={edgeLit(7, '#38bdf8')} strokeWidth={edgeActive(activeStep, 7) ? 2.4 : 1.2} markerEnd="url(#jep-arr-blue)" className={activeStep === 7 ? 'interactive-diagram-flowing-path' : ''} />
@@ -517,7 +503,7 @@ export default function JavaExecutionPipelineDiagram(): React.JSX.Element {
                   <g onClick={() => selectStep(7)} style={{ cursor: 'pointer', opacity: nodeOpacity(activeStep, 7) }}>
                     <rect x="532" y="302" width="236" height="44" rx="7" fill={activeStep === 7 ? 'rgba(56,189,248,0.20)' : 'rgba(56,189,248,0.07)'} stroke="#38bdf8" strokeWidth={activeStep === 7 ? 2.2 : 1.3} />
                     <text x="650" y="322" textAnchor="middle" fill="#38bdf8" fontSize="12" fontWeight="800">Interpreter · Tier 0</text>
-                    <text x="650" y="336" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="8.5">Profile · counters · cold start</text>
+                    <text x="650" y="336" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">Profile · counters · cold start</text>
                   </g>
 
                   <path id="jep-e8" d="M 650 352 L 650 370" fill="none" stroke={edgeLit(8, '#f97316')} strokeWidth={edgeActive(activeStep, 8) ? 2.4 : 1.2} markerEnd="url(#jep-arr-orange)" className={activeStep === 8 ? 'interactive-diagram-flowing-path' : ''} />
@@ -531,7 +517,7 @@ export default function JavaExecutionPipelineDiagram(): React.JSX.Element {
                   <g onClick={() => selectStep(8)} style={{ cursor: 'pointer', opacity: nodeOpacity(activeStep, 8) }}>
                     <rect x="532" y="378" width="236" height="52" rx="7" fill={activeStep === 8 ? 'rgba(249,115,22,0.20)' : 'rgba(249,115,22,0.07)'} stroke="#f97316" strokeWidth={activeStep === 8 ? 2.2 : 1.3} />
                     <text x="650" y="400" textAnchor="middle" fill="#f97316" fontSize="12" fontWeight="800">JIT · C1 → C2</text>
-                    <text x="650" y="416" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="8.5">Code Cache · deopt · hot methods</text>
+                    <text x="650" y="416" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">Code Cache · deopt · hot methods</text>
                   </g>
                 </g>
 
@@ -549,8 +535,8 @@ export default function JavaExecutionPipelineDiagram(): React.JSX.Element {
                 </g>
 
                 {/* Left-side notes */}
-                <text x="246" y="110" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="9">JDK compile path</text>
-                <text x="246" y="126" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="9">portable .class bytes</text>
+                <text x="246" y="110" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">JDK compile path</text>
+                <text x="246" y="126" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">portable .class bytes</text>
 
                 <rect x="24" y="150" width="460" height="120" rx="10" fill="rgba(255,255,255,0.02)" stroke="rgba(255,255,255,0.08)" strokeWidth="1" />
                 <text x="40" y="174" fill="#a78bfa" fontSize="11" fontWeight="800">ClassLoader phases</text>

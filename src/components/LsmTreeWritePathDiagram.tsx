@@ -50,34 +50,34 @@ export default function LsmTreeWritePathDiagram(): React.JSX.Element {
       <div className="interactive-diagram-svg-wrapper interactive-diagram-grid-bg">
         <svg viewBox="0 0 680 180" className="interactive-diagram-svg">
           <defs>
-            <marker id="lsm-arr-blue" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#38bdf8" /></marker>
-            <marker id="lsm-arr-amber" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#fbbf24" /></marker>
-            <marker id="lsm-arr-green" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#34d399" /></marker>
+            <marker id="lsm-arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38bdf8" /></marker>
+            <marker id="lsm-arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#fbbf24" /></marker>
+            <marker id="lsm-arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#34d399" /></marker>
           </defs>
 
           {/* RAM Boundary */}
           <line x1="330" y1="10" x2="330" y2="170" stroke="rgba(255,255,255,0.1)" strokeDasharray="5,5" />
-          <text x="165" y="20" textAnchor="middle" fill="rgba(255,255,255,0.3)" fontSize="8" fontWeight="bold" letterSpacing="0.05em">RAM (VOLATILE)</text>
-          <text x="495" y="20" textAnchor="middle" fill="rgba(255,255,255,0.3)" fontSize="8" fontWeight="bold" letterSpacing="0.05em">DISK (PERSISTENT)</text>
+          <text x="165" y="20" textAnchor="middle" fill="rgba(255,255,255,0.3)" fontSize="10.5" fontWeight="bold" letterSpacing="0.05em">RAM (VOLATILE)</text>
+          <text x="495" y="20" textAnchor="middle" fill="rgba(255,255,255,0.3)" fontSize="10.5" fontWeight="bold" letterSpacing="0.05em">DISK (PERSISTENT)</text>
 
           {phase === 'write' && (
             <g>
               {/* App Thread */}
               <rect x="20" y="60" width="80" height="50" rx="5" fill="rgba(56,189,248,0.08)" stroke="#38bdf8" strokeWidth="1.5" />
               <text x="60" y="85" textAnchor="middle" fill="#38bdf8" fontSize="10.5" fontWeight="800">App Write</text>
-              <text x="60" y="97" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="8">Insert k3:v3</text>
+              <text x="60" y="97" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">Insert k3:v3</text>
 
               {/* Memtable in RAM */}
               <rect x="180" y="60" width="130" height="60" rx="6" fill="rgba(56,189,248,0.08)" stroke="#38bdf8" strokeWidth="1.5" />
               <text x="245" y="80" textAnchor="middle" fill="#38bdf8" fontSize="11" fontWeight="800">Memtable (RAM)</text>
-              <text x="245" y="94" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="9">Sorted RB-Tree</text>
-              <text x="245" y="106" textAnchor="middle" fill="#34d399" fontSize="8" fontWeight="bold">[k3:v3, k7:v7]</text>
+              <text x="245" y="94" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">Sorted RB-Tree</text>
+              <text x="245" y="106" textAnchor="middle" fill="#34d399" fontSize="10.5" fontWeight="bold">[k3:v3, k7:v7]</text>
 
               {/* WAL on Disk */}
               <rect x="420" y="60" width="130" height="60" rx="6" fill="rgba(251,191,36,0.08)" stroke="#fbbf24" strokeWidth="1.5" />
               <text x="485" y="80" textAnchor="middle" fill="#fbbf24" fontSize="11" fontWeight="800">Commit Log (WAL)</text>
-              <text x="485" y="94" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="9">Sequential Append</text>
-              <text x="485" y="106" textAnchor="middle" fill="rgba(255,255,255,0.3)" fontSize="8">log: append k3:v3</text>
+              <text x="485" y="94" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">Sequential Append</text>
+              <text x="485" y="106" textAnchor="middle" fill="rgba(255,255,255,0.3)" fontSize="10.5">log: append k3:v3</text>
 
               {/* Paths */}
               <path id="lsm-p1" d="M 100 85 L 172 85" fill="none" stroke="#38bdf8" strokeWidth="2" markerEnd="url(#lsm-arr-blue)" className="interactive-diagram-flowing-path" />
@@ -94,21 +94,21 @@ export default function LsmTreeWritePathDiagram(): React.JSX.Element {
               {/* Memtable */}
               <rect x="100" y="55" width="150" height="60" rx="6" fill="rgba(251,191,36,0.08)" stroke="#fbbf24" strokeWidth="1.5" />
               <text x="175" y="77" textAnchor="middle" fill="#fbbf24" fontSize="11" fontWeight="800">Memtable (RAM Full)</text>
-              <text x="175" y="91" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="9">Capacity reached (~64MB)</text>
-              <text x="175" y="103" textAnchor="middle" fill="rgba(255,255,255,0.4)" fontSize="8.5">[k1, k3, k8]</text>
+              <text x="175" y="91" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">Capacity reached (~64MB)</text>
+              <text x="175" y="103" textAnchor="middle" fill="rgba(255,255,255,0.4)" fontSize="10.5">[k1, k3, k8]</text>
 
               {/* L0 SSTable */}
               <rect x="420" y="55" width="160" height="60" rx="6" fill="rgba(52,211,153,0.08)" stroke="#34d399" strokeWidth="1.5" />
               <text x="500" y="77" textAnchor="middle" fill="#34d399" fontSize="11.5" fontWeight="800">SSTable L0 (Disk)</text>
-              <text x="500" y="91" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="9">Immutable Sorted Array</text>
-              <text x="500" y="103" textAnchor="middle" fill="#34d399" fontSize="8.5" fontWeight="bold">[k1:v1, k3:v3, k8:v8]</text>
+              <text x="500" y="91" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">Immutable Sorted Array</text>
+              <text x="500" y="103" textAnchor="middle" fill="#34d399" fontSize="10.5" fontWeight="bold">[k1:v1, k3:v3, k8:v8]</text>
 
               {/* Flush arrow */}
               <path id="lsm-flush" d="M 252 85 L 412 85" fill="none" stroke="#fbbf24" strokeWidth="2.5" markerEnd="url(#lsm-arr-amber)" className="interactive-diagram-flowing-path" />
               <circle r="3.5" fill="#fbbf24" className="interactive-diagram-flowing-dot">
                 <animateMotion dur="1s" repeatCount="indefinite"><mpath href="#lsm-flush"/></animateMotion>
               </circle>
-              <text x="332" y="74" textAnchor="middle" fill="#fbbf24" fontSize="9.5" fontWeight="bold">Sequential Disk Flush</text>
+              <text x="332" y="74" textAnchor="middle" fill="#fbbf24" fontSize="10.5" fontWeight="bold">Sequential Disk Flush</text>
             </g>
           )}
 
@@ -116,11 +116,11 @@ export default function LsmTreeWritePathDiagram(): React.JSX.Element {
             <g>
               {/* L0 SSTables */}
               <rect x="30" y="45" width="130" height="35" rx="4" fill="rgba(255,255,255,0.02)" stroke="rgba(255,255,255,0.15)" strokeWidth="1.2" />
-              <text x="95" y="60" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="8.5">L0: [k1:v1, k3:v2]</text>
+              <text x="95" y="60" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">L0: [k1:v1, k3:v2]</text>
               <text x="95" y="72" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="7">(older run)</text>
 
               <rect x="30" y="95" width="130" height="35" rx="4" fill="rgba(255,255,255,0.02)" stroke="rgba(255,255,255,0.15)" strokeWidth="1.2" />
-              <text x="95" y="110" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="8.5">L0: [k3:v3, k8:v8]</text>
+              <text x="95" y="110" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">L0: [k3:v3, k8:v8]</text>
               <text x="95" y="122" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="7">(newer run - overrides k3)</text>
 
               {/* Compactor */}
@@ -130,7 +130,7 @@ export default function LsmTreeWritePathDiagram(): React.JSX.Element {
               {/* L1 SSTable */}
               <rect x="460" y="65" width="170" height="50" rx="5" fill="rgba(52,211,153,0.12)" stroke="#34d399" strokeWidth="1.5" />
               <text x="545" y="87" textAnchor="middle" fill="#34d399" fontSize="11" fontWeight="800">SSTable L1 (Merged)</text>
-              <text x="545" y="101" textAnchor="middle" fill="#38bdf8" fontSize="9.5" fontWeight="bold">[k1:v1, k3:v3, k8:v8]</text>
+              <text x="545" y="101" textAnchor="middle" fill="#38bdf8" fontSize="10.5" fontWeight="bold">[k1:v1, k3:v3, k8:v8]</text>
 
               {/* Paths */}
               <path d="M 162 62 Q 206 62, 250 82" fill="none" stroke="rgba(255,255,255,0.15)" strokeWidth="1.2" />
@@ -140,7 +140,7 @@ export default function LsmTreeWritePathDiagram(): React.JSX.Element {
               <circle r="3.5" fill="#34d399" className="interactive-diagram-flowing-dot">
                 <animateMotion dur="1s" repeatCount="indefinite"><mpath href="#lsm-comp"/></animateMotion>
               </circle>
-              <text x="412" y="80" textAnchor="middle" fill="#34d399" fontSize="8" fontWeight="bold">Merge-Sort</text>
+              <text x="412" y="80" textAnchor="middle" fill="#34d399" fontSize="10.5" fontWeight="bold">Merge-Sort</text>
             </g>
           )}
         </svg>

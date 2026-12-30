@@ -161,11 +161,11 @@ export default function SplunkQueryPipelineDiagram(): React.JSX.Element {
             <div className="interactive-diagram-svg-wrapper interactive-diagram-grid-bg" style={{ borderRadius: '10px', overflow: 'hidden', marginBottom: '14px' }}>
               <svg viewBox="0 0 820 220" className="interactive-diagram-svg">
                 <defs>
-                  <marker id="marker-blue" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto"><path d="M 0 0 L 6 3 L 0 6 Z" fill="#38bdf8" /></marker>
-                  <marker id="marker-amber" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto"><path d="M 0 0 L 6 3 L 0 6 Z" fill="#fbbf24" /></marker>
-                  <marker id="marker-teal" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto"><path d="M 0 0 L 6 3 L 0 6 Z" fill="#2dd4bf" /></marker>
-                  <marker id="marker-purple" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto"><path d="M 0 0 L 6 3 L 0 6 Z" fill="#a78bfa" /></marker>
-                  <marker id="marker-green" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto"><path d="M 0 0 L 6 3 L 0 6 Z" fill="#34d399" /></marker>
+                  <marker id="marker-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38bdf8" /></marker>
+                  <marker id="marker-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#fbbf24" /></marker>
+                  <marker id="marker-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2dd4bf" /></marker>
+                  <marker id="marker-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#a78bfa" /></marker>
+                  <marker id="marker-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#34d399" /></marker>
                 </defs>
 
                 {/* Search Head Box (Left) */}
@@ -181,10 +181,10 @@ export default function SplunkQueryPipelineDiagram(): React.JSX.Element {
                   <text x="75" y="28" textAnchor="middle" fill="#38bdf8" fontSize="12" fontWeight="800">SEARCH HEAD</text>
                   <line x1="15" y1="36" x2="135" y2="36" stroke="rgba(255,255,255,0.1)" strokeWidth="1" />
                   <text x="75" y="58" textAnchor="middle" fill="var(--ifm-color-content)" fontSize="10" fontWeight="600">Coordinator &amp; UI</text>
-                  <text x="75" y="76" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="9">1. Parse Query</text>
-                  <text x="75" y="92" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="9">2. Generate Plan</text>
-                  <text x="75" y="112" textAnchor="middle" fill="#34d399" fontSize="9" fontWeight="700">5. Final Reduce</text>
-                  <text x="75" y="126" textAnchor="middle" fill="#86efac" fontSize="8.5">stats / timechart</text>
+                  <text x="75" y="76" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">1. Parse Query</text>
+                  <text x="75" y="92" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">2. Generate Plan</text>
+                  <text x="75" y="112" textAnchor="middle" fill="#34d399" fontSize="10.5" fontWeight="700">5. Final Reduce</text>
+                  <text x="75" y="126" textAnchor="middle" fill="#86efac" fontSize="10.5">stats / timechart</text>
                 </g>
 
                 {/* Dispatch Arrow SH -> Indexers */}
@@ -196,7 +196,7 @@ export default function SplunkQueryPipelineDiagram(): React.JSX.Element {
                   markerEnd="url(#marker-blue)"
                   className={activeStep === 0 ? 'interactive-diagram-flowing-path' : ''}
                 />
-                <text x="242" y="65" textAnchor="middle" fill="#38bdf8" fontSize="8.5" fontWeight="700">Dispatch Map</text>
+                <text x="242" y="65" textAnchor="middle" fill="#38bdf8" fontSize="10.5" fontWeight="700">Dispatch Map</text>
 
                 {/* Indexer Cluster (Middle) */}
                 <g transform="translate(315, 25)">
@@ -214,21 +214,21 @@ export default function SplunkQueryPipelineDiagram(): React.JSX.Element {
                   {/* Peer 1 */}
                   <g transform="translate(15, 45)">
                     <rect width="200" height="34" rx="4" fill="rgba(251, 191, 36, 0.12)" stroke="#fbbf24" strokeWidth="1" />
-                    <text x="10" y="15" fill="#fbbf24" fontSize="9.5" fontWeight="700">Peer 1: tsidx Bloom filter scan</text>
-                    <text x="10" y="27" fill="var(--ifm-color-content-secondary)" fontSize="8">index=prod_app | earliest=-24h</text>
+                    <text x="10" y="15" fill="#fbbf24" fontSize="10.5" fontWeight="700">Peer 1: tsidx Bloom filter scan</text>
+                    <text x="10" y="27" fill="var(--ifm-color-content-secondary)" fontSize="10.5">index=prod_app | earliest=-24h</text>
                   </g>
 
                   {/* Peer 2 */}
                   <g transform="translate(15, 87)">
                     <rect width="200" height="34" rx="4" fill="rgba(45, 212, 191, 0.12)" stroke="#2dd4bf" strokeWidth="1" />
-                    <text x="10" y="15" fill="#2dd4bf" fontSize="9.5" fontWeight="700">Peer 2: Streaming eval &amp; bin</text>
-                    <text x="10" y="27" fill="var(--ifm-color-content-secondary)" fontSize="8">eval is_error=if(status&gt;=500,1,0)</text>
+                    <text x="10" y="15" fill="#2dd4bf" fontSize="10.5" fontWeight="700">Peer 2: Streaming eval &amp; bin</text>
+                    <text x="10" y="27" fill="var(--ifm-color-content-secondary)" fontSize="10.5">eval is_error=if(status&gt;=500,1,0)</text>
                   </g>
 
                   {/* Peer N */}
                   <g transform="translate(15, 129)">
                     <rect width="200" height="30" rx="4" fill="rgba(255, 255, 255, 0.04)" stroke="rgba(255,255,255,0.1)" strokeWidth="1" />
-                    <text x="10" y="18" fill="var(--ifm-color-content-secondary)" fontSize="9">Peer N: Partial hash table buffer</text>
+                    <text x="10" y="18" fill="var(--ifm-color-content-secondary)" fontSize="10.5">Peer N: Partial hash table buffer</text>
                   </g>
                 </g>
 
@@ -241,7 +241,7 @@ export default function SplunkQueryPipelineDiagram(): React.JSX.Element {
                   markerEnd="url(#marker-purple)"
                   className={activeStep === 3 ? 'interactive-diagram-flowing-path' : ''}
                 />
-                <text x="245" y="180" textAnchor="middle" fill="#a78bfa" fontSize="8.5" fontWeight="700">TCP Partial Aggs</text>
+                <text x="245" y="180" textAnchor="middle" fill="#a78bfa" fontSize="10.5" fontWeight="700">TCP Partial Aggs</text>
 
                 {/* Presentation Results (Right) */}
                 <g transform="translate(605, 40)">
@@ -258,15 +258,15 @@ export default function SplunkQueryPipelineDiagram(): React.JSX.Element {
 
                   {/* Sample table preview */}
                   <rect x="15" y="44" width="155" height="18" fill="rgba(255,255,255,0.06)" rx="3" />
-                  <text x="22" y="56" fill="var(--ifm-color-content)" fontSize="8.5" fontWeight="700">_time | count | err_rate</text>
+                  <text x="22" y="56" fill="var(--ifm-color-content)" fontSize="10.5" fontWeight="700">_time | count | err_rate</text>
 
                   <rect x="15" y="68" width="155" height="16" fill="rgba(52,211,153,0.08)" rx="2" />
-                  <text x="22" y="80" fill="#34d399" fontSize="8">14:00 | 14,230 | 0.42%</text>
+                  <text x="22" y="80" fill="#34d399" fontSize="10.5">14:00 | 14,230 | 0.42%</text>
 
                   <rect x="15" y="88" width="155" height="16" fill="rgba(248,113,113,0.08)" rx="2" />
-                  <text x="22" y="100" fill="#f87171" fontSize="8">14:05 | 18,910 | 3.85% ⚠️</text>
+                  <text x="22" y="100" fill="#f87171" fontSize="10.5">14:05 | 18,910 | 3.85% ⚠️</text>
 
-                  <text x="92" y="124" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="8.5">Sub-second rendering</text>
+                  <text x="92" y="124" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">Sub-second rendering</text>
                 </g>
 
                 {/* Final arrow from SH to Client */}
@@ -278,7 +278,7 @@ export default function SplunkQueryPipelineDiagram(): React.JSX.Element {
                   markerEnd="url(#marker-green)"
                   className={activeStep === 4 ? 'interactive-diagram-flowing-path' : ''}
                 />
-                <text x="390" y="212" textAnchor="middle" fill="#34d399" fontSize="8.5" fontWeight="700">Final Aggregated Stream</text>
+                <text x="390" y="212" textAnchor="middle" fill="#34d399" fontSize="10.5" fontWeight="700">Final Aggregated Stream</text>
               </svg>
             </div>
 

@@ -11,6 +11,8 @@ tags:
 - phases
 - testing
 ---
+import InteractiveFlowDiagram from '@site/src/components/InteractiveFlowDiagram';
+
 # Phase 5 — Testing
 
 ## Overview
@@ -99,11 +101,11 @@ Every release must pass these gates before promotion to the next environment:
 
 ### Defect Lifecycle
 
-```
-New → Assigned → In Progress → Fixed → Verification → Closed
-                                              ↓
-                                         Rejected → Reopened
-```
+<InteractiveFlowDiagram
+  title={"Defect Lifecycle"}
+  variant={"flow"}
+  nodes={[{"label":"New","detail":"New → Assigned → In Progress → Fixed → Verification → Closed"},{"label":"Assigned","detail":"New → Assigned → In Progress → Fixed → Verification → Closed"},{"label":"In Progress","detail":"New → Assigned → In Progress → Fixed → Verification → Closed"},{"label":"Fixed","detail":"New → Assigned → In Progress → Fixed → Verification → Closed"},{"label":"Verification","detail":"New → Assigned → In Progress → Fixed → Verification → Closed"},{"label":"Closed","detail":"New → Assigned → In Progress → Fixed → Verification → Closed"},{"label":"Rejected","sub":"Reopened","detail":"Rejected → Reopened"}]}
+/>
 
 ---
 

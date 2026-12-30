@@ -88,15 +88,9 @@ export default function CacheTwoMemoryGatesDiagram(): React.JSX.Element {
 
                 <svg width="100%" height="240" viewBox="0 0 360 240">
                   <defs>
-                    <marker id="arrow-admission" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
-                      <path d="M0,1 L7,4 L0,7" fill="#38bdf8" />
-                    </marker>
-                    <marker id="arrow-pass" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
-                      <path d="M0,1 L7,4 L0,7" fill="#34d399" />
-                    </marker>
-                    <marker id="arrow-evict" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
-                      <path d="M0,1 L7,4 L0,7" fill="#f87171" />
-                    </marker>
+                    <marker id="arrow-admission" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38bdf8" /></marker>
+                    <marker id="arrow-pass" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#34d399" /></marker>
+                    <marker id="arrow-evict" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#f87171" /></marker>
                   </defs>
 
                   {/* Top: Incoming Request */}
@@ -104,7 +98,7 @@ export default function CacheTwoMemoryGatesDiagram(): React.JSX.Element {
                   <text x="180" y="29" fill="#38bdf8" fontSize="11" fontWeight="700" textAnchor="middle">INCOMING REQUEST</text>
 
                   {/* Flow Arrow to Gate 1 */}
-                  <line x1="180" y1="40" x2="180" y2="60" stroke="#38bdf8" strokeWidth="1.5" markerEnd="url(#arrow-admission)" />
+                  <line x1="180" y1="40" x2="180" y2="60" stroke="#38bdf8" strokeWidth="1.5" markerEnd="url(#arrow-admission)"  className="interactive-diagram-flowing-path"/>
 
                   {/* Gate 1: Admission Gate */}
                   <g onClick={() => setSelectedGate('admission')} style={{ cursor: 'pointer' }}>
@@ -119,15 +113,15 @@ export default function CacheTwoMemoryGatesDiagram(): React.JSX.Element {
                       strokeWidth="2"
                     />
                     <text x="180" y="85" fill="#34d399" fontSize="11" fontWeight="700" textAnchor="middle">GATE 1: ADMISSION POLICY (IN)</text>
-                    <text x="180" y="99" fill="var(--ifm-color-content-secondary)" fontSize="9" textAnchor="middle">"Does this key deserve to enter RAM?"</text>
+                    <text x="180" y="99" fill="var(--ifm-color-content-secondary)" fontSize="10.5" textAnchor="middle">"Does this key deserve to enter RAM?"</text>
                   </g>
 
                   {/* Arrow Qualified vs Rejected */}
-                  <line x1="180" y1="110" x2="180" y2="135" stroke="#34d399" strokeWidth="1.5" markerEnd="url(#arrow-pass)" />
-                  <text x="188" y="125" fill="#34d399" fontSize="8" fontWeight="600">Admitted</text>
+                  <line x1="180" y1="110" x2="180" y2="135" stroke="#34d399" strokeWidth="1.5" markerEnd="url(#arrow-pass)"  className="interactive-diagram-flowing-path"/>
+                  <text x="188" y="125" fill="#34d399" fontSize="10.5" fontWeight="600">Admitted</text>
 
-                  <path d="M 290 87 L 330 87 L 330 140" fill="none" stroke="#f87171" strokeWidth="1.5" strokeDasharray="3 3" markerEnd="url(#arrow-evict)" />
-                  <text x="335" y="115" fill="#f87171" fontSize="8">Drop / Bypass</text>
+                  <path d="M 290 87 L 330 87 L 330 140" fill="none" stroke="#f87171" strokeWidth="1.5" strokeDasharray="3 3" markerEnd="url(#arrow-evict)"  className="interactive-diagram-flowing-path"/>
+                  <text x="335" y="115" fill="#f87171" fontSize="10.5">Drop / Bypass</text>
 
                   {/* Cache Memory RAM */}
                   <g onClick={() => setSelectedGate('memory')} style={{ cursor: 'pointer' }}>
@@ -145,8 +139,8 @@ export default function CacheTwoMemoryGatesDiagram(): React.JSX.Element {
                   </g>
 
                   {/* Flow Arrow to Gate 2 (When Full) */}
-                  <line x1="180" y1="175" x2="180" y2="195" stroke="#f87171" strokeWidth="1.5" markerEnd="url(#arrow-evict)" />
-                  <text x="188" y="187" fill="#f87171" fontSize="8">If Memory Full</text>
+                  <line x1="180" y1="175" x2="180" y2="195" stroke="#f87171" strokeWidth="1.5" markerEnd="url(#arrow-evict)"  className="interactive-diagram-flowing-path"/>
+                  <text x="188" y="187" fill="#f87171" fontSize="10.5">If Memory Full</text>
 
                   {/* Gate 2: Eviction Gate */}
                   <g onClick={() => setSelectedGate('eviction')} style={{ cursor: 'pointer' }}>
@@ -161,7 +155,7 @@ export default function CacheTwoMemoryGatesDiagram(): React.JSX.Element {
                       strokeWidth="2"
                     />
                     <text x="180" y="215" fill="#f87171" fontSize="11" fontWeight="700" textAnchor="middle">GATE 2: EVICTION POLICY (OUT)</text>
-                    <text x="180" y="228" fill="var(--ifm-color-content-secondary)" fontSize="8.5" textAnchor="middle">"Which victim item has least future utility?"</text>
+                    <text x="180" y="228" fill="var(--ifm-color-content-secondary)" fontSize="10.5" textAnchor="middle">"Which victim item has least future utility?"</text>
                   </g>
                 </svg>
               </div>

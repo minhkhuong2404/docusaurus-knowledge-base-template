@@ -19,6 +19,8 @@ tags:
   - dva-c02
   - domain-1
 ---
+import InteractiveFlowDiagram from '@site/src/components/InteractiveFlowDiagram';
+
 
 # Amazon DynamoDB
 
@@ -57,17 +59,11 @@ DynamoDB is a **fully managed, serverless, key-value and document NoSQL database
 
 ### Partition Key Design (Critical!)
 
-```
-✅ Good partition keys (high cardinality, uniform distribution):
-   userId, orderId, sessionId, deviceId
-
-❌ Bad partition keys (low cardinality, hot partitions):
-   status ("active"/"inactive"), country, date
-
-Hot partition example:
-   PK = "status" → 90% of items have status="active"
-   → One partition handles 90% of all traffic → THROTTLING!
-```
+<InteractiveFlowDiagram
+  title={"Partition Key Design (Critical!)"}
+  variant={"flow"}
+  nodes={[{"label":"✅ Good partition keys (high cardinality, uniform distribution):"},{"label":"userId, orderId, sessionId, deviceId"},{"label":"❌ Bad partition keys (low cardinality, hot partitions):"},{"label":"status (\"active\"/\"inactive\"), country, date"},{"label":"Hot partition example:"},{"label":"PK = \"status\"","sub":"90% of items have status=\"active\"","detail":"PK = \"status\" → 90% of items have status=\"active\""},{"label":"→ One partition handles 90% of all traffic","sub":"THROTTLING!","detail":"→ One partition handles 90% of all traffic → THROTTLING!"}]}
+/>
 
 :::tip[Key Design Golden Rule]
 Choose a partition key that has **many distinct values** and **uniform request distribution**. If you must use a low-cardinality key, add a **random suffix** (write sharding) to spread load.

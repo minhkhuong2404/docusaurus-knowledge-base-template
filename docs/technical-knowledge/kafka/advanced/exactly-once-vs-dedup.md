@@ -940,3 +940,19 @@ When an interviewer asks *"Our Kafka consumer works with 1 pod, but when Kuberne
 - [The Retry Pattern](../../system-design/retry-pattern.md) — Design principles for retries, exponential backoff, jitter, and circuit-breaking to prevent cascading failures.
 - [The Outbox Pattern](../../system-design/outbox-pattern.md) — Companion pattern for reliable event publishing, which is a prerequisite for deduplication to be the only concern at the consumer.
 - [Event-Driven Microservices](../../system-design/event-driven-microservices.md) — Asynchronous choreography, domain events, anti-corruption boundaries, and consumer group scaling.
+
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [Kafka Exactly-Once Semantics (EOS)](/technical-knowledge/kafka/advanced/kafka-exactly-once)
+- [Apache Kafka Architecture & Core Fundamentals](/technical-knowledge/kafka/core/kafka-overview)
+- [Kafka vs Traditional Queues (RabbitMQ & AWS SQS) — System Design Guide](/technical-knowledge/kafka/core/kafka-vs-rabbitmq)
+- [Apache Kafka Knowledge Base](/technical-knowledge/kafka/intro)
+- [Idempotent Producer](/technical-knowledge/kafka/producer/producer-idempotency)
+- [Producer Transactions](/technical-knowledge/kafka/producer/producer-transactions)
+- [Dead Letter Queue (DLQ) Pattern](/technical-knowledge/system-design/dead-letter-queue)
+- [Event-Driven Microservices](/technical-knowledge/system-design/event-driven-microservices)
+- [Message Queues & Streaming](/technical-knowledge/system-design/message-queues)

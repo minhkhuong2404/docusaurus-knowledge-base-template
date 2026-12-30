@@ -46,9 +46,9 @@ describe('Java Career Hub Data Integrity & AST Safety Suite', () => {
     const questionsModule = loadTsModule('src/data/hubInterviewQuestionsData.ts');
     const { INTERVIEW_QUESTIONS } = questionsModule;
 
-    it('INTERVIEW_QUESTIONS should be an array with at least 95 questions', () => {
+    it('INTERVIEW_QUESTIONS should be an array with at least 165 questions', () => {
       assert.ok(Array.isArray(INTERVIEW_QUESTIONS), 'INTERVIEW_QUESTIONS must be an array');
-      assert.ok(INTERVIEW_QUESTIONS.length >= 95, `Expected >= 95 questions, found ${INTERVIEW_QUESTIONS.length}`);
+      assert.ok(INTERVIEW_QUESTIONS.length >= 165, `Expected >= 165 questions, found ${INTERVIEW_QUESTIONS.length}`);
     });
 
     const validCategories = new Set([
@@ -62,7 +62,7 @@ describe('Java Career Hub Data Integrity & AST Safety Suite', () => {
       'Kỹ Năng & Live Coding'
     ]);
 
-    const validLevels = new Set(['Intern', 'Fresher', 'Junior']);
+    const validLevels = new Set(['Intern', 'Fresher', 'Junior', 'Middle']);
 
     it('All interview questions must have unique IDs, valid level/category, and deep answer content', () => {
       const seenIds = new Set();
@@ -85,9 +85,9 @@ describe('Java Career Hub Data Integrity & AST Safety Suite', () => {
     const modulesData = loadTsModule('src/data/hubKnowledgeModulesData.ts');
     const { KNOWLEDGE_MODULES } = modulesData;
 
-    it('KNOWLEDGE_MODULES should be an array with at least 14 modules', () => {
+    it('KNOWLEDGE_MODULES should be an array with at least 15 modules', () => {
       assert.ok(Array.isArray(KNOWLEDGE_MODULES), 'KNOWLEDGE_MODULES must be an array');
-      assert.ok(KNOWLEDGE_MODULES.length >= 14, `Expected >= 14 modules, found ${KNOWLEDGE_MODULES.length}`);
+      assert.ok(KNOWLEDGE_MODULES.length >= 15, `Expected >= 15 modules, found ${KNOWLEDGE_MODULES.length}`);
     });
 
     it('Every module and its topics must have unique IDs and comprehensive descriptions', () => {
@@ -309,7 +309,9 @@ describe('Java Career Hub Data Integrity & AST Safety Suite', () => {
       // Extract all tab id strings from MAIN NAVIGATION BAR in hub/index.tsx
       const tabIdMatches = [...hubContent.matchAll(/id:\s*['"]([a-z0-9-]+)['"],\s*label:/g)].map(m => m[1]);
 
-      assert.ok(tabIdMatches.length >= 7, `Expected at least 7 tabs, found ${tabIdMatches.length}`);
+      assert.ok(tabIdMatches.length >= 6, `Expected at least 6 tabs, found ${tabIdMatches.length}`);
+      assert.ok(!tabIdMatches.includes('probation'), 'Checklist Thử Việc (probation) tab must be removed');
+      assert.ok(!tabIdMatches.includes('interview5120'), 'Duplicate interview5120 tab must be merged into unified interview tab');
 
       tabIdMatches.forEach((tabId) => {
         const darkClass = `tab-${tabId}`;

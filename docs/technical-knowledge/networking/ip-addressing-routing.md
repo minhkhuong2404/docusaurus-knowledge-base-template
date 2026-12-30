@@ -296,3 +296,13 @@ With PAT, the router keeps a table that maps each private flow to a public IP an
 
 ### Q8. What happens when your computer gets a 169.254.x.x IP address?
 > This is an APIPA (Automatic Private IP Addressing) / link-local address, assigned when DHCP fails. The OS sends DHCP Discover broadcasts and if no DHCP server responds, it auto-assigns an address from `169.254.0.0/16`. These are only valid on the local link — no internet access, no routing. It indicates a DHCP configuration problem.
+
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [Docker Networking Under the Hood](/technical-knowledge/devops/docker-networking)
+- [Services & Networking](/technical-knowledge/devops/kubernetes-networking)
+- [Kubernetes Networking — CNI Architectures, BGP Route Reflectors & Production Outage Analysis](/technical-knowledge/system-design/kubernetes-networking)

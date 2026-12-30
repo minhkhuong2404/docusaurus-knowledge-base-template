@@ -15,6 +15,8 @@ tags:
   - dva-c02
   - domain-1
 ---
+import InteractiveFlowDiagram from '@site/src/components/InteractiveFlowDiagram';
+
 
 # AWS AppSync
 
@@ -69,13 +71,11 @@ export function response(ctx) {
 ### Pipeline Resolvers
 
 Chain multiple data sources in one resolver:
-```
-Query: getOrderWithProducts
-  → Step 1: DynamoDB (get order)
-  → Step 2: DynamoDB (get product details)
-  → Step 3: Lambda (calculate price with tax)
-  → Return merged result
-```
+<InteractiveFlowDiagram
+  title={"Pipeline Resolvers"}
+  variant={"flow"}
+  nodes={[{"label":"Query: getOrderWithProducts"},{"label":"→ Step 1: DynamoDB","sub":"get order","detail":"→ Step 1: DynamoDB (get order)"},{"label":"→ Step 2: DynamoDB","sub":"get product details","detail":"→ Step 2: DynamoDB (get product details)"},{"label":"→ Step 3: Lambda","sub":"calculate price with tax","detail":"→ Step 3: Lambda (calculate price with tax)"},{"label":"→ Return merged result"}]}
+/>
 
 ---
 

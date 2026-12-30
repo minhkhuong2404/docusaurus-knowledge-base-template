@@ -12,6 +12,8 @@ tags:
   - architecture
   - wiring
 ---
+import InteractiveFlowDiagram from '@site/src/components/InteractiveFlowDiagram';
+
 
 # Chapters 27–29: Main Component, Services & The Test Boundary
 
@@ -92,14 +94,11 @@ This feature cuts across ALL services:
 
 Every service must change. The "decoupled" services are actually coupled through this cross-cutting feature. This is the **cross-cutting concern problem** — and it exists whether your boundary is a service, a package, or a layer.
 
-```
-// The "Kitty" cross-cutting concern in microservices
-RideService.java       → add kittyCompatible flag
-DriverService.java     → add kittyCertified flag  
-FinanceService.java    → add KITTY pricing tier
-NotificationService.java → add kitty message templates
-// 4 services to deploy, 4 teams to coordinate
-```
+<InteractiveFlowDiagram
+  title={"The \"Kitty\" Problem"}
+  variant={"flow"}
+  nodes={[{"label":"// The \"Kitty\" cross-cutting concern in microservices"},{"label":"RideService.java","sub":"add kittyCompatible flag","detail":"RideService.java → add kittyCompatible flag"},{"label":"DriverService.java","sub":"add kittyCertified flag","detail":"DriverService.java → add kittyCertified flag"},{"label":"FinanceService.java","sub":"add KITTY pricing tier","detail":"FinanceService.java → add KITTY pricing tier"},{"label":"NotificationService.java","sub":"add kitty message templates","detail":"NotificationService.java → add kitty message templates"},{"label":"// 4 services to deploy, 4 teams to coordinate"}]}
+/>
 
 Good architecture deals with cross-cutting concerns explicitly — through component structure, not by hoping service boundaries will contain them.
 
@@ -188,13 +187,11 @@ Extending this: define your own `@AutoConfiguration` for your internal libraries
 
 When services are the right boundary, Martin's advice is to still apply the dependency rule **within each service**:
 
-```
-microservice: order-service
-├── domain/          ← entities (same as monolith)
-├── application/     ← use cases (same as monolith)
-├── adapter/         ← REST controllers, JPA repos (same as monolith)
-└── main/            ← Spring Boot main (same as monolith)
-```
+<InteractiveFlowDiagram
+  title={"Service Architecture Patterns"}
+  variant={"hierarchy"}
+  nodes={[{"label":"microservice: order-service"},{"label":"domain/","sub":"entities (same as monolith)","detail":"domain/ ← entities (same as monolith)","level":1},{"label":"application/","sub":"use cases (same as monolith)","detail":"application/ ← use cases (same as monolith)","level":1},{"label":"adapter/","sub":"REST controllers, JPA repos (same as monolith)","detail":"adapter/ ← REST controllers, JPA repos (same as monolith)","level":1},{"label":"main/","sub":"Spring Boot main (same as monolith)","detail":"main/ ← Spring Boot main (same as monolith)","level":1}]}
+/>
 
 A microservice that applies Clean Architecture internally is a "Clean Microservice." Its business logic is protected from infrastructure choices in exactly the same way as in a monolith.
 

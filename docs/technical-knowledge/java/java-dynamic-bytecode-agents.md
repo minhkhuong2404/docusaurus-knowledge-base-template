@@ -6,6 +6,8 @@ sidebar_position: 8
 description: Comprehensive principal engineering guide to JVM bytecode execution, method dispatch opcodes (invokevirtual, invokeinterface, invokedynamic), Bootstrap Methods (BSM), and dynamic instrumentation with Java Agents and Byte Buddy.
 tags: [java, jvm, bytecode, invokedynamic, java-agent, instrumentation, bytebuddy, dynamic-proxies, methodhandle]
 ---
+import InteractiveFlowDiagram from '@site/src/components/InteractiveFlowDiagram';
+
 
 # 🧬 JVM Bytecode Instructions, invokedynamic & Java Agents
 
@@ -31,17 +33,11 @@ The JVM executes method invocations using five distinct opcode families:
 
 Introduced in Java 7 and weaponized in Java 8 for Lambda expressions:
 
-```
-[invokedynamic Opcode]
-         │
-         ├── 1. First Execution: Invokes Bootstrap Method (BSM)
-         │      (e.g. LambdaMetafactory.metafactory)
-         │
-         ├── 2. BSM returns a CallSite linked to a MethodHandle
-         │
-         ▼
-[Linked CallSite] ──► Subsequent calls execute at near-direct-invocation speed!
-```
+<InteractiveFlowDiagram
+  title={"Anatomy of invokedynamic (JSR 292)"}
+  variant={"hierarchy"}
+  nodes={[{"label":"[invokedynamic Opcode]"},{"label":"1. First Execution: Invokes Bootstrap Method (BSM)","level":3},{"label":"(e.g. LambdaMetafactory.metafactory)","level":3},{"label":"2. BSM returns a CallSite linked to a MethodHandle","level":3},{"label":"[Linked CallSite] Subsequent calls execute at near-direct-invocation speed!"}]}
+/>
 
 ### Why `invokedynamic` Replaced Anonymous Inner Classes
 Prior to Java 8, passing behavior required synthesizing an anonymous inner class:

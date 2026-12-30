@@ -12,6 +12,8 @@ tags:
 - part3-derived-data
 - chapter-11
 ---
+import InteractiveFlowDiagram from '@site/src/components/InteractiveFlowDiagram';
+
 # Chapter 11: Stream Processing
 
 ## The Big Idea
@@ -65,13 +67,11 @@ A **stream** is a sequence of related events. The producer encodes the event; co
 
 Kafka is the dominant log-based message broker. Key design:
 
-```
-Producer → Topic → [Partition 0: msg0, msg1, msg2, ...]
-                 → [Partition 1: msg0, msg1, msg2, ...]
-                 → [Partition 2: msg0, msg1, msg2, ...]
-                        ↓
-Consumer Group: [Consumer A reads P0, Consumer B reads P1, Consumer C reads P2]
-```
+<InteractiveFlowDiagram
+  title={"Apache Kafka Deep Dive"}
+  variant={"flow"}
+  nodes={[{"label":"Producer","sub":"Topic → [Partition 0: msg0, msg1, msg2, ...]","detail":"Producer → Topic → [Partition 0: msg0, msg1, msg2, ...]"},{"label":"→ [Partition 1: msg0, msg1, msg2, ...]"},{"label":"→ [Partition 2: msg0, msg1, msg2, ...]"},{"label":"Consumer Group: [Consumer A reads P0, Consumer B reads P1, Consumer C reads P2]"}]}
+/>
 
 - A **topic** is split into **partitions** for parallelism
 - Each partition is an **append-only, ordered log**

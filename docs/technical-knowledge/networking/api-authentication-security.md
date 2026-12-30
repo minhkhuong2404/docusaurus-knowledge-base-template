@@ -434,3 +434,22 @@ When designing API authentication across external clients and internal microserv
 - [Authentication & Authorization](../security/01-authentication-authorization.md)
 - [JWT Multi-Device Session Management & Invalidation](../security/refresh-token-security-invalidation.md)
 
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [API Security Checklist (OWASP API Top 10 2023)](/technical-knowledge/api-design/api-security-owasp-checklist)
+- [API Design, OpenAPI & Swagger Deep Dive](/technical-knowledge/api-design/intro)
+- [OpenAPI & Swagger Fundamentals](/technical-knowledge/api-design/openapi-swagger-fundamentals)
+- [API Reliability - Idempotency, Concurrency, Retries & Webhooks](/technical-knowledge/api-design/reliability-idempotency-webhooks)
+- [Resource Modeling & HTTP Semantics](/technical-knowledge/api-design/resource-modeling-http-semantics)
+- [API Versioning, Breaking Changes & Deprecation](/technical-knowledge/api-design/versioning-evolution)
+- [Security Knowledge Base](/security)
+- [Authentication & Authorization](/technical-knowledge/security/authentication-authorization)
+- [Cookies vs Sessions vs JWT](/technical-knowledge/security/cookies-vs-sessions-vs-jwt)
+- [JWT, OAuth 2.1 & OpenID Connect (OIDC) — Principal Architecture Deep Dive](/technical-knowledge/security/jwt-oauth2-oidc-deep-dive)
+- [JWT Multi-Device Session Management, Invalidation & Security](/technical-knowledge/security/refresh-token-security-invalidation)
+- [API Design — REST, gRPC & GraphQL](/technical-knowledge/system-design/api-design)
+- [Security Patterns](/technical-knowledge/system-design/security-patterns)

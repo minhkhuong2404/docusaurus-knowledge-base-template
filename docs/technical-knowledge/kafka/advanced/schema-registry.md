@@ -105,3 +105,11 @@ groups:
 | `auto.register.schemas` setting | `false` in staging and production; `true` in local dev only |
 | Consumer group offset reset | Use `kafka-consumer-groups.sh --reset-offsets` or programmatic `AdminClient` |
 | Schema Registry HA | Deploy 3+ instances sharing the same `_schemas` topic; use a load balancer |
+
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [Kafka Data Governance](/technical-knowledge/kafka/advanced/kafka-data-governance)

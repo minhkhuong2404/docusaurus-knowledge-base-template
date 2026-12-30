@@ -171,3 +171,13 @@ docker run --rm --network my-app-net busybox nslookup db
 - [VMs vs Docker vs Kubernetes](./00a-vm-docker-k8s-explained.md)
 - [Docker Compose Multi-Container Orchestration](./06-docker-compose.md)
 - [Kubernetes Networking & CNI](./10-kubernetes-networking.md)
+
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [Services & Networking](/technical-knowledge/devops/kubernetes-networking)
+- [IP Addressing & Routing](/technical-knowledge/networking/ip-addressing-routing)
+- [Kubernetes Networking — CNI Architectures, BGP Route Reflectors & Production Outage Analysis](/technical-knowledge/system-design/kubernetes-networking)

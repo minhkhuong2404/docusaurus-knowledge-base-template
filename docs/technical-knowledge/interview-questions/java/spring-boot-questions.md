@@ -5,6 +5,7 @@ sidebar_label: Spring Boot
 description: Top Spring Boot interview questions covering auto-configuration mechanics, starter dependencies, BOM version resolution, and embedded server bootstrapping.
 tags: [spring-boot, java, interview, backend]
 ---
+import InteractiveFlowDiagram from '@site/src/components/InteractiveFlowDiagram';
 
 # Top Spring Boot Interview Questions & Answers
 
@@ -26,15 +27,11 @@ tags: [spring-boot, java, interview, backend]
 >    - `@ConditionalOnProperty`: Checks if target configuration properties are enabled.
 > 3. Passing candidates register default bean definitions into the `ApplicationContext`.
 
-```
-@SpringBootApplication ---> @EnableAutoConfiguration
-                                  │
-                                  ▼
-                    AutoConfigurationImportSelector
-                                  │
-                                  ▼
-Read AutoConfiguration.imports ---> Filter @Conditional Annotations ---> Register Beans
-```
+<InteractiveFlowDiagram
+  title={"Q2. How does Spring Boot Auto-Configuration work under the hood?"}
+  variant={"hierarchy"}
+  nodes={[{"label":"@SpringBootApplication ---> @EnableAutoConfiguration"},{"label":"AutoConfigurationImportSelector","level":3},{"label":"Read AutoConfiguration.imports ---> Filter @Conditional Annotations ---> Register Beans"}]}
+/>
 
 ### Q3. How does Spring Boot manage starter dependencies and version resolution via BOMs?
 > Spring Boot uses a **Bill of Materials (BOM)** pattern. Projects inheriting from `spring-boot-starter-parent` leverage `spring-boot-dependencies`. The BOM defines compatible version numbers in a `<dependencyManagement>` section for hundreds of libraries (Jackson, Hibernate, JUnit). Sub-projects declare dependencies (e.g., `spring-boot-starter-data-jpa`) without specifying explicit `<version>` tags, eliminating transitive dependency version conflicts.
@@ -126,3 +123,13 @@ public class PaymentContext {
 - [Spring Data JPA & Hibernate Internals](../../interview-questions/java/spring-boot-questions.md)
 - [Microservices Design Patterns](../../system-design/microservices-patterns.md)
 
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [Spring Boot Tricky Interview Questions — Consolidated Master Guide](/technical-knowledge/interview-questions/genz-career/spring-boot/spring-boot-tricky-interview-questions)
+- [69 Real-Time Spring Boot Interview Questions](/technical-knowledge/interview-questions/java/spring-boot-real-time-questions)
+- [Spring Boot: Interview Questions](/technical-knowledge/spring/spring-boot-interview-questions)
+- [Spring Boot — Overview & Why It Matters](/technical-knowledge/spring/spring-boot)

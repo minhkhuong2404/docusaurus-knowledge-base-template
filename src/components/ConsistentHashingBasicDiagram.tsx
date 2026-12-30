@@ -85,21 +85,21 @@ export default function ConsistentHashingBasicDiagram(): React.JSX.Element {
         <div className="interactive-diagram-svg-wrapper interactive-diagram-grid-bg">
           <svg viewBox="0 0 360 230" className="interactive-diagram-svg">
             <circle cx={cx} cy={cy} r={r} fill="none" stroke="rgba(255, 255, 255, 0.15)" strokeWidth="3" />
-            <text x={cx} y={cy - r - 8} textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="8">0%</text>
-            <text x={cx} y={cy + r + 14} textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="8">50%</text>
+            <text x={cx} y={cy - r - 8} textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">0%</text>
+            <text x={cx} y={cy + r + 14} textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">50%</text>
 
             {/* Nodes on Ring */}
             {/* N1 (25% = 90 deg) */}
             <circle cx={cx + r} cy={cy} r="9" fill="#34d399" stroke="#090b14" strokeWidth="1.5" />
-            <text x={cx + r + 14} y={cy + 3} textAnchor="start" fill="#34d399" fontSize="9" fontWeight="800">N1 (25%)</text>
+            <text x={cx + r + 14} y={cy + 3} textAnchor="start" fill="#34d399" fontSize="10.5" fontWeight="800">N1 (25%)</text>
 
             {/* N2 (50% = 180 deg) */}
             <circle cx={cx} cy={cy + r} r="9" fill="#f472b6" stroke="#090b14" strokeWidth="1.5" />
-            <text x={cx} y={cy + r + 15} textAnchor="middle" fill="#f472b6" fontSize="9" fontWeight="800"></text>
+            <text x={cx} y={cy + r + 15} textAnchor="middle" fill="#f472b6" fontSize="10.5" fontWeight="800"></text>
 
             {/* N3 (75% = 270 deg) */}
             <circle cx={cx - r} cy={cy} r="9" fill="#a78bfa" stroke="#090b14" strokeWidth="1.5" />
-            <text x={cx - r - 14} y={cy + 3} textAnchor="end" fill="#a78bfa" fontSize="9" fontWeight="800">N3 (75%)</text>
+            <text x={cx - r - 14} y={cy + 3} textAnchor="end" fill="#a78bfa" fontSize="10.5" fontWeight="800">N3 (75%)</text>
 
             {/* Keys mapping */}
             {KEYS.map(k => {
@@ -126,7 +126,7 @@ export default function ConsistentHashingBasicDiagram(): React.JSX.Element {
                 <g key={k.id} onClick={() => setSelectedKeyId(selectedKeyId === k.id ? null : k.id)} style={{ cursor: 'pointer' }}>
                   {/* Key mark on ring */}
                   <circle cx={pos.x} cy={pos.y} r="5.5" fill={k.color} stroke="#090b14" strokeWidth="1" />
-                  <text x={pos.x + 8} y={pos.y - 4} fill={k.color} fontSize="8" fontWeight="700">{`${k.pct}%`}</text>
+                  <text x={pos.x + 8} y={pos.y - 4} fill={k.color} fontSize="10.5" fontWeight="700">{`${k.pct}%`}</text>
 
                   {/* Flow line */}
                   {isSelected && (

@@ -4,6 +4,7 @@ title: Prefix Sum
 sidebar_position: 4
 description: Efficiently answer range sum queries using prefix sum arrays
 ---
+import InteractiveFlowDiagram from '@site/src/components/InteractiveFlowDiagram';
 
 # ➕ Prefix Sum
 
@@ -70,14 +71,11 @@ public int subarraySum(int[] nums, int k) {
 ```
 
 **Trace** for `nums=[1, 1, 1], k=2`:
-```
-prefixCount = {0:1}
-i=0: sum=1, look for (1-2)=-1 → 0, count=0, map={0:1, 1:1}
-i=1: sum=2, look for (2-2)= 0 → 1, count=1, map={0:1, 1:1, 2:1}
-i=2: sum=3, look for (3-2)= 1 → 1, count=2, map={0:1, 1:1, 2:1, 3:1}
-
-Answer: 2 (subarrays [0,1] and [1,2])
-```
+<InteractiveFlowDiagram
+  title={"Worked Example 1: Subarray Sum Equals K"}
+  variant={"flow"}
+  nodes={[{"label":"prefixCount = {0:1}"},{"label":"i=0: sum=1, look for (1-2)=-1","sub":"0, count=0, map={0:1, 1:1}","detail":"i=0: sum=1, look for (1-2)=-1 → 0, count=0, map={0:1, 1:1}"},{"label":"i=1: sum=2, look for (2-2)= 0","sub":"1, count=1, map={0:1, 1:1, 2:1}","detail":"i=1: sum=2, look for (2-2)= 0 → 1, count=1, map={0:1, 1:1, 2:1}"},{"label":"i=2: sum=3, look for (3-2)= 1","sub":"1, count=2, map={0:1, 1:1, 2:1, 3:1}","detail":"i=2: sum=3, look for (3-2)= 1 → 1, count=2, map={0:1, 1:1, 2:1, 3:1}"},{"label":"Answer: 2","sub":"subarrays [0,1] and [1,2]","detail":"Answer: 2 (subarrays [0,1] and [1,2])"}]}
+/>
 
 ---
 
@@ -167,3 +165,14 @@ public int pivotIndex(int[] nums) {
 |---|---|---|
 | 327 | [Count of Range Sum](https://leetcode.com/problems/count-of-range-sum/) | Prefix + merge sort |
 | 1074 | [Number of Submatrices That Sum to Target](https://leetcode.com/problems/number-of-submatrices-that-sum-to-target/) | 2D prefix + fix 2 rows |
+
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [Array](/technical-knowledge/coding-interview-prep/array/)
+- [Matrices (2D Arrays)](/technical-knowledge/coding-interview-prep/matrices/)
+- [Sorting](/technical-knowledge/coding-interview-prep/sorting/)
+- [Week 1: Arrays, Strings & Prefix Sums](/technical-knowledge/dsa/week-1-arrays-strings-prefix-sums)

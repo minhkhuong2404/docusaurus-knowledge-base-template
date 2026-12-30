@@ -3,6 +3,7 @@ title: "Spring Boot: Interview Questions"
 description: Curated Spring Boot interview questions and answers spanning fundamentals, advanced topics, and real-world production scenarios.
 tags: [spring-boot, java, interview-questions, backend]
 ---
+import InteractiveFlowDiagram from '@site/src/components/InteractiveFlowDiagram';
 
 # Spring Boot: Interview Questions
 
@@ -594,13 +595,11 @@ WebFlux uses event-loop model — can handle thousands of concurrent connections
 
 Spring Boot includes a custom class loader (`LaunchedURLClassLoader`) that can read nested JARs:
 
-```
-my-app.jar
-├── BOOT-INF/classes/       ← App classes (higher priority)
-├── BOOT-INF/lib/           ← Dependency JARs (loaded as nested JARs)
-└── org/springframework/boot/loader/
-    └── JarLauncher         ← Entry point
-```
+<InteractiveFlowDiagram
+  title={"Q26: Explain Spring Boot's class loading mechanism for fat JARs."}
+  variant={"hierarchy"}
+  nodes={[{"label":"my-app.jar"},{"label":"BOOT-INF/classes/","sub":"App classes (higher priority)","detail":"BOOT-INF/classes/ ← App classes (higher priority)","level":1},{"label":"BOOT-INF/lib/","sub":"Dependency JARs (loaded as nested JARs)","detail":"BOOT-INF/lib/ ← Dependency JARs (loaded as nested JARs)","level":1},{"label":"org/springframework/boot/loader/","level":1},{"label":"JarLauncher","sub":"Entry point","detail":"JarLauncher ← Entry point","level":2}]}
+/>
 
 **Boot sequence:**
 1. JVM starts `JarLauncher.main()` (from `MANIFEST.MF`)
@@ -1067,18 +1066,11 @@ Order is controlled by `@Order` on each aspect (lower = outermost proxy). Spring
 
 In practice, the default execution order for a service method call is:
 
-```
-External call
-→ [1] Spring Security MethodSecurityInterceptor (@PreAuthorize) — throws 403 before any work
-  → [2] Custom LoggingAspect @Order(2) — MDC setup, start timer
-    → [3] @Cacheable aspect — return cached value or continue
-      → [4] @Transactional aspect (Integer.MAX_VALUE - 1) — open transaction
-        → target method executes
-      ← commit or rollback
-    ← write to cache on success
-  ← stop timer, clear MDC
-← security check done
-```
+<InteractiveFlowDiagram
+  title={"Q47: In what order do Spring AOP aspects execute when a service method has @PreAuthorize, @Transactional, @Cacheable, and a custom logging aspect?"}
+  variant={"flow"}
+  nodes={[{"label":"External call"},{"label":"→ [1] Spring Security MethodSecurityInterceptor (@PreAuthorize)","sub":"throws 403 before any work","detail":"→ [1] Spring Security MethodSecurityInterceptor (@PreAuthorize) — throws 403 before any work"},{"label":"→ [2] Custom LoggingAspect @Order(2)","sub":"MDC setup, start timer","detail":"→ [2] Custom LoggingAspect @Order(2) — MDC setup, start timer"},{"label":"→ [3] @Cacheable aspect","sub":"return cached value or continue","detail":"→ [3] @Cacheable aspect — return cached value or continue"},{"label":"→ [4] @Transactional aspect (Integer.MAX_VALUE - 1)","sub":"open transaction","detail":"→ [4] @Transactional aspect (Integer.MAX_VALUE - 1) — open transaction"},{"label":"→ target method executes"},{"label":"← commit or rollback"},{"label":"← write to cache on success"},{"label":"← stop timer, clear MDC","detail":"← stop timer, clear MDC · Additional stages: ← security check done"}]}
+/>
 
 **Critical implication:** If the logging aspect is **outside** the transaction aspect, a log entry written in `@AfterReturning` will appear **even if the transaction rolled back** — because the log happened outside the transaction boundary. Always use `@Order` explicitly on custom aspects.
 
@@ -1417,3 +1409,20 @@ In senior-level Spring Boot interviews at top tech companies, interviewers rarel
 - [Spring Boot - Configuration & Properties Architecture](./spring-boot-configuration-properties.md)
 - [Kubernetes Graceful Shutdown & Zero-Downtime](./kubernetes-graceful-shutdown-zero-downtime.md)
 - [Spring Data JPA: Interview Questions](./spring-data-jpa-interview-questions.md)
+
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [Accenture Java Developer Interview Experience & Questions (Consolidated)](/company/accenture-java-developer-interview-questions)
+- [Deloitte Java Developer Interview Experience & Questions (Consolidated)](/company/deloitte-java-developer-interview-questions)
+- [Wipro Java Developer Interview Experience & Questions (Consolidated)](/company/wipro-fullstack-java-developer-interview)
+- [Spring Boot Tricky Interview Questions — Consolidated Master Guide](/technical-knowledge/interview-questions/genz-career/spring-boot/spring-boot-tricky-interview-questions)
+- [Spring Boot Interview Questions](/technical-knowledge/interview-questions/java/spring-boot-interview)
+- [69 Real-Time Spring Boot Interview Questions](/technical-knowledge/interview-questions/java/spring-boot-real-time-questions)
+- [Java Interview Questions & Answers](/technical-knowledge/java/java-interview-questions)
+- [Spring Boot — Overview & Why It Matters](/technical-knowledge/spring/spring-boot)
+- [Top 40 Spring Boot Scenarios (2–5 Yrs)](/technical-knowledge/spring/spring-boot-top-40-scenarios-2-5-yrs)
+- [Top 40 Spring Boot Scenarios (5–10 Yrs)](/technical-knowledge/spring/spring-boot-top-40-scenarios-5-10-yrs)

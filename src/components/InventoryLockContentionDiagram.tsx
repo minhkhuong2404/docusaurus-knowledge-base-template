@@ -56,8 +56,8 @@ export default function InventoryLockContentionDiagram(): React.JSX.Element {
           {mode === 'single_row' ? (
             <svg viewBox="0 0 760 210" style={{ width: '100%', height: 'auto', display: 'block' }}>
               <defs>
-                <marker id="lock-red" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto"><path d="M 0 0 L 6 3 L 0 6 Z" fill="#f87171" /></marker>
-                <marker id="lock-green" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto"><path d="M 0 0 L 6 3 L 0 6 Z" fill="#34d399" /></marker>
+                <marker id="lock-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#f87171" /></marker>
+                <marker id="lock-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#34d399" /></marker>
               </defs>
 
               {/* Single Row Item */}
@@ -76,7 +76,7 @@ export default function InventoryLockContentionDiagram(): React.JSX.Element {
               <g transform="translate(190, 135)">
                 <rect width="110" height="45" rx="6" fill="rgba(52, 211, 153, 0.15)" stroke="#34d399" strokeWidth="1.5" />
                 <text x="55" y="22" textAnchor="middle" fill="#34d399" fontSize="11" fontWeight="700">Tx 1 (Buyer A)</text>
-                <text x="55" y="36" textAnchor="middle" fill="#86efac" fontSize="9">Active Lock ✅</text>
+                <text x="55" y="36" textAnchor="middle" fill="#86efac" fontSize="10.5">Active Lock ✅</text>
               </g>
               <path d="M 245 135 L 245 92" fill="none" stroke="#34d399" strokeWidth="2" markerEnd="url(#lock-green)" className="interactive-diagram-flowing-path" />
 
@@ -84,7 +84,7 @@ export default function InventoryLockContentionDiagram(): React.JSX.Element {
               <g transform="translate(325, 135)">
                 <rect width="110" height="45" rx="6" fill="rgba(248, 113, 113, 0.15)" stroke="#f87171" strokeWidth="1.5" strokeDasharray="3 2" />
                 <text x="55" y="22" textAnchor="middle" fill="#f87171" fontSize="11" fontWeight="700">Tx 2 (Buyer B)</text>
-                <text x="55" y="36" textAnchor="middle" fill="#fca5a5" fontSize="9">Blocked (Waiting ⏳)</text>
+                <text x="55" y="36" textAnchor="middle" fill="#fca5a5" fontSize="10.5">Blocked (Waiting ⏳)</text>
               </g>
               <path d="M 380 135 L 380 92" fill="none" stroke="#f87171" strokeWidth="1.5" strokeDasharray="4 2" markerEnd="url(#lock-red)" />
 
@@ -92,14 +92,14 @@ export default function InventoryLockContentionDiagram(): React.JSX.Element {
               <g transform="translate(460, 135)">
                 <rect width="110" height="45" rx="6" fill="rgba(248, 113, 113, 0.15)" stroke="#f87171" strokeWidth="1.5" strokeDasharray="3 2" />
                 <text x="55" y="22" textAnchor="middle" fill="#f87171" fontSize="11" fontWeight="700">Tx 3 (Buyer C)</text>
-                <text x="55" y="36" textAnchor="middle" fill="#fca5a5" fontSize="9">Blocked (Waiting ⏳)</text>
+                <text x="55" y="36" textAnchor="middle" fill="#fca5a5" fontSize="10.5">Blocked (Waiting ⏳)</text>
               </g>
               <path d="M 515 135 L 515 92" fill="none" stroke="#f87171" strokeWidth="1.5" strokeDasharray="4 2" markerEnd="url(#lock-red)" />
             </svg>
           ) : (
             <svg viewBox="0 0 760 210" style={{ width: '100%', height: 'auto', display: 'block' }}>
               <defs>
-                <marker id="skip-green" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto"><path d="M 0 0 L 6 3 L 0 6 Z" fill="#34d399" /></marker>
+                <marker id="skip-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#34d399" /></marker>
               </defs>
 
               {/* Multiple Unit Rows */}
@@ -107,49 +107,49 @@ export default function InventoryLockContentionDiagram(): React.JSX.Element {
               <g transform="translate(60, 25)">
                 <rect width="135" height="55" rx="6" fill="rgba(52, 211, 153, 0.15)" stroke="#34d399" strokeWidth="1.5" />
                 <text x="67" y="24" textAnchor="middle" fill="#34d399" fontSize="11" fontWeight="700">Unit Row #1</text>
-                <text x="67" y="42" textAnchor="middle" fill="#86efac" fontSize="9">Reserved by Tx 1</text>
+                <text x="67" y="42" textAnchor="middle" fill="#86efac" fontSize="10.5">Reserved by Tx 1</text>
               </g>
 
               {/* Unit 2 */}
               <g transform="translate(225, 25)">
                 <rect width="135" height="55" rx="6" fill="rgba(52, 211, 153, 0.15)" stroke="#34d399" strokeWidth="1.5" />
                 <text x="67" y="24" textAnchor="middle" fill="#34d399" fontSize="11" fontWeight="700">Unit Row #2</text>
-                <text x="67" y="42" textAnchor="middle" fill="#86efac" fontSize="9">Reserved by Tx 2</text>
+                <text x="67" y="42" textAnchor="middle" fill="#86efac" fontSize="10.5">Reserved by Tx 2</text>
               </g>
 
               {/* Unit 3 */}
               <g transform="translate(390, 25)">
                 <rect width="135" height="55" rx="6" fill="rgba(52, 211, 153, 0.15)" stroke="#34d399" strokeWidth="1.5" />
                 <text x="67" y="24" textAnchor="middle" fill="#34d399" fontSize="11" fontWeight="700">Unit Row #3</text>
-                <text x="67" y="42" textAnchor="middle" fill="#86efac" fontSize="9">Reserved by Tx 3</text>
+                <text x="67" y="42" textAnchor="middle" fill="#86efac" fontSize="10.5">Reserved by Tx 3</text>
               </g>
 
               {/* Unit 4 (Free) */}
               <g transform="translate(555, 25)">
                 <rect width="135" height="55" rx="6" fill="rgba(56, 189, 248, 0.12)" stroke="#38bdf8" strokeWidth="1.5" />
                 <text x="67" y="24" textAnchor="middle" fill="#38bdf8" fontSize="11" fontWeight="700">Unit Row #4</text>
-                <text x="67" y="42" textAnchor="middle" fill="#94a3b8" fontSize="9">Available (Unassigned)</text>
+                <text x="67" y="42" textAnchor="middle" fill="#94a3b8" fontSize="10.5">Available (Unassigned)</text>
               </g>
 
               {/* Incoming Concurrent Transactions */}
               <g transform="translate(72, 135)">
                 <rect width="110" height="45" rx="6" fill="rgba(15, 23, 42, 0.85)" stroke="#34d399" strokeWidth="1.5" />
                 <text x="55" y="22" textAnchor="middle" fill="#34d399" fontSize="11" fontWeight="700">Tx 1</text>
-                <text x="55" y="36" textAnchor="middle" fill="#cbd5e1" fontSize="9">Locks Unit 1</text>
+                <text x="55" y="36" textAnchor="middle" fill="#cbd5e1" fontSize="10.5">Locks Unit 1</text>
               </g>
               <path d="M 127 135 L 127 88" fill="none" stroke="#34d399" strokeWidth="2" markerEnd="url(#skip-green)" className="interactive-diagram-flowing-path" />
 
               <g transform="translate(237, 135)">
                 <rect width="110" height="45" rx="6" fill="rgba(15, 23, 42, 0.85)" stroke="#34d399" strokeWidth="1.5" />
                 <text x="55" y="22" textAnchor="middle" fill="#34d399" fontSize="11" fontWeight="700">Tx 2</text>
-                <text x="55" y="36" textAnchor="middle" fill="#cbd5e1" fontSize="9">Skips 1 ➔ Locks 2</text>
+                <text x="55" y="36" textAnchor="middle" fill="#cbd5e1" fontSize="10.5">Skips 1 ➔ Locks 2</text>
               </g>
               <path d="M 292 135 L 292 88" fill="none" stroke="#34d399" strokeWidth="2" markerEnd="url(#skip-green)" className="interactive-diagram-flowing-path" />
 
               <g transform="translate(402, 135)">
                 <rect width="110" height="45" rx="6" fill="rgba(15, 23, 42, 0.85)" stroke="#34d399" strokeWidth="1.5" />
                 <text x="55" y="22" textAnchor="middle" fill="#34d399" fontSize="11" fontWeight="700">Tx 3</text>
-                <text x="55" y="36" textAnchor="middle" fill="#cbd5e1" fontSize="9">Skips 1,2 ➔ Locks 3</text>
+                <text x="55" y="36" textAnchor="middle" fill="#cbd5e1" fontSize="10.5">Skips 1,2 ➔ Locks 3</text>
               </g>
               <path d="M 457 135 L 457 88" fill="none" stroke="#34d399" strokeWidth="2" markerEnd="url(#skip-green)" className="interactive-diagram-flowing-path" />
             </svg>

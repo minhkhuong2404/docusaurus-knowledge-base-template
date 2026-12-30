@@ -56,9 +56,9 @@ export default function AwsIamCrossAccountRoleDiagram(): React.JSX.Element {
           {mode === 'flow' ? (
             <svg viewBox="0 0 760 220" style={{ width: '100%', height: 'auto', display: 'block' }}>
               <defs>
-                <marker id="iam-blue" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto"><path d="M 0 0 L 6 3 L 0 6 Z" fill="#38bdf8" /></marker>
-                <marker id="iam-purple" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto"><path d="M 0 0 L 6 3 L 0 6 Z" fill="#a78bfa" /></marker>
-                <marker id="iam-green" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto"><path d="M 0 0 L 6 3 L 0 6 Z" fill="#34d399" /></marker>
+                <marker id="iam-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38bdf8" /></marker>
+                <marker id="iam-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#a78bfa" /></marker>
+                <marker id="iam-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#34d399" /></marker>
               </defs>
 
               {/* Account A */}
@@ -69,9 +69,9 @@ export default function AwsIamCrossAccountRoleDiagram(): React.JSX.Element {
                 <g transform="translate(15, 45)">
                   <rect width="180" height="90" rx="6" fill="rgba(15, 23, 42, 0.8)" stroke="#38bdf8" strokeWidth="1" />
                   <text x="90" y="22" textAnchor="middle" fill="#38bdf8" fontSize="10.5" fontWeight="700">EC2 Workload</text>
-                  <text x="90" y="42" textAnchor="middle" fill="#cbd5e1" fontSize="9">Attached: Role A</text>
-                  <text x="90" y="60" textAnchor="middle" fill="#94a3b8" fontSize="8.5">Calls sts:AssumeRole</text>
-                  <text x="90" y="74" textAnchor="middle" fill="#86efac" fontSize="8">Receives Temp Creds (1hr)</text>
+                  <text x="90" y="42" textAnchor="middle" fill="#cbd5e1" fontSize="10.5">Attached: Role A</text>
+                  <text x="90" y="60" textAnchor="middle" fill="#94a3b8" fontSize="10.5">Calls sts:AssumeRole</text>
+                  <text x="90" y="74" textAnchor="middle" fill="#86efac" fontSize="10.5">Receives Temp Creds (1hr)</text>
                 </g>
               </g>
 
@@ -79,9 +79,9 @@ export default function AwsIamCrossAccountRoleDiagram(): React.JSX.Element {
               <g transform="translate(290, 50)">
                 <rect width="170" height="110" rx="8" fill="rgba(167, 139, 250, 0.12)" stroke="#a78bfa" strokeWidth="1.5" />
                 <text x="85" y="26" textAnchor="middle" fill="#a78bfa" fontSize="11.5" fontWeight="800">AWS STS Service</text>
-                <text x="85" y="48" textAnchor="middle" fill="#c4b5fd" fontSize="9">Validates Trust Policy</text>
-                <text x="85" y="66" textAnchor="middle" fill="#cbd5e1" fontSize="8.5">Checks ExternalId</text>
-                <text x="85" y="86" textAnchor="middle" fill="#86efac" fontSize="8.5">Mints SessionToken</text>
+                <text x="85" y="48" textAnchor="middle" fill="#c4b5fd" fontSize="10.5">Validates Trust Policy</text>
+                <text x="85" y="66" textAnchor="middle" fill="#cbd5e1" fontSize="10.5">Checks ExternalId</text>
+                <text x="85" y="86" textAnchor="middle" fill="#86efac" fontSize="10.5">Mints SessionToken</text>
               </g>
 
               {/* Account B */}
@@ -92,9 +92,9 @@ export default function AwsIamCrossAccountRoleDiagram(): React.JSX.Element {
                 <g transform="translate(15, 45)">
                   <rect width="190" height="90" rx="6" fill="rgba(15, 23, 42, 0.8)" stroke="#34d399" strokeWidth="1" />
                   <text x="95" y="20" textAnchor="middle" fill="#34d399" fontSize="10.5" fontWeight="700">CrossAccountRole</text>
-                  <text x="95" y="38" textAnchor="middle" fill="#86efac" fontSize="8.5">Trust: Principal = Acct A</text>
-                  <text x="95" y="54" textAnchor="middle" fill="#cbd5e1" fontSize="8.5">Permissions Policy:</text>
-                  <text x="95" y="72" textAnchor="middle" fill="#fcd34d" fontSize="8.5">s3:GetObject on Bucket B</text>
+                  <text x="95" y="38" textAnchor="middle" fill="#86efac" fontSize="10.5">Trust: Principal = Acct A</text>
+                  <text x="95" y="54" textAnchor="middle" fill="#cbd5e1" fontSize="10.5">Permissions Policy:</text>
+                  <text x="95" y="72" textAnchor="middle" fill="#fcd34d" fontSize="10.5">s3:GetObject on Bucket B</text>
                 </g>
               </g>
 
@@ -106,32 +106,32 @@ export default function AwsIamCrossAccountRoleDiagram(): React.JSX.Element {
           ) : (
             <svg viewBox="0 0 760 220" style={{ width: '100%', height: 'auto', display: 'block' }}>
               <defs>
-                <marker id="cd-red" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto"><path d="M 0 0 L 6 3 L 0 6 Z" fill="#f87171" /></marker>
-                <marker id="cd-green" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto"><path d="M 0 0 L 6 3 L 0 6 Z" fill="#34d399" /></marker>
+                <marker id="cd-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#f87171" /></marker>
+                <marker id="cd-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#34d399" /></marker>
               </defs>
 
               <g transform="translate(40, 40)">
                 <rect width="200" height="130" rx="8" fill="rgba(248, 113, 113, 0.1)" stroke="#f87171" strokeWidth="1.5" />
                 <text x="100" y="24" textAnchor="middle" fill="#f87171" fontSize="11" fontWeight="700">Attacker Account C</text>
-                <text x="100" y="48" textAnchor="middle" fill="#fca5a5" fontSize="9">Knows Role ARN of Acct B</text>
-                <text x="100" y="70" textAnchor="middle" fill="#94a3b8" fontSize="8.5">Tricks 3rd-party SaaS</text>
-                <text x="100" y="86" textAnchor="middle" fill="#ef4444" fontSize="8.5">to assume Victim's Role</text>
+                <text x="100" y="48" textAnchor="middle" fill="#fca5a5" fontSize="10.5">Knows Role ARN of Acct B</text>
+                <text x="100" y="70" textAnchor="middle" fill="#94a3b8" fontSize="10.5">Tricks 3rd-party SaaS</text>
+                <text x="100" y="86" textAnchor="middle" fill="#ef4444" fontSize="10.5">to assume Victim's Role</text>
               </g>
 
               <g transform="translate(290, 40)">
                 <rect width="180" height="130" rx="8" fill="rgba(245, 158, 11, 0.1)" stroke="#f59e0b" strokeWidth="1.5" />
                 <text x="90" y="24" textAnchor="middle" fill="#f59e0b" fontSize="11" fontWeight="700">3rd-Party SaaS Service</text>
-                <text x="90" y="48" textAnchor="middle" fill="#fcd34d" fontSize="9">The "Deputy" (AWS Account)</text>
-                <text x="90" y="75" textAnchor="middle" fill="#cbd5e1" fontSize="8.5">Requires Secret ExternalId</text>
-                <text x="90" y="92" textAnchor="middle" fill="#86efac" fontSize="8.5">"ExternalId": "cust-abc-789"</text>
+                <text x="90" y="48" textAnchor="middle" fill="#fcd34d" fontSize="10.5">The "Deputy" (AWS Account)</text>
+                <text x="90" y="75" textAnchor="middle" fill="#cbd5e1" fontSize="10.5">Requires Secret ExternalId</text>
+                <text x="90" y="92" textAnchor="middle" fill="#86efac" fontSize="10.5">"ExternalId": "cust-abc-789"</text>
               </g>
 
               <g transform="translate(520, 40)">
                 <rect width="200" height="130" rx="8" fill="rgba(52, 211, 153, 0.1)" stroke="#34d399" strokeWidth="1.5" />
                 <text x="100" y="24" textAnchor="middle" fill="#34d399" fontSize="11" fontWeight="700">Victim Account B</text>
-                <text x="100" y="48" textAnchor="middle" fill="#86efac" fontSize="9">Trust Policy Condition:</text>
-                <text x="100" y="72" textAnchor="middle" fill="#cbd5e1" fontSize="8.5">sts:ExternalId == "cust-abc-789"</text>
-                <text x="100" y="92" textAnchor="middle" fill="#34d399" fontSize="8.5">Attack Blocked! 🛡️</text>
+                <text x="100" y="48" textAnchor="middle" fill="#86efac" fontSize="10.5">Trust Policy Condition:</text>
+                <text x="100" y="72" textAnchor="middle" fill="#cbd5e1" fontSize="10.5">sts:ExternalId == "cust-abc-789"</text>
+                <text x="100" y="92" textAnchor="middle" fill="#34d399" fontSize="10.5">Attack Blocked! 🛡️</text>
               </g>
 
               <path d="M 240 85 L 285 85" fill="none" stroke="#f87171" strokeWidth="1.5" strokeDasharray="3 2" markerEnd="url(#cd-red)" />

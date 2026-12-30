@@ -587,3 +587,20 @@ When an interviewer asks *"How do you prevent race conditions and double-booking
 - **[Inventory Reservation & Ticketing Systems](./inventory-reservation-system.md)** — End-to-end design for flash sales and seat reservations.
 - **[Two-Phase Commit (2PC) & Distributed Transactions](./two-phase-commit.md)** — Multi-partition and multi-database atomic commits.
 - **[Time, Ordering & Unique Identifiers (UUIDv7)](./time-and-ordering-and-unique-ids.md)** — Monotonic sequencing and clock skew mitigation.
+
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [Java Concurrency & Utilities](/technical-knowledge/java/java-concurrency)
+- [Java Memory Model, Happens-Before & Race Conditions](/technical-knowledge/java/java-jmm-memory-model)
+- [Java Locks & Synchronization](/technical-knowledge/java/java-locks)
+- [Virtual Threads (Project Loom)](/technical-knowledge/java/java-virtual-threads)
+- [Concurrency: Coordination](/technical-knowledge/low-level-design/concurrency/coordination)
+- [Concurrency: Correctness](/technical-knowledge/low-level-design/concurrency/correctness)
+- [Concurrency: Scarcity](/technical-knowledge/low-level-design/concurrency/scarcity)
+- [Processes & Threads — Complete Guide](/technical-knowledge/operating-systems/processes-and-threads)
+- [Synchronization & Deadlocks](/technical-knowledge/operating-systems/synchronization-and-deadlocks)
+- [Concurrency, Asynchrony, Blocking & Threading Models — The Master Guide](/technical-knowledge/system-design/concurrency-async-threading-models)

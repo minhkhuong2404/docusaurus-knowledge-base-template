@@ -74,36 +74,30 @@ export default function BankingBatchReconciliationDiagram(): React.JSX.Element {
         <div className="interactive-diagram-svg-wrapper interactive-diagram-grid-bg" style={{ borderRadius: '10px', marginBottom: '14px', overflow: 'hidden' }}>
           <svg viewBox="0 0 680 140" style={{ width: '100%', height: 'auto', display: 'block' }}>
             <defs>
-              <marker id="recon-arr-blue" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-                <path d="M0,0 L0,6 L8,3 z" fill="#38bdf8" />
-              </marker>
-              <marker id="recon-arr-green" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-                <path d="M0,0 L0,6 L8,3 z" fill="#34d399" />
-              </marker>
-              <marker id="recon-arr-amber" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-                <path d="M0,0 L0,6 L8,3 z" fill="#fbbf24" />
-              </marker>
+              <marker id="recon-arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38bdf8" /></marker>
+              <marker id="recon-arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#34d399" /></marker>
+              <marker id="recon-arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#fbbf24" /></marker>
             </defs>
 
             {activeTab === 'aba' && (
               <g>
                 <rect x="25" y="40" width="160" height="60" rx="8" fill="rgba(56,189,248,0.12)" stroke="#38bdf8" strokeWidth="1.5" />
                 <text x="105" y="66" textAnchor="middle" fill="#38bdf8" fontSize="11" fontWeight="700">Record 0: Header</text>
-                <text x="105" y="83" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="9">Descriptive Block</text>
+                <text x="105" y="83" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">Descriptive Block</text>
 
                 <line x1="185" y1="70" x2="260" y2="70" stroke="rgba(56,189,248,0.3)" strokeWidth="2" />
                 <line x1="185" y1="70" x2="260" y2="70" stroke="#38bdf8" strokeWidth="2" strokeDasharray="6 4" className="interactive-diagram-flowing-path" markerEnd="url(#recon-arr-blue)" />
 
                 <rect x="265" y="40" width="180" height="60" rx="8" fill="rgba(52,211,153,0.12)" stroke="#34d399" strokeWidth="1.5" />
                 <text x="355" y="66" textAnchor="middle" fill="#34d399" fontSize="11" fontWeight="700">Record 1: Detail List</text>
-                <text x="355" y="83" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="9">N individual transactions</text>
+                <text x="355" y="83" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">N individual transactions</text>
 
                 <line x1="445" y1="70" x2="520" y2="70" stroke="rgba(52,211,153,0.3)" strokeWidth="2" />
                 <line x1="445" y1="70" x2="520" y2="70" stroke="#34d399" strokeWidth="2" strokeDasharray="6 4" className="interactive-diagram-flowing-path" markerEnd="url(#recon-arr-green)" />
 
                 <rect x="525" y="40" width="130" height="60" rx="8" fill="rgba(251,191,36,0.12)" stroke="#fbbf24" strokeWidth="1.5" />
                 <text x="590" y="66" textAnchor="middle" fill="#fbbf24" fontSize="11" fontWeight="700">Record 7: Trailer</text>
-                <text x="590" y="83" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="9">Control Total Hash</text>
+                <text x="590" y="83" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">Control Total Hash</text>
               </g>
             )}
 
@@ -111,21 +105,21 @@ export default function BankingBatchReconciliationDiagram(): React.JSX.Element {
               <g>
                 <rect x="25" y="40" width="140" height="60" rx="8" fill="rgba(52,211,153,0.12)" stroke="#34d399" strokeWidth="1.5" />
                 <text x="95" y="66" textAnchor="middle" fill="#34d399" fontSize="11" fontWeight="700">Core GL Ledger</text>
-                <text x="95" y="83" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="9">Internal postings</text>
+                <text x="95" y="83" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">Internal postings</text>
 
                 <line x1="165" y1="70" x2="260" y2="70" stroke="rgba(52,211,153,0.3)" strokeWidth="2" />
                 <line x1="165" y1="70" x2="260" y2="70" stroke="#34d399" strokeWidth="2" strokeDasharray="6 4" className="interactive-diagram-flowing-path" markerEnd="url(#recon-arr-green)" />
 
                 <rect x="265" y="40" width="180" height="60" rx="8" fill="rgba(56,189,248,0.12)" stroke="#38bdf8" strokeWidth="1.5" />
                 <text x="355" y="66" textAnchor="middle" fill="#38bdf8" fontSize="11" fontWeight="700">3-Way Match Engine</text>
-                <text x="355" y="83" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="9">EndToEndId / UETR</text>
+                <text x="355" y="83" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">EndToEndId / UETR</text>
 
                 <line x1="445" y1="70" x2="520" y2="70" stroke="rgba(56,189,248,0.3)" strokeWidth="2" />
                 <line x1="445" y1="70" x2="520" y2="70" stroke="#38bdf8" strokeWidth="2" strokeDasharray="6 4" className="interactive-diagram-flowing-path" markerEnd="url(#recon-arr-blue)" />
 
                 <rect x="525" y="40" width="130" height="60" rx="8" fill="rgba(251,191,36,0.12)" stroke="#fbbf24" strokeWidth="1.5" />
                 <text x="590" y="66" textAnchor="middle" fill="#fbbf24" fontSize="11" fontWeight="700">camt.053 Statement</text>
-                <text x="590" y="83" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="9">Central Bank Settlement</text>
+                <text x="590" y="83" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">Central Bank Settlement</text>
               </g>
             )}
 
@@ -133,21 +127,21 @@ export default function BankingBatchReconciliationDiagram(): React.JSX.Element {
               <g>
                 <rect x="25" y="40" width="150" height="60" rx="8" fill="rgba(56,189,248,0.12)" stroke="#38bdf8" strokeWidth="1.5" />
                 <text x="100" y="66" textAnchor="middle" fill="#38bdf8" fontSize="11" fontWeight="700">Opening Balance</text>
-                <text x="100" y="83" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="9">${openingBal}M Nostro</text>
+                <text x="100" y="83" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">${openingBal}M Nostro</text>
 
                 <line x1="175" y1="70" x2="250" y2="70" stroke="rgba(56,189,248,0.3)" strokeWidth="2" />
                 <line x1="175" y1="70" x2="250" y2="70" stroke="#38bdf8" strokeWidth="2" strokeDasharray="6 4" className="interactive-diagram-flowing-path" markerEnd="url(#recon-arr-blue)" />
 
                 <rect x="255" y="40" width="180" height="60" rx="8" fill="rgba(251,191,36,0.12)" stroke="#fbbf24" strokeWidth="1.5" />
                 <text x="345" y="66" textAnchor="middle" fill="#fbbf24" fontSize="11" fontWeight="700">Intraday RTGS Flows</text>
-                <text x="345" y="83" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="9">+{inflow}M / -{outflow}M</text>
+                <text x="345" y="83" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">+{inflow}M / -{outflow}M</text>
 
                 <line x1="435" y1="70" x2="510" y2="70" stroke="rgba(52,211,153,0.3)" strokeWidth="2" />
                 <line x1="435" y1="70" x2="510" y2="70" stroke="#34d399" strokeWidth="2" strokeDasharray="6 4" className="interactive-diagram-flowing-path" markerEnd="url(#recon-arr-green)" />
 
                 <rect x="515" y="40" width="140" height="60" rx="8" fill="rgba(52,211,153,0.12)" stroke="#34d399" strokeWidth="1.5" />
                 <text x="585" y="66" textAnchor="middle" fill="#34d399" fontSize="11" fontWeight="700">EOD Closing Sweep</text>
-                <text x="585" y="83" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="9">${closingBal}M Final</text>
+                <text x="585" y="83" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">${closingBal}M Final</text>
               </g>
             )}
           </svg>

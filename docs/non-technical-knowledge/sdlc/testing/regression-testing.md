@@ -11,6 +11,8 @@ tags:
 - testing
 - regression-testing
 ---
+import InteractiveFlowDiagram from '@site/src/components/InteractiveFlowDiagram';
+
 # Regression Testing
 
 ## What is Regression Testing?
@@ -51,18 +53,11 @@ Run only tests related to the changed area. Used for patch releases and hotfixes
 ### Automated Regression (Recommended)
 The regression suite is automated and runs in CI/CD on every merge to `develop` or `release/**`:
 
-```
-Developer merges PR
-        ↓
-CI triggers regression suite
-        ↓
-Unit tests → Integration tests → API tests → Smoke E2E
-        ↓
-Results reported to PR / Slack / Jira
-        ↓
-Gate: All passed? → Allow merge to release branch
-      Any failed? → Block, notify, assign
-```
+<InteractiveFlowDiagram
+  title={"Automated Regression (Recommended)"}
+  variant={"flow"}
+  nodes={[{"label":"Developer merges PR"},{"label":"CI triggers regression suite"},{"label":"Unit tests","sub":"Integration tests → API tests → Smoke E2E","detail":"Unit tests → Integration tests → API tests → Smoke E2E"},{"label":"Results reported to PR / Slack / Jira"},{"label":"Gate: All passed?","sub":"Allow merge to release branch","detail":"Gate: All passed? → Allow merge to release branch"},{"label":"Any failed?","sub":"Block, notify, assign","detail":"Any failed? → Block, notify, assign"}]}
+/>
 
 ---
 

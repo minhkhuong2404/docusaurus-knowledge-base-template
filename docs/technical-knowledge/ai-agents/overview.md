@@ -121,6 +121,9 @@ AI Agents are no longer toys. In modern engineering teams, they are deployed for
 
 ## 🎓 Summary Checklist for Learners
 
+- [ ] **AI & ML Fundamentals ([ai-ml-fundamentals.md](./ai-ml-fundamentals)):** First-principles intuition and production math for ML, Gradient Descent, Neural Networks, Overfitting, Precision/Recall, CNNs, Diffusion, and Fairness.
+- [ ] **LLM Internals & Serving ([llm-internals-deep-dive.md](./llm-internals-deep-dive)):** BPE Tokenizers, RoPE, Pre-Norm Residual Streams, GQA, Mixture of Experts, LoRA, KV-Cache VRAM physics, Continuous Batching, Speculative Decoding, and Quantization.
+- [ ] **Reinforcement Learning ([reinforcement-learning-fundamentals.md](./reinforcement-learning-fundamentals)):** Multi-Armed Bandits, MDPs, Bellman Equations, SARSA vs. Q-Learning, Potential-Based Reward Shaping, Dyna-Q, DQN's Deadly Triad, PPO, and GRPO.
 - [ ] **Coding with AI Agents ([spec-driven-agentic-coding.md](./spec-driven-agentic-coding)):** The 5 core concepts from Cedric Clyburn (IBM Tech)—Spec-Driven Dev, Conductor Orchestration, Context & MCP, Loop Engineering, and Security Sandboxing.
 - [ ] **Agent Architectures ([agents.md](file:///Users/lukhuong/Desktop/docusaurus-knowledge-base-template/docs/technical-knowledge/ai-agents/agents.md)):** Learn ReAct loops, planning frameworks, and multi-agent designs.
 - [ ] **Agentic Skills ([skills.md](file:///Users/lukhuong/Desktop/docusaurus-knowledge-base-template/docs/technical-knowledge/ai-agents/skills.md)):** Understand how function calling, Vector DBs, and the new **Model Context Protocol (MCP)** work.

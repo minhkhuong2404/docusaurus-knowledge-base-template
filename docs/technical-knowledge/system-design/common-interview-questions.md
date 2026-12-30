@@ -277,3 +277,14 @@ tags: [interview-prep, questions, system-design, faang, practice]
 | Container orchestration | Kubernetes |
 | Distributed lock | Redis / Zookeeper |
 | API Gateway | Kong / AWS API Gateway / Spring Cloud Gateway |
+
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [60+ Microservices Scenario-Based Interview Questions](/technical-knowledge/system-design/microservices-60-scenario-interview-questions)
+- [Tricky Microservices Scenario Interview Questions (2–7 Yrs)](/technical-knowledge/system-design/microservices-tricky-scenario-interview-questions)
+- [Full Microservices Scenario Interview Questions (2–7 Yrs)](/technical-knowledge/system-design/microservices-full-scenario-interview-questions)
+- [Distributed Transactions & Saga Pattern Interview Questions](/technical-knowledge/system-design/microservices-distributed-transactions-saga-interview)

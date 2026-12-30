@@ -10,6 +10,8 @@ tags:
 - banking
 - pacs004
 ---
+import InteractiveFlowDiagram from '@site/src/components/InteractiveFlowDiagram';
+
 # pacs.004 — PaymentReturn
 
 ## Overview
@@ -27,56 +29,21 @@ tags:
 
 ## pacs.004 in Context
 
-```
-ORIGINAL PAYMENT:
-Debtor Bank ──[pacs.008]──────────────────────────► Creditor Bank
-            ◄──[pacs.002 ACSP]────────────────────── (accepted, settling)
-
-RETURN (when credit fails):
-Creditor Bank ──[pacs.004]────────────────────────► Debtor Bank
-              (funds sent back)
-```
+<InteractiveFlowDiagram
+  title={"pacs.004 in Context"}
+  variant={"flow"}
+  nodes={[{"label":"ORIGINAL PAYMENT:"},{"label":"Debtor Bank [pacs.008] Creditor Bank"},{"label":"[pacs.002 ACSP]","sub":"accepted, settling","detail":"[pacs.002 ACSP] (accepted, settling)"},{"label":"RETURN (when credit fails):"},{"label":"Creditor Bank [pacs.004] Debtor Bank"},{"label":"(funds sent back)"}]}
+/>
 
 ---
 
 ## Message Structure
 
-```
-pacs.004
-├── GrpHdr (Group Header)                         ← 1..1
-│   ├── MsgId                                     Unique return message ID
-│   ├── CreDtTm                                   Timestamp
-│   ├── NbOfTxs                                   Number of transactions being returned
-│   ├── TtlRtrdIntrBkSttlmAmt                     Total returned settlement amount
-│   ├── IntrBkSttlmDt                             Return settlement date
-│   └── SttlmInf                                  Settlement details for the return
-│
-└── TxInf (Transaction Information)               ← 1..n
-    ├── RtrId                                     Return transaction ID (new, unique)
-    ├── OrgnlGrpInf                               References to original message
-    │   ├── OrgnlMsgId                            pacs.008 MsgId
-    │   └── OrgnlMsgNmId                          "pacs.008.001.10"
-    ├── OrgnlInstrId                              Original InstrId (from pacs.008)
-    ├── OrgnlEndToEndId                           Original EndToEndId (preserved)
-    ├── OrgnlTxId                                 Original TxId (from pacs.008)
-    ├── OrgnlUETR                                 Original UETR (SWIFT payments)
-    ├── RtrdIntrBkSttlmAmt Ccy="AUD"             Amount being returned
-    ├── IntrBkSttlmDt                             Settlement date for return
-    ├── RtrdInstdAmt Ccy="AUD"                   Original instructed amount
-    ├── ChrgBr                                    Charge bearer for return
-    ├── RtrChain                                  Return payment chain info
-    │   ├── Assgnr                                Who is returning (creditor bank)
-    │   └── Assgne                                Who receives return (debtor bank)
-    ├── RtrRsnInf                                 Return reason
-    │   ├── Orgtr                                 Who initiated the return
-    │   └── Rsn → Cd                              Reason code (e.g., AC04)
-    ├── OrgnlTxRef                                Key fields echoed from original
-    │   ├── Dbtr                                  Original debtor
-    │   ├── DbtrAcct                              Original debtor account
-    │   ├── Cdtr                                  Original creditor
-    │   └── CdtrAcct                              Original creditor account
-    └── SplmtryData                               Optional supplementary data
-```
+<InteractiveFlowDiagram
+  title={"Message Structure"}
+  variant={"hierarchy"}
+  nodes={[{"label":"pacs.004"},{"label":"GrpHdr (Group Header)","sub":"1..1","detail":"GrpHdr (Group Header) ← 1..1","level":1},{"label":"MsgId Unique return message ID","level":2},{"label":"CreDtTm Timestamp","level":2},{"label":"NbOfTxs Number of transactions being returned","level":2},{"label":"TtlRtrdIntrBkSttlmAmt Total returned settlement amount","level":2},{"label":"IntrBkSttlmDt Return settlement date","level":2},{"label":"SttlmInf Settlement details for the return","level":2},{"label":"TxInf (Transaction Information)","sub":"1..n","detail":"TxInf (Transaction Information) ← 1..n · Additional stages: RtrId Return transaction ID (new, unique) · OrgnlGrpInf References to original message · OrgnlMsgId pacs.008 MsgId · OrgnlMsgNmId \"pacs.008.001.10\" · OrgnlInstrId Original InstrId (from pacs.008) · OrgnlEndToEndId Original EndToEndId (preserved) · OrgnlTxId Original TxId (from pacs.008) · OrgnlUETR Original UETR (SWIFT payments) · RtrdIntrBkSttlmAmt Ccy=\"AUD\" Amount being returned · IntrBkSttlmDt Settlement date for return · RtrdInstdAmt Ccy=\"AUD\" Original instructed amount · ChrgBr Charge bearer for return · RtrChain Return payment chain info · Assgnr Who is returning (creditor bank) · Assgne Who receives return (debtor bank) · RtrRsnInf Return reason · Orgtr Who initiated the return · Rsn → Cd Reason code (e.g., AC04) · OrgnlTxRef Key fields echoed from original · Dbtr Original debtor · DbtrAcct Original debtor account · Cdtr Original creditor · CdtrAcct Original creditor account · SplmtryData Optional supplementary data","level":1}]}
+/>
 
 ---
 
@@ -131,23 +98,11 @@ These are the ISO 20022 standard reason codes for `pacs.004`:
 
 ### Scenario: Creditor Account Closed
 
-```
-Day 1:
-Debtor Bank ──[pacs.008]──────────────────────────► Creditor Bank
-            ◄──[pacs.002 ACSP]────────────────────── 
-            RBA settles ESA funds ─────────────────►
-
-Day 1–5 (within return window):
-Creditor Bank discovers account AC04 (closed)
-Creditor Bank ──[pacs.004 AC04]──────────────────► Debtor Bank
-              Return settlement via same scheme
-
-Debtor Bank:
-  ├── Receives pacs.004
-  ├── Credits customer account (return of debit)
-  ├── Sends camt.054 (CRDT, RvslInd=false, narrative "Return of payment")
-  └── Sends pain.002 status update to customer (if applicable)
-```
+<InteractiveFlowDiagram
+  title={"Scenario: Creditor Account Closed"}
+  variant={"hierarchy"}
+  nodes={[{"label":"Day 1:"},{"label":"Debtor Bank [pacs.008] Creditor Bank"},{"label":"[pacs.002 ACSP]","level":3},{"label":"RBA settles ESA funds","level":3},{"label":"Day 1–5 (within return window):"},{"label":"Creditor Bank discovers account AC04","sub":"closed","detail":"Creditor Bank discovers account AC04 (closed)"},{"label":"Creditor Bank [pacs.004 AC04] Debtor Bank"},{"label":"Return settlement via same scheme","level":3},{"label":"Debtor Bank:","detail":"Debtor Bank: · Additional stages: Receives pacs.004 · Credits customer account (return of debit) · Sends camt.054 (CRDT, RvslInd=false, narrative \"Return of payment\") · Sends pain.002 status update to customer (if applicable)"}]}
+/>
 
 ---
 
@@ -181,39 +136,11 @@ This is one of the most important distinctions in payments:
 
 ## Receiving a pacs.004 — Debtor Bank Processing
 
-```
-Receive pacs.004
-     │
-     ▼
-Extract OrgnlTxId
-     │
-     ▼
-Find original PaymentOrder by TxId
-     │
-     ▼
-Verify return amount = original amount
-  (or note partial return if different)
-     │
-     ▼
-Post CREDIT to debtor's account
-  (return of original debit)
-     │
-     ▼
-Update payment status → RETURNED
-     │
-     ▼
-Record return reason code
-     │
-     ▼
-Generate camt.054 (CRDT) to customer
-     │
-     ▼
-If original payment was on behalf of a customer's
-pain.001, generate pain.002 update (RJCT or RTRN)
-     │
-     ▼
-Close reconciliation record
-```
+<InteractiveFlowDiagram
+  title={"Receiving a pacs.004 — Debtor Bank Processing"}
+  variant={"hierarchy"}
+  nodes={[{"label":"Receive pacs.004"},{"label":"Extract OrgnlTxId"},{"label":"Find original PaymentOrder by TxId"},{"label":"Verify return amount = original amount"},{"label":"(or note partial return if different)"},{"label":"Post CREDIT to debtor's account"},{"label":"(return of original debit)"},{"label":"Update payment status","sub":"RETURNED","detail":"Update payment status → RETURNED"},{"label":"Record return reason code","detail":"Record return reason code · Additional stages: Generate camt.054 (CRDT) to customer · If original payment was on behalf of a customer's · pain.001, generate pain.002 update (RJCT or RTRN) · Close reconciliation record"}]}
+/>
 
 ---
 

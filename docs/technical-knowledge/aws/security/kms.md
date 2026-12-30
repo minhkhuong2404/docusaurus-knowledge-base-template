@@ -16,6 +16,8 @@ tags:
   - dva-c02
   - domain-2
 ---
+import InteractiveFlowDiagram from '@site/src/components/InteractiveFlowDiagram';
+
 
 # AWS KMS — Key Management Service
 
@@ -205,11 +207,11 @@ KMS keeps ALL previous key versions (backing keys). Old ciphertext can still be 
 
 ## Multi-Region Keys
 
-```
-Primary Key (us-east-1) ←→ Replica Key (eu-west-1)
-Same key ID, same key material
-Encrypt in us-east-1 → Decrypt in eu-west-1 (no cross-region API call!)
-```
+<InteractiveFlowDiagram
+  title={"Multi-Region Keys"}
+  variant={"flow"}
+  nodes={[{"label":"Primary Key (us-east-1) ←→ Replica Key","sub":"eu-west-1","detail":"Primary Key (us-east-1) ←→ Replica Key (eu-west-1)"},{"label":"Same key ID, same key material"},{"label":"Encrypt in us-east-1","sub":"Decrypt in eu-west-1 (no cross-region API call!)","detail":"Encrypt in us-east-1 → Decrypt in eu-west-1 (no cross-region API call!)"}]}
+/>
 
 **Use cases**: Global DynamoDB tables, cross-region S3 replication, disaster recovery
 

@@ -937,3 +937,16 @@ Most teams use option 1 with `tenant_id` as part of the partition key for Kafka,
 - [Scaling Reads](./scaling-reads.md) — How outbox pattern / event-driven invalidation keeps caches consistent with database state
 - [Scaling Writes](./scaling-writes.md) — Using async write pipelines and transactional deduplication to scale ingestion
 
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [Database Patterns for Microservices](/technical-knowledge/database/database-patterns-microservices)
+- [Data-Driven vs Event-Driven Architecture: Deep Dive & Decision Framework](/technical-knowledge/system-design/data-driven-vs-event-driven)
+- [Distributed Transactions: 2PC vs. Saga Pattern](/technical-knowledge/system-design/distributed-transactions)
+- [Managing Long-Running Tasks](/technical-knowledge/system-design/long-running-tasks)
+- [Saga Pattern (Distributed Workflows)](/technical-knowledge/system-design/saga-pattern)
+- [Temporal & Durable Execution in System Design Interviews](/technical-knowledge/system-design/temporal-durable-execution)
+- [Two-Phase Commit (2PC) & Three-Phase Commit (3PC)](/technical-knowledge/system-design/two-phase-commit)

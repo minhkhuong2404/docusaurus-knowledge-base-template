@@ -856,3 +856,17 @@ kubectl get pods -n prod | grep -v "2/2"   # Pods with <2 containers may be miss
 | Multicluster / multi-region | Istio `east-west gateway` + `ServiceEntry` cross-cluster |
 | Gradual mTLS rollout | `PeerAuthentication` in `PERMISSIVE` mode → migrate → `STRICT` |
 | Debugging connectivity failures | `istioctl analyze` → Envoy access logs → `proxy-config cluster` |
+
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [Proxies, Firewalls, NAT & VPNs](/technical-knowledge/networking/proxies-nat-firewalls)
+- [Envoy Proxy — Threading Model, Filter Pipeline & Dynamic xDS Control Planes](/technical-knowledge/system-design/envoy-proxy)
+- [Load Balancing & Service Reliability](/technical-knowledge/system-design/load-balancing-reliability)
+- [Nginx Internals & Architecture](/technical-knowledge/system-design/nginx-internals)
+- [Reverse Proxy vs. Load Balancer vs. API Gateway](/technical-knowledge/system-design/reverse-proxy-load-balancer-api-gateway)
+- [Service Discovery](/technical-knowledge/system-design/service-discovery)
+- [Sidecar Pattern](/technical-knowledge/system-design/sidecar-pattern)

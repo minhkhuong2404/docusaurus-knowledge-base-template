@@ -93,9 +93,7 @@ export default function ConsistentHashingDiagram(): React.JSX.Element {
         <div className="interactive-diagram-svg-wrapper interactive-diagram-grid-bg">
           <svg viewBox="0 0 360 230" className="interactive-diagram-svg">
             <defs>
-              <marker id="ch-arr" viewBox="0 0 10 10" refX="6" refY="3" orient="auto" markerWidth="6" markerHeight="6">
-                <path d="M0,0 L0,6 L8,3 z" fill="context-fill" />
-              </marker>
+              <marker id="ch-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="context-fill" /></marker>
             </defs>
 
             {/* Circular Ring */}
@@ -105,20 +103,20 @@ export default function ConsistentHashingDiagram(): React.JSX.Element {
             {/* Physical Nodes */}
             {/* Node C */}
             <circle cx={posC.x} cy={posC.y} r="10" fill="#a78bfa" stroke="#090b14" strokeWidth="1.5" />
-            <text x={posC.x} y={posC.y - 14} textAnchor="middle" fill="#a78bfa" fontSize="9" fontWeight="800">Node C</text>
+            <text x={posC.x} y={posC.y - 14} textAnchor="middle" fill="#a78bfa" fontSize="10.5" fontWeight="800">Node C</text>
 
             {/* Node A */}
             <circle cx={posA.x} cy={posA.y} r="10" fill="#34d399" stroke="#090b14" strokeWidth="1.5" />
-            <text x={posA.x + 14} y={posA.y + 3} textAnchor="start" fill="#34d399" fontSize="9" fontWeight="800">Node A</text>
+            <text x={posA.x + 14} y={posA.y + 3} textAnchor="start" fill="#34d399" fontSize="10.5" fontWeight="800">Node A</text>
 
             {/* Node B */}
             <circle cx={posB.x} cy={posB.y} r="10" fill="#f472b6" stroke="#090b14" strokeWidth="1.5" />
-            <text x={posB.x - 14} y={posB.y + 3} textAnchor="end" fill="#f472b6" fontSize="9" fontWeight="800">Node B</text>
+            <text x={posB.x - 14} y={posB.y + 3} textAnchor="end" fill="#f472b6" fontSize="10.5" fontWeight="800">Node B</text>
 
             {/* Node D (Conditional) */}
             <g style={{ opacity: nodeDActive ? 1 : 0, transition: 'opacity 0.4s ease' }}>
               <circle cx={posD.x} cy={posD.y} r="10" fill="#2dd4bf" stroke="#090b14" strokeWidth="1.5" />
-              <text x={posD.x - 14} y={posD.y - 6} textAnchor="end" fill="#2dd4bf" fontSize="9" fontWeight="800">Node D</text>
+              <text x={posD.x - 14} y={posD.y - 6} textAnchor="end" fill="#2dd4bf" fontSize="10.5" fontWeight="800">Node D</text>
             </g>
 
             {/* Keys on Ring */}

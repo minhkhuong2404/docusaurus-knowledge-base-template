@@ -51,16 +51,16 @@ export default function WhyBackpressureDiagram(): React.JSX.Element {
       <div className="interactive-diagram-svg-wrapper interactive-diagram-grid-bg">
         <svg viewBox="0 0 680 180" className="interactive-diagram-svg">
           <defs>
-            <marker id="bp-arr-green" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#34d399" /></marker>
-            <marker id="bp-arr-red" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#f87171" /></marker>
-            <marker id="bp-arr-orange" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#f97316" /></marker>
+            <marker id="bp-arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#34d399" /></marker>
+            <marker id="bp-arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#f87171" /></marker>
+            <marker id="bp-arr-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#f97316" /></marker>
           </defs>
 
           {/* Traffic Spike inputs */}
           <g>
             <rect x="20" y="55" width="80" height="70" rx="6" fill="rgba(255,255,255,0.02)" stroke="rgba(255,255,255,0.15)" strokeWidth="1" />
             <text x="60" y="85" textAnchor="middle" fill="var(--ifm-color-content)" fontSize="10.5" fontWeight="800">Traffic Spike</text>
-            <text x="60" y="98" textAnchor="middle" fill="#f87171" fontSize="9" fontWeight="bold">10k req/sec</text>
+            <text x="60" y="98" textAnchor="middle" fill="#f87171" fontSize="10.5" fontWeight="bold">10k req/sec</text>
           </g>
 
           {state === 'active' ? (
@@ -68,12 +68,12 @@ export default function WhyBackpressureDiagram(): React.JSX.Element {
               {/* Rate Limiter */}
               <rect x="180" y="60" width="110" height="60" rx="6" fill="rgba(52,211,153,0.08)" stroke="#34d399" strokeWidth="1.5" />
               <text x="235" y="88" textAnchor="middle" fill="#34d399" fontSize="11" fontWeight="800">API Gateway</text>
-              <text x="235" y="102" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="9">Bounded Queue</text>
+              <text x="235" y="102" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">Bounded Queue</text>
 
               {/* Database */}
               <rect x="420" y="60" width="100" height="60" rx="6" fill="rgba(52,211,153,0.08)" stroke="#34d399" strokeWidth="1.5" />
               <text x="470" y="90" textAnchor="middle" fill="#34d399" fontSize="11" fontWeight="800">Database Pool</text>
-              <text x="470" y="103" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="8">Stable (20 / 20)</text>
+              <text x="470" y="103" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">Stable (20 / 20)</text>
 
               {/* Flow Arrows */}
               <path id="bp-f1" d="M 100 90 L 172 90" fill="none" stroke="#34d399" strokeWidth="2.5" markerEnd="url(#bp-arr-green)" className="interactive-diagram-flowing-path" />
@@ -88,7 +88,7 @@ export default function WhyBackpressureDiagram(): React.JSX.Element {
 
               {/* 429 Rejections */}
               <path id="bp-reject" d="M 235 60 C 235 20, 150 20, 150 40" fill="none" stroke="#f97316" strokeWidth="1.5" markerEnd="url(#bp-arr-orange)" />
-              <text x="190" y="25" fill="#f97316" fontSize="9" fontWeight="bold">HTTP 429 (Rejected)</text>
+              <text x="190" y="25" fill="#f97316" fontSize="10.5" fontWeight="bold">HTTP 429 (Rejected)</text>
 
               <text x="590" y="94" textAnchor="middle" fill="#34d399" fontSize="13" fontWeight="bold">🟢 SYSTEM STABLE</text>
             </g>
@@ -97,12 +97,12 @@ export default function WhyBackpressureDiagram(): React.JSX.Element {
               {/* Unbounded Router */}
               <rect x="180" y="60" width="110" height="60" rx="6" fill="rgba(248,113,113,0.12)" stroke="#f87171" strokeWidth="1.5" />
               <text x="235" y="88" textAnchor="middle" fill="#f87171" fontSize="11" fontWeight="800">Unbounded Queue</text>
-              <text x="235" y="102" textAnchor="middle" fill="rgba(255,255,255,0.4)" fontSize="9">Accepts all requests</text>
+              <text x="235" y="102" textAnchor="middle" fill="rgba(255,255,255,0.4)" fontSize="10.5">Accepts all requests</text>
 
               {/* Exhausted DB */}
               <rect x="420" y="60" width="100" height="60" rx="6" fill="rgba(248,113,113,0.15)" stroke="#f87171" strokeWidth="2" strokeDasharray="3,3" />
               <text x="470" y="86" textAnchor="middle" fill="#f87171" fontSize="11" fontWeight="800">DB Exhausted</text>
-              <text x="470" y="100" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="8.5">Lock wait p99 &gt; 5s</text>
+              <text x="470" y="100" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">Lock wait p99 &gt; 5s</text>
               <text x="470" y="112" textAnchor="middle" fill="#f87171" fontSize="7.5" fontWeight="bold">CPU 100% / Out of Conn</text>
 
               {/* Flow Arrows (rapid/aggressive) */}

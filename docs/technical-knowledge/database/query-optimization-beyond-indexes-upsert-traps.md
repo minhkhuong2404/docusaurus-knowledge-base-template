@@ -176,3 +176,14 @@ ON DUPLICATE KEY UPDATE name = 'Hacker';
 - The statement conflicts on `id = 1` with Row 1, but also conflicts on `email = 'bob@example.com'` with Row 2!
 - MySQL cannot update both rows. **It updates ONE arbitrary row depending on which index the engine scans first**!
 - This causes silent, undetected data corruption and security breaches.
+
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [Indexing & Query Optimization](/technical-knowledge/database/indexing-query-optimization)
+- [MySQL Indexing Vượt Qua Dấu Bằng: ORDER BY, Range Scans, ICP & Deferred Joins](/technical-knowledge/database/mysql-indexing-beyond-equality)
+- [PostgreSQL BRIN Index (Block Range Index): 99% Smaller Than B-Tree](/technical-knowledge/database/postgresql-brin-index-guide)
+- [Query Planner & Optimizer](/technical-knowledge/database/query-planner-optimizer)

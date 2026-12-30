@@ -129,15 +129,9 @@ export default function EventDrivenMicroservicesDiagram({ initialTab = 'async_fl
             <div className="interactive-diagram-svg-wrapper interactive-diagram-grid-bg" style={{ borderRadius: '10px', overflow: 'hidden', marginBottom: '14px' }}>
               <svg viewBox="0 0 820 200" style={{ width: '100%', height: 'auto', display: 'block' }}>
                 <defs>
-                  <marker id="edm-arrow-green" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
-                    <path d="M 0 0 L 8 4 L 0 8 Z" fill="#34d399" />
-                  </marker>
-                  <marker id="edm-arrow-red" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
-                    <path d="M 0 0 L 8 4 L 0 8 Z" fill="#f87171" />
-                  </marker>
-                  <marker id="edm-arrow-blue" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
-                    <path d="M 0 0 L 8 4 L 0 8 Z" fill="#38bdf8" />
-                  </marker>
+                  <marker id="edm-arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#34d399" /></marker>
+                  <marker id="edm-arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#f87171" /></marker>
+                  <marker id="edm-arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38bdf8" /></marker>
                 </defs>
 
                 {isAsync ? (
@@ -145,22 +139,22 @@ export default function EventDrivenMicroservicesDiagram({ initialTab = 'async_fl
                     {/* Order Service Producer */}
                     <rect x="0" y="45" width="160" height="90" rx="8" fill="rgba(52, 211, 153, 0.15)" stroke="#34d399" strokeWidth="1.5" />
                     <text x="15" y="70" fill="#34d399" fontSize="12" fontWeight="700">📦 Order Service</text>
-                    <text x="15" y="90" fill="#e2e8f0" fontSize="9">1. Saves Order to DB</text>
-                    <text x="15" y="108" fill="#86efac" fontSize="9" fontWeight="700">2. Emits `OrderCreated`</text>
-                    <text x="15" y="123" fill="#94a3b8" fontSize="8">Returns 202 Accepted in 15ms</text>
+                    <text x="15" y="90" fill="#e2e8f0" fontSize="10.5">1. Saves Order to DB</text>
+                    <text x="15" y="108" fill="#86efac" fontSize="10.5" fontWeight="700">2. Emits `OrderCreated`</text>
+                    <text x="15" y="123" fill="#94a3b8" fontSize="10.5">Returns 202 Accepted in 15ms</text>
 
                     {/* Flow to Kafka */}
                     <path d="M 165 90 L 255 90" fill="none" stroke="#34d399" strokeWidth="2" markerEnd="url(#edm-arrow-green)" className="interactive-diagram-flowing-path" />
-                    <text x="175" y="80" fill="#34d399" fontSize="9" fontWeight="700">Publish Event</text>
+                    <text x="175" y="80" fill="#34d399" fontSize="10.5" fontWeight="700">Publish Event</text>
 
                     {/* Kafka Message Broker */}
                     <rect x="260" y="20" width="230" height="140" rx="8" fill="rgba(15, 23, 42, 0.85)" stroke="#38bdf8" strokeWidth="1.5" />
                     <text x="275" y="45" fill="#38bdf8" fontSize="12" fontWeight="700">📬 Apache Kafka / RabbitMQ</text>
-                    <text x="275" y="65" fill="#93c5fd" fontSize="9">Topic: `orders.created`</text>
+                    <text x="275" y="65" fill="#93c5fd" fontSize="10.5">Topic: `orders.created`</text>
                     <rect x="275" y="75" width="200" height="35" rx="4" fill="rgba(56, 189, 248, 0.2)" stroke="#38bdf8" />
-                    <text x="285" y="96" fill="#ffffff" fontSize="9" fontWeight="700">[Key: "ord_101"] Partition 2</text>
-                    <text x="275" y="130" fill="#a7f3d0" fontSize="8">• Decoupled Temporal Buffer</text>
-                    <text x="275" y="145" fill="#a7f3d0" fontSize="8">• Replayable & Fan-out Pub/Sub</text>
+                    <text x="285" y="96" fill="#ffffff" fontSize="10.5" fontWeight="700">[Key: "ord_101"] Partition 2</text>
+                    <text x="275" y="130" fill="#a7f3d0" fontSize="10.5">• Decoupled Temporal Buffer</text>
+                    <text x="275" y="145" fill="#a7f3d0" fontSize="10.5">• Replayable & Fan-out Pub/Sub</text>
 
                     {/* Flows to Consumers */}
                     <path d="M 495 65 L 565 40" fill="none" stroke="#34d399" strokeWidth="2" markerEnd="url(#edm-arrow-green)" className="interactive-diagram-flowing-path" />
@@ -170,44 +164,44 @@ export default function EventDrivenMicroservicesDiagram({ initialTab = 'async_fl
                     {/* Consumers */}
                     <rect x="570" y="15" width="210" height="45" rx="6" fill="rgba(56, 189, 248, 0.15)" stroke="#38bdf8" />
                     <text x="580" y="35" fill="#38bdf8" fontSize="10" fontWeight="700">💳 Payment Service (Group A)</text>
-                    <text x="580" y="50" fill="#e2e8f0" fontSize="8">Charges credit card asynchronously</text>
+                    <text x="580" y="50" fill="#e2e8f0" fontSize="10.5">Charges credit card asynchronously</text>
 
                     <rect x="570" y="75" width="210" height="45" rx="6" fill="rgba(251, 191, 36, 0.15)" stroke="#fbbf24" />
                     <text x="580" y="95" fill="#fbbf24" fontSize="10" fontWeight="700">🏭 Inventory Service (Group B)</text>
-                    <text x="580" y="110" fill="#e2e8f0" fontSize="8">Reserves stock items</text>
+                    <text x="580" y="110" fill="#e2e8f0" fontSize="10.5">Reserves stock items</text>
 
                     <rect x="570" y="135" width="210" height="45" rx="6" fill="rgba(167, 139, 250, 0.15)" stroke="#a78bfa" />
                     <text x="580" y="155" fill="#a78bfa" fontSize="10" fontWeight="700">📧 Notification Service (Group C)</text>
-                    <text x="580" y="170" fill="#e2e8f0" fontSize="8">Sends confirmation email to user</text>
+                    <text x="580" y="170" fill="#e2e8f0" fontSize="10.5">Sends confirmation email to user</text>
                   </g>
                 ) : (
                   <g transform="translate(15, 20)">
                     {/* Synchronous Chaining Trap */}
                     <rect x="0" y="45" width="160" height="90" rx="8" fill="rgba(248, 113, 113, 0.15)" stroke="#f87171" strokeWidth="1.5" />
                     <text x="15" y="70" fill="#f87171" fontSize="12" fontWeight="700">📦 Order Service</text>
-                    <text x="15" y="90" fill="#fecaca" fontSize="9">1. Blocks on Payment HTTP</text>
-                    <text x="15" y="108" fill="#fecaca" fontSize="9">2. Blocks on Inventory HTTP</text>
-                    <text x="15" y="125" fill="#f87171" fontSize="8" fontWeight="700">Latency: 2,500ms (High Fragility)</text>
+                    <text x="15" y="90" fill="#fecaca" fontSize="10.5">1. Blocks on Payment HTTP</text>
+                    <text x="15" y="108" fill="#fecaca" fontSize="10.5">2. Blocks on Inventory HTTP</text>
+                    <text x="15" y="125" fill="#f87171" fontSize="10.5" fontWeight="700">Latency: 2,500ms (High Fragility)</text>
 
                     <path d="M 165 70 L 265 45" fill="none" stroke="#f87171" strokeWidth="2" markerEnd="url(#edm-arrow-red)" />
-                    <text x="180" y="50" fill="#f87171" fontSize="9">Sync POST (Blocking)</text>
+                    <text x="180" y="50" fill="#f87171" fontSize="10.5">Sync POST (Blocking)</text>
 
                     <rect x="270" y="20" width="220" height="50" rx="6" fill="rgba(248, 113, 113, 0.15)" stroke="#f87171" />
                     <text x="280" y="40" fill="#f87171" fontSize="10" fontWeight="700">💳 Payment Service (Online)</text>
-                    <text x="280" y="58" fill="#e2e8f0" fontSize="8">Takes 800ms to process</text>
+                    <text x="280" y="58" fill="#e2e8f0" fontSize="10.5">Takes 800ms to process</text>
 
                     <path d="M 165 110 L 265 135" fill="none" stroke="#f87171" strokeWidth="2" markerEnd="url(#edm-arrow-red)" />
-                    <text x="180" y="130" fill="#f87171" fontSize="9">Sync POST (Blocking)</text>
+                    <text x="180" y="130" fill="#f87171" fontSize="10.5">Sync POST (Blocking)</text>
 
                     <rect x="270" y="110" width="220" height="50" rx="6" fill="rgba(248, 113, 113, 0.25)" stroke="#f87171" strokeDasharray="4 4" />
                     <text x="280" y="130" fill="#f87171" fontSize="10" fontWeight="700">🏭 Inventory Service (DOWN / SLOW)</text>
-                    <text x="280" y="148" fill="#fecaca" fontSize="8">💥 HTTP 504 Gateway Timeout!</text>
+                    <text x="280" y="148" fill="#fecaca" fontSize="10.5">💥 HTTP 504 Gateway Timeout!</text>
 
                     <rect x="520" y="35" width="270" height="110" rx="8" fill="rgba(15, 23, 42, 0.85)" stroke="#f87171" />
                     <text x="535" y="60" fill="#f87171" fontSize="11" fontWeight="700">💥 Cascading Failure Trap</text>
-                    <text x="535" y="80" fill="#fecaca" fontSize="9">• If Inventory crashes, Order creation FAILS.</text>
-                    <text x="535" y="100" fill="#fecaca" fontSize="9">• Order service worker threads exhaust connection pools.</text>
-                    <text x="535" y="120" fill="#fecaca" fontSize="9">• Complete distributed outage from 1 slow service.</text>
+                    <text x="535" y="80" fill="#fecaca" fontSize="10.5">• If Inventory crashes, Order creation FAILS.</text>
+                    <text x="535" y="100" fill="#fecaca" fontSize="10.5">• Order service worker threads exhaust connection pools.</text>
+                    <text x="535" y="120" fill="#fecaca" fontSize="10.5">• Complete distributed outage from 1 slow service.</text>
                   </g>
                 )}
               </svg>
@@ -240,8 +234,8 @@ export default function EventDrivenMicroservicesDiagram({ initialTab = 'async_fl
                 <g transform="translate(15, 20)">
                   <rect x="0" y="25" width="160" height="90" rx="8" fill="rgba(52, 211, 153, 0.15)" stroke="#34d399" />
                   <text x="15" y="50" fill="#34d399" fontSize="11" fontWeight="700">1. Order Service</text>
-                  <text x="15" y="70" fill="#e2e8f0" fontSize="9">@Transactional</text>
-                  <text x="15" y="88" fill="#a7f3d0" fontSize="9">Single ACID Commit</text>
+                  <text x="15" y="70" fill="#e2e8f0" fontSize="10.5">@Transactional</text>
+                  <text x="15" y="88" fill="#a7f3d0" fontSize="10.5">Single ACID Commit</text>
                 </g>
 
                 <path d="M 180 80 L 230 80" fill="none" stroke="#34d399" strokeWidth="2" markerEnd="url(#edm-arrow-green)" className="interactive-diagram-flowing-path" />
@@ -251,23 +245,23 @@ export default function EventDrivenMicroservicesDiagram({ initialTab = 'async_fl
                   <rect x="0" y="0" width="220" height="135" rx="8" fill="rgba(15, 23, 42, 0.85)" stroke="#38bdf8" strokeWidth="1.5" />
                   <text x="15" y="25" fill="#38bdf8" fontSize="11" fontWeight="700">🗄️ PostgreSQL (Local ACID)</text>
                   <rect x="15" y="35" width="190" height="35" rx="4" fill="rgba(56, 189, 248, 0.2)" stroke="#38bdf8" />
-                  <text x="25" y="56" fill="#ffffff" fontSize="9" fontWeight="700">Table: `orders` (ID: 101)</text>
+                  <text x="25" y="56" fill="#ffffff" fontSize="10.5" fontWeight="700">Table: `orders` (ID: 101)</text>
 
                   <rect x="15" y="80" width="190" height="40" rx="4" fill="rgba(251, 191, 36, 0.2)" stroke="#fbbf24" />
-                  <text x="25" y="98" fill="#fbbf24" fontSize="9" fontWeight="700">Table: `outbox`</text>
-                  <text x="25" y="112" fill="#fef08a" fontSize="8">{`{ event: "OrderCreated", id: 101 }`}</text>
+                  <text x="25" y="98" fill="#fbbf24" fontSize="10.5" fontWeight="700">Table: `outbox`</text>
+                  <text x="25" y="112" fill="#fef08a" fontSize="10.5">{`{ event: "OrderCreated", id: 101 }`}</text>
                 </g>
 
                 <path d="M 460 80 L 510 80" fill="none" stroke="#fbbf24" strokeWidth="2" markerEnd="url(#edm-arrow-green)" className="interactive-diagram-flowing-path" />
-                <text x="465" y="70" fill="#fbbf24" fontSize="8" fontWeight="700">WAL Stream</text>
+                <text x="465" y="70" fill="#fbbf24" fontSize="10.5" fontWeight="700">WAL Stream</text>
 
                 {/* 3. Debezium CDC Engine */}
                 <g transform="translate(515, 20)">
                   <rect x="0" y="0" width="140" height="115" rx="8" fill="rgba(167, 139, 250, 0.15)" stroke="#a78bfa" strokeWidth="1.5" />
                   <text x="12" y="26" fill="#a78bfa" fontSize="11" fontWeight="700">3. Debezium CDC</text>
-                  <text x="12" y="48" fill="#e2e8f0" fontSize="9">• Reads DB WAL logs</text>
-                  <text x="12" y="66" fill="#e2e8f0" fontSize="9">• 0% Polling overhead</text>
-                  <text x="12" y="86" fill="#c4b5fd" fontSize="8">• At-Least-Once Delivery</text>
+                  <text x="12" y="48" fill="#e2e8f0" fontSize="10.5">• Reads DB WAL logs</text>
+                  <text x="12" y="66" fill="#e2e8f0" fontSize="10.5">• 0% Polling overhead</text>
+                  <text x="12" y="86" fill="#c4b5fd" fontSize="10.5">• At-Least-Once Delivery</text>
                 </g>
 
                 <path d="M 660 80 L 700 80" fill="none" stroke="#a78bfa" strokeWidth="2" markerEnd="url(#edm-arrow-green)" className="interactive-diagram-flowing-path" />
@@ -276,8 +270,8 @@ export default function EventDrivenMicroservicesDiagram({ initialTab = 'async_fl
                 <g transform="translate(705, 20)">
                   <rect x="0" y="15" width="105" height="85" rx="6" fill="rgba(52, 211, 153, 0.2)" stroke="#34d399" />
                   <text x="10" y="45" fill="#34d399" fontSize="10" fontWeight="700">4. Kafka Topic</text>
-                  <text x="10" y="65" fill="#86efac" fontSize="8">`orders.created`</text>
-                  <text x="10" y="85" fill="#ffffff" fontSize="8">Partitioned</text>
+                  <text x="10" y="65" fill="#86efac" fontSize="10.5">`orders.created`</text>
+                  <text x="10" y="85" fill="#ffffff" fontSize="10.5">Partitioned</text>
                 </g>
               </svg>
             </div>

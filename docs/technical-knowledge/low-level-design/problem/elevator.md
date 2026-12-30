@@ -3,6 +3,8 @@ id: elevator
 title: "Problem: Elevator System"
 sidebar_label: 🛗 Elevator System
 ---
+import InteractiveFlowDiagram from '@site/src/components/InteractiveFlowDiagram';
+
 
 # Elevator System
 
@@ -36,12 +38,11 @@ The Elevator problem is famous for the **scheduling algorithm** discussion. Inte
 
 ## Step 2: State Machine
 
-```
-IDLE → request arrives → MOVING_UP or MOVING_DOWN
-MOVING_UP → reaches destination → DOOR_OPEN
-DOOR_OPEN → door timer expires → IDLE or MOVING (if more requests)
-MOVING_UP → emergency stop → IDLE
-```
+<InteractiveFlowDiagram
+  title={"Step 2: State Machine"}
+  variant={"flow"}
+  nodes={[{"label":"IDLE","sub":"request arrives → MOVING_UP or MOVING_DOWN","detail":"IDLE → request arrives → MOVING_UP or MOVING_DOWN"},{"label":"MOVING_UP","sub":"reaches destination → DOOR_OPEN","detail":"MOVING_UP → reaches destination → DOOR_OPEN"},{"label":"DOOR_OPEN","sub":"door timer expires → IDLE or MOVING (if more requests)","detail":"DOOR_OPEN → door timer expires → IDLE or MOVING (if more requests)"},{"label":"MOVING_UP","sub":"emergency stop → IDLE","detail":"MOVING_UP → emergency stop → IDLE"}]}
+/>
 
 ---
 

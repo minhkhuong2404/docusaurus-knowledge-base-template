@@ -18,12 +18,8 @@ export default function ServiceMeshDiagram() {
       <div className="interactive-diagram-svg-wrapper interactive-diagram-grid-bg" style={{ padding: '16px', borderRadius: '12px', marginBottom: '16px' }}>
         <svg viewBox="0 0 620 260" style={{ width: '100%', height: 'auto', display: 'block' }}>
           <defs>
-            <marker id="mesh-arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-              <path d="M0,0 L0,6 L8,3 z" fill="#38bdf8" />
-            </marker>
-            <marker id="control-arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-              <path d="M0,0 L0,6 L8,3 z" fill="#a78bfa" />
-            </marker>
+            <marker id="mesh-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38bdf8" /></marker>
+            <marker id="control-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#a78bfa" /></marker>
           </defs>
 
           {/* Control Plane Box */}
@@ -45,12 +41,12 @@ export default function ServiceMeshDiagram() {
 
           <rect x="155" y="170" width="90" height="60" rx="6" fill="rgba(52,211,153,0.2)" stroke="#34d399" strokeWidth="1.5" />
           <text x="200" y="198" textAnchor="middle" fill="#34d399" fontSize="11" fontWeight="800">Envoy</text>
-          <text x="200" y="214" textAnchor="middle" fill="#34d399" fontSize="9">Sidecar</text>
+          <text x="200" y="214" textAnchor="middle" fill="#34d399" fontSize="10.5">Sidecar</text>
 
           {/* Inter-Pod Data Flow */}
           <path d="M 245 200 L 375 200" stroke="#34d399" strokeWidth="2.5" markerEnd="url(#mesh-arrow)" className="interactive-diagram-flowing-path" />
           <text x="310" y="192" textAnchor="middle" fill="#34d399" fontSize="10" fontWeight="800">mTLS Tunnel</text>
-          <text x="310" y="216" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="9">Zero-Trust Encrypted</text>
+          <text x="310" y="216" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">Zero-Trust Encrypted</text>
 
           {/* Pod B */}
           <rect x="360" y="135" width="240" height="110" rx="12" fill="rgba(56,189,248,0.06)" stroke="#38bdf8" strokeWidth="1.5" />
@@ -58,7 +54,7 @@ export default function ServiceMeshDiagram() {
 
           <rect x="375" y="170" width="90" height="60" rx="6" fill="rgba(52,211,153,0.2)" stroke="#34d399" strokeWidth="1.5" />
           <text x="420" y="198" textAnchor="middle" fill="#34d399" fontSize="11" fontWeight="800">Envoy</text>
-          <text x="420" y="214" textAnchor="middle" fill="#34d399" fontSize="9">Sidecar</text>
+          <text x="420" y="214" textAnchor="middle" fill="#34d399" fontSize="10.5">Sidecar</text>
 
           <rect x="495" y="170" width="90" height="60" rx="6" fill="rgba(56,189,248,0.15)" stroke="#38bdf8" strokeWidth="1" />
           <text x="540" y="205" textAnchor="middle" fill="#38bdf8" fontSize="11" fontWeight="700">App</text>

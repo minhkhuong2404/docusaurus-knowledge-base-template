@@ -389,3 +389,14 @@ EXPLAIN SELECT COUNT(*) FROM large_table WHERE value > 100;
 - [Advanced SQL](./advanced-sql.md)
 - [Indexing & Query Optimization](./indexing-query-optimization.md)
 - [Performance & Monitoring](./performance-monitoring.md)
+
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [Indexing & Query Optimization](/technical-knowledge/database/indexing-query-optimization)
+- [MySQL Indexing Vượt Qua Dấu Bằng: ORDER BY, Range Scans, ICP & Deferred Joins](/technical-knowledge/database/mysql-indexing-beyond-equality)
+- [PostgreSQL BRIN Index (Block Range Index): 99% Smaller Than B-Tree](/technical-knowledge/database/postgresql-brin-index-guide)
+- [After Indexing is Correct: Hash Join Spills, Splitting Joins Without N+1 & 4 UPSERT Traps](/technical-knowledge/database/query-optimization-beyond-indexes-upsert-traps)

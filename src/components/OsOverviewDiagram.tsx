@@ -39,10 +39,10 @@ export default function OsOverviewDiagram(): React.JSX.Element {
           <div className="interactive-diagram-svg-wrapper interactive-diagram-grid-bg" style={{ borderRadius: '10px', overflow: 'hidden' }}>
             <svg viewBox="0 0 960 365" style={{ width: '100%', height: 'auto' }}>
               {/* Layer labels */}
-              <text x="70" y="98" fill="rgba(167,139,250,0.5)" fontSize="9" fontWeight="600">USER SPACE (Ring 3)</text>
-              <text x="70" y="175" fill="rgba(56,189,248,0.5)" fontSize="9" fontWeight="600">SYSTEM CALL INTERFACE</text>
-              <text x="70" y="228" fill="rgba(167,139,250,0.5)" fontSize="9" fontWeight="600">KERNEL SPACE (Ring 0)</text>
-              <text x="70" y="310" fill="rgba(249,115,22,0.5)" fontSize="9" fontWeight="600">HARDWARE</text>
+              <text x="70" y="98" fill="rgba(167,139,250,0.5)" fontSize="10.5" fontWeight="600">USER SPACE (Ring 3)</text>
+              <text x="70" y="175" fill="rgba(56,189,248,0.5)" fontSize="10.5" fontWeight="600">SYSTEM CALL INTERFACE</text>
+              <text x="70" y="228" fill="rgba(167,139,250,0.5)" fontSize="10.5" fontWeight="600">KERNEL SPACE (Ring 0)</text>
+              <text x="70" y="310" fill="rgba(249,115,22,0.5)" fontSize="10.5" fontWeight="600">HARDWARE</text>
 
               {/* Dividing lines */}
               <line x1="230" y1="138" x2="730" y2="138" stroke="rgba(56,189,248,0.2)" strokeWidth="1" strokeDasharray="4 3" />
@@ -65,7 +65,7 @@ export default function OsOverviewDiagram(): React.JSX.Element {
                       opacity={selected && !isActive ? 0.25 : 1}
                       style={{ transition: 'all 0.25s ease' }} />
                     <text x={node.x + node.w / 2} y={node.y + (node.h > 50 ? 22 : 20)} textAnchor="middle" fill={node.color} fontSize="11" fontWeight="700" opacity={selected && !isActive ? 0.3 : 1}>{node.label}</text>
-                    <text x={node.x + node.w / 2} y={node.y + node.h - 8} textAnchor="middle" fill={node.color} fontSize="8.5" opacity={selected && !isActive ? 0.2 : 0.6}>{node.subtitle}</text>
+                    <text x={node.x + node.w / 2} y={node.y + node.h - 8} textAnchor="middle" fill={node.color} fontSize="10.5" opacity={selected && !isActive ? 0.2 : 0.6}>{node.subtitle}</text>
                   </g>
                 );
               })}

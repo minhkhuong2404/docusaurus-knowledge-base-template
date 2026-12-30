@@ -505,3 +505,13 @@ FROM heap_page_items(get_raw_page('test_hot', 0));
 - [Storage Engines & Data Structures](./storage-engines-data-structures.md)
 - [Indexing & Query Optimization](./indexing-query-optimization.md)
 - [Database Transactions & Concurrency Control](./transactions-concurrency.md)
+
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [PostgreSQL Checkpoint Tuning & WAL Buffers: Eliminating I/O Spikes](/technical-knowledge/database/postgresql-checkpoint-wal-tuning)
+- [PostgreSQL WAL & Replication: The 380MB No-Op Update, Orphan Slots & 2 AM Disk-Full Playbook](/technical-knowledge/database/postgresql-wal-replication-lag-playbook)
+- [Storage Engines & Data Structures](/technical-knowledge/database/storage-engines-data-structures)

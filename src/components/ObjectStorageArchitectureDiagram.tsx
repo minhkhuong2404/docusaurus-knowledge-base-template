@@ -78,10 +78,10 @@ export default function ObjectStorageArchitectureDiagram({ initialTab = 'presign
             <div className="interactive-diagram-svg-wrapper interactive-diagram-grid-bg" style={{ borderRadius: '10px', overflow: 'hidden', marginBottom: '14px' }}>
               <svg viewBox="0 0 780 230" className="interactive-diagram-svg">
                 <defs>
-                  <marker id="blob-blue" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto"><path d="M 0 0 L 6 3 L 0 6 Z" fill="#38bdf8" /></marker>
-                  <marker id="blob-green" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto"><path d="M 0 0 L 6 3 L 0 6 Z" fill="#34d399" /></marker>
-                  <marker id="blob-amber" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto"><path d="M 0 0 L 6 3 L 0 6 Z" fill="#fbbf24" /></marker>
-                  <marker id="blob-purple" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto"><path d="M 0 0 L 6 3 L 0 6 Z" fill="#a78bfa" /></marker>
+                  <marker id="blob-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38bdf8" /></marker>
+                  <marker id="blob-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#34d399" /></marker>
+                  <marker id="blob-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#fbbf24" /></marker>
+                  <marker id="blob-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#a78bfa" /></marker>
                 </defs>
 
                 {/* 1. Client */}
@@ -89,28 +89,28 @@ export default function ObjectStorageArchitectureDiagram({ initialTab = 'presign
                   <rect width="130" height="135" rx="8" fill="rgba(56, 189, 248, 0.12)" stroke="#38bdf8" strokeWidth={1.5} />
                   <text x="65" y="24" textAnchor="middle" fill="#38bdf8" fontSize="11.5" fontWeight="700">CLIENT (BROWSER / APP)</text>
                   <line x1="12" y1="32" x2="118" y2="32" stroke="rgba(255,255,255,0.1)" />
-                  <text x="65" y="55" textAnchor="middle" fill="var(--ifm-color-content)" fontSize="9">User selects 500MB Video</text>
-                  <text x="65" y="74" textAnchor="middle" fill="#38bdf8" fontSize="8.5">1. Request Presigned URL</text>
-                  <text x="65" y="94" textAnchor="middle" fill="#34d399" fontSize="8.5">3. Direct PUT to S3</text>
-                  <text x="65" y="114" textAnchor="middle" fill="#a78bfa" fontSize="8.5">4. Confirm Metadata</text>
+                  <text x="65" y="55" textAnchor="middle" fill="var(--ifm-color-content)" fontSize="10.5">User selects 500MB Video</text>
+                  <text x="65" y="74" textAnchor="middle" fill="#38bdf8" fontSize="10.5">1. Request Presigned URL</text>
+                  <text x="65" y="94" textAnchor="middle" fill="#34d399" fontSize="10.5">3. Direct PUT to S3</text>
+                  <text x="65" y="114" textAnchor="middle" fill="#a78bfa" fontSize="10.5">4. Confirm Metadata</text>
                 </g>
 
                 {/* Step 1 & 2 between Client and API */}
                 <path d="M 160 70 L 310 70" stroke="#38bdf8" strokeWidth="2" markerEnd="url(#blob-blue)" className="interactive-diagram-flowing-path" />
-                <text x="235" y="62" textAnchor="middle" fill="#38bdf8" fontSize="8.5" fontWeight="700">1. POST /uploads/presign</text>
+                <text x="235" y="62" textAnchor="middle" fill="#38bdf8" fontSize="10.5" fontWeight="700">1. POST /uploads/presign</text>
 
                 <path d="M 310 95 L 160 95" stroke="#fbbf24" strokeWidth="2" markerEnd="url(#blob-amber)" className="interactive-diagram-flowing-path" />
-                <text x="235" y="110" textAnchor="middle" fill="#fbbf24" fontSize="8.5" fontWeight="700">2. Return Signed S3 URL</text>
+                <text x="235" y="110" textAnchor="middle" fill="#fbbf24" fontSize="10.5" fontWeight="700">2. Return Signed S3 URL</text>
 
                 {/* 2. API Backend */}
                 <g transform="translate(315, 45)">
                   <rect width="145" height="135" rx="8" fill="rgba(251, 191, 36, 0.12)" stroke="#fbbf24" strokeWidth={1.5} />
                   <text x="72" y="24" textAnchor="middle" fill="#fbbf24" fontSize="11" fontWeight="700">API GATEWAY / BACKEND</text>
                   <line x1="12" y1="32" x2="133" y2="32" stroke="rgba(255,255,255,0.1)" />
-                  <text x="72" y="54" textAnchor="middle" fill="var(--ifm-color-content)" fontSize="9">Auth &amp; Rate Limit Check</text>
-                  <text x="72" y="72" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="8.5">Generates HMAC Signature</text>
-                  <text x="72" y="92" textAnchor="middle" fill="#86efac" fontSize="8.5">Valid for 15 minutes</text>
-                  <text x="72" y="112" textAnchor="middle" fill="var(--ifm-color-content)" fontSize="8.5">Writes DB metadata</text>
+                  <text x="72" y="54" textAnchor="middle" fill="var(--ifm-color-content)" fontSize="10.5">Auth &amp; Rate Limit Check</text>
+                  <text x="72" y="72" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">Generates HMAC Signature</text>
+                  <text x="72" y="92" textAnchor="middle" fill="#86efac" fontSize="10.5">Valid for 15 minutes</text>
+                  <text x="72" y="112" textAnchor="middle" fill="var(--ifm-color-content)" fontSize="10.5">Writes DB metadata</text>
                 </g>
 
                 {/* Direct Upload Bypass: Client directly to S3 (curved arc on bottom) */}
@@ -125,10 +125,10 @@ export default function ObjectStorageArchitectureDiagram({ initialTab = 'presign
                   <rect width="145" height="135" rx="8" fill="rgba(52, 211, 153, 0.15)" stroke="#34d399" strokeWidth={2} />
                   <text x="72" y="24" textAnchor="middle" fill="#34d399" fontSize="11.5" fontWeight="800">OBJECT STORE (S3 / GCS)</text>
                   <line x1="12" y1="32" x2="133" y2="32" stroke="rgba(255,255,255,0.1)" />
-                  <text x="72" y="54" textAnchor="middle" fill="var(--ifm-color-content)" fontSize="9">Direct TLS Ingest</text>
-                  <text x="72" y="74" textAnchor="middle" fill="#86efac" fontSize="8.5">11 Nines Durability</text>
-                  <text x="72" y="94" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="8.5">Flat Namespace (Key/Val)</text>
-                  <text x="72" y="114" textAnchor="middle" fill="#38bdf8" fontSize="8">Emits S3:ObjectCreated</text>
+                  <text x="72" y="54" textAnchor="middle" fill="var(--ifm-color-content)" fontSize="10.5">Direct TLS Ingest</text>
+                  <text x="72" y="74" textAnchor="middle" fill="#86efac" fontSize="10.5">11 Nines Durability</text>
+                  <text x="72" y="94" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">Flat Namespace (Key/Val)</text>
+                  <text x="72" y="114" textAnchor="middle" fill="#38bdf8" fontSize="10.5">Emits S3:ObjectCreated</text>
                 </g>
               </svg>
             </div>

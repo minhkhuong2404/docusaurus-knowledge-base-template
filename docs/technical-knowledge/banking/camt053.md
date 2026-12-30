@@ -5,6 +5,8 @@ sidebar_label: camt.053 Statement
 description: Comprehensive technical architecture guide to ISO 20022 camt.053 statements, MT940 migration, XML schema anatomy, mathematical balance continuity, and enterprise ERP reconciliation engines.
 tags: [banking, iso20022, camt053, mt940, reconciliation, treasury, erp]
 ---
+import InteractiveFlowDiagram from '@site/src/components/InteractiveFlowDiagram';
+
 
 # camt.053 — Bank-to-Customer Statement Architecture & Reconciliation
 
@@ -18,28 +20,11 @@ Unlike real-time transaction notifications or temporary inquiry reports, `camt.0
 
 For over three decades, global corporate cash management relied on the legacy SWIFT **MT940 (Customer Statement Message)**. The global migration to ISO 20022 resolves foundational architectural defects inherent to flat-file MT messaging:
 
-```
-┌────────────────────────────────────────────────────────────────────────────────────────┐
-│                        MT940 VS. camt.053 STRUCTURAL PARADIGM                          │
-│                                                                                        │
-│  LEGACY SWIFT MT940 (Flat Text)                 ISO 20022 camt.053 (Structured XML)    │
-│  ──────────────────────────────                 ───────────────────────────────────    │
-│  :20:STMT2026100801                             <camt.053.001.10>                      │
-│  :25:GB82BARC20000012345678                       <Stmt>                               │
-│  :28C:00104/001                                     <Id>STMT2026100801</Id>            │
-│  :60F:C261007EUR100000,00                           <LglSeqNb>104</LglSeqNb>           │
-│  :61:2610081008CR1250,00NTRFNONREF                  <Bal>                              │
-│  :86:/REMI/INV-99881 /BEN/ACME CORP                   <Tp><CdOrPrtry><Cd>OPBD</Cd>... │
-│  :62F:C261008EUR101250,00                           <Ntry>                             │
-│                                                       <Amt Ccy="EUR">1250.00</Amt>     │
-│  FLAWS:                                               <NtryDtls><TxDtls>               │
-│  • :86: Unstructured free-text narrative;              <RmtInf><Strd>                  │
-│    requires brittle regex parsing.                       <CdtrRefInf>INV-99881...      │
-│  • 35-character field length limits truncate names. ADVANTAGES:                        │
-│  • No standardized end-to-end identifiers.      • EndToEndId, UETR, and LEI natively. │
-│  • Character set limitations (SWIFT X-char).    • Multi-currency & fee breakdown tags.│
-└────────────────────────────────────────────────────────────────────────────────────────┘
-```
+<InteractiveFlowDiagram
+  title={"Protocol Evolution: SWIFT MT940 to ISO 20022 camt.053"}
+  variant={"hierarchy"}
+  nodes={[{"label":"MT940 VS. camt.053 STRUCTURAL PARADIGM","level":3},{"label":"LEGACY SWIFT MT940 (Flat Text) ISO 20022 camt.053","sub":"Structured XML","detail":"LEGACY SWIFT MT940 (Flat Text) ISO 20022 camt.053 (Structured XML)","level":1},{"label":":20:STMT2026100801 <camt.053.001.10>","level":1},{"label":":25:GB82BARC20000012345678 <Stmt>","level":1},{"label":":28C:00104/001 <Id>STMT2026100801</Id>","level":1},{"label":":60F:C261007EUR100000,00 <LglSeqNb>104</LglSeqNb>","level":1},{"label":":61:2610081008CR1250,00NTRFNONREF <Bal>","level":1},{"label":":86:/REMI/INV-99881 /BEN/ACME CORP <Tp><CdOrPrtry><Cd>OPBD</Cd>...","level":1},{"label":":62F:C261008EUR101250,00 <Ntry>","detail":":62F:C261008EUR101250,00 <Ntry> · Additional stages: <Amt Ccy=\"EUR\">1250.00</Amt> · FLAWS: <NtryDtls><TxDtls> · :86: Unstructured free-text narrative; <RmtInf><Strd> · requires brittle regex parsing. <CdtrRefInf>INV-99881... · 35-character field length limits truncate names. ADVANTAGES: · No standardized end-to-end identifiers. • EndToEndId, UETR, and LEI natively. · Character set limitations (SWIFT X-char). • Multi-currency & fee breakdown tags.","level":1}]}
+/>
 
 ---
 
@@ -47,39 +32,11 @@ For over three decades, global corporate cash management relied on the legacy SW
 
 A `camt.053` message is organized into a hierarchical structure under `urn:iso:std:iso:20022:tech:xsd:camt.053.001.10`:
 
-```
-camt.053
-├── GrpHdr (Group Header - 1..1)
-│   ├── MsgId (Unique Message Identifier)
-│   └── CreDtTm (Creation Date and Timestamp)
-└── Stmt (Statement - 1..n)
-    ├── Id (Statement Identifier)
-    ├── LglSeqNb (Legal Sequence Number, e.g. 104)
-    ├── ElctrncSeqNb (Electronic Sequence Number)
-    ├── FrToDt (Reporting Period Date Range)
-    ├── Acct (Account Identification: IBAN / BBAN / Currency)
-    ├── Bal (Balance Elements - 1..n)
-    │   ├── Tp (Balance Type: OPBD, CLBD, ITBD, CLAV)
-    │   ├── Amt (Amount and Currency)
-    │   ├── CdtDbtInd (CRDT or DBIT)
-    │   └── Dt (Balance Effective Date)
-    └── Ntry (Statement Booked Entries - 0..n)
-        ├── NtryRef (Unique Entry Reference)
-        ├── Amt (Entry Transaction Amount)
-        ├── CdtDbtInd (CRDT or DBIT)
-        ├── Sts (Status: BOOK - Booked)
-        ├── BookgDt (Accounting Ledger Booking Date)
-        ├── ValDt (Interest Value Date)
-        ├── BkTxCd (Bank Transaction Code / ISO Domain Code)
-        └── NtryDtls (Entry Details - 0..n)
-            └── TxDtls (Individual Transaction Details)
-                ├── Refs (EndToEndId, UETR, MandateId, TxId)
-                ├── AmtDtls (Gross vs. Net Amount and FX Rates)
-                ├── Chrgs (Itemized Deducted Charges and Fees)
-                ├── RltdPties (Debtor, Creditor, Ultimate Debtor/Creditor)
-                ├── RltdAgts (Debtor Agent, Creditor Agent BICs)
-                └── RmtInf (Remittance Information: Strd or Ustrd)
-```
+<InteractiveFlowDiagram
+  title={"XML Schema Hierarchy & Message Anatomy"}
+  variant={"hierarchy"}
+  nodes={[{"label":"camt.053"},{"label":"GrpHdr (Group Header","sub":"1..1)","detail":"GrpHdr (Group Header - 1..1)","level":1},{"label":"MsgId","sub":"Unique Message Identifier","detail":"MsgId (Unique Message Identifier)","level":2},{"label":"CreDtTm","sub":"Creation Date and Timestamp","detail":"CreDtTm (Creation Date and Timestamp)","level":2},{"label":"Stmt (Statement","sub":"1..n)","detail":"Stmt (Statement - 1..n)","level":1},{"label":"Id","sub":"Statement Identifier","detail":"Id (Statement Identifier)","level":2},{"label":"LglSeqNb","sub":"Legal Sequence Number, e.g. 104","detail":"LglSeqNb (Legal Sequence Number, e.g. 104)","level":2},{"label":"ElctrncSeqNb","sub":"Electronic Sequence Number","detail":"ElctrncSeqNb (Electronic Sequence Number)","level":2},{"label":"FrToDt","sub":"Reporting Period Date Range","detail":"FrToDt (Reporting Period Date Range) · Additional stages: Acct (Account Identification: IBAN / BBAN / Currency) · Bal (Balance Elements - 1..n) · Tp (Balance Type: OPBD, CLBD, ITBD, CLAV) · Amt (Amount and Currency) · CdtDbtInd (CRDT or DBIT) · Dt (Balance Effective Date) · Ntry (Statement Booked Entries - 0..n) · NtryRef (Unique Entry Reference) · Amt (Entry Transaction Amount) · CdtDbtInd (CRDT or DBIT) · Sts (Status: BOOK - Booked) · BookgDt (Accounting Ledger Booking Date) · ValDt (Interest Value Date) · BkTxCd (Bank Transaction Code / ISO Domain Code) · NtryDtls (Entry Details - 0..n) · TxDtls (Individual Transaction Details) · Refs (EndToEndId, UETR, MandateId, TxId) · AmtDtls (Gross vs. Net Amount and FX Rates) · Chrgs (Itemized Deducted Charges and Fees) · RltdPties (Debtor, Creditor, Ultimate Debtor/Creditor) · RltdAgts (Debtor Agent, Creditor Agent BICs) · RmtInf (Remittance Information: Strd or Ustrd)","level":2}]}
+/>
 
 ### 2.1 Critical Balance Type Identifiers (`<Bal>`)
 Every statement provides a mathematical snapshot of the account ledger across standardized ISO balance type codes:
@@ -102,20 +59,11 @@ If balance continuity fails, the statement file must be rejected as corrupt or o
 
 $$\text{CLBD} = \text{OPBD} + \sum_{i=1}^{n} \text{EntryAmt}_{\text{CRDT}} - \sum_{j=1}^{m} \text{EntryAmt}_{\text{DBIT}}$$
 
-```
-┌────────────────────────────────────────────────────────────────────────────────────────┐
-│                      MATHEMATICAL RECONCILIATION VERIFICATION                         │
-│                                                                                        │
-│   Opening Booked Balance (OPBD):                            EUR  100,000.00            │
-│   + Total Credit Entries (Sum of all Ntry[CdtDbtInd=CRDT]): EUR   15,450.00            │
-│   - Total Debit Entries  (Sum of all Ntry[CdtDbtInd=DBIT]): EUR  (32,100.00)           │
-│   ─────────────────────────────────────────────────────────────────────────            │
-│   Calculated Closing Balance:                               EUR   83,350.00            │
-│   Reported Closing Balance (CLBD):                          EUR   83,350.00            │
-│                                                                                        │
-│   Status: VALIDATED (Zero-Variance Invariant Maintained)                               │
-└────────────────────────────────────────────────────────────────────────────────────────┘
-```
+<InteractiveFlowDiagram
+  title={"Mathematical Balance Continuity Invariant"}
+  variant={"hierarchy"}
+  nodes={[{"label":"MATHEMATICAL RECONCILIATION VERIFICATION","level":3},{"label":"Opening Booked Balance (OPBD): EUR 100,000.00","level":1},{"label":"Total Credit Entries (Sum of all Ntry[CdtDbtInd=CRDT]): EUR 15,450.00","level":1},{"label":"Total Debit Entries (Sum of all Ntry[CdtDbtInd=DBIT]): EUR","sub":"32,100.00","detail":"Total Debit Entries (Sum of all Ntry[CdtDbtInd=DBIT]): EUR (32,100.00)","level":1},{"label":"Calculated Closing Balance: EUR 83,350.00","level":1},{"label":"Reported Closing Balance (CLBD): EUR 83,350.00","level":1},{"label":"Status: VALIDATED","sub":"Zero-Variance Invariant Maintained","detail":"Status: VALIDATED (Zero-Variance Invariant Maintained)","level":1}]}
+/>
 
 ### Booking Date (`BookgDt`) vs. Value Date (`ValDt`)
 A common source of reconciliation discrepancies is the distinction between when an entry is posted and when it takes financial effect:
@@ -128,36 +76,11 @@ A common source of reconciliation discrepancies is the distinction between when 
 
 Large multinational corporations (e.g. Fortune 500 treasuries) receive thousands of `camt.053` files daily, with individual files reaching hundreds of megabytes containing over 200,000 transaction entries.
 
-```
-┌────────────────────────────────────────────────────────────────────────────────────────┐
-│                   STREAMING camt.053 RECONCILIATION ARCHITECTURE                       │
-│                                                                                        │
-│   BANK SFTP / SWIFT MQ               CORPORATE TREASURY RECONCILIATION ENGINE          │
-│   ┌───────────────────────┐          ┌─────────────────────────────────────────────┐   │
-│   │ camt.053 XML Files    │ ───────> │ StAX Streaming XML Parser (Heap < 64MB)     │   │
-│   │ (Up to 500MB per EOD) │          │ • Chunked stream reading; NO DOM memory bloat│   │
-│   └───────────────────────┘          └─────────────────────────────────────────────┘   │
-│                                                             │                          │
-│                                                             ▼                          │
-│                                      ┌─────────────────────────────────────────────┐   │
-│                                      │ Balance Continuity Validator                │   │
-│                                      │ OPBD + Credits - Debits == CLBD?            │   │
-│                                      └─────────────────────────────────────────────┘   │
-│                                                             │                          │
-│                                                             ▼                          │
-│   3-WAY MATCHING PIPELINE            ┌─────────────────────────────────────────────┐   │
-│   ┌──────────────────────────┐       │ Multi-Tier Deterministic Matching Engine    │   │
-│   │ Tier 1: UETR & EndToEndId│ <───> │ Tier 1: 100% Exact Reference Match (UETR)   │   │
-│   │ Tier 2: Structured Ref   │ <───> │ Tier 2: Creditor Reference (ISO 11649 SCOR) │   │
-│   │ Tier 3: Fuzzy Heuristics │ <───> │ Tier 3: Exact Amount + Date Range + Vendor  │   │
-│   └──────────────────────────┘       └─────────────────────────────────────────────┘   │
-│                                                             │                          │
-│                                                             ▼                          │
-│                                      ┌─────────────────────────────────────────────┐   │
-│                                      │ SAP / NetSuite GL Auto-Posting & Clear AP/AR│   │
-│                                      └─────────────────────────────────────────────┘   │
-└────────────────────────────────────────────────────────────────────────────────────────┘
-```
+<InteractiveFlowDiagram
+  title={"Enterprise ERP Ingestion Architecture"}
+  variant={"hierarchy"}
+  nodes={[{"label":"STREAMING camt.053 RECONCILIATION ARCHITECTURE","level":3},{"label":"BANK SFTP / SWIFT MQ CORPORATE TREASURY RECONCILIATION ENGINE","level":1},{"label":"camt.053 XML Files > StAX Streaming XML Parser","sub":"Heap < 64MB","detail":"camt.053 XML Files > StAX Streaming XML Parser (Heap < 64MB)","level":2},{"label":"(Up to 500MB per EOD) • Chunked stream reading; NO DOM memory bloat","level":2},{"label":"Balance Continuity Validator","level":3},{"label":"OPBD + Credits","sub":"Debits == CLBD?","detail":"OPBD + Credits - Debits == CLBD?","level":3},{"label":"3-WAY MATCHING PIPELINE","level":1},{"label":"Multi-Tier Deterministic Matching Engine","level":1},{"label":"Tier 1: UETR & EndToEndId < > Tier 1: 100% Exact Reference Match","sub":"UETR","detail":"Tier 1: UETR & EndToEndId < > Tier 1: 100% Exact Reference Match (UETR) · Additional stages: Tier 2: Structured Ref < > Tier 2: Creditor Reference (ISO 11649 SCOR) · Tier 3: Fuzzy Heuristics < > Tier 3: Exact Amount + Date Range + Vendor · SAP / NetSuite GL Auto-Posting & Clear AP/AR","level":2}]}
+/>
 
 ### StAX (Streaming API for XML) vs. DOM Parsers
 - **The DOM / JAXB Failure**: Loading a 300MB XML file into a standard W3C DOM or JAXB tree instantiates millions of Java objects, consuming $3\text{ to }5\text{ GB}$ of JVM heap and triggering violent Garbage Collection pauses or `OutOfMemoryError`.

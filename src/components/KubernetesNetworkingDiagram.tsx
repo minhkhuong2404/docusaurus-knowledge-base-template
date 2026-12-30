@@ -84,15 +84,9 @@ export default function KubernetesNetworkingDiagram({ initialTab }: { initialTab
             <div className="interactive-diagram-svg-wrapper interactive-diagram-grid-bg" style={{ borderRadius: '10px', overflow: 'hidden', marginBottom: '14px' }}>
               <svg viewBox="0 0 820 250" style={{ width: '100%', height: 'auto', display: 'block' }}>
                 <defs>
-                  <marker id="k8s-arrow-blue" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
-                    <path d="M 0 0 L 8 4 L 0 8 Z" fill="#38bdf8" />
-                  </marker>
-                  <marker id="k8s-arrow-green" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
-                    <path d="M 0 0 L 8 4 L 0 8 Z" fill="#34d399" />
-                  </marker>
-                  <marker id="k8s-arrow-amber" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
-                    <path d="M 0 0 L 8 4 L 0 8 Z" fill="#fbbf24" />
-                  </marker>
+                  <marker id="k8s-arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38bdf8" /></marker>
+                  <marker id="k8s-arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#34d399" /></marker>
+                  <marker id="k8s-arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#fbbf24" /></marker>
                 </defs>
 
                 {/* Layer 4: Ingress (Top) */}
@@ -126,19 +120,19 @@ export default function KubernetesNetworkingDiagram({ initialTab }: { initialTab
                   {/* Pod A */}
                   <rect x="12" y="32" width="160" height="54" rx="6" fill="rgba(52, 211, 153, 0.12)" stroke="#34d399" />
                   <text x="20" y="50" fill="#34d399" fontSize="10.5" fontWeight="700">Pod A (10.244.1.5)</text>
-                  <text x="20" y="66" fill="#94a3b8" fontSize="8.5">veth0 ➔ br0 bridge</text>
-                  <text x="20" y="78" fill="#86efac" fontSize="8">App Container (:8080)</text>
+                  <text x="20" y="66" fill="#94a3b8" fontSize="10.5">veth0 ➔ br0 bridge</text>
+                  <text x="20" y="78" fill="#86efac" fontSize="10.5">App Container (:8080)</text>
 
                   {/* Pod B (Sidecar local loop) */}
                   <rect x="185" y="32" width="160" height="54" rx="6" fill="rgba(56, 189, 248, 0.12)" stroke="#38bdf8" />
                   <text x="195" y="50" fill="#38bdf8" fontSize="10.5" fontWeight="700">Pod B (Sidecar Pod)</text>
-                  <text x="195" y="66" fill="#cbd5e1" fontSize="8.5">127.0.0.1 localhost</text>
-                  <text x="195" y="78" fill="#64748b" fontSize="8">Shared Net Namespace</text>
+                  <text x="195" y="66" fill="#cbd5e1" fontSize="10.5">127.0.0.1 localhost</text>
+                  <text x="195" y="78" fill="#94a3b8" fontSize="10.5">Shared Net Namespace</text>
                 </g>
 
                 {/* Cross-Node CNI Tunnel */}
                 <path d="M 382 185 L 435 185" fill="none" stroke="#34d399" strokeWidth="3" strokeDasharray="3 3" markerEnd="url(#k8s-arrow-green)" className="interactive-diagram-flowing-path" />
-                <text x="385" y="175" fill="#34d399" fontSize="8.5" fontWeight="700">VXLAN Tunnel</text>
+                <text x="385" y="175" fill="#34d399" fontSize="10.5" fontWeight="700">VXLAN Tunnel</text>
 
                 {/* Layer 2: Worker Node 2 */}
                 <g transform="translate(440, 138)">
@@ -148,14 +142,14 @@ export default function KubernetesNetworkingDiagram({ initialTab }: { initialTab
                   {/* Pod C */}
                   <rect x="12" y="32" width="160" height="54" rx="6" fill="rgba(52, 211, 153, 0.12)" stroke="#34d399" />
                   <text x="20" y="50" fill="#34d399" fontSize="10.5" fontWeight="700">Pod C (10.244.2.8)</text>
-                  <text x="20" y="66" fill="#94a3b8" fontSize="8.5">veth1 ➔ br0 bridge</text>
-                  <text x="20" y="78" fill="#86efac" fontSize="8">Order Service Target</text>
+                  <text x="20" y="66" fill="#94a3b8" fontSize="10.5">veth1 ➔ br0 bridge</text>
+                  <text x="20" y="78" fill="#86efac" fontSize="10.5">Order Service Target</text>
 
                   {/* Pod D */}
                   <rect x="185" y="32" width="160" height="54" rx="6" fill="rgba(251, 191, 36, 0.12)" stroke="#fbbf24" />
                   <text x="195" y="50" fill="#fbbf24" fontSize="10.5" fontWeight="700">Pod D (10.244.2.9)</text>
-                  <text x="195" y="66" fill="#cbd5e1" fontSize="8.5">Healthy Replica</text>
-                  <text x="195" y="78" fill="#64748b" fontSize="8">No NAT Traversal</text>
+                  <text x="195" y="66" fill="#cbd5e1" fontSize="10.5">Healthy Replica</text>
+                  <text x="195" y="78" fill="#94a3b8" fontSize="10.5">No NAT Traversal</text>
                 </g>
               </svg>
             </div>

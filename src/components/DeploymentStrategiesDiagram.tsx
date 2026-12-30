@@ -83,15 +83,9 @@ export default function DeploymentStrategiesDiagram({ initialStrategy }: { initi
           <div className="interactive-diagram-svg-wrapper interactive-diagram-grid-bg">
             <svg viewBox="0 0 500 260" className="interactive-diagram">
               <defs>
-                <marker id="arr-blue" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto">
-                  <path d="M0,0 L0,6 L6,3 z" fill="#38bdf8" />
-                </marker>
-                <marker id="arr-emerald" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto">
-                  <path d="M0,0 L0,6 L6,3 z" fill="#34d399" />
-                </marker>
-                <marker id="arr-gray" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto">
-                  <path d="M0,0 L0,6 L6,3 z" fill="#64748b" />
-                </marker>
+                <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38bdf8" /></marker>
+                <marker id="arr-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#34d399" /></marker>
+                <marker id="arr-gray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#64748b" /></marker>
               </defs>
 
               {/* Client */}
@@ -115,7 +109,7 @@ export default function DeploymentStrategiesDiagram({ initialStrategy }: { initi
                     stroke={bgTraffic === 'blue' ? '#38bdf8' : '#64748b'} 
                     strokeWidth="1.5" style={{ transition: 'all 0.3s' }} />
               <text x="400" y="65" textAnchor="middle" fill={bgTraffic === 'blue' ? '#38bdf8' : '#94a3b8'} fontSize="12" fontWeight="bold">Blue Cluster (v1)</text>
-              <text x="400" y="80" textAnchor="middle" fill={bgTraffic === 'blue' ? '#38bdf8' : '#64748b'} fontSize="9">
+              <text x="400" y="80" textAnchor="middle" fill={bgTraffic === 'blue' ? '#38bdf8' : '#64748b'} fontSize="10.5">
                 {bgTraffic === 'blue' ? '100% Traffic' : '0% Traffic (Standby)'}
               </text>
 
@@ -125,7 +119,7 @@ export default function DeploymentStrategiesDiagram({ initialStrategy }: { initi
                     stroke={bgTraffic === 'green' ? '#34d399' : '#64748b'} 
                     strokeWidth="1.5" style={{ transition: 'all 0.3s' }} />
               <text x="400" y="195" textAnchor="middle" fill={bgTraffic === 'green' ? '#34d399' : '#94a3b8'} fontSize="12" fontWeight="bold">Green Cluster (v2)</text>
-              <text x="400" y="210" textAnchor="middle" fill={bgTraffic === 'green' ? '#34d399' : '#64748b'} fontSize="9">
+              <text x="400" y="210" textAnchor="middle" fill={bgTraffic === 'green' ? '#34d399' : '#64748b'} fontSize="10.5">
                 {bgTraffic === 'green' ? '100% Traffic' : '0% Traffic (Staging)'}
               </text>
 
@@ -189,15 +183,9 @@ export default function DeploymentStrategiesDiagram({ initialStrategy }: { initi
           <div className="interactive-diagram-svg-wrapper interactive-diagram-grid-bg">
             <svg viewBox="0 0 500 260" className="interactive-diagram">
               <defs>
-                <marker id="arr-blue" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto">
-                  <path d="M0,0 L0,6 L6,3 z" fill="#38bdf8" />
-                </marker>
-                <marker id="arr-amber" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto">
-                  <path d="M0,0 L0,6 L6,3 z" fill="#fbbf24" />
-                </marker>
-                <marker id="arr-gray" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto">
-                  <path d="M0,0 L0,6 L6,3 z" fill="#64748b" />
-                </marker>
+                <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38bdf8" /></marker>
+                <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#fbbf24" /></marker>
+                <marker id="arr-gray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#64748b" /></marker>
               </defs>
 
               {/* Client */}
@@ -221,7 +209,7 @@ export default function DeploymentStrategiesDiagram({ initialStrategy }: { initi
                     stroke={canaryAborted || canaryStage < 100 ? '#38bdf8' : '#64748b'} 
                     strokeWidth="1.5" />
               <text x="400" y="65" textAnchor="middle" fill={canaryAborted || canaryStage < 100 ? '#38bdf8' : '#94a3b8'} fontSize="12" fontWeight="bold">Production v1</text>
-              <text x="400" y="80" textAnchor="middle" fill={canaryAborted || canaryStage < 100 ? '#38bdf8' : '#64748b'} fontSize="9">
+              <text x="400" y="80" textAnchor="middle" fill={canaryAborted || canaryStage < 100 ? '#38bdf8' : '#64748b'} fontSize="10.5">
                 {canaryAborted ? '100% Traffic' : `${100 - canaryStage}% Traffic`}
               </text>
 
@@ -332,7 +320,7 @@ export default function DeploymentStrategiesDiagram({ initialStrategy }: { initi
                     <text x={pod.x + 60} y={pod.y + 25} textAnchor="middle" fill={podColor} fontSize="11" fontWeight="bold">
                       {pod.label}
                     </text>
-                    <text x={pod.x + 60} y={pod.y + 40} textAnchor="middle" fill={podColor} fontSize="9">
+                    <text x={pod.x + 60} y={pod.y + 40} textAnchor="middle" fill={podColor} fontSize="10.5">
                       {statusText}
                     </text>
                   </g>
@@ -378,9 +366,7 @@ export default function DeploymentStrategiesDiagram({ initialStrategy }: { initi
           <div className="interactive-diagram-svg-wrapper interactive-diagram-grid-bg">
             <svg viewBox="0 0 500 260" className="interactive-diagram">
               <defs>
-                <marker id="arr-purple" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto">
-                  <path d="M0,0 L0,6 L6,3 z" fill="#a78bfa" />
-                </marker>
+                <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#a78bfa" /></marker>
               </defs>
 
               {/* Client */}
@@ -390,8 +376,8 @@ export default function DeploymentStrategiesDiagram({ initialStrategy }: { initi
               {/* Ingress / Envoy Mirror */}
               <rect x="140" y="70" width="100" height="120" rx="10" fill="#a78bfa15" stroke="#a78bfa" strokeWidth="1.8" />
               <text x="190" y="105" textAnchor="middle" fill="#a78bfa" fontSize="11" fontWeight="bold">Ingress / Mesh</text>
-              <text x="190" y="125" textAnchor="middle" fill="#c4b5fd" fontSize="9">Traffic Mirror</text>
-              <text x="190" y="145" textAnchor="middle" fill="#94a3b8" fontSize="8">(Shadow Filter)</text>
+              <text x="190" y="125" textAnchor="middle" fill="#c4b5fd" fontSize="10.5">Traffic Mirror</text>
+              <text x="190" y="145" textAnchor="middle" fill="#94a3b8" fontSize="10.5">(Shadow Filter)</text>
 
               {/* Client to Ingress */}
               <path id="path-client-mesh" d="M 100 130 L 138 130" fill="none" stroke="#38bdf8" strokeWidth="2" markerEnd="url(#arr-blue)" />
@@ -399,14 +385,14 @@ export default function DeploymentStrategiesDiagram({ initialStrategy }: { initi
               {/* v1 Stable */}
               <rect x="290" y="40" width="180" height="75" rx="8" fill="#34d39915" stroke="#34d399" strokeWidth="1.5" />
               <text x="380" y="65" textAnchor="middle" fill="#34d399" fontSize="12" fontWeight="bold">v1 Stable (Primary)</text>
-              <text x="380" y="82" textAnchor="middle" fill="#e2e8f0" fontSize="9">100% Real Traffic • Reads & Writes DB</text>
-              <text x="380" y="98" textAnchor="middle" fill="#86efac" fontSize="8.5">✅ Returns Response to User</text>
+              <text x="380" y="82" textAnchor="middle" fill="#e2e8f0" fontSize="10.5">100% Real Traffic • Reads & Writes DB</text>
+              <text x="380" y="98" textAnchor="middle" fill="#86efac" fontSize="10.5">✅ Returns Response to User</text>
 
               {/* v2 Shadow */}
               <rect x="290" y="145" width="180" height="75" rx="8" fill="#a78bfa15" stroke="#a78bfa" strokeWidth="1.5" strokeDasharray="3 3" />
               <text x="380" y="170" textAnchor="middle" fill="#a78bfa" fontSize="12" fontWeight="bold">v2 Shadow (Dark Launch)</text>
-              <text x="380" y="187" textAnchor="middle" fill="#e2e8f0" fontSize="9">100% Mirrored Copy • Read-Only / Stubs</text>
-              <text x="380" y="203" textAnchor="middle" fill="#fca5a5" fontSize="8.5">❌ Responses Silently Discarded</text>
+              <text x="380" y="187" textAnchor="middle" fill="#e2e8f0" fontSize="10.5">100% Mirrored Copy • Read-Only / Stubs</text>
+              <text x="380" y="203" textAnchor="middle" fill="#fca5a5" fontSize="10.5">❌ Responses Silently Discarded</text>
 
               {/* Path to v1 */}
               <path id="path-to-v1" d="M 240 110 L 288 78" fill="none" stroke="#34d399" strokeWidth="2" markerEnd="url(#arr-emerald)" />

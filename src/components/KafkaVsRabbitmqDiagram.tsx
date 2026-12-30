@@ -40,7 +40,7 @@ const TABS: TechTab[] = [
   {
     id: 'sqs',
     label: 'AWS SQS (Standard / FIFO)',
-    color: '#0369a1',
+    color: '#38bdf8',
     badgeBg: '#e0f2fe',
     overview:
       'Fully managed cloud message queuing service. Workers poll messages; messages become invisible during processing (Visibility Timeout) and are deleted only upon explicit ACK. Highly suited for uncoordinated background jobs and decoupled workers with native per-message retries and Dead Letter Queues.',
@@ -169,11 +169,11 @@ export default function KafkaVsRabbitmqDiagram(): React.JSX.Element {
         </div>
 
         {/* Overview banner */}
-        <div style={{ background: '#F7FDF9', border: '1px solid #98A2B3', borderRadius: '8px', padding: '12px 14px', marginBottom: '16px' }}>
+        <div style={{ background: '#0c0e17', border: '1px solid rgba(148, 163, 184, 0.28)', borderRadius: '8px', padding: '12px 14px', marginBottom: '16px' }}>
           <div style={{ fontSize: '11px', fontWeight: 700, color: tab.color, textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: '4px' }}>
             Architectural Synopsis
           </div>
-          <p style={{ fontSize: '12.5px', color: '#1e293b', margin: 0, lineHeight: 1.55 }}>
+          <p style={{ fontSize: '12.5px', color: '#e2e8f0', margin: 0, lineHeight: 1.55 }}>
             {tab.overview}
           </p>
         </div>
@@ -182,7 +182,7 @@ export default function KafkaVsRabbitmqDiagram(): React.JSX.Element {
         <div className="kafka-vs-tech-grid" style={{ display: 'grid', gridTemplateColumns: '52% 48%', gap: '14px', alignItems: 'start' }}>
           {/* Column 1: Characteristics */}
           <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-            <div style={{ fontSize: '11px', fontWeight: 700, color: '#475569', textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: '2px' }}>
+            <div style={{ fontSize: '11px', fontWeight: 700, color: '#94a3b8', textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: '2px' }}>
               Core Characteristics
             </div>
             {tab.attributes.map((a, i) => (
@@ -192,8 +192,8 @@ export default function KafkaVsRabbitmqDiagram(): React.JSX.Element {
                   display: 'flex',
                   alignItems: 'flex-start',
                   gap: '8px',
-                  background: '#ffffff',
-                  border: '1px solid #D9D9D9',
+                  background: '#111827',
+                  border: '1px solid rgba(148, 163, 184, 0.22)',
                   borderRadius: '6px',
                   padding: '7px 10px',
                 }}
@@ -209,10 +209,10 @@ export default function KafkaVsRabbitmqDiagram(): React.JSX.Element {
                 >
                   {a.good === true ? '✓' : a.good === false ? '✗' : '•'}
                 </span>
-                <span style={{ fontSize: '11px', fontWeight: 700, color: '#0f172a', minWidth: '125px', flexShrink: 0 }}>
+                <span style={{ fontSize: '11px', fontWeight: 700, color: '#f8fafc', minWidth: '125px', flexShrink: 0 }}>
                   {a.k}:
                 </span>
-                <span style={{ fontSize: '11px', color: '#334155', lineHeight: 1.4 }}>
+                <span style={{ fontSize: '11px', color: '#cbd5e1', lineHeight: 1.4 }}>
                   {a.v}
                 </span>
               </div>
@@ -221,7 +221,7 @@ export default function KafkaVsRabbitmqDiagram(): React.JSX.Element {
 
           {/* Column 2: System Design Scenarios */}
           <div>
-            <div style={{ fontSize: '11px', fontWeight: 700, color: '#475569', textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: '6px' }}>
+            <div style={{ fontSize: '11px', fontWeight: 700, color: '#94a3b8', textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: '6px' }}>
               System Design Interview Decision Matrix
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
@@ -240,7 +240,7 @@ export default function KafkaVsRabbitmqDiagram(): React.JSX.Element {
                     }}
                   >
                     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '3px' }}>
-                      <span style={{ fontSize: '12px', fontWeight: 700, color: '#0f172a' }}>
+                      <span style={{ fontSize: '12px', fontWeight: 700, color: '#f8fafc' }}>
                         {uc.scenario}
                       </span>
                       <span
@@ -257,7 +257,7 @@ export default function KafkaVsRabbitmqDiagram(): React.JSX.Element {
                         Winner: {winnerTab.label}
                       </span>
                     </div>
-                    <div style={{ fontSize: '11px', color: '#334155', lineHeight: 1.45 }}>
+                    <div style={{ fontSize: '11px', color: '#cbd5e1', lineHeight: 1.45 }}>
                       {uc.reason}
                     </div>
                   </div>

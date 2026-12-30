@@ -90,12 +90,8 @@ export default function RaftStateTransitionDiagram(): React.JSX.Element {
         <div className="interactive-diagram-svg-wrapper interactive-diagram-grid-bg">
           <svg viewBox="0 0 350 210" className="interactive-diagram-svg">
             <defs>
-              <marker id="raft-arr" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
-                <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="rgba(148,163,184,0.3)" />
-              </marker>
-              <marker id="raft-arr-color" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
-                <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill={current.color} />
-              </marker>
+              <marker id="raft-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="rgba(148,163,184,0.3)" /></marker>
+              <marker id="raft-arr-color" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill={current.color} /></marker>
             </defs>
 
             {/* State connection paths */}
@@ -124,22 +120,22 @@ export default function RaftStateTransitionDiagram(): React.JSX.Element {
             {/* Follower Node */}
             <g onClick={() => setActiveState('FOLLOWER')} style={{ cursor: 'pointer' }}>
               <circle cx="65" cy="65" r="24" fill={activeState === 'FOLLOWER' ? 'rgba(56,189,248,0.15)' : 'rgba(15,23,42,0.8)'} stroke="#38bdf8" strokeWidth={activeState === 'FOLLOWER' ? '2' : '1.2'} />
-              <text x="65" y="68" textAnchor="middle" fill="#38bdf8" fontSize="8.5" fontWeight="bold">Follower</text>
+              <text x="65" y="68" textAnchor="middle" fill="#38bdf8" fontSize="10.5" fontWeight="bold">Follower</text>
             </g>
 
             {/* Candidate Node */}
             <g onClick={() => setActiveState('CANDIDATE')} style={{ cursor: 'pointer' }}>
               <circle cx="165" cy="145" r="24" fill={activeState === 'CANDIDATE' ? 'rgba(251,191,36,0.15)' : 'rgba(15,23,42,0.8)'} stroke="#fbbf24" strokeWidth={activeState === 'CANDIDATE' ? '2' : '1.2'} />
-              <text x="165" y="148" textAnchor="middle" fill="#fbbf24" fontSize="8.5" fontWeight="bold">Candidate</text>
+              <text x="165" y="148" textAnchor="middle" fill="#fbbf24" fontSize="10.5" fontWeight="bold">Candidate</text>
             </g>
 
             {/* Leader Node */}
             <g onClick={() => setActiveState('LEADER')} style={{ cursor: 'pointer' }}>
               <circle cx="275" cy="65" r="24" fill={activeState === 'LEADER' ? 'rgba(52,211,153,0.15)' : 'rgba(15,23,42,0.8)'} stroke="#34d399" strokeWidth={activeState === 'LEADER' ? '2' : '1.2'} />
-              <text x="275" y="68" textAnchor="middle" fill="#34d399" fontSize="8.5" fontWeight="bold">Leader</text>
+              <text x="275" y="68" textAnchor="middle" fill="#34d399" fontSize="10.5" fontWeight="bold">Leader</text>
             </g>
 
-            <text x="175" y="195" textAnchor="middle" fill="#475569" fontSize="8" fontStyle="italic">
+            <text x="175" y="195" textAnchor="middle" fill="#cbd5e1" fontSize="10.5" fontStyle="italic">
               💡 Click any state node to examine its transition behaviors.
             </text>
           </svg>

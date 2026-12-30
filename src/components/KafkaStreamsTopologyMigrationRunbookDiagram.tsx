@@ -119,21 +119,11 @@ export default function KafkaStreamsTopologyMigrationRunbookDiagram({ initialStr
         <div className="interactive-diagram-svg-wrapper interactive-diagram-grid-bg" style={{ borderRadius: '10px', marginBottom: '14px', overflow: 'hidden' }}>
           <svg viewBox="0 0 680 180" style={{ width: '100%', height: 'auto', display: 'block' }}>
             <defs>
-              <marker id="runbook-arr-green" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-                <path d="M0,0 L0,6 L8,3 z" fill="#34d399" />
-              </marker>
-              <marker id="runbook-arr-blue" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-                <path d="M0,0 L0,6 L8,3 z" fill="#38bdf8" />
-              </marker>
-              <marker id="runbook-arr-amber" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-                <path d="M0,0 L0,6 L8,3 z" fill="#fbbf24" />
-              </marker>
-              <marker id="runbook-arr-purple" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-                <path d="M0,0 L0,6 L8,3 z" fill="#a78bfa" />
-              </marker>
-              <marker id="runbook-arr-red" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-                <path d="M0,0 L0,6 L8,3 z" fill="#f87171" />
-              </marker>
+              <marker id="runbook-arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#34d399" /></marker>
+              <marker id="runbook-arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38bdf8" /></marker>
+              <marker id="runbook-arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#fbbf24" /></marker>
+              <marker id="runbook-arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#a78bfa" /></marker>
+              <marker id="runbook-arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#f87171" /></marker>
             </defs>
 
             {strategy === 'blue_green' && (
@@ -141,7 +131,7 @@ export default function KafkaStreamsTopologyMigrationRunbookDiagram({ initialStr
                 {/* Upstream Kafka Input Topic */}
                 <rect x="25" y="60" width="120" height="60" rx="8" fill="rgba(56,189,248,0.12)" stroke="#38bdf8" strokeWidth="1.5" />
                 <text x="85" y="86" textAnchor="middle" fill="#38bdf8" fontSize="11" fontWeight="700">Input Topic</text>
-                <text x="85" y="103" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="9.5">orders-raw</text>
+                <text x="85" y="103" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">orders-raw</text>
 
                 {/* Flow to v1 */}
                 <path d="M 145 75 L 255 45" stroke="rgba(248,113,113,0.3)" strokeWidth="2" fill="none" />
@@ -164,14 +154,14 @@ export default function KafkaStreamsTopologyMigrationRunbookDiagram({ initialStr
                 <text x="340" y="40" textAnchor="middle" fill={activeStep >= 3 ? "var(--ifm-color-content-secondary)" : "#f87171"} fontSize="11" fontWeight="700">
                   {activeStep >= 3 ? 'v1 (Scaled to 0)' : 'v1 (order-service-v1)'}
                 </text>
-                <text x="340" y="58" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="9">
+                <text x="340" y="58" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">
                   {activeStep >= 3 ? 'Decommissioned' : 'Serving Live Traffic'}
                 </text>
 
                 {/* v2 Instance Box */}
                 <rect x="260" y="105" width="160" height="60" rx="8" fill="rgba(52,211,153,0.12)" stroke="#34d399" strokeWidth="1.5" />
                 <text x="340" y="130" textAnchor="middle" fill="#34d399" fontSize="11" fontWeight="700">v2 (order-service-v2)</text>
-                <text x="340" y="148" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="9">
+                <text x="340" y="148" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">
                   {activeStep === 0 ? 'Not deployed yet' : activeStep === 1 ? 'Rebuilding RocksDB State' : activeStep === 2 ? 'Lag = 0 (Ready)' : 'Active Primary Engine'}
                 </text>
 
@@ -189,7 +179,7 @@ export default function KafkaStreamsTopologyMigrationRunbookDiagram({ initialStr
                 {/* Downstream Consumers */}
                 <rect x="535" y="60" width="120" height="60" rx="8" fill="rgba(167,139,250,0.12)" stroke="#a78bfa" strokeWidth="1.5" />
                 <text x="595" y="86" textAnchor="middle" fill="#a78bfa" fontSize="11" fontWeight="700">Downstream</text>
-                <text x="595" y="103" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="9.5">
+                <text x="595" y="103" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">
                   {activeStep >= 3 ? 'Consuming v2' : 'Consuming v1'}
                 </text>
               </g>
@@ -199,21 +189,21 @@ export default function KafkaStreamsTopologyMigrationRunbookDiagram({ initialStr
               <g>
                 <rect x="30" y="60" width="130" height="60" rx="8" fill="rgba(251,191,36,0.12)" stroke="#fbbf24" strokeWidth="1.5" />
                 <text x="95" y="86" textAnchor="middle" fill="#fbbf24" fontSize="11" fontWeight="700">1. Cluster State</text>
-                <text x="95" y="103" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="9.5">Scale replicas=0</text>
+                <text x="95" y="103" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">Scale replicas=0</text>
 
                 <path d="M 160 90 L 250 90" stroke="rgba(251,191,36,0.3)" strokeWidth="2" fill="none" />
                 <path d="M 160 90 L 250 90" stroke="#fbbf24" strokeWidth="2" strokeDasharray="6 4" className="interactive-diagram-flowing-path" fill="none" markerEnd="url(#runbook-arr-amber)" />
 
                 <rect x="255" y="60" width="160" height="60" rx="8" fill="rgba(249,115,22,0.12)" stroke="#f97316" strokeWidth="1.5" />
                 <text x="335" y="86" textAnchor="middle" fill="#f97316" fontSize="11" fontWeight="700">2. Reset & Wipe</text>
-                <text x="335" y="103" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="9.5">Purge PVC & Changelog</text>
+                <text x="335" y="103" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">Purge PVC & Changelog</text>
 
                 <path d="M 415 90 L 505 90" stroke="rgba(52,211,153,0.3)" strokeWidth="2" fill="none" />
                 <path d="M 415 90 L 505 90" stroke="#34d399" strokeWidth="2" strokeDasharray="6 4" className="interactive-diagram-flowing-path" fill="none" markerEnd="url(#runbook-arr-green)" />
 
                 <rect x="510" y="60" width="140" height="60" rx="8" fill="rgba(52,211,153,0.12)" stroke="#34d399" strokeWidth="1.5" />
                 <text x="580" y="86" textAnchor="middle" fill="#34d399" fontSize="11" fontWeight="700">3. Bootstrap v2</text>
-                <text x="580" y="103" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="9.5">Clean sub-topologies</text>
+                <text x="580" y="103" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">Clean sub-topologies</text>
               </g>
             )}
 
@@ -221,25 +211,25 @@ export default function KafkaStreamsTopologyMigrationRunbookDiagram({ initialStr
               <g>
                 <rect x="30" y="60" width="120" height="60" rx="8" fill="rgba(56,189,248,0.12)" stroke="#38bdf8" strokeWidth="1.5" />
                 <text x="90" y="86" textAnchor="middle" fill="#38bdf8" fontSize="11" fontWeight="700">Orders Input</text>
-                <text x="90" y="103" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="9.5">Partition 0..N</text>
+                <text x="90" y="103" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">Partition 0..N</text>
 
                 <path d="M 150 75 L 245 45" stroke="rgba(56,189,248,0.3)" strokeWidth="2" fill="none" />
                 <path d="M 150 75 L 245 45" stroke="#38bdf8" strokeWidth="2" strokeDasharray="6 4" className="interactive-diagram-flowing-path" fill="none" markerEnd="url(#runbook-arr-blue)" />
 
                 <rect x="250" y="15" width="180" height="60" rx="8" fill="rgba(56,189,248,0.12)" stroke="#38bdf8" strokeWidth="1.5" />
                 <text x="340" y="40" textAnchor="middle" fill="#38bdf8" fontSize="11" fontWeight="700">Order Service (App ID: A)</text>
-                <text x="340" y="58" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="9">Sub-topology 0 isolated</text>
+                <text x="340" y="58" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">Sub-topology 0 isolated</text>
 
                 <path d="M 150 105 L 245 135" stroke="rgba(167,139,250,0.3)" strokeWidth="2" fill="none" />
                 <path d="M 150 105 L 245 135" stroke="#a78bfa" strokeWidth="2" strokeDasharray="6 4" className="interactive-diagram-flowing-path" fill="none" markerEnd="url(#runbook-arr-purple)" />
 
                 <rect x="250" y="105" width="180" height="60" rx="8" fill="rgba(167,139,250,0.12)" stroke="#a78bfa" strokeWidth="1.5" />
                 <text x="340" y="130" textAnchor="middle" fill="#a78bfa" fontSize="11" fontWeight="700">Payment Service (App ID: B)</text>
-                <text x="340" y="148" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="9">Sub-topology 0 isolated</text>
+                <text x="340" y="148" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">Sub-topology 0 isolated</text>
 
                 <rect x="490" y="60" width="160" height="60" rx="8" fill="rgba(52,211,153,0.12)" stroke="#34d399" strokeWidth="1.5" />
                 <text x="570" y="86" textAnchor="middle" fill="#34d399" fontSize="11" fontWeight="700">Zero Cross-Rebalances</text>
-                <text x="570" y="103" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="9.5">Independent lifecycles</text>
+                <text x="570" y="103" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">Independent lifecycles</text>
               </g>
             )}
 
@@ -247,21 +237,21 @@ export default function KafkaStreamsTopologyMigrationRunbookDiagram({ initialStr
               <g>
                 <rect x="40" y="60" width="120" height="60" rx="8" fill="rgba(248,113,113,0.12)" stroke="#f87171" strokeWidth="1.5" />
                 <text x="100" y="85" textAnchor="middle" fill="#f87171" fontSize="11" fontWeight="700">Slot 0: Dummy Stub</text>
-                <text x="100" y="102" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="9">filter(false) no-op</text>
+                <text x="100" y="102" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">filter(false) no-op</text>
 
                 <path d="M 160 90 L 245 90" stroke="rgba(52,211,153,0.3)" strokeWidth="2" fill="none" />
                 <path d="M 160 90 L 245 90" stroke="#34d399" strokeWidth="2" strokeDasharray="6 4" className="interactive-diagram-flowing-path" fill="none" markerEnd="url(#runbook-arr-green)" />
 
                 <rect x="250" y="60" width="160" height="60" rx="8" fill="rgba(52,211,153,0.12)" stroke="#34d399" strokeWidth="1.5" />
                 <text x="330" y="85" textAnchor="middle" fill="#34d399" fontSize="11" fontWeight="700">Slot 1: Active Topology</text>
-                <text x="330" y="102" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="9">Task 1_0 remains intact</text>
+                <text x="330" y="102" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">Task 1_0 remains intact</text>
 
                 <path d="M 410 90 L 495 90" stroke="rgba(167,139,250,0.3)" strokeWidth="2" fill="none" />
                 <path d="M 410 90 L 495 90" stroke="#a78bfa" strokeWidth="2" strokeDasharray="6 4" className="interactive-diagram-flowing-path" fill="none" markerEnd="url(#runbook-arr-purple)" />
 
                 <rect x="500" y="60" width="150" height="60" rx="8" fill="rgba(167,139,250,0.12)" stroke="#a78bfa" strokeWidth="1.5" />
                 <text x="575" y="85" textAnchor="middle" fill="#a78bfa" fontSize="11" fontWeight="700">Slot 2: New Sub-top</text>
-                <text x="575" y="102" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="9">Appended at tail</text>
+                <text x="575" y="102" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">Appended at tail</text>
               </g>
             )}
           </svg>

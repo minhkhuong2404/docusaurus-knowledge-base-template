@@ -6,6 +6,8 @@ sidebar_position: 14
 description: How correspondent banking works — Nostro/Vostro/Loro accounts, routing chains, SWIFT messaging, de-risking, and the role of correspondents in cross-border payments.
 tags: [banking, correspondent-banking, nostro, vostro, swift, cross-border, clearing]
 ---
+import InteractiveFlowDiagram from '@site/src/components/InteractiveFlowDiagram';
+
 
 # 🌍 Correspondent Banking
 
@@ -47,34 +49,19 @@ Or receives USD inflows from other banks which credit the Nostro.
 
 ### Simple Chain (1 correspondent)
 
-```
-Customer (AU) submits AUD → USD payment to US bank
-
-AU Debtor Bank
-  │ Holds USD Nostro at ANZ (NY branch)
-  │ MT103 → ANZ NY
-  ▼
-ANZ New York Branch
-  │ Holds USD Nostro at Bank of New York (BONY)
-  │ MT103 → BONY
-  ▼
-Bank of New York (Mellon)
-  │ Maintains direct relationships with most US banks
-  │ Routes to creditor bank
-  ▼
-US Creditor Bank
-  │ Credits customer account
-  ▼
-US Customer receives funds
-```
+<InteractiveFlowDiagram
+  title={"Simple Chain (1 correspondent)"}
+  variant={"hierarchy"}
+  nodes={[{"label":"Customer (AU) submits AUD","sub":"USD payment to US bank","detail":"Customer (AU) submits AUD → USD payment to US bank"},{"label":"AU Debtor Bank"},{"label":"Holds USD Nostro at ANZ","sub":"NY branch","detail":"Holds USD Nostro at ANZ (NY branch)","level":1},{"label":"MT103","sub":"ANZ NY","detail":"MT103 → ANZ NY","level":1},{"label":"ANZ New York Branch"},{"label":"Holds USD Nostro at Bank of New York","sub":"BONY","detail":"Holds USD Nostro at Bank of New York (BONY)","level":1},{"label":"MT103","sub":"BONY","detail":"MT103 → BONY","level":1},{"label":"Bank of New York","sub":"Mellon","detail":"Bank of New York (Mellon)"},{"label":"Maintains direct relationships with most US banks","detail":"Maintains direct relationships with most US banks · Additional stages: Routes to creditor bank · US Creditor Bank · Credits customer account · US Customer receives funds","level":1}]}
+/>
 
 ### Complex Chain (multi-hop)
 
-```
-Payment: AU → Brazil (BRL)
-
-AU Bank → HSBC (AU) [USD Nostro] → Citibank NY [USD] → Banco Bradesco (Brazil) → Customer BRL account
-```
+<InteractiveFlowDiagram
+  title={"Complex Chain (multi-hop)"}
+  variant={"flow"}
+  nodes={[{"label":"Payment: AU","sub":"Brazil (BRL)","detail":"Payment: AU → Brazil (BRL)"},{"label":"AU Bank","detail":"AU Bank → HSBC (AU) [USD Nostro] → Citibank NY [USD] → Banco Bradesco (Brazil) → Customer BRL account"},{"label":"HSBC (AU) [USD Nostro]","detail":"AU Bank → HSBC (AU) [USD Nostro] → Citibank NY [USD] → Banco Bradesco (Brazil) → Customer BRL account"},{"label":"Citibank NY [USD]","detail":"AU Bank → HSBC (AU) [USD Nostro] → Citibank NY [USD] → Banco Bradesco (Brazil) → Customer BRL account"},{"label":"Banco Bradesco (Brazil)","detail":"AU Bank → HSBC (AU) [USD Nostro] → Citibank NY [USD] → Banco Bradesco (Brazil) → Customer BRL account"},{"label":"Customer BRL account","detail":"AU Bank → HSBC (AU) [USD Nostro] → Citibank NY [USD] → Banco Bradesco (Brazil) → Customer BRL account"}]}
+/>
 
 Each intermediary takes a **correspondent fee** and applies its own compliance checks.
 

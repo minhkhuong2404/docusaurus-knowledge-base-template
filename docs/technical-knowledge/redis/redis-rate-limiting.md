@@ -70,7 +70,6 @@ For a comprehensive architectural guide detailing how each of these rate-limitin
 
 Each algorithm is a different strategy for how to *count* requests. They differ in how accurately they track traffic over time, how much memory they use, and how well they handle sudden bursts.
 
-
 ### Algorithm 1: Fixed Window Counter
 
 Divide time into fixed buckets (e.g., each minute). Count requests per bucket. Reset at the start of each new window.
@@ -1070,3 +1069,17 @@ Pro user:  can run a batch job in a burst, then continue at 10 req/sec
 - [Scaling Reads](../system-design/scaling-reads.md) — How rate limiting protects read caches from stampedes and dynamic hotspots
 - [Scaling Writes](../system-design/scaling-writes.md) — Implementing write pipelines backpressure and adaptive database rate limits
 - [Rate Limiting Algorithms](../system-design/rate-limiting-algorithms.md) — Conceptual mechanics and comparisons of all core algorithms
+
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [Redis Clustering, Replication & High Availability](/technical-knowledge/redis/redis-clustering-replication)
+- [Redis as Distributed Cache](/technical-knowledge/redis/redis-distributed-cache)
+- [Distributed Lock](/technical-knowledge/redis/redis-distributed-lock)
+- [Redis Eviction Policies](/technical-knowledge/redis/redis-eviction-policies)
+- [Redis: Overview & Architecture](/technical-knowledge/redis/redis-overview)
+- [Caching Strategies](/technical-knowledge/system-design/caching-strategies)
+- [Design a Distributed In-Memory Cache Like Redis](/technical-knowledge/system-design/problem-breakdowns/distributed-cache)

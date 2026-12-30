@@ -127,3 +127,12 @@ In **Kafka 4.0+ with KRaft mode** (ZooKeeper is removed):
 3. [RFC 7628 — SASL OAuth](https://datatracker.ietf.org/doc/html/rfc7628) — SASL/OAUTHBEARER specification
 4. [RFC 7519 — JWT](https://datatracker.ietf.org/doc/html/rfc7519) — OAuth access token standard
 5. [Strimzi OAuth 2.0 Documentation](https://strimzi.io/docs/operators/latest/overview.html#security-oauth2) — Kubernetes-native OAuth for Kafka
+
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [Kafka ACLs & Authorization Patterns](/technical-knowledge/kafka/advanced/kafka-security-acls)
+- [Kafka Security Best Practices](/technical-knowledge/kafka/advanced/kafka-security-best-practices)

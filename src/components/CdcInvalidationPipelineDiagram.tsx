@@ -80,37 +80,33 @@ export default function CdcInvalidationPipelineDiagram(): React.JSX.Element {
         <div className="interactive-diagram-svg-wrapper interactive-diagram-grid-bg">
           <svg viewBox="0 0 350 200" className="interactive-diagram-svg">
             <defs>
-              <marker id="cdc-arr" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
-                <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="rgba(148,163,184,0.3)" />
-              </marker>
-              <marker id="cdc-arr-color" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
-                <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill={current.color} />
-              </marker>
+              <marker id="cdc-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="rgba(148,163,184,0.3)" /></marker>
+              <marker id="cdc-arr-color" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill={current.color} /></marker>
             </defs>
 
             {/* Connecting paths */}
-            <path d="M 45 60 L 105 60" fill="none" stroke="rgba(148,163,184,0.2)" strokeWidth="1.5" markerEnd="url(#cdc-arr)" />
-            <path d="M 155 60 L 215 60" fill="none" stroke="rgba(148,163,184,0.2)" strokeWidth="1.5" markerEnd="url(#cdc-arr)" />
-            <path d="M 265 60 L 265 110 L 85 110 L 85 135" fill="none" stroke="rgba(148,163,184,0.2)" strokeWidth="1.5" markerEnd="url(#cdc-arr)" />
-            <path d="M 135 150 L 195 150" fill="none" stroke="rgba(148,163,184,0.2)" strokeWidth="1.5" markerEnd="url(#cdc-arr)" />
+            <path d="M 45 60 L 105 60" fill="none" stroke="rgba(148,163,184,0.2)" strokeWidth="1.5" markerEnd="url(#cdc-arr)"  className="interactive-diagram-flowing-path"/>
+            <path d="M 155 60 L 215 60" fill="none" stroke="rgba(148,163,184,0.2)" strokeWidth="1.5" markerEnd="url(#cdc-arr)"  className="interactive-diagram-flowing-path"/>
+            <path d="M 265 60 L 265 110 L 85 110 L 85 135" fill="none" stroke="rgba(148,163,184,0.2)" strokeWidth="1.5" markerEnd="url(#cdc-arr)"  className="interactive-diagram-flowing-path"/>
+            <path d="M 135 150 L 195 150" fill="none" stroke="rgba(148,163,184,0.2)" strokeWidth="1.5" markerEnd="url(#cdc-arr)"  className="interactive-diagram-flowing-path"/>
 
             {/* Stages circles/nodes */}
             {/* DB Commit */}
             <g onClick={() => setActiveStage('COMMIT')} style={{ cursor: 'pointer' }}>
               <rect x="15" y="40" width="30" height="40" rx="3" fill={activeStage === 'COMMIT' ? 'rgba(56,189,248,0.15)' : 'rgba(15,23,42,0.8)'} stroke="#38bdf8" strokeWidth={activeStage === 'COMMIT' ? '2' : '1'} />
-              <text x="30" y="63" textAnchor="middle" fill="#38bdf8" fontSize="8" fontWeight="bold">DB</text>
+              <text x="30" y="63" textAnchor="middle" fill="#38bdf8" fontSize="10.5" fontWeight="bold">DB</text>
             </g>
 
             {/* WAL */}
             <g onClick={() => setActiveStage('WAL')} style={{ cursor: 'pointer' }}>
               <rect x="110" y="40" width="45" height="40" rx="3" fill={activeStage === 'WAL' ? 'rgba(167,135,250,0.15)' : 'rgba(15,23,42,0.8)'} stroke="#a78bfa" strokeWidth={activeStage === 'WAL' ? '2' : '1'} />
-              <text x="132.5" y="63" textAnchor="middle" fill="#a78bfa" fontSize="8" fontWeight="bold">WAL</text>
+              <text x="132.5" y="63" textAnchor="middle" fill="#a78bfa" fontSize="10.5" fontWeight="bold">WAL</text>
             </g>
 
             {/* Debezium */}
             <g onClick={() => setActiveStage('DEBEZIUM')} style={{ cursor: 'pointer' }}>
               <rect x="220" y="40" width="45" height="40" rx="3" fill={activeStage === 'DEBEZIUM' ? 'rgba(251,191,36,0.15)' : 'rgba(15,23,42,0.8)'} stroke="#fbbf24" strokeWidth={activeStage === 'DEBEZIUM' ? '2' : '1'} />
-              <text x="242.5" y="63" textAnchor="middle" fill="#fbbf24" fontSize="8" fontWeight="bold">CDC</text>
+              <text x="242.5" y="63" textAnchor="middle" fill="#fbbf24" fontSize="10.5" fontWeight="bold">CDC</text>
             </g>
 
             {/* Kafka */}
@@ -130,9 +126,9 @@ export default function CdcInvalidationPipelineDiagram(): React.JSX.Element {
               <rect x="285" y="130" width="45" height="40" rx="3" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.15)" strokeWidth="1" />
               <text x="307.5" y="153" textAnchor="middle" fill="#94a3b8" fontSize="7.5">Redis</text>
             </g>
-            <path d="M 255 150 L 277 150" fill="none" stroke="rgba(148,163,184,0.3)" strokeWidth="1.2" markerEnd="url(#cdc-arr)" />
+            <path d="M 255 150 L 277 150" fill="none" stroke="rgba(148,163,184,0.3)" strokeWidth="1.2" markerEnd="url(#cdc-arr)"  className="interactive-diagram-flowing-path"/>
 
-            <text x="175" y="190" textAnchor="middle" fill="#475569" fontSize="8" fontStyle="italic">
+            <text x="175" y="190" textAnchor="middle" fill="#cbd5e1" fontSize="10.5" fontStyle="italic">
               💡 Click any pipeline node to view details.
             </text>
           </svg>

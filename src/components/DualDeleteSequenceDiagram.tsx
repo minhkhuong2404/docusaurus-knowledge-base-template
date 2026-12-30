@@ -62,12 +62,8 @@ export default function DualDeleteSequenceDiagram(): React.JSX.Element {
         <div className="interactive-diagram-svg-wrapper interactive-diagram-grid-bg">
           <svg viewBox="0 0 350 180" className="interactive-diagram-svg">
             <defs>
-              <marker id="dd-arr" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
-                <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="rgba(148,163,184,0.3)" />
-              </marker>
-              <marker id="dd-arr-color" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
-                <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill={step.type === 'EVT' ? '#fbbf24' : step.type === 'WRITE' ? '#ef4444' : '#38bdf8'} />
-              </marker>
+              <marker id="dd-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="rgba(148,163,184,0.3)" /></marker>
+              <marker id="dd-arr-color" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill={step.type === 'EVT' ? '#fbbf24' : step.type === 'WRITE' ? '#ef4444' : '#38bdf8'} /></marker>
             </defs>
 
             {/* Lifelines */}

@@ -16,6 +16,8 @@ tags:
   - dva-c02
   - domain-4
 ---
+import InteractiveFlowDiagram from '@site/src/components/InteractiveFlowDiagram';
+
 
 # Amazon CloudWatch
 
@@ -108,11 +110,11 @@ Reduce alert noise by combining multiple alarms.
 
 ### Log Groups and Log Streams
 
-```
-Log Group: /aws/lambda/my-function
-  └── Log Stream: 2024/01/15/[$LATEST]abc123...
-  └── Log Stream: 2024/01/15/[$LATEST]def456...
-```
+<InteractiveFlowDiagram
+  title={"Log Groups and Log Streams"}
+  variant={"hierarchy"}
+  nodes={[{"label":"Log Group: /aws/lambda/my-function"},{"label":"Log Stream: 2024/01/15/[$LATEST]abc123...","level":2},{"label":"Log Stream: 2024/01/15/[$LATEST]def456...","level":2}]}
+/>
 
 - **Log Group** = application / function (you define)
 - **Log Stream** = single instance / execution environment
@@ -154,13 +156,11 @@ filter @type = "REPORT"
 
 Create a CloudWatch Metric from log patterns:
 
-```
-Log: "[ERROR] Payment failed for order-456"
-           ↓ Metric Filter: "ERROR"
-CloudWatch Metric: ErrorCount (increments by 1)
-           ↓
-CloudWatch Alarm: ErrorCount > 5 per minute → SNS alert
-```
+<InteractiveFlowDiagram
+  title={"Metric Filters"}
+  variant={"flow"}
+  nodes={[{"label":"Log: \"[ERROR] Payment failed for order-456\""},{"label":"↓ Metric Filter: \"ERROR\""},{"label":"CloudWatch Metric: ErrorCount","sub":"increments by 1","detail":"CloudWatch Metric: ErrorCount (increments by 1)"},{"label":"CloudWatch Alarm: ErrorCount > 5 per minute","sub":"SNS alert","detail":"CloudWatch Alarm: ErrorCount > 5 per minute → SNS alert"}]}
+/>
 
 ---
 

@@ -56,12 +56,8 @@ export default function RetryCircuitBreakerInteractionDiagram() {
         <div className="interactive-diagram-svg-wrapper interactive-diagram-grid-bg">
           <svg viewBox="0 0 500 250" className="interactive-diagram">
             <defs>
-              <marker id="arr-blue" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto">
-                <path d="M0,0 L0,6 L6,3 z" fill="#38bdf8" />
-              </marker>
-              <marker id="arr-red" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto">
-                <path d="M0,0 L0,6 L6,3 z" fill="#f87171" />
-              </marker>
+              <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38bdf8" /></marker>
+              <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#f87171" /></marker>
             </defs>
 
             {/* Outer Box: Circuit Breaker */}
@@ -78,7 +74,7 @@ export default function RetryCircuitBreakerInteractionDiagram() {
             <text x="175" y="95" fill="#34d399" fontSize="10.5" fontWeight="bold">
               @Retry (Inner Layer)
             </text>
-            <text x="175" y="112" fill="#94a3b8" fontSize="8.5">
+            <text x="175" y="112" fill="#94a3b8" fontSize="10.5">
               Max Attempts: 3 | Backoff: Jitter
             </text>
 

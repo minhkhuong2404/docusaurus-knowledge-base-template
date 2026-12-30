@@ -54,12 +54,8 @@ export default function CdnEdgeOriginShieldDiagram(): React.JSX.Element {
         <div className="interactive-diagram-svg-wrapper interactive-diagram-grid-bg">
           <svg viewBox="0 0 350 200" className="interactive-diagram-svg">
             <defs>
-              <marker id="cdn-arr-arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
-                <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="rgba(148,163,184,0.3)" />
-              </marker>
-              <marker id="cdn-arr-red" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
-                <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#ef4444" />
-              </marker>
+              <marker id="cdn-arr-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="rgba(148,163,184,0.3)" /></marker>
+              <marker id="cdn-arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#ef4444" /></marker>
             </defs>
 
             {/* Clients */}
@@ -86,7 +82,7 @@ export default function CdnEdgeOriginShieldDiagram(): React.JSX.Element {
               <g>
                 {/* No Shield: Both edges hit the origin */}
                 <rect x="250" y="70" width="80" height="50" rx="5" fill="rgba(239,68,68,0.1)" stroke="#ef4444" strokeWidth="1.5" />
-                <text x="290" y="93" textAnchor="middle" fill="#ef4444" fontSize="8" fontWeight="bold">Origin Server</text>
+                <text x="290" y="93" textAnchor="middle" fill="#ef4444" fontSize="10.5" fontWeight="bold">Origin Server</text>
                 <text x="290" y="105" textAnchor="middle" fill="#cbd5e1" fontSize="6.5">2 queries hit DB</text>
 
                 {/* Paths directly to Origin */}
@@ -97,12 +93,12 @@ export default function CdnEdgeOriginShieldDiagram(): React.JSX.Element {
               <g>
                 {/* Origin Shield Layer */}
                 <rect x="185" y="70" width="60" height="55" rx="4" fill="rgba(56,189,248,0.1)" stroke="#38bdf8" strokeWidth="1.5" />
-                <text x="215" y="92" textAnchor="middle" fill="#38bdf8" fontSize="8" fontWeight="bold">Origin Shield</text>
+                <text x="215" y="92" textAnchor="middle" fill="#38bdf8" fontSize="10.5" fontWeight="bold">Origin Shield</text>
                 <text x="215" y="104" textAnchor="middle" fill="#cbd5e1" fontSize="6">Coalescing...</text>
 
                 {/* Origin Server */}
                 <rect x="275" y="80" width="60" height="35" rx="4" fill="rgba(52,211,153,0.06)" stroke="#34d399" strokeWidth="1.2" />
-                <text x="305" y="101" textAnchor="middle" fill="#34d399" fontSize="8" fontWeight="bold">Origin</text>
+                <text x="305" y="101" textAnchor="middle" fill="#34d399" fontSize="10.5" fontWeight="bold">Origin</text>
 
                 {/* Edges to Shield */}
                 <path d="M 160 55 L 182 80" fill="none" stroke="#38bdf8" strokeWidth="1.2" markerEnd="url(#cdn-arr-arrow)" />

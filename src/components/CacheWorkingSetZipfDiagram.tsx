@@ -139,9 +139,9 @@ export default function CacheWorkingSetZipfDiagram({ initialTab = 'zipf' }: { in
                     <line x1="40" y1="50" x2="380" y2="50" stroke="rgba(255,255,255,0.08)" strokeDasharray="3 3" />
                     <line x1="40" y1="85" x2="380" y2="85" stroke="rgba(255,255,255,0.08)" strokeDasharray="3 3" />
 
-                    <text x="35" y="18" fill="var(--ifm-color-content-secondary)" fontSize="9" textAnchor="end">100%</text>
-                    <text x="35" y="53" fill="var(--ifm-color-content-secondary)" fontSize="9" textAnchor="end">90%</text>
-                    <text x="35" y="88" fill="var(--ifm-color-content-secondary)" fontSize="9" textAnchor="end">80%</text>
+                    <text x="35" y="18" fill="var(--ifm-color-content-secondary)" fontSize="10.5" textAnchor="end">100%</text>
+                    <text x="35" y="53" fill="var(--ifm-color-content-secondary)" fontSize="10.5" textAnchor="end">90%</text>
+                    <text x="35" y="88" fill="var(--ifm-color-content-secondary)" fontSize="10.5" textAnchor="end">80%</text>
 
                     {/* Zipf Power Law Curve */}
                     <path
@@ -175,7 +175,7 @@ export default function CacheWorkingSetZipfDiagram({ initialTab = 'zipf' }: { in
                             x={coords[i].cx}
                             y="102"
                             fill={isSel ? d.color : 'var(--ifm-color-content-secondary)'}
-                            fontSize="9"
+                            fontSize="10.5"
                             textAnchor="middle"
                             fontWeight={isSel ? 700 : 400}
                           >
@@ -187,7 +187,7 @@ export default function CacheWorkingSetZipfDiagram({ initialTab = 'zipf' }: { in
 
                     {/* Efficiency Wall Marker */}
                     <line x1="300" y1="5" x2="300" y2="90" stroke="#f87171" strokeDasharray="2 2" strokeWidth="1.5" />
-                    <text x="302" y="10" fill="#f87171" fontSize="8" fontWeight="700">EFFICIENCY WALL</text>
+                    <text x="302" y="10" fill="#f87171" fontSize="10.5" fontWeight="700">EFFICIENCY WALL</text>
                   </svg>
                 </div>
               </div>
@@ -335,28 +335,28 @@ export default function CacheWorkingSetZipfDiagram({ initialTab = 'zipf' }: { in
                 {/* Middle Box: Active Working Set (8GB) */}
                 <rect x="80" y="70" width="440" height="95" rx="8" fill="#161b22" stroke="#fbbf24" strokeWidth="1.5" />
                 <text x="95" y="90" fill="#fbbf24" fontSize="11" fontWeight="700">ACTIVE WORKING SET (8 GB)</text>
-                <text x="95" y="104" fill="var(--ifm-color-content-secondary)" fontSize="9.5">Subset queried by 95% of concurrent active users at peak</text>
+                <text x="95" y="104" fill="var(--ifm-color-content-secondary)" fontSize="10.5">Subset queried by 95% of concurrent active users at peak</text>
 
                 {/* Inner Box: Cache RAM */}
                 {sizingScenario === 'optimal' && (
                   <g>
                     <rect x="120" y="112" width="360" height="42" rx="6" fill="#34d39918" stroke="#34d399" strokeWidth="2" />
                     <text x="135" y="132" fill="#34d399" fontSize="11" fontWeight="700">CACHE RAM CAPACITY: 10 GB</text>
-                    <text x="135" y="146" fill="#34d399" fontSize="9">Working Set fits cleanly in RAM • Eviction is dormant • Hit ratio ~99%</text>
+                    <text x="135" y="146" fill="#34d399" fontSize="10.5">Working Set fits cleanly in RAM • Eviction is dormant • Hit ratio ~99%</text>
                   </g>
                 )}
                 {sizingScenario === 'undersized' && (
                   <g>
                     <rect x="120" y="112" width="180" height="42" rx="6" fill="#f8717118" stroke="#f87171" strokeWidth="2" />
                     <text x="130" y="132" fill="#f87171" fontSize="11" fontWeight="700">CACHE RAM: 4 GB (TRUNCATED)</text>
-                    <text x="130" y="146" fill="#f87171" fontSize="9">Continuous eviction thrashing!</text>
+                    <text x="130" y="146" fill="#f87171" fontSize="10.5">Continuous eviction thrashing!</text>
                   </g>
                 )}
                 {sizingScenario === 'oversized' && (
                   <g>
                     <rect x="60" y="60" width="480" height="112" rx="6" fill="#fbbf2410" stroke="#fbbf24" strokeWidth="1.5" strokeDasharray="3 3" />
                     <text x="75" y="78" fill="#fbbf24" fontSize="10" fontWeight="700">CACHE RAM: 64 GB (OVERSIZED)</text>
-                    <text x="75" y="165" fill="#fbbf24" fontSize="9">Wasteful RAM holding zero-traffic cold data with no hit ratio gain</text>
+                    <text x="75" y="165" fill="#fbbf24" fontSize="10.5">Wasteful RAM holding zero-traffic cold data with no hit ratio gain</text>
                   </g>
                 )}
               </svg>

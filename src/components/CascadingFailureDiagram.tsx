@@ -71,15 +71,9 @@ export default function CascadingFailureDiagram() {
         <div className="interactive-diagram-svg-wrapper interactive-diagram-grid-bg">
           <svg viewBox="0 0 500 260" className="interactive-diagram">
             <defs>
-              <marker id="arr-blue" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto">
-                <path d="M0,0 L0,6 L6,3 z" fill="#38bdf8" />
-              </marker>
-              <marker id="arr-red" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto">
-                <path d="M0,0 L0,6 L6,3 z" fill="#f87171" />
-              </marker>
-              <marker id="arr-green" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto">
-                <path d="M0,0 L0,6 L6,3 z" fill="#34d399" />
-              </marker>
+              <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38bdf8" /></marker>
+              <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#f87171" /></marker>
+              <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#34d399" /></marker>
             </defs>
 
             {/* Order Service Box */}
@@ -108,7 +102,7 @@ export default function CascadingFailureDiagram() {
                   <rect x="50" y={yPos} width="160" height="20" rx="4"
                         fill={`${slotColor}18`} stroke={slotColor} strokeWidth="1"
                         style={{ transition: 'all 0.3s' }} />
-                  <text x="60" y={yPos + 14} fill={slotColor} fontSize="9.5" fontWeight="bold">
+                  <text x="60" y={yPos + 14} fill={slotColor} fontSize="10.5" fontWeight="bold">
                     T{idx}: {statusText}
                   </text>
                 </g>
@@ -122,21 +116,21 @@ export default function CascadingFailureDiagram() {
             <text x="395" y="115" textAnchor="middle" fill={!withCircuitBreaker ? '#f87171' : '#fbbf24'} fontSize="11.5" fontWeight="bold">
               Payment Service
             </text>
-            <text x="395" y="135" textAnchor="middle" fill={!withCircuitBreaker ? '#f87171' : '#fbbf24'} fontSize="9.5">
+            <text x="395" y="135" textAnchor="middle" fill={!withCircuitBreaker ? '#f87171' : '#fbbf24'} fontSize="10.5">
               {!withCircuitBreaker ? 'UNRESPONSIVE (Slow)' : 'DOWN (Tripped)'}
             </text>
 
             {/* Path Order -> Payment */}
             {!withCircuitBreaker ? (
               <g>
-                <path d="M 230 130 L 312 130" fill="none" stroke="#f87171" strokeWidth="2" strokeDasharray="4 4" markerEnd="url(#arr-red)" />
-                <text x="270" y="120" textAnchor="middle" fill="#f87171" fontSize="9" fontWeight="bold">30s Hang</text>
+                <path d="M 230 130 L 312 130" fill="none" stroke="#f87171" strokeWidth="2" strokeDasharray="4 4" markerEnd="url(#arr-red)"  className="interactive-diagram-flowing-path"/>
+                <text x="270" y="120" textAnchor="middle" fill="#f87171" fontSize="10.5" fontWeight="bold">30s Hang</text>
               </g>
             ) : (
               <g>
                 <path d="M 230 130 L 312 130" fill="none" stroke="#64748b" strokeWidth="1.5" strokeDasharray="3 3" />
                 <line x1="265" y1="120" x2="275" y2="140" stroke="#f87171" strokeWidth="2" />
-                <text x="270" y="112" textAnchor="middle" fill="#34d399" fontSize="9" fontWeight="bold">Intercepted (0ms)</text>
+                <text x="270" y="112" textAnchor="middle" fill="#34d399" fontSize="10.5" fontWeight="bold">Intercepted (0ms)</text>
               </g>
             )}
           </svg>

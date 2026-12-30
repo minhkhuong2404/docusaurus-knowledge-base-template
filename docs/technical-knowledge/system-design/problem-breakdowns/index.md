@@ -4,6 +4,8 @@ title: 🎯 System Design Interview Problem Breakdowns
 sidebar_label: 🎯 Master Breakdown Directory
 description: Master syllabus of 48 real-world System Design interview breakdowns engineered to Staff & Principal Architect standards.
 ---
+import InteractiveFlowDiagram from '@site/src/components/InteractiveFlowDiagram';
+
 
 # 🎯 System Design Interview Problem Breakdowns
 
@@ -23,26 +25,11 @@ Every breakdown is engineered through the lens of a **Staff / Principal Architec
 
 Mastering system design requires disciplined time management and active conversation leadership:
 
-```
-┌────────────────────────────────────────────────────────────────────────────────┐
-│                   45-MINUTE SYSTEM DESIGN TIMELINE BREAKDOWN                   │
-├──────────────┬─────────────────────────────┬───────────────────────────────────┤
-│ Minute 00-05 │ Scope & Requirements        │ Clarify functional requirements,  │
-│              │ (Clarification)             │ non-functional SLAs, and scale.   │
-├──────────────┼─────────────────────────────┼───────────────────────────────────┤
-│ Minute 05-10 │ High-Level Design           │ Core entities, REST/gRPC API, and │
-│              │ (The Backbone)              │ initial end-to-end block flow.    │
-├──────────────┼─────────────────────────────┼───────────────────────────────────┤
-│ Minute 10-30 │ Detailed Component Design   │ Deep dive into storage engines,   │
-│              │ (The Engine)                │ caching tiers, message brokers.   │
-├──────────────┼─────────────────────────────┼───────────────────────────────────┤
-│ Minute 30-40 │ Bottlenecks & Failure Modes │ Hotspots, split-brain, network    │
-│              │ (Staff-Level Depth)         │ partitions, backpressure, quorum. │
-├──────────────┼─────────────────────────────┼───────────────────────────────────┤
-│ Minute 40-45 │ Summary & Trade-Off Matrix  │ Honest pros/cons, metrics review, │
-│              │ (Wrap-Up)                   │ and candidate Q&A.                │
-└──────────────┴─────────────────────────────┴───────────────────────────────────┘
-```
+<InteractiveFlowDiagram
+  title={"The 45-Minute System Design Interview Blueprint"}
+  variant={"hierarchy"}
+  nodes={[{"label":"45-MINUTE SYSTEM DESIGN TIMELINE BREAKDOWN","level":3},{"label":"Minute 00-05 Scope & Requirements Clarify functional requirements,"},{"label":"(Clarification) non-functional SLAs, and scale.","level":3},{"label":"Minute 05-10 High-Level Design Core entities, REST/gRPC API, and"},{"label":"(The Backbone) initial end-to-end block flow.","level":3},{"label":"Minute 10-30 Detailed Component Design Deep dive into storage engines,"},{"label":"(The Engine) caching tiers, message brokers.","level":3},{"label":"Minute 30-40 Bottlenecks & Failure Modes Hotspots, split-brain, network"},{"label":"(Staff-Level Depth) partitions, backpressure, quorum.","detail":"(Staff-Level Depth) partitions, backpressure, quorum. · Additional stages: Minute 40-45 Summary & Trade-Off Matrix Honest pros/cons, metrics review, · (Wrap-Up) and candidate Q&A.","level":3}]}
+/>
 
 ---
 
@@ -134,24 +121,11 @@ The problems below are categorized by primary architectural challenge and ordere
 
 Keep these hardware and latency figures at your fingertips during capacity planning:
 
-```
-┌─────────────────────────────────────────────────────────────┐
-│               LATENCY NUMBERS EVERY ARCHITECT KNOWS         │
-├─────────────────────────────────────────┬───────────────────┤
-│ L1 cache reference                      │ 0.5 ns            │
-│ Branch mispredict                       │ 5 ns              │
-│ L2 cache reference                      │ 7 ns              │
-│ Mutex lock/unlock                       │ 25 ns             │
-│ Main memory reference                   │ 100 ns            │
-│ Compress 1K bytes with Zstandard        │ 2,000 ns (2 µs)   │
-│ Send 1K bytes over 10 Gbps network      │ 1,000 ns (1 µs)   │
-│ Read 1 MB sequentially from memory      │ 250,000 ns (250µs)│
-│ Round trip within same datacenter       │ 500,000 ns (0.5ms)│
-│ Read 1 MB sequentially from NVMe SSD    │ 1,000,000 ns (1ms)│
-│ Read 1 MB sequentially from Magnetic HDD│ 20,000,000 ns(20ms│
-│ Send packet CA to Netherlands & back    │ 150 ms            │
-└─────────────────────────────────────────┴───────────────────┘
-```
+<InteractiveFlowDiagram
+  title={"Fundamental Numbers Every Candidate Must Know"}
+  variant={"hierarchy"}
+  nodes={[{"label":"LATENCY NUMBERS EVERY ARCHITECT KNOWS","level":3},{"label":"L1 cache reference 0.5 ns"},{"label":"Branch mispredict 5 ns"},{"label":"L2 cache reference 7 ns"},{"label":"Mutex lock/unlock 25 ns"},{"label":"Main memory reference 100 ns"},{"label":"Compress 1K bytes with Zstandard 2,000 ns","sub":"2 µs","detail":"Compress 1K bytes with Zstandard 2,000 ns (2 µs)"},{"label":"Send 1K bytes over 10 Gbps network 1,000 ns","sub":"1 µs","detail":"Send 1K bytes over 10 Gbps network 1,000 ns (1 µs)"},{"label":"Read 1 MB sequentially from memory 250,000 ns","sub":"250µs","detail":"Read 1 MB sequentially from memory 250,000 ns (250µs) · Additional stages: Round trip within same datacenter 500,000 ns (0.5ms) · Read 1 MB sequentially from NVMe SSD 1,000,000 ns (1ms) · Read 1 MB sequentially from Magnetic HDD 20,000,000 ns(20ms · Send packet CA to Netherlands & back 150 ms"}]}
+/>
 
 ---
 

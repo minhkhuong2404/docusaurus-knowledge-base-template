@@ -275,21 +275,9 @@ export default function SystemDesignDeliveryFrameworkDiagram(): React.JSX.Elemen
         <svg viewBox="0 0 976 210" style={{ width: '100%', minWidth: '780px', height: 'auto', display: 'block' }}>
           <defs>
             {PHASES.map((phase) => (
-              <marker
-                key={phase.id}
-                id={`df-arrow-${phase.id}`}
-                markerWidth="8"
-                markerHeight="8"
-                refX="6"
-                refY="3"
-                orient="auto"
-              >
-                <path d="M0,0 L0,6 L8,3 z" fill={phase.color} />
-              </marker>
+              <marker key={phase.id} id={`df-arrow-${phase.id}`} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill={phase.color} /></marker>
             ))}
-            <marker id="df-arrow-Loop" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-              <path d="M0,0 L0,6 L8,3 z" fill="#fbbf24" />
-            </marker>
+            <marker id="df-arrow-Loop" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#fbbf24" /></marker>
           </defs>
 
           {/* Top Time Budget Track Bar */}
@@ -386,7 +374,7 @@ export default function SystemDesignDeliveryFrameworkDiagram(): React.JSX.Elemen
                   y={phase.y - 7}
                   textAnchor="middle"
                   fill={isSelected ? '#090b14' : phase.color}
-                  fontSize="9.5"
+                  fontSize="10.5"
                   fontWeight="700"
                 >
                   {phase.timeWindow} ({phase.minutes})

@@ -173,39 +173,9 @@ export default function JVMArchitectureDiagram(): React.JSX.Element {
               <feComposite in="SourceGraphic" in2="blur" operator="over" />
             </filter>
 
-            <marker
-              id="arrow-purple"
-              viewBox="0 0 10 10"
-              refX="6"
-              refY="5"
-              markerWidth="6"
-              markerHeight="6"
-              orient="auto-start-reverse"
-            >
-              <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#a855f7" />
-            </marker>
-            <marker
-              id="arrow-green"
-              viewBox="0 0 10 10"
-              refX="6"
-              refY="5"
-              markerWidth="6"
-              markerHeight="6"
-              orient="auto-start-reverse"
-            >
-              <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#4ade80" />
-            </marker>
-            <marker
-              id="arrow-gray"
-              viewBox="0 0 10 10"
-              refX="6"
-              refY="5"
-              markerWidth="6"
-              markerHeight="6"
-              orient="auto-start-reverse"
-            >
-              <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#2e354f" />
-            </marker>
+            <marker id="arrow-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#a855f7" /></marker>
+            <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#4ade80" /></marker>
+            <marker id="arrow-gray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2e354f" /></marker>
           </defs>
 
           {/* JVM Main Box */}
@@ -256,7 +226,7 @@ export default function JVMArchitectureDiagram(): React.JSX.Element {
             stroke="rgba(74, 222, 128, 0.2)"
             strokeWidth="1"
           />
-          <text x="310" y="112" className={styles.subgraphTitle} fill="#4ade80" fontSize="9" textAnchor="middle">
+          <text x="310" y="112" className={styles.subgraphTitle} fill="#4ade80" fontSize="10.5" textAnchor="middle">
             Shared (All Threads)
           </text>
 
@@ -312,7 +282,7 @@ export default function JVMArchitectureDiagram(): React.JSX.Element {
             stroke="rgba(45, 212, 191, 0.2)"
             strokeWidth="1"
           />
-          <text x="447" y="112" className={styles.subgraphTitle} fill="#2dd4bf" fontSize="9" textAnchor="middle">
+          <text x="447" y="112" className={styles.subgraphTitle} fill="#2dd4bf" fontSize="10.5" textAnchor="middle">
             Private (Per-Thread)
           </text>
 

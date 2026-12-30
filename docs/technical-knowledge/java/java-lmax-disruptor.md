@@ -6,6 +6,8 @@ sidebar_position: 8
 description: Comprehensive principal engineering guide to the LMAX Disruptor pattern, lock-free circular ring buffers, power-of-two bitwise indexing, sequence barriers, wait strategies, and sub-microsecond trading benchmarks.
 tags: [java, concurrency, disruptor, lmax, ringbuffer, ultra-low-latency, zero-gc, sequence-barrier]
 ---
+import InteractiveFlowDiagram from '@site/src/components/InteractiveFlowDiagram';
+
 
 # 🚀 LMAX Disruptor Architecture: Ultra-Low-Latency RingBuffer
 
@@ -25,25 +27,11 @@ Standard concurrent queues like `java.util.concurrent.ArrayBlockingQueue` suffer
 
 ## 2. Core Pillars of the Disruptor Architecture
 
-```
-                  ┌─────────────────────────────────────┐
-                  │          PRODUCER THREAD            │
-                  │   Claims Sequence: next()           │
-                  └──────────────────┬──────────────────┘
-                                     │
-                                     ▼ (Ring Buffer Claim)
-              ┌──────────────────────────────────────────────┐
-              │           CIRCULAR RING BUFFER               │
-              │  [Slot 0]  [Slot 1]  [Slot 2]  [Slot 3] ...   │
-              │  (Pre-allocated mutable event objects)       │
-              └──────────────────────┬───────────────────────┘
-                                     │
-                                     ▼ (Lock-Free Sequence Barrier)
-                  ┌─────────────────────────────────────┐
-                  │          CONSUMER THREAD            │
-                  │   Polls SequenceBarrier: waitFor()   │
-                  └─────────────────────────────────────┘
-```
+<InteractiveFlowDiagram
+  title={"Core Pillars of the Disruptor Architecture"}
+  variant={"hierarchy"}
+  nodes={[{"label":"PRODUCER THREAD","level":3},{"label":"Claims Sequence: next()","level":3},{"label":"(Ring Buffer Claim)","level":3},{"label":"CIRCULAR RING BUFFER","level":3},{"label":"[Slot 0] [Slot 1] [Slot 2] [Slot 3] ...","level":3},{"label":"(Pre-allocated mutable event objects)","level":3},{"label":"(Lock-Free Sequence Barrier)","level":3},{"label":"CONSUMER THREAD","level":3},{"label":"Polls SequenceBarrier: waitFor()","level":3}]}
+/>
 
 ### 1. Pre-Allocated Circular Ring Buffer (Zero GC)
 * The RingBuffer is an array of pre-instantiated event objects created at system initialization.

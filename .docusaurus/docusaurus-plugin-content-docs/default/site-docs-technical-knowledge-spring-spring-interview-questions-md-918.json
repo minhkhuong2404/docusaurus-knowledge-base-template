@@ -49,7 +49,7 @@
     "permalink": "/technical-knowledge/spring/spring-aop"
   },
   "next": {
-    "title": "Spring Security — Complete Guide",
-    "permalink": "/technical-knowledge/spring/spring-security"
+    "title": "IoC & Dependency Injection in Spring Boot — Explained From Zero",
+    "permalink": "/technical-knowledge/spring/spring-ioc-di-interview-questions"
   }
 }

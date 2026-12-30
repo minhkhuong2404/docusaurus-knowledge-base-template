@@ -64,9 +64,7 @@ export default function HorizontalPartitioningDiagram(): React.JSX.Element {
         <svg viewBox="0 0 680 200" className="interactive-diagram-svg">
           <defs>
             {SHARDS.map(s => (
-              <marker key={`arr-${s.id}`} id={`arr-shard-${s.id}`} viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-                <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill={s.color} />
-              </marker>
+              <marker key={`arr-${s.id}`} id={`arr-shard-${s.id}`} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill={s.color} /></marker>
             ))}
           </defs>
 
@@ -74,7 +72,7 @@ export default function HorizontalPartitioningDiagram(): React.JSX.Element {
           <g>
             <rect x="270" y="15" width="140" height="40" rx="6" fill="rgba(255, 255, 255, 0.03)" stroke="rgba(255, 255, 255, 0.3)" strokeWidth="1.5" />
             <text x="340" y="34" textAnchor="middle" fill="var(--ifm-color-content)" fontSize="11" fontWeight="800">Shard Router</text>
-            <text x="340" y="47" textAnchor="middle" fill="#38bdf8" fontSize="8" fontFamily="monospace">
+            <text x="340" y="47" textAnchor="middle" fill="#38bdf8" fontSize="10.5" fontFamily="monospace">
               {`Hash: ${selectedId} % 3 = ${targetShardId}`}
             </text>
           </g>
@@ -121,7 +119,7 @@ export default function HorizontalPartitioningDiagram(): React.JSX.Element {
                     strokeWidth="1.5"
                     style={{ transition: 'all 0.3s' }}
                   />
-                  <text x={s.x + s.w / 2} y={s.y + 24} textAnchor="middle" fill={isActive ? s.color : 'var(--ifm-color-content-secondary)'} fontSize="9.5" fontWeight="800">
+                  <text x={s.x + s.w / 2} y={s.y + 24} textAnchor="middle" fill={isActive ? s.color : 'var(--ifm-color-content-secondary)'} fontSize="10.5" fontWeight="800">
                     {s.name}
                   </text>
                   <text x={s.x + s.w / 2} y={s.y + 38} textAnchor="middle" fill="rgba(255,255,255,0.3)" fontSize="7.5">

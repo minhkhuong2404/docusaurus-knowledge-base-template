@@ -472,9 +472,7 @@ export default function TapToPayArchitectureDiagram(): React.JSX.Element {
             }}>
               <svg viewBox="0 0 760 170" width="100%" height="auto" style={{ display: 'block' }}>
                 <defs>
-                  <marker id="tap-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                    <path d="M 0 1 L 9 5 L 0 9 z" fill={phase.color} />
-                  </marker>
+                  <marker id="tap-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill={phase.color} /></marker>
                   <filter id="glowBallTap" x="-50%" y="-50%" width="200%" height="200%">
                     <feGaussianBlur in="SourceGraphic" stdDeviation="3" />
                   </filter>
@@ -644,12 +642,8 @@ export default function TapToPayArchitectureDiagram(): React.JSX.Element {
             }}>
               <svg viewBox="0 0 760 180" width="100%" height="auto" style={{ display: 'block' }}>
                 <defs>
-                  <marker id="rfid-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                    <path d="M 0 1 L 9 5 L 0 9 z" fill={device.color} />
-                  </marker>
-                  <marker id="rfid-backscatter-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                    <path d="M 0 1 L 9 5 L 0 9 z" fill="#f87171" />
-                  </marker>
+                  <marker id="rfid-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill={device.color} /></marker>
+                  <marker id="rfid-backscatter-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#f87171" /></marker>
                   <filter id="glowBallDevice" x="-50%" y="-50%" width="200%" height="200%">
                     <feGaussianBlur in="SourceGraphic" stdDeviation="2.5" />
                   </filter>
@@ -687,7 +681,7 @@ export default function TapToPayArchitectureDiagram(): React.JSX.Element {
                     <text x="382" y="89" textAnchor="middle" fill="#fff" fontSize="10" fontWeight="700">
                       B-Field Magnetic Induction
                     </text>
-                    <text x="382" y="125" textAnchor="middle" fill="#94a3b8" fontSize="9.5">
+                    <text x="382" y="125" textAnchor="middle" fill="#94a3b8" fontSize="10.5">
                       Mutual Inductance (1/r³ Falloff)
                     </text>
                   </g>
@@ -713,11 +707,11 @@ export default function TapToPayArchitectureDiagram(): React.JSX.Element {
                       markerEnd="url(#rfid-backscatter-arrow)"
                     />
                     <rect x="310" y="42" width="150" height="26" rx="5" fill="#0c0e17" stroke="#34d399" strokeWidth="1" />
-                    <text x="385" y="59" textAnchor="middle" fill="#34d399" fontSize="9.5" fontWeight="700">
+                    <text x="385" y="59" textAnchor="middle" fill="#34d399" fontSize="10.5" fontWeight="700">
                       Forward RF Wave (915 MHz)
                     </text>
                     <rect x="310" y="112" width="150" height="26" rx="5" fill="#0c0e17" stroke="#f87171" strokeWidth="1" />
-                    <text x="385" y="129" textAnchor="middle" fill="#f87171" fontSize="9.5" fontWeight="700">
+                    <text x="385" y="129" textAnchor="middle" fill="#f87171" fontSize="10.5" fontWeight="700">
                       Reflected RF Backscatter
                     </text>
                   </g>
@@ -738,7 +732,7 @@ export default function TapToPayArchitectureDiagram(): React.JSX.Element {
                     <text x="380" y="36" textAnchor="middle" fill="#f87171" fontSize="10" fontWeight="700">
                       Swirling Eddy Currents (I²R Heat)
                     </text>
-                    <text x="380" y="150" textAnchor="middle" fill="#fbbf24" fontSize="9.5">
+                    <text x="380" y="150" textAnchor="middle" fill="#fbbf24" fontSize="10.5">
                       Massive 3,000W Flux (Zero Data Bits)
                     </text>
                   </g>
@@ -763,7 +757,7 @@ export default function TapToPayArchitectureDiagram(): React.JSX.Element {
                     <text x="467" y="87" textAnchor="middle" fill="#2dd4bf" fontSize="10" fontWeight="700">
                       Flux Φ = 0
                     </text>
-                    <text x="467" y="115" textAnchor="middle" fill="#94a3b8" fontSize="9">
+                    <text x="467" y="115" textAnchor="middle" fill="#94a3b8" fontSize="10.5">
                       0 Volts Induced (Card Dormant)
                     </text>
                   </g>

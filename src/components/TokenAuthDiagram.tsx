@@ -37,9 +37,7 @@ export default function TokenAuthDiagram(): React.JSX.Element {
       <div className="interactive-diagram-svg-wrapper interactive-diagram-grid-bg">
         <svg viewBox="0 0 680 180" className="interactive-diagram-svg">
           <defs>
-            <marker id="tok-arr" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto">
-              <path d="M 0 2 L 8 5 L 0 8 z" fill="#38bdf8" />
-            </marker>
+            <marker id="tok-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38bdf8" /></marker>
           </defs>
 
           {/* Nodes */}
@@ -55,13 +53,13 @@ export default function TokenAuthDiagram(): React.JSX.Element {
 
           {/* Dynamic flow overlays */}
           {activeStep === 0 && (
-            <path d="M 210 80 L 470 80" fill="none" stroke="#38bdf8" strokeWidth="2" markerEnd="url(#tok-arr)" />
+            <path d="M 210 80 L 470 80" fill="none" stroke="#38bdf8" strokeWidth="2" markerEnd="url(#tok-arr)"  className="interactive-diagram-flowing-path"/>
           )}
           {activeStep === 1 && (
-            <path d="M 470 100 L 210 100" fill="none" stroke="#4ade80" strokeWidth="2.5" markerEnd="url(#tok-arr)" />
+            <path d="M 470 100 L 210 100" fill="none" stroke="#4ade80" strokeWidth="2.5" markerEnd="url(#tok-arr)"  className="interactive-diagram-flowing-path"/>
           )}
           {activeStep === 2 && (
-            <path d="M 210 80 L 470 80" fill="none" stroke="#38bdf8" strokeWidth="2.5" markerEnd="url(#tok-arr)" />
+            <path d="M 210 80 L 470 80" fill="none" stroke="#38bdf8" strokeWidth="2.5" markerEnd="url(#tok-arr)"  className="interactive-diagram-flowing-path"/>
           )}
           {activeStep === 3 && (
             <>

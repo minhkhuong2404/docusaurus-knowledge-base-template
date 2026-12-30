@@ -79,12 +79,8 @@ export default function SessionPersistenceDiagram() {
           <div className="interactive-diagram-svg-wrapper interactive-diagram-grid-bg">
             <svg viewBox="0 0 500 280" className="interactive-diagram">
               <defs>
-                <marker id="arr-blue" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto">
-                  <path d="M0,0 L0,6 L6,3 z" fill="#38bdf8" />
-                </marker>
-                <marker id="arr-gray" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto">
-                  <path d="M0,0 L0,6 L6,3 z" fill="#64748b" />
-                </marker>
+                <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38bdf8" /></marker>
+                <marker id="arr-gray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#64748b" /></marker>
               </defs>
 
               {/* Client Alice */}
@@ -109,14 +105,14 @@ export default function SessionPersistenceDiagram() {
                     stroke={serverAHealthy ? '#38bdf8' : '#f87171'} 
                     strokeWidth="1.5" style={{ transition: 'all 0.3s' }} />
               <text x="400" y="62" textAnchor="middle" fill={serverAHealthy ? '#38bdf8' : '#f87171'} fontSize="11.5" fontWeight="bold">Server A</text>
-              <text x="400" y="78" textAnchor="middle" fill={serverAHealthy ? '#38bdf8' : '#f87171'} fontSize="8.5">
+              <text x="400" y="78" textAnchor="middle" fill={serverAHealthy ? '#38bdf8' : '#f87171'} fontSize="10.5">
                 {serverAHealthy ? 'Active (Session: Alice)' : 'OFFLINE'}
               </text>
 
               {/* Server B */}
               <rect x="340" y="175" width="120" height="55" rx="8" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.15)" strokeWidth="1.5" />
               <text x="400" y="197" textAnchor="middle" fill="#94a3b8" fontSize="11.5" fontWeight="bold">Server B</text>
-              <text x="400" y="213" textAnchor="middle" fill="#64748b" fontSize="8.5">
+              <text x="400" y="213" textAnchor="middle" fill="#94a3b8" fontSize="10.5">
                 {!serverAHealthy ? 'Active (No Alice Session)' : 'Active (Session: Empty)'}
               </text>
 
@@ -194,15 +190,9 @@ export default function SessionPersistenceDiagram() {
           <div className="interactive-diagram-svg-wrapper interactive-diagram-grid-bg">
             <svg viewBox="0 0 500 280" className="interactive-diagram">
               <defs>
-                <marker id="arr-blue" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto">
-                  <path d="M0,0 L0,6 L6,3 z" fill="#38bdf8" />
-                </marker>
-                <marker id="arr-green" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto">
-                  <path d="M0,0 L0,6 L6,3 z" fill="#34d399" />
-                </marker>
-                <marker id="arr-gray" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto">
-                  <path d="M0,0 L0,6 L6,3 z" fill="#64748b" />
-                </marker>
+                <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38bdf8" /></marker>
+                <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#34d399" /></marker>
+                <marker id="arr-gray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#64748b" /></marker>
               </defs>
 
               {/* Client Alice */}
@@ -226,21 +216,21 @@ export default function SessionPersistenceDiagram() {
                     stroke={statelessServerAHealthy ? '#34d399' : '#f87171'} 
                     strokeWidth="1.5" style={{ transition: 'all 0.3s' }} />
               <text x="400" y="42" textAnchor="middle" fill={statelessServerAHealthy ? '#34d399' : '#f87171'} fontSize="11" fontWeight="bold">Server A</text>
-              <text x="400" y="56" textAnchor="middle" fill={statelessServerAHealthy ? '#34d399' : '#f87171'} fontSize="8" style={{ opacity: 0.8 }}>
+              <text x="400" y="56" textAnchor="middle" fill={statelessServerAHealthy ? '#34d399' : '#f87171'} fontSize="10.5" style={{ opacity: 0.8 }}>
                 {statelessServerAHealthy ? 'Stateless (No Session Memory)' : 'OFFLINE'}
               </text>
 
               {/* Server B */}
               <rect x="340" y="120" width="120" height="50" rx="8" fill="#34d39918" stroke="#34d399" strokeWidth="1.5" />
               <text x="400" y="142" textAnchor="middle" fill="#34d399" fontSize="11" fontWeight="bold">Server B</text>
-              <text x="400" y="156" textAnchor="middle" fill="#34d399" fontSize="8" style={{ opacity: 0.8 }}>
+              <text x="400" y="156" textAnchor="middle" fill="#34d399" fontSize="10.5" style={{ opacity: 0.8 }}>
                 Stateless (No Session Memory)
               </text>
 
               {/* Redis Session Store */}
               <rect x="230" y="210" width="180" height="50" rx="8" fill="#f472b618" stroke="#f472b6" strokeWidth="1.5" />
               <text x="320" y="232" textAnchor="middle" fill="#f472b6" fontSize="11.5" fontWeight="bold">Redis Shared Session Cache</text>
-              <text x="320" y="246" textAnchor="middle" fill="#f472b6" fontSize="8.5">Stores: Alice Session token</text>
+              <text x="320" y="246" textAnchor="middle" fill="#f472b6" fontSize="10.5">Stores: Alice Session token</text>
 
               {/* LB -> Server A Path */}
               <path id="path-sl-a" d="M 260 90 L 332 55" fill="none" 

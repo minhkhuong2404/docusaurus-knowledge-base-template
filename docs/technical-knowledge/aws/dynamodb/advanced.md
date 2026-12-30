@@ -17,6 +17,8 @@ tags:
   - dva-c02
   - domain-1
 ---
+import InteractiveFlowDiagram from '@site/src/components/InteractiveFlowDiagram';
+
 
 # DynamoDB Advanced
 
@@ -183,15 +185,11 @@ dynamoDbClient.updateItem(UpdateItemRequest.builder()
 
 ### Architecture
 
-```
-DynamoDB Table (source of truth)
-    ↓ item-level changes (INSERT, MODIFY, REMOVE)
-DynamoDB Stream (ordered log, 24h retention)
-    ↓ Event Source Mapping
-Lambda Function (consumer)
-    ↓ processes changes
-OpenSearch / S3 / SNS / Another DynamoDB Table
-```
+<InteractiveFlowDiagram
+  title={"Architecture"}
+  variant={"flow"}
+  nodes={[{"label":"DynamoDB Table","sub":"source of truth","detail":"DynamoDB Table (source of truth)"},{"label":"↓ item-level changes","sub":"INSERT, MODIFY, REMOVE","detail":"↓ item-level changes (INSERT, MODIFY, REMOVE)"},{"label":"DynamoDB Stream","sub":"ordered log, 24h retention","detail":"DynamoDB Stream (ordered log, 24h retention)"},{"label":"↓ Event Source Mapping"},{"label":"Lambda Function","sub":"consumer","detail":"Lambda Function (consumer)"},{"label":"↓ processes changes"},{"label":"OpenSearch / S3 / SNS / Another DynamoDB Table"}]}
+/>
 
 ### Stream Processing with Error Handling
 
@@ -315,15 +313,11 @@ dynamoDbClient.transactWriteItems(TransactWriteItemsRequest.builder()
 
 ### DAX Architecture
 
-```
-Application → DAX Cluster (in VPC) → DynamoDB Table
-                  ↓ cache miss
-              DynamoDB Table
-              
-Write path:  App → DAX → DynamoDB (write-through)
-Read path:   App → DAX cache hit → return immediately
-             App → DAX cache miss → DynamoDB → cache result → return
-```
+<InteractiveFlowDiagram
+  title={"DAX Architecture"}
+  variant={"flow"}
+  nodes={[{"label":"Application","sub":"DAX Cluster (in VPC) → DynamoDB Table","detail":"Application → DAX Cluster (in VPC) → DynamoDB Table"},{"label":"↓ cache miss"},{"label":"DynamoDB Table"},{"label":"Write path: App","sub":"DAX → DynamoDB (write-through)","detail":"Write path: App → DAX → DynamoDB (write-through)"},{"label":"Read path: App","sub":"DAX cache hit → return immediately","detail":"Read path: App → DAX cache hit → return immediately"},{"label":"App","sub":"DAX cache miss → DynamoDB → cache result → return","detail":"App → DAX cache miss → DynamoDB → cache result → return"}]}
+/>
 
 ### DAX Caches
 

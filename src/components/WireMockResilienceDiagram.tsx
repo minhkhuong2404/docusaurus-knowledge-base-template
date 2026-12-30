@@ -64,15 +64,9 @@ export default function WireMockResilienceDiagram({ initialTab = 'pipeline' }: {
         <div className="interactive-diagram-svg-wrapper interactive-diagram-grid-bg" style={{ borderRadius: '10px', overflow: 'hidden', marginBottom: '16px' }}>
           <svg viewBox="0 0 820 180" style={{ width: '100%', height: 'auto', display: 'block' }}>
             <defs>
-              <marker id="wm-arrow-amber" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
-                <path d="M 0 0 L 8 4 L 0 8 Z" fill="#fbbf24" />
-              </marker>
-              <marker id="wm-arrow-green" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
-                <path d="M 0 0 L 8 4 L 0 8 Z" fill="#34d399" />
-              </marker>
-              <marker id="wm-arrow-red" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
-                <path d="M 0 0 L 8 4 L 0 8 Z" fill="#f87171" />
-              </marker>
+              <marker id="wm-arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#fbbf24" /></marker>
+              <marker id="wm-arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#34d399" /></marker>
+              <marker id="wm-arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#f87171" /></marker>
             </defs>
 
             {activeTab !== 'vs' && (
@@ -80,35 +74,35 @@ export default function WireMockResilienceDiagram({ initialTab = 'pipeline' }: {
                 {/* 1. App Under Test */}
                 <rect x="0" y="30" width="180" height="90" rx="8" fill="rgba(56, 189, 248, 0.12)" stroke="#38bdf8" strokeWidth="1.5" />
                 <text x="15" y="55" fill="#38bdf8" fontSize="11" fontWeight="700">1. Spring Boot App</text>
-                <text x="15" y="75" fill="#e2e8f0" fontSize="9">RestTemplate / WebClient</text>
-                <text x="15" y="95" fill="#93c5fd" fontSize="8">Target: localhost:8089</text>
+                <text x="15" y="75" fill="#e2e8f0" fontSize="10.5">RestTemplate / WebClient</text>
+                <text x="15" y="95" fill="#93c5fd" fontSize="10.5">Target: localhost:8089</text>
                 <text x="15" y="108" fill="#94a3b8" fontSize="7.5">Real HTTP Network Socket</text>
 
                 {/* Flow to WireMock */}
                 <path d="M 185 75 L 255 75" fill="none" stroke="#fbbf24" strokeWidth="2" markerEnd="url(#wm-arrow-amber)" className="interactive-diagram-flowing-path" />
-                <text x="190" y="65" fill="#fbbf24" fontSize="8" fontWeight="700">HTTP POST</text>
+                <text x="190" y="65" fill="#fbbf24" fontSize="10.5" fontWeight="700">HTTP POST</text>
 
                 {/* 2. WireMock HTTP Server Boundary */}
                 <rect x="260" y="10" width="310" height="135" rx="8" fill="rgba(15, 23, 42, 0.85)" stroke="#fbbf24" strokeWidth="1.5" />
                 <text x="275" y="34" fill="#fbbf24" fontSize="11" fontWeight="700">2. WireMock Server (:8089)</text>
 
                 <rect x="275" y="46" width="280" height="36" rx="4" fill="rgba(251, 191, 36, 0.15)" stroke="#fbbf24" />
-                <text x="285" y="68" fill="#ffffff" fontSize="9" fontWeight="700">URL / Header / Body Matcher</text>
+                <text x="285" y="68" fill="#ffffff" fontSize="10.5" fontWeight="700">URL / Header / Body Matcher</text>
 
                 <rect x="275" y="92" width="280" height="42" rx="4" fill="rgba(52, 211, 153, 0.15)" stroke="#34d399" />
-                <text x="285" y="110" fill="#34d399" fontSize="9" fontWeight="700">Stub Response & Scenario State</text>
+                <text x="285" y="110" fill="#34d399" fontSize="10.5" fontWeight="700">Stub Response & Scenario State</text>
                 <text x="285" y="124" fill="#86efac" fontSize="7.5">Dynamic templating & latency simulation</text>
 
                 {/* Response Flow */}
                 <path d="M 575 75 L 645 75" fill="none" stroke="#34d399" strokeWidth="2" markerEnd="url(#wm-arrow-green)" className="interactive-diagram-flowing-path" />
-                <text x="580" y="65" fill="#34d399" fontSize="8" fontWeight="700">HTTP Response</text>
+                <text x="580" y="65" fill="#34d399" fontSize="10.5" fontWeight="700">HTTP Response</text>
 
                 {/* 3. Verification */}
                 <rect x="650" y="30" width="140" height="90" rx="8" fill="rgba(52, 211, 153, 0.12)" stroke="#34d399" strokeWidth="1.5" />
                 <text x="662" y="55" fill="#34d399" fontSize="11" fontWeight="700">3. Verification</text>
-                <text x="662" y="75" fill="#e2e8f0" fontSize="8.5">verify(postRequestedFor)</text>
-                <text x="662" y="95" fill="#86efac" fontSize="8">• Count: times(1)</text>
-                <text x="662" y="108" fill="#86efac" fontSize="8">• Header assertions</text>
+                <text x="662" y="75" fill="#e2e8f0" fontSize="10.5">verify(postRequestedFor)</text>
+                <text x="662" y="95" fill="#86efac" fontSize="10.5">• Count: times(1)</text>
+                <text x="662" y="108" fill="#86efac" fontSize="10.5">• Header assertions</text>
               </g>
             )}
 
@@ -116,15 +110,15 @@ export default function WireMockResilienceDiagram({ initialTab = 'pipeline' }: {
               <g transform="translate(15, 20)">
                 <rect x="0" y="15" width="370" height="125" rx="8" fill="rgba(56, 189, 248, 0.1)" stroke="#38bdf8" strokeWidth="1.5" />
                 <text x="20" y="40" fill="#38bdf8" fontSize="12" fontWeight="700">Mockito (In-Memory Java Proxy)</text>
-                <text x="20" y="65" fill="#e2e8f0" fontSize="9">• Stubs Java method calls in JVM memory</text>
-                <text x="20" y="85" fill="#e2e8f0" fontSize="9">• 0% network socket / serialization testing</text>
-                <text x="20" y="105" fill="#93c5fd" fontSize="8.5">• ⚡ Runs in milliseconds (Best for Unit Tests)</text>
+                <text x="20" y="65" fill="#e2e8f0" fontSize="10.5">• Stubs Java method calls in JVM memory</text>
+                <text x="20" y="85" fill="#e2e8f0" fontSize="10.5">• 0% network socket / serialization testing</text>
+                <text x="20" y="105" fill="#93c5fd" fontSize="10.5">• ⚡ Runs in milliseconds (Best for Unit Tests)</text>
 
                 <rect x="410" y="15" width="370" height="125" rx="8" fill="rgba(251, 191, 36, 0.1)" stroke="#fbbf24" strokeWidth="1.5" />
                 <text x="430" y="40" fill="#fbbf24" fontSize="12" fontWeight="700">WireMock (Real HTTP Server)</text>
-                <text x="430" y="65" fill="#e2e8f0" fontSize="9">• Spawns real local HTTP socket on port</text>
-                <text x="430" y="85" fill="#e2e8f0" fontSize="9">• Validates JSON serialization, headers, status codes</text>
-                <text x="430" y="105" fill="#fef08a" fontSize="8.5">• 🐢 Runs in seconds (Best for Integration Tests)</text>
+                <text x="430" y="65" fill="#e2e8f0" fontSize="10.5">• Spawns real local HTTP socket on port</text>
+                <text x="430" y="85" fill="#e2e8f0" fontSize="10.5">• Validates JSON serialization, headers, status codes</text>
+                <text x="430" y="105" fill="#fef08a" fontSize="10.5">• 🐢 Runs in seconds (Best for Integration Tests)</text>
               </g>
             )}
           </svg>

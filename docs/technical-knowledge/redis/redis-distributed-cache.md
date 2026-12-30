@@ -403,3 +403,17 @@ Redis PUBLISH cache:invalidate "product:123"
 
 ### Q: What cache metrics matter most in senior reviews?
 **A:** Hit ratio by key family, fill latency, eviction rate, and downstream protection during miss spikes.
+
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [Redis Clustering, Replication & High Availability](/technical-knowledge/redis/redis-clustering-replication)
+- [Distributed Lock](/technical-knowledge/redis/redis-distributed-lock)
+- [Redis Eviction Policies](/technical-knowledge/redis/redis-eviction-policies)
+- [Redis: Overview & Architecture](/technical-knowledge/redis/redis-overview)
+- [Rate Limiting](/technical-knowledge/redis/redis-rate-limiting)
+- [Caching Strategies](/technical-knowledge/system-design/caching-strategies)
+- [Design a Distributed In-Memory Cache Like Redis](/technical-knowledge/system-design/problem-breakdowns/distributed-cache)

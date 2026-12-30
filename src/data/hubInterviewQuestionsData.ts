@@ -1,7 +1,7 @@
 export interface InterviewQuestion {
   id: string;
   category: 'Core Java' | 'Spring Boot' | 'Database / JPA' | 'Concurrency & JVM' | 'Testing & QA' | 'Hạ Tầng & Security' | 'Hệ Thống & Tải Cao' | 'Kỹ Năng & Live Coding';
-  level: 'Intern' | 'Fresher' | 'Junior';
+  level: 'Intern' | 'Fresher' | 'Junior' | 'Middle';
   question: string;
   shortAnswer: string;
   seniorDeepDive: string;
@@ -892,6 +892,644 @@ export const INTERVIEW_QUESTIONS: InterviewQuestion[] = [
     shortAnswer: 'Quy trình 5 bước khắc phục sự cố có trách nhiệm: 1. Giữ bình tĩnh và Dừng ngay hành động gây hại (Stop the bleeding); 2. Thông báo ngay lập tức cho Team Lead / Senior trực tiếp, nêu rõ: Chuyện gì vừa xảy ra, phạm vi ảnh hưởng và trạng thái hiện tại (Tuyệt đối không giấu lỗi); 3. Phối hợp Revert code hoặc khôi phục dữ liệu từ bản sao lưu gần nhất; 4. Điều tra nguyên nhân gốc rễ (Root Cause Analysis - RCA); 5. Tham gia buổi họp Blameless Post-mortem và đề xuất giải pháp phòng ngừa (thêm Unit Test, chặn quyền script trên môi trường chung).',
     seniorDeepDive: 'Trong văn hóa kỹ thuật hiện đại (như Google, Netflix): Con người luôn có thể phạm sai lầm. Nếu một người mới có thể vô tình xóa nhầm Database hay đẩy code chết lên Staging, lỗi 80% thuộc về quy trình và hệ thống phòng vệ (thiếu CI/CD lint, cấp thừa quyền tài khoản, thiếu môi trường sandbox an toàn). Điểm mấu chốt khi phỏng vấn là chứng minh bạn là người trung thực, dám nhận trách nhiệm (Accountability) và học hỏi sâu sắc từ sự cố.',
     trapWarning: 'Cấm kỵ tuyệt đối: Im lặng xóa log hoặc âm thầm tìm cách lấp liếm để không ai biết. Trong hệ thống doanh nghiệp có đầy đủ Audit Log và Git history, hành động giấu lỗi sẽ khiến bạn mất hoàn toàn uy tín và có thể bị chấm dứt hợp đồng thử việc ngay lập tức.'
+  },
+
+  // ========================================================
+  // PHẦN BỔ SUNG: CÂU HỎI "TRÚNG TỦ" THỰC CHIẾN HIỆN ĐẠI (CÂU 96 - 110)
+  // ========================================================
+  {
+    id: 'q-96',
+    category: 'Concurrency & JVM',
+    level: 'Junior',
+    question: 'Java 21 Virtual Threads (Project Loom) khác Platform Threads như thế nào? Hiện tượng Carrier Thread Pinning là gì?',
+    shortAnswer: 'Platform Thread ánh xạ 1-1 với OS Thread (nặng ~1MB stack, chỉ tạo được vài ngàn luồng). Virtual Thread là luồng siêu nhẹ do JVM quản lý (ánh xạ M:N lên vài Carrier OS Threads), tự động unmount khi gặp blocking I/O nên có thể chạy hàng trăm ngàn đến hàng triệu tác vụ đồng thời.',
+    seniorDeepDive: 'Khi một Virtual Thread thực thi mã bên trong khối `synchronized` (hoặc gọi JNI native method) rồi gặp blocking I/O (như gọi DB/HTTP), nó bị ghim cứng (pinned) vào Carrier OS Thread và không thể unmount (trên Java 21–23). Điều này làm tê liệt Carrier Pool. Giải pháp: thay `synchronized` bao quanh I/O bằng `ReentrantLock` (và nâng cấp JDK 24+ với JEP 491 đã giải quyết triệt để pinning).',
+    trapWarning: 'Phỏng vấn viên sẽ hỏi: "Vậy có nên dùng Virtual Threads cho tác vụ CPU-bound nặng (như nén video, tính toán ma trận) không?" ➔ KHÔNG! Virtual Threads chỉ tối ưu cho I/O-bound concurrency; với CPU-bound nó không nhanh hơn Platform Thread vì số nhân CPU vật lý không đổi.'
+  },
+  {
+    id: 'q-97',
+    category: 'Spring Boot',
+    level: 'Fresher',
+    question: 'Tại sao gọi một method có @Transactional từ một method khác TRONG CÙNG MỘT CLASS lại không có tác dụng (Self-Invocation Trap)?',
+    shortAnswer: 'Spring quản lý @Transactional thông qua cơ chế AOP Proxy (JDK Dynamic Proxy hoặc CGLIB). Khi gọi từ bên ngoài, lời gọi đi qua Proxy nên Transaction được mở. Nhưng khi gọi nội bộ `this.saveOrder()` trong cùng class, lời gọi đi thẳng vào object gốc (bỏ qua hoàn toàn lớp Proxy) nên Transaction KHÔNG BAO GIỜ được khởi tạo!',
+    seniorDeepDive: 'Ngoài ra, `@Transactional` cũng vô hiệu hóa với method `private`, `final`, hoặc `static` (vì CGLIB không thể override các method này để tạo proxy subclass). Cách xử lý chuẩn kiến trúc nhất là tách method cần transaction sang một `@Service` bean riêng biệt (tuân thủ SRP) thay vì tự inject chính mình.',
+    trapWarning: 'Bẫy kép: Phỏng vấn viên thường hỏi tiếp "Mặc định @Transactional rollback khi gặp Checked Exception không?" ➔ KHÔNG! Mặc định Spring chỉ rollback khi gặp Unchecked Exception (`RuntimeException` và `Error`). Muốn rollback cả Checked Exception bắt buộc phải khai báo `@Transactional(rollbackFor = Exception.class)`.'
+  },
+  {
+    id: 'q-98',
+    category: 'Database / JPA',
+    level: 'Junior',
+    question: 'Cấu hình HikariCP Connection Pool bao nhiêu connection là tối ưu? Tại sao đặt maximumPoolSize = 200 lại thường làm hệ thống CHẬM HƠN?',
+    shortAnswer: 'Công thức vàng từ chính đội ngũ HikariCP: `connections = (core_count * 2) + effective_spindle_count`. Với DB server 8 CPU cores dùng SSD, chỉ khoảng 16–20 connections là tối ưu. Đặt 200 connections gây ra bão OS Context Switching và tranh chấp lock dữ dội bên trong Database Engine, khiến throughput sụt giảm nghiêm trọng.',
+    seniorDeepDive: 'Database chỉ có số nhân CPU vật lý hữu hạn để thực thi query đồng thời. Khi 200 connections cùng tranh nhau 8 cores, CPU dành phần lớn thời gian để chuyển đổi ngữ cảnh (Context Switch) và chờ Mutex/Latch trong Buffer Pool thay vì chạy SQL. Thay vì tăng pool lên 200, hãy giữ pool nhỏ (10–25) và để request xếp hàng gọn gàng trong bộ nhớ ứng dụng.',
+    trapWarning: 'Bẫy chết người khi chạy Microservices: Nếu mỗi Pod cấu hình 20 connections và Kubernetes autoscale lên 30 Pods, tổng cộng sẽ có 600 connections đổ vào 1 DB duy nhất — dễ chạm ngưỡng `max_connections` của PostgreSQL! Cần tính tổng số Pod hoặc đặt PgBouncer ở giữa.'
+  },
+  {
+    id: 'q-99',
+    category: 'Database / JPA',
+    level: 'Junior',
+    question: 'Cơ chế MVCC (Multi-Version Concurrency Control) trong PostgreSQL khác gì InnoDB (MySQL)? Tại sao PostgreSQL cần VACUUM?',
+    shortAnswer: 'MVCC giúp "người đọc không chặn người ghi và người ghi không chặn người đọc" bằng cách lưu nhiều phiên bản của cùng một dòng dữ liệu. InnoDB lưu phiên bản cũ trong Undo Log riêng biệt; còn PostgreSQL giữ trực tiếp bản cũ (Dead Tuples) ngay trong bảng chính (Heap Table) nên cần tiến trình Autovacuum định kỳ dọn dẹp để tái sử dụng dung lượng.',
+    seniorDeepDive: 'Trong PostgreSQL, mỗi câu lệnh UPDATE thực chất là đánh dấu bản cũ hết hạn (`xmax`) và chèn một bản sao mới (INSERT). Nếu Autovacuum bị cấu hình chậm hoặc có một transaction mở treo quá lâu (Long-running Transaction), Dead Tuples không được dọn gây phình bảng (Table Bloat), làm hỏng hiệu năng Index Scan và có nguy cơ chạm giới hạn Transaction ID Wraparound.',
+    trapWarning: 'Hỏi ngược hay gặp: "Vậy trong PostgreSQL, bảng có tỷ lệ UPDATE cực cao nên tối ưu thế nào?" ➔ Giảm `fillfactor` xuống 70–80% để tận dụng **HOT Updates (Heap-Only Tuples)**, tránh phải cập nhật lại các B-Tree Index phụ khi cột được sửa không nằm trong Index.'
+  },
+  {
+    id: 'q-100',
+    category: 'Hệ Thống & Tải Cao',
+    level: 'Junior',
+    question: 'Cache Stampede (Thundering Herd) là gì? Làm sao ngăn chặn khi một Hot Key trên Redis vừa hết hạn TTL?',
+    shortAnswer: 'Cache Stampede xảy ra khi một key cực nóng (ví dụ trang chủ Flash Sale) vừa hết hạn TTL, khiến hàng ngàn request đồng thời bị Cache Miss và cùng ập thẳng xuống Database để tính toán lại, làm sập Database trong vài giây.',
+    seniorDeepDive: 'Có 3 chiến lược phòng vệ chuẩn Production: 1. **Distributed Lock / Singleflight**: Chỉ cho duy nhất 1 thread giữ khóa (Redis `SET NX PX`) đi đọc DB và nạp lại cache, các thread còn lại chờ hoặc đọc giá trị cũ tạm thời. 2. **Logical Expiration / Refresh-Ahead**: Không để key hết hạn cứng; khi gần hết TTL thì kích hoạt background thread tự làm mới trước. 3. **TTL Jitter**: Cộng thêm độ lệch ngẫu nhiên vào TTL (vd: `300s + random(0..60s)`) để tránh hàng loạt key hết hạn cùng lúc.',
+    trapWarning: 'Cẩn thận khi dùng Distributed Lock: Phải đặt timeout cho lock và thời gian chờ tối đa (wait timeout) cho các thread đang đợi, nếu không thread xử lý DB bị treo sẽ kéo toàn bộ các thread đang chờ chết theo!'
+  },
+  {
+    id: 'q-101',
+    category: 'Hệ Thống & Tải Cao',
+    level: 'Junior',
+    question: 'Tại sao lưu tiền/đơn hàng vào Database rồi gọi kafkaTemplate.send() ngay trong cùng hàm lại gây mất dữ liệu (Dual-Write Problem)? Giải pháp là gì?',
+    shortAnswer: 'Database và Kafka là 2 hệ thống phân tán độc lập, không nằm trong cùng 1 ACID transaction. Nếu DB commit thành công nhưng mạng sang Kafka rớt (hoặc Pod crash ngay trước lúc send), sự kiện sẽ MẤT VĨNH VIỄN. Ngược lại, nếu gửi Kafka trước rồi DB rollback, các service khác sẽ xử lý dữ liệu "ma" không hề tồn tại!',
+    seniorDeepDive: 'Giải pháp chuẩn công nghiệp là **Transactional Outbox Pattern**: Trong CÙNG MỘT ACID transaction với bảng `orders`, ta chèn thêm 1 bản ghi sự kiện vào bảng `outbox_events`. Sau đó dùng **Debezium CDC** (đọc trực tiếp Binlog/WAL của DB) hoặc Polling Worker để đẩy sự kiện từ bảng Outbox sang Kafka đảm bảo At-Least-Once Delivery.',
+    trapWarning: 'Vì Outbox đảm bảo *At-Least-Once* (có thể gửi trùng sự kiện nếu mạng chập chờn), phía Kafka Consumer **BẮT BUỘC phải thiết kế Idempotent** (kiểm tra `eventId` đã xử lý chưa trước khi cộng/trừ tiền).'
+  },
+  {
+    id: 'q-102',
+    category: 'Hệ Thống & Tải Cao',
+    level: 'Junior',
+    question: 'Kafka Consumer Group Rebalance Storm là gì? Tại sao CooperativeStickyAssignor tốt hơn Eager Rebalance?',
+    shortAnswer: 'Rebalance xảy ra khi một Consumer mới gia nhập, bị crash, hoặc xử lý 1 batch quá lâu vượt ngưỡng `max.poll.interval.ms`. Với Eager Rebalance cũ (Stop-the-World), toàn bộ các Consumer trong Group đều bị thu hồi partition và NGỪNG XỬ LÝ hoàn toàn trong lúc chia lại — gây tăng vọt Consumer Lag.',
+    seniorDeepDive: '**CooperativeStickyAssignor** (Incremental Cooperative Rebalance) cho phép các Consumer tiếp tục xử lý những partition không bị ảnh hưởng và chỉ chuyển giao đúng phần partition cần cân bằng lại qua 2 pha nhẹ nhàng. Kết hợp cùng `group.instance.id` (Static Membership) giúp tránh rebalance không cần thiết khi Pod chỉ restart nhanh trong vài giây.',
+    trapWarning: 'Nguyên nhân số 1 gây Rebalance Storm ngoài thực tế: Consumer gọi External API bị chậm làm vượt `max.poll.interval.ms` (mặc định 5 phút) ➔ Broker tưởng Consumer chết ➔ đá khỏi Group ➔ đẩy message sang Consumer khác ➔ Consumer khác cũng timeout theo! Khắc phục: giảm `max.poll.records` và đặt HTTP timeout chặt.'
+  },
+  {
+    id: 'q-103',
+    category: 'Hệ Thống & Tải Cao',
+    level: 'Fresher',
+    question: 'Idempotency Key trong API thanh toán hoạt động như thế nào để chống trừ tiền 2 lần khi người dùng bấm nút Thanh Toán liên tục hoặc mạng retry?',
+    shortAnswer: 'Client sinh ra một mã duy nhất (UUIDv4/UUIDv7) gửi trong header `Idempotency-Key` cho mỗi lần thanh toán. Server lưu key này kèm trạng thái/kết quả response (trong DB có Unique Constraint hoặc Redis). Nếu nhận lại đúng key đó lần 2, Server KHÔNG trừ tiền lại mà trả về y nguyên kết quả của lần xử lý đầu tiên.',
+    seniorDeepDive: 'Xử lý Race Condition khi 2 request trùng `Idempotency-Key` đến cùng 1 mili-giây: Dùng `INSERT ... ON CONFLICT DO NOTHING` (Unique Index trên `idempotency_key`) hoặc Redis `SET NX`. Request thứ 2 thấy key đang ở trạng thái `IN_PROGRESS` sẽ nhận mã `409 Conflict` (hoặc đợi) thay vì chạy song song giao dịch trừ tiền.',
+    trapWarning: 'Không bao giờ dùng `SELECT` kiểm tra tồn tại rồi mới `INSERT` ở tầng Java mà thiếu Unique Constraint ở Database — dưới tải cao 2 request song song sẽ cùng đọc thấy "chưa có" và trừ tiền khách hàng 2 lần!'
+  },
+  {
+    id: 'q-104',
+    category: 'Hạ Tầng & Security',
+    level: 'Junior',
+    question: 'OAuth 2.0 Authorization Code Flow với PKCE hoạt động ra sao và tại sao bắt buộc dùng PKCE cho SPA (React/Vue) và Mobile App?',
+    shortAnswer: 'SPA và Mobile App là Public Clients — không thể giấu bí mật `client_secret` an toàn trong code frontend. PKCE khắc phục bằng cách: Client tạo một chuỗi ngẫu nhiên `code_verifier`, băm SHA-256 thành `code_challenge` gửi lúc xin Authorization Code. Khi đổi Code lấy Access Token, Client phải gửi `code_verifier` gốc để Authorization Server xác minh khớp mã băm.',
+    seniorDeepDive: 'Nếu kẻ tấn công (hoặc một app độc hại trên điện thoại) đánh cắp được `authorization_code` qua Redirect URI, chúng vẫn không thể đổi lấy Access Token vì không sở hữu `code_verifier` gốc chỉ nằm trong bộ nhớ của app hợp lệ. Theo chuẩn OAuth 2.1, PKCE là bắt buộc cho mọi Authorization Code flow.',
+    trapWarning: 'Tuyệt đối không dùng Implicit Flow (`response_type=token`) nữa vì Access Token bị lộ trực tiếp trên URL fragment (`#access_token=...`), lưu trong lịch sử trình duyệt và Referer header.'
+  },
+  {
+    id: 'q-105',
+    category: 'Database / JPA',
+    level: 'Junior',
+    question: 'Làm thế nào để thay đổi cấu trúc bảng Database (đổi tên cột, thêm cột NOT NULL) trên Production mà KHÔNG GÂY DOWNTIME (Zero-Downtime Migration)?',
+    shortAnswer: 'Áp dụng chiến lược **Expand & Contract (Parallel Change)** gồm 4 bước triển khai tách rời thay vì chạy 1 lệnh `ALTER TABLE RENAME COLUMN` trực tiếp (vốn làm crash toàn bộ các Pod phiên bản cũ đang chạy song song trong lúc Rolling Update).',
+    seniorDeepDive: 'Quy trình 4 bước chuẩn Production: 1. **Expand**: Thêm cột mới (nullable) vào DB. 2. **Dual-Write & Backfill**: Deploy code mới ghi đồng thời vào cả cột cũ và cột mới, chạy batch script backfill dữ liệu cũ sang cột mới. 3. **Switch Read**: Deploy code đọc từ cột mới và thêm ràng buộc `NOT NULL` (dùng `NOT VALID` rồi `VALIDATE CONSTRAINT` trên PostgreSQL để tránh khóa bảng). 4. **Contract**: Khi không còn Pod nào dùng cột cũ, xóa cột cũ ở lần deploy sau.',
+    trapWarning: 'Trên PostgreSQL cũ hoặc MySQL không dùng `ALGORITHM=INPLACE`, việc chạy `ALTER TABLE ADD COLUMN ... DEFAULT ...` hoặc `CREATE INDEX` thường (không có `CONCURRENTLY`) sẽ giữ `ACCESS EXCLUSIVE LOCK`, làm treo toàn bộ traffic đọc/ghi của hệ thống!'
+  },
+  {
+    id: 'q-106',
+    category: 'Hệ Thống & Tải Cao',
+    level: 'Junior',
+    question: 'So sánh thuật toán Rate Limiting: Token Bucket vs Sliding Window Log vs Sliding Window Counter? Dùng cái nào cho API Gateway?',
+    shortAnswer: 'Token Bucket cho phép lưu lượng tăng đột biến ngắn hạn (burst) mượt mà và tốn rất ít RAM (O(1)). Sliding Window Counter kết hợp sự chính xác gần như tuyệt đối (chống bẫy Boundary Burst của Fixed Window) với chi phí bộ nhớ O(1), nên là lựa chọn phổ biến nhất trên Redis cho API Gateway.',
+    seniorDeepDive: 'Fixed Window Counter có lỗ hổng kinh điển ở ranh giới phút: giới hạn 100 req/phút nhưng attacker gửi 100 req lúc 00:59 và 100 req lúc 01:01 ➔ thực tế lọt tới 200 req chỉ trong 2 giây! Sliding Window Log chính xác 100% (dùng Redis Sorted Set) nhưng tốn nhiều RAM nếu user gửi hàng chục ngàn req. Triển khai trên Redis LUÔN phải bọc trong **Lua Script** để đảm bảo tính nguyên tử (Atomic).',
+    trapWarning: 'Nếu viết Rate Limiter bằng 2 lệnh rời `redis.get()` rồi `redis.incr()` từ Java sẽ bị Race Condition ở tải cao. Bắt buộc gộp vào 1 Redis Lua Script chạy đơn luồng nguyên tử trên Redis Server.'
+  },
+  {
+    id: 'q-107',
+    category: 'Spring Boot',
+    level: 'Fresher',
+    question: 'Graceful Shutdown trong Spring Boot & Kubernetes hoạt động như thế nào để không làm đứt gãy request đang xử lý khi Deploy bản mới?',
+    shortAnswer: 'Khi Kubernetes gửi tín hiệu `SIGTERM` để dừng Pod cũ, Spring Boot với `server.shutdown=graceful` sẽ ngừng nhận request mới nhưng vẫn giữ server sống (tối đa theo `spring.lifecycle.timeout-per-shutdown-phase`) để hoàn tất trọn vẹn các HTTP request và Kafka message đang xử lý dở trước khi đóng kết nối DB.',
+    seniorDeepDive: 'Bẫy thực tế trên Kubernetes: `SIGTERM` và quá trình cập nhật bảng định tuyến `kube-proxy` / Load Balancer diễn ra **bất đồng bộ**. Pod có thể nhận `SIGTERM` trước khi Load Balancer kịp ngừng đẩy traffic mới vào Pod đó vài giây! Giải pháp chuẩn: thêm `preStop` lifecycle hook (`sleep 10`) trong K8s Deployment và đặt `terminationGracePeriodSeconds` lớn hơn tổng `preStop + shutdown-timeout`.',
+    trapWarning: 'Nếu không bật Graceful Shutdown (mặc định Spring Boot cũ là `immediate`), mỗi lần deploy hoặc scale-down, khách hàng đang gọi API thanh toán sẽ nhận ngay lỗi `502 Bad Gateway` hoặc giao dịch bị cắt ngang giữa chừng!'
+  },
+  {
+    id: 'q-108',
+    category: 'Core Java',
+    level: 'Junior',
+    question: 'Phân biệt CompletableFuture.thenApply() vs thenApplyAsync() và tại sao KHÔNG NÊN dùng ForkJoinPool.commonPool() cho tác vụ gọi I/O?',
+    shortAnswer: '`thenApply()` thực thi tiếp trên chính thread vừa hoàn thành stage trước (hoặc thread gọi nếu đã xong). `thenApplyAsync()` đẩy tác vụ sang một thread khác (mặc định là `ForkJoinPool.commonPool()`). Tuyệt đối không dùng `commonPool()` cho blocking I/O (gọi HTTP/DB) vì số thread của nó rất nhỏ (bằng `CPU cores - 1`) và dùng chung toàn bộ JVM.',
+    seniorDeepDive: 'Khi các tác vụ blocking I/O chiếm hết `ForkJoinPool.commonPool()`, toàn bộ các Parallel Stream và CompletableFuture khác trong cùng ứng dụng sẽ bị treo cứng (Thread Starvation). Luôn truyền một `Executor` tách biệt (Bounded ThreadPoolExecutor hoặc `Executors.newVirtualThreadPerTaskExecutor()` trên Java 21+) vào tham số thứ 2 của `supplyAsync(..., executor)` và `thenApplyAsync(..., executor)`.',
+    trapWarning: 'Luôn gắn `.orTimeout(3, TimeUnit.SECONDS)` (Java 9+) hoặc `.completeOnTimeout(...)` khi gọi bất đồng bộ sang dịch vụ bên ngoài để tránh Future treo vĩnh viễn làm rò rỉ bộ nhớ.'
+  },
+  {
+    id: 'q-109',
+    category: 'Testing & QA',
+    level: 'Fresher',
+    question: 'Testcontainers giải quyết vấn đề gì so với việc dùng H2 In-Memory Database trong Integration Test Spring Boot?',
+    shortAnswer: 'H2 chỉ mô phỏng cú pháp SQL cơ bản, hoàn toàn khác PostgreSQL/MySQL ở các tính năng thực tế như JSONB, Window Functions, `ON CONFLICT`, Locking hay hành vi Index. Testcontainers khởi chạy Docker container chứa ĐÚNG engine Database/Redis/Kafka thật ngay trong lúc chạy test, giúp phát hiện bug SQL thật trước khi lên Production.',
+    seniorDeepDive: 'Từ Spring Boot 3.1+, annotation `@ServiceConnection` kết hợp với `@Testcontainers` giúp tự động tiêm `spring.datasource.url/username/password` từ container đang chạy mà không cần viết boilerplate `@DynamicPropertySource`. Dùng Singleton Container Pattern (khởi động 1 lần dùng chung cho cả test suite) để giữ tốc độ chạy CI nhanh.',
+    trapWarning: 'Rất nhiều dự án bị "Test Xanh nhưng Production Đỏ" chỉ vì dùng H2 khi test rồi gặp lỗi cú pháp PostgreSQL Native Query hoặc sai hành vi `Isolation Level` lúc deploy thật.'
+  },
+  {
+    id: 'q-110',
+    category: 'Hạ Tầng & Security',
+    level: 'Fresher',
+    question: 'Liveness Probe và Readiness Probe trong Kubernetes khác nhau ở điểm sống còn nào? Hậu quả nếu cấu hình sai kiểm tra DB trong Liveness Probe?',
+    shortAnswer: '**Readiness Probe** quyết định Pod có được nhận traffic từ Service/Load Balancer hay không (nếu fail -> tạm cắt traffic, KHÔNG restart Pod). **Liveness Probe** quyết định Pod có bị treo chết cần khởi động lại hay không (nếu fail -> K8s KILL và restart Pod ngay lập tức).',
+    seniorDeepDive: 'Bẫy kinh điển khiến cả hệ thống sập dây chuyền (Cascading Outage): Nếu bạn gắn kiểm tra kết nối Database vào **Liveness Probe**, khi DB chập chờn 5 giây, K8s sẽ thấy toàn bộ 20 Pods đều fail Liveness và đồng loạt KILL + RESTART cả 20 Pods! Khi DB vừa hồi phục, 20 Pods cùng khởi động lại (Thundering Herd) làm DB sập tiếp! Quy tắc vàng: Liveness chỉ kiểm tra sức khỏe nội bộ JVM (không deadlock), còn kiểm tra DB/Redis chỉ đặt ở Readiness Probe (hoặc tách riêng).',
+    trapWarning: 'Với ứng dụng Spring Boot khởi động chậm (mất 30–45 giây load Hibernate/Bean), hãy cấu hình thêm **Startup Probe** để K8s không vội giết Pod trước khi nó kịp khởi động xong!'
+  },
+
+  // ========================================================
+  // PHẦN BỔ SUNG: 55 CÂU HỎI FRESHER / JUNIOR / MIDDLE (CÂU 111 - 165)
+  // ========================================================
+  {
+    id: 'q-111',
+    category: 'Core Java',
+    level: 'Fresher',
+    question: 'Hợp đồng (Contract) giữa equals() và hashCode() là gì? Điều gì xảy ra nếu dùng một object có field bị thay đổi sau khi đưa vào HashMap làm Key?',
+    shortAnswer: 'Hợp đồng chuẩn: (1) Nếu `a.equals(b) == true` thì BẮT BUỘC `a.hashCode() == b.hashCode()`. (2) Ngược lại, cùng `hashCode()` KHÔNG bắt buộc `equals()` phải bằng nhau (hash collision). Nếu field tham gia tính `hashCode()` của Key bị sửa sau khi `put()` vào `HashMap`, Key sẽ bị "mất tích" (`map.get(key)` trả về `null`) và gây rò rỉ bộ nhớ (Memory Leak).',
+    seniorDeepDive: 'Khi gọi `map.put(k, v)`, `HashMap` tính bucket dựa trên `hashCode()` tại thời điểm `put`. Nếu bạn đổi thuộc tính của `k` sau đó, lần `map.get(k)` tiếp theo sẽ tính ra chỉ số bucket khác hoàn toàn và không tìm thấy entry cũ, kể cả `map.remove(k)` cũng không xóa được entry cũ đó khỏi Heap. Đây là lý do Key của `HashMap` nên luôn là Immutable (`String`, `UUID`, `Integer`, Java `record`).',
+    trapWarning: 'Bẫy JPA cực kỳ hay gặp: Dùng `@Data` của Lombok trên `@Entity` tạo `equals()/hashCode()` dựa trên mọi field (bao gồm `id` đang là `null` trước khi `persist` rồi đổi sang số sau khi `persist`) sẽ làm hỏng hoàn toàn `Set<Entity>`!'
+  },
+  {
+    id: 'q-112',
+    category: 'Core Java',
+    level: 'Fresher',
+    question: 'Phân biệt String, StringBuilder và StringBuffer? Từ Java 9+, toán tử nối chuỗi "+" được JVM tối ưu ra sao?',
+    shortAnswer: '`String` là bất biến (immutable). `StringBuilder` là mutable và KHÔNG thread-safe nên chạy nhanh nhất trong đơn luồng. `StringBuffer` là mutable và thread-safe (các method được bọc `synchronized`) nên chậm hơn `StringBuilder`.',
+    seniorDeepDive: 'Từ Java 9+ (JEP 280), phép nối chuỗi trên 1 dòng như `"User:" + id + ":" + role` không còn biên dịch ra `new StringBuilder().append(...)` nữa mà dùng lệnh bytecode **`invokedynamic`** gọi `StringConcatFactory.makeConcatWithConstants`, giúp tính chính xác độ dài mảng `byte[]` trước và cấp phát đúng 1 lần duy nhất. Tuy nhiên, bên trong **vòng lặp `for/while`**, compiler vẫn tạo `StringBuilder` mới mỗi vòng nên bạn VẪN PHẢI tự khai báo `StringBuilder` bên ngoài vòng lặp.',
+    trapWarning: 'Từ Java 9+, `String` dùng Compact Strings (`byte[]` + cờ `coder` LATIN1/UTF16 thay vì `char[]`), giúp tiết kiệm gần 50% dung lượng Heap cho chuỗi ASCII/tiếng Anh.'
+  },
+  {
+    id: 'q-113',
+    category: 'Core Java',
+    level: 'Fresher',
+    question: 'Phân biệt Comparable và Comparator? Tại sao viết `(a, b) -> a.getPrice() - b.getPrice()` lại là một lỗi nghiêm trọng?',
+    shortAnswer: '`Comparable<T>` định nghĩa thứ tự tự nhiên mặc định ngay bên trong chính class (override `compareTo(T o)`). `Comparator<T>` định nghĩa tiêu chí sắp xếp tách rời bên ngoài class (override `compare(T o1, T o2)`), cho phép sắp xếp 1 class theo nhiều tiêu chí khác nhau mà không sửa code gốc.',
+    seniorDeepDive: 'Viết `a - b` để so sánh 2 số `int` có nguy cơ **Integer Overflow** (tràn số): ví dụ `a = -2_000_000_000` và `b = 1_000_000_000`, phép trừ `a - b` sẽ tràn thành số dương, làm đảo ngược hoàn toàn kết quả sắp xếp và thậm chí gây `IllegalArgumentException: Comparison method violates its general contract` trong TimSort! Luôn dùng `Integer.compare(a, b)` hoặc `Comparator.comparingInt(...)`.',
+    trapWarning: 'Khi dùng `TreeSet` hoặc `TreeMap` với `Comparator`, tính nhất quán với `equals()` rất quan trọng: nếu `compare(a, b) == 0`, `TreeSet` coi 2 object là trùng nhau và bỏ qua phần tử thứ 2 dù `a.equals(b) == false`.'
+  },
+  {
+    id: 'q-114',
+    category: 'Core Java',
+    level: 'Junior',
+    question: 'So sánh HashMap, LinkedHashMap, TreeMap và ConcurrentHashMap? Tại sao ConcurrentHashMap không cho phép null key hoặc null value?',
+    shortAnswer: '`HashMap` nhanh $O(1)$ nhưng không giữ thứ tự. `LinkedHashMap` giữ thứ tự chèn (hoặc thứ tự truy cập — dùng làm LRU Cache). `TreeMap` dùng Red-Black Tree giữ key luôn sắp xếp $O(\\log N)$. `ConcurrentHashMap` an toàn đa luồng bằng CAS + khóa từng Node đầu bucket (Java 8+).',
+    seniorDeepDive: '`ConcurrentHashMap` cấm tuyệt đối `null` key và `null` value để tránh sự mơ hồ (ambiguity) trong môi trường đa luồng: khi `map.get(key)` trả về `null`, bạn không thể biết chắc là "key chưa tồn tại" hay "key tồn tại với giá trị null" vì giữa lệnh `get()` và `containsKey()` một thread khác có thể đã kịp chèn hoặc xóa key đó.',
+    trapWarning: '`Collections.synchronizedMap(new HashMap<>())` khóa TOÀN BỘ bảng băm trên 1 mutex duy nhất (kể cả khi chỉ đọc), gây nghẽn cổ chai nặng; luôn ưu tiên `ConcurrentHashMap` trong ứng dụng đa luồng.'
+  },
+  {
+    id: 'q-115',
+    category: 'Core Java',
+    level: 'Junior',
+    question: 'Type Erasure trong Java Generics là gì? Giải thích quy tắc PECS (`? extends T` vs `? super T`) bằng ví dụ thực tế.',
+    shortAnswer: 'Type Erasure nghĩa là thông tin kiểu Generic (`List<String>`) chỉ tồn tại lúc biên dịch (Compile-time) để kiểm tra an toàn kiểu; khi biên dịch sang Bytecode, JVM xóa kiểu tham số thành `Object` (hoặc bound type) để tương thích ngược với Java 1.4.',
+    seniorDeepDive: 'Quy tắc **PECS (Producer Extends, Consumer Super)**: Dùng `List<? extends Number>` khi hàm chỉ **ĐỌC** (Produce) các phần tử `Number` ra (không thể `add` vì không biết kiểu con cụ thể là `Integer` hay `Double`). Dùng `List<? super Integer>` khi hàm cần **GHI** (Consume) các phần tử `Integer` vào danh sách (ví dụ `Collections.copy(dest, src)`).',
+    trapWarning: 'Do Type Erasure, bạn không thể viết `if (obj instanceof List<String>)`, không thể tạo mảng `new T[10]`, và không thể overload 2 hàm chỉ khác nhau kiểu Generic `void process(List<String>)` vs `void process(List<Integer>)`.'
+  },
+  {
+    id: 'q-116',
+    category: 'Core Java',
+    level: 'Junior',
+    question: 'CopyOnWriteArrayList hoạt động như thế nào? Khi nào nên dùng và khi nào nó trở thành thảm họa hiệu năng?',
+    shortAnswer: '`CopyOnWriteArrayList` là danh sách thread-safe hoạt động bằng cách: mỗi khi có thao tác ghi (`add`, `set`, `remove`), nó khóa lock, **copy toàn bộ mảng sang một mảng mới**, sửa trên mảng mới rồi trỏ tham chiếu sang mảng mới đó. Nhờ vậy thao tác đọc (`get`, `iterator`) hoàn toàn **Lock-Free** và cực nhanh.',
+    seniorDeepDive: 'Cực kỳ lý tưởng cho các danh sách ít thay đổi nhưng đọc rất nhiều (ví dụ danh sách Event Listeners, danh sách cấu hình Whitelist/Feature Flags). Nhưng nếu bạn dùng nó cho một danh sách có 50,000 phần tử và ghi/xóa liên tục trong vòng lặp, mỗi lệnh `add()` sẽ cấp phát và copy 50,000 tham chiếu trên Heap gây bão Garbage Collection và OOM!',
+    trapWarning: 'Iterator của `CopyOnWriteArrayList` là **Fail-Safe** (duyệt trên bản snapshot cũ tại thời điểm tạo iterator), không bao giờ ném `ConcurrentModificationException`, nhưng cũng sẽ không nhìn thấy các thay đổi mới diễn ra sau khi bắt đầu duyệt.'
+  },
+  {
+    id: 'q-117',
+    category: 'Core Java',
+    level: 'Middle',
+    question: 'Sealed Classes kết hợp Pattern Matching trong `switch` (Java 21) giải quyết bài toán thiết kế Domain Model như thế nào?',
+    shortAnswer: '`sealed interface PaymentResult permits Success, Failed, Pending` giới hạn chính xác tập các class con được phép kế thừa. Kết hợp với `switch` expression của Java 21, trình biên dịch kiểm tra **tính đầy đủ (Exhaustiveness)** ngay lúc biên dịch mà không cần nhánh `default`.',
+    seniorDeepDive: 'Mô hình này mang Algebraic Data Types (ADT / Sum Types) vào Java: nếu sau này đồng đội thêm trạng thái mới `Refunded` vào `sealed interface PaymentResult`, trình biên dịch sẽ lập tức báo lỗi ở MỌI câu `switch` trên toàn dự án chưa xử lý `Refunded` — triệt tiêu hoàn toàn lỗi quên xử lý nhánh (missing case bug) ở production.',
+    trapWarning: 'Tránh viết nhánh `default -> ...` khi `switch` trên `sealed` type, vì nhánh `default` sẽ vô hiệu hóa cơ chế kiểm tra Exhaustiveness của trình biên dịch khi có subtype mới được thêm vào.'
+  },
+  {
+    id: 'q-118',
+    category: 'Core Java',
+    level: 'Middle',
+    question: 'Phân biệt Strong, Soft, Weak và Phantom Reference trong Java? `WeakHashMap` hoạt động thế nào?',
+    shortAnswer: 'Strong Reference (mặc định) không bao giờ bị GC thu hồi khi còn tham chiếu. Soft Reference chỉ bị GC thu hồi khi Heap sắp cạn (trước khi nổ OOM). Weak Reference bị GC thu hồi ngay ở chu kỳ GC tiếp theo nếu không còn Strong Reference nào trỏ tới. Phantom Reference dùng kết hợp `ReferenceQueue` để dọn tài nguyên native (off-heap) sau khi object đã bị thu hồi.',
+    seniorDeepDive: 'Trong `WeakHashMap`, các **Key** được bọc trong `WeakReference`. Khi bên ngoài không còn Strong Reference nào giữ Key đó nữa, GC tự động thu hồi Key và entry tương ứng sẽ được dọn khỏi Map. Tuy nhiên, nếu **Value** lại giữ Strong Reference trỏ ngược về **Key**, Key sẽ không bao giờ bị thu hồi và gây Memory Leak ngầm!',
+    trapWarning: 'Không nên tự chế Cache bằng `SoftReference` trên Production vì hành vi dọn `SoftReference` phụ thuộc vào thuật toán GC và có thể gây tăng vọt thời gian pause; hãy dùng Caffeine Cache với chính sách kích thước/TTL rõ ràng.'
+  },
+  {
+    id: 'q-119',
+    category: 'Concurrency & JVM',
+    level: 'Fresher',
+    question: 'Phân biệt Thread, Runnable và Callable trong Java? Tại sao nên ưu tiên implement Runnable/Callable thay vì kế thừa Thread?',
+    shortAnswer: '`Runnable` có hàm `void run()` không trả về giá trị và không ném Checked Exception. `Callable<V>` có hàm `V call() throws Exception` trả về kết quả qua `Future<V>` và có thể ném Checked Exception. Nên implement `Runnable`/`Callable` vì Java chỉ hỗ trợ đơn kế thừa class, đồng thời tách biệt rạch ròi "tác vụ cần chạy" khỏi "cơ chế quản lý luồng" (Thread Pool).',
+    seniorDeepDive: 'Gọi trực tiếp `thread.run()` thay vì `thread.start()` là lỗi kinh điển của Fresher: `thread.run()` chỉ chạy đồng bộ ngay trên thread hiện tại (main thread) như một hàm Java bình thường, hoàn toàn KHÔNG tạo OS thread mới!',
+    trapWarning: 'Khi dùng `Future.get()` mà không truyền timeout (`future.get(3, TimeUnit.SECONDS)`), luồng gọi sẽ bị block vĩnh viễn nếu tác vụ bên trong bị treo.'
+  },
+  {
+    id: 'q-120',
+    category: 'Concurrency & JVM',
+    level: 'Fresher',
+    question: 'So sánh `volatile`, `synchronized` và `AtomicInteger`? Tại sao `volatile int count; count++;` vẫn bị sai kết quả trong môi trường đa luồng?',
+    shortAnswer: '`volatile` chỉ đảm bảo **Visibility** (đọc/ghi thẳng RAM, không dùng cache cũ của CPU Core) và chống Instruction Reordering, KHÔNG đảm bảo **Atomicity**. `count++` gồm 3 bước (Đọc -> Cộng 1 -> Ghi) nên 2 thread có thể cùng đọc giá trị cũ và ghi đè nhau. Muốn nguyên tử phải dùng `AtomicInteger` (CAS lock-free) hoặc `synchronized` (blocking lock).',
+    seniorDeepDive: '`AtomicInteger.incrementAndGet()` sử dụng lệnh phần cứng CPU **CAS (Compare-And-Swap)** (`CMPXCHG` trên x86): không khóa OS thread, không gây Context Switch nên nhanh hơn `synchronized` rất nhiều khi độ tranh chấp vừa phải. Nếu tranh chấp cực cao (nhiều core cùng cộng 1 biến), dùng `LongAdder` để giảm CAS retry.',
+    trapWarning: 'CAS có nhược điểm là **ABA Problem** (giá trị đổi A -> B -> A khiến CAS tưởng chưa thay đổi); nếu cần kiểm soát phiên bản, Java cung cấp `AtomicStampedReference`.'
+  },
+  {
+    id: 'q-121',
+    category: 'Concurrency & JVM',
+    level: 'Junior',
+    question: 'ThreadLocal hoạt động ra sao bên trong JVM và tại sao quên gọi `ThreadLocal.remove()` lại gây Memory Leak & lộ dữ liệu giữa các User trên Tomcat?',
+    shortAnswer: 'Mỗi đối tượng `Thread` sở hữu một bảng nội bộ `ThreadLocalMap` lưu cặp `(WeakReference<ThreadLocal>, Object value)`. Vì Tomcat tái sử dụng lại các Worker Thread trong Thread Pool cho nhiều HTTP request liên tiếp, nếu kết thúc request A mà không gọi `remove()`, **value của User A vẫn sống mãi trong Thread** và bị request của User B đọc nhầm!',
+    seniorDeepDive: 'Ngay cả khi biến `ThreadLocal` đã bị GC thu hồi (vì key là `WeakReference`), `Entry.value` vẫn giữ **Strong Reference** vào dữ liệu nặng (như UserContext, SecurityContext) cho đến khi thread đó chết — mà thread trong Pool thì sống suốt vòng đời server! Giải pháp bắt buộc: luôn gọi `threadLocal.remove()` trong khối `finally` (hoặc dùng `ScopedValue` trên Java 21+).',
+    trapWarning: 'Không bao giờ lưu dữ liệu lớn hàng MB vào `ThreadLocal` trong Web Server có 200 threads — bộ nhớ sẽ nhân lên 200 lần ngay lập tức.'
+  },
+  {
+    id: 'q-122',
+    category: 'Concurrency & JVM',
+    level: 'Junior',
+    question: 'Phân biệt CountDownLatch, CyclicBarrier và Semaphore? Cho ví dụ ứng dụng thực tế của từng công cụ.',
+    shortAnswer: '`CountDownLatch` cho phép 1 hoặc nhiều thread chờ cho đến khi bộ đếm giảm về 0 (chỉ dùng **1 lần duy nhất**, không reset được). `CyclicBarrier` cho một nhóm N thread cùng chạy đến điểm hẹn rồi mới đi tiếp cùng nhau (**tái sử dụng** được nhiều vòng). `Semaphore` kiểm soát số lượng tối đa N thread được phép truy cập đồng thời vào một tài nguyên hữu hạn (như Bulkhead / Connection Pool).',
+    seniorDeepDive: 'Ví dụ thực tế: Dùng `CountDownLatch` khi khởi động ứng dụng cần chờ 3 tác vụ warm-up cache xong mới mở traffic. Dùng `CyclicBarrier` trong tính toán song song nhiều pha (Map -> Barrier -> Reduce). Dùng `Semaphore(10)` để giới hạn tối đa 10 luồng gọi đồng thời vào 1 API đối tác có rate limit chặt.',
+    trapWarning: 'Luôn gọi `latch.countDown()` hoặc `semaphore.release()` trong khối `finally` — nếu thread ném Exception trước khi gọi `countDown()`, các thread đang `await()` sẽ treo vĩnh viễn!'
+  },
+  {
+    id: 'q-123',
+    category: 'Concurrency & JVM',
+    level: 'Junior',
+    question: 'Trình bày chính xác luồng xử lý tác vụ của `ThreadPoolExecutor` (`corePoolSize`, `workQueue`, `maximumPoolSize`, `RejectedExecutionHandler`). Tại sao không nên dùng `Executors.newFixedThreadPool()` mặc định trên Production?',
+    shortAnswer: 'Thứ tự nhận task của `ThreadPoolExecutor`: (1) Nếu số thread < `corePoolSize` ➔ tạo thread mới ngay. (2) Nếu đủ `corePoolSize` ➔ đẩy task vào **`workQueue`** trước! (3) CHỈ KHI `workQueue` ĐẦY mới tạo thêm thread cho đến `maximumPoolSize`. (4) Khi cả queue và `maximumPoolSize` đều đầy ➔ kích hoạt `RejectedExecutionHandler`.',
+    seniorDeepDive: '`Executors.newFixedThreadPool()` và `newSingleThreadExecutor()` dùng **`LinkedBlockingQueue` không giới hạn kích thước (`Integer.MAX_VALUE`)**! Khi downstream chậm, hàng triệu task dồn ứ trong RAM gây `OutOfMemoryError` và `maximumPoolSize` không bao giờ được dùng tới. Ngược lại `newCachedThreadPool()` không giới hạn số thread (`Integer.MAX_VALUE`) gây sập OS vì tạo quá nhiều thread. Luôn tự khởi tạo `new ThreadPoolExecutor(...)` với hàng đợi có giới hạn (Bounded Queue) và chọn chính sách `CallerRunsPolicy` (backpressure) hoặc `AbortPolicy`.',
+    trapWarning: 'Rất nhiều ứng viên nhầm thứ tự bước (2) và (3): nghĩ rằng pool tăng lên `maximumPoolSize` trước rồi mới đưa vào queue — thực tế `ThreadPoolExecutor` LUÔN lấp đầy `workQueue` trước!'
+  },
+  {
+    id: 'q-124',
+    category: 'Concurrency & JVM',
+    level: 'Middle',
+    question: 'Cơ chế Generational Garbage Collection (Eden, Survivor S0/S1, Old Gen) hoạt động ra sao? Khi nào nên chọn G1GC vs ZGC (Generational ZGC)?',
+    shortAnswer: 'Dựa trên giả thuyết "đa số object chết rất sớm" (Weak Generational Hypothesis): Object mới sinh nằm ở **Eden**. Khi Eden đầy, **Minor GC** quét nhanh và sao chép object còn sống sang **Survivor (S0/S1)**; sau vài chu kỳ (MaxTenuringThreshold) mới được thăng hạng lên **Old Generation**.',
+    seniorDeepDive: '**G1GC** (mặc định Java 9+) chia Heap thành nhiều Region nhỏ và cân bằng tốt giữa Throughput và độ trễ dừng (Stop-The-World thường 10–100ms), phù hợp đa số dịch vụ web. **Generational ZGC** (`-XX:+UseZGC -XX:+ZGenerational`, Java 21+) dùng Colored Pointers & Load Barriers để thu gom song song, giữ thời gian dừng **< 1ms** bất kể Heap lớn 8GB hay 1TB — lý tưởng cho hệ thống độ trễ siêu thấp (FinTech/Trading/Real-time).',
+    trapWarning: 'Đừng bao giờ ép gọi `System.gc()` trong code Production vì nó có thể kích hoạt Full GC (Stop-The-World kéo dài vài giây) trừ khi đã bật `-XX:+DisableExplicitGC`.'
+  },
+  {
+    id: 'q-125',
+    category: 'Concurrency & JVM',
+    level: 'Middle',
+    question: 'Mô hình ủy quyền cha-con của ClassLoader (Parent Delegation Model) là gì? Phân biệt `ClassNotFoundException` và `NoClassDefFoundError`.',
+    shortAnswer: 'Khi cần nạp một class, ClassLoader luôn ủy quyền lên cha trước (Application -> Platform -> Bootstrap ClassLoader); chỉ khi cha không tìm thấy thì con mới tự nạp. Cơ chế này ngăn chặn kẻ tấn công viết giả mạo class cốt lõi như `java.lang.String`.',
+    seniorDeepDive: '**`ClassNotFoundException`** là Checked Exception xảy ra khi bạn chủ động nạp class động lúc runtime (qua `Class.forName(...)`) nhưng không tìm thấy class đó trong classpath. **`NoClassDefFoundError`** là một `Error` xảy ra khi class CÓ tồn tại lúc biên dịch (compile-time), nhưng đến lúc chạy (runtime) lại bị thiếu dependency hoặc khối `static {}` initializer của class đó từng ném Exception trước đó.',
+    trapWarning: 'Tomcat WebAppClassLoader và JDBC SPI (`ServiceLoader`) cố tình phá vỡ một phần Parent Delegation để cô lập thư viện giữa các ứng dụng web hoặc nạp driver động.'
+  },
+  {
+    id: 'q-126',
+    category: 'Concurrency & JVM',
+    level: 'Middle',
+    question: 'Nêu 4 điều kiện Coffman gây ra Deadlock và 2 kỹ thuật thực chiến để phòng chống Deadlock triệt để trong Java & Database.',
+    shortAnswer: '4 điều kiện Coffman đồng thời xảy ra mới gây Deadlock: (1) Mutual Exclusion (tài nguyên độc quyền), (2) Hold and Wait (giữ khóa A chờ khóa B), (3) No Preemption (không cưỡng đoạt khóa), (4) Circular Wait (vòng tròn chờ A -> B -> A). Chỉ cần phá vỡ 1 trong 4 điều kiện là triệt tiêu Deadlock.',
+    seniorDeepDive: '2 kỹ thuật thực chiến mạnh nhất: (1) **Lock Ordering (Phá vỡ Circular Wait)**: Khi chuyển tiền giữa 2 tài khoản `fromId` và `toId`, LUÔN khóa theo thứ tự tăng dần `Math.min(fromId, toId)` trước rồi mới khóa `Math.max(fromId, toId)` — áp dụng được cho cả `ReentrantLock` trong Java lẫn `SELECT ... FOR UPDATE` trong SQL! (2) **Timed Lock (`tryLock(timeout)`)**: Nếu không lấy được khóa sau 500ms thì nhả khóa cũ và retry với jitter.',
+    trapWarning: 'Phát hiện Deadlock trên Production bằng `jstack <pid>` hoặc `jcmd <pid> Thread.print` — JVM sẽ tự in hẳn mục `Found one Java-level deadlock` chỉ rõ chính xác 2 thread và dòng code đang khóa chéo nhau.'
+  },
+  {
+    id: 'q-127',
+    category: 'Spring Boot',
+    level: 'Fresher',
+    question: 'So sánh Constructor Injection vs Field Injection (`@Autowired` trên field)? Tại sao Spring Team khuyến nghị dùng Constructor Injection?',
+    shortAnswer: 'Constructor Injection truyền dependencies qua hàm khởi tạo, cho phép đánh dấu field là `private final` (bất biến), bắt lỗi Circular Dependency ngay lúc khởi động và viết Unit Test thuần túy không cần dựng Spring Context.',
+    seniorDeepDive: 'Field Injection (`@Autowired private UserRepo repo;`) che giấu số lượng dependencies (dễ phình thành God Class vi phạm SRP), bắt buộc dùng Reflection khi test (hoặc `@SpringBootTest` rất chậm), và có thể gây `NullPointerException` nếu ai đó khởi tạo class bằng từ khóa `new` ngoài Spring Container. Với 1 constructor duy nhất, từ Spring 4.3+ không cần ghi `@Autowired` nữa.',
+    trapWarning: 'Khi dùng Lombok `@RequiredArgsConstructor`, hãy chắc chắn chỉ đánh dấu `private final` cho các dependency bean; các giá trị `@Value` cần cẩn thận hoặc chuyển sang `@ConfigurationProperties`.'
+  },
+  {
+    id: 'q-128',
+    category: 'Spring Boot',
+    level: 'Fresher',
+    question: 'Vòng đời một Spring Bean diễn ra qua các bước chính nào? Bean Scope mặc định là gì và khi nào nó gây lỗi Race Condition?',
+    shortAnswer: 'Vòng đời cơ bản: Khởi tạo (Instantiation) -> Tiêm phụ thuộc (Dependency Injection) -> `BeanPostProcessor.before` -> `@PostConstruct` -> `BeanPostProcessor.after` (tạo AOP Proxy) -> Sẵn sàng sử dụng -> `@PreDestroy` khi tắt app. Scope mặc định của mọi Spring Bean là **`singleton`** (duy nhất 1 instance dùng chung cho toàn bộ request).',
+    seniorDeepDive: 'Vì `@Service`, `@Controller`, `@Repository` đều là **Singleton** dùng chung bởi hàng trăm HTTP threads đồng thời, tuyệt đối KHÔNG ĐƯỢC khai báo biến lưu trạng thái người dùng (stateful mutable field như `private User currentUser;` hay `private int counter;`) làm instance variable của Bean — sẽ gây Race Condition và lộ dữ liệu giữa các user!',
+    trapWarning: 'Nếu bạn inject một Bean có scope `prototype` vào bên trong một Bean `singleton` theo cách bình thường, Bean `prototype` đó chỉ được tạo ĐÚNG 1 LẦN duy nhất lúc khởi tạo Singleton! Muốn tạo mới mỗi lần gọi, phải dùng `ObjectProvider<MyPrototype>` hoặc `@Lookup`.'
+  },
+  {
+    id: 'q-129',
+    category: 'Spring Boot',
+    level: 'Fresher',
+    question: 'Phân biệt `@Component`, `@Service`, `@Repository`, `@Controller` và `@RestController`? `@Repository` có tính năng ẩn nào khác biệt so với `@Service`?',
+    shortAnswer: 'Tất cả đều là Stereotype Annotation kế thừa từ `@Component` để Component Scan đăng ký Bean, nhưng khác nhau về ngữ nghĩa kiến trúc tầng. Riêng **`@Repository`** kích hoạt thêm cơ chế **PersistenceExceptionTranslationPostProcessor** tự động dịch các ngoại lệ gốc của JDBC/Hibernate (như `SQLException`) thành hệ thống `DataAccessException` thống nhất của Spring.',
+    seniorDeepDive: '`@RestController` thực chất là tổ hợp của `@Controller` + `@ResponseBody`, báo cho Spring MVC serialize trực tiếp giá trị trả về sang JSON/XML qua `HttpMessageConverter` (Jackson) thay vì tìm View Template (Thymeleaf/JSP).',
+    trapWarning: 'Không nên dùng `@Component` đại trà cho tất cả mọi class vì làm mất khả năng viết Pointcut AOP theo tầng (ví dụ đo latency riêng cho tầng `@Service`) và mất tính năng dịch ngoại lệ DB của `@Repository`.'
+  },
+  {
+    id: 'q-130',
+    category: 'Spring Boot',
+    level: 'Junior',
+    question: 'Cơ chế Spring Boot Auto-Configuration hoạt động như thế nào dưới nắp capo (Spring Boot 3)?',
+    shortAnswer: '`@SpringBootApplication` gộp 3 annotation: `@SpringBootConfiguration`, `@ComponentScan` và `@EnableAutoConfiguration`. Khi khởi động, Spring Boot đọc danh sách các class cấu hình tự động trong file `META-INF/spring/org.springframework.boot.autoconfigure.AutoConfiguration.imports` của các thư viện starter và chỉ kích hoạt những Bean thỏa mãn điều kiện `@ConditionalOn*`.',
+    seniorDeepDive: 'Các điều kiện quan trọng nhất: `@ConditionalOnClass` (có thư viện trong classpath, vd thấy `HikariDataSource` thì tự cấu hình HikariCP), `@ConditionalOnMissingBean` (chỉ tạo bean mặc định nếu dev chưa tự định nghĩa `@Bean` riêng — giúp bạn dễ dàng override), và `@ConditionalOnProperty` (bật/tắt qua `application.yml`).',
+    trapWarning: 'Để debug xem vì sao một Bean được (hoặc không được) tự động cấu hình, hãy chạy app với cờ `--debug` hoặc `debug=true` để xem **Condition Evaluation Report** cực kỳ chi tiết.'
+  },
+  {
+    id: 'q-131',
+    category: 'Spring Boot',
+    level: 'Junior',
+    question: 'Luồng xử lý một HTTP Request trong Spring MVC (`DispatcherServlet`) diễn ra như thế nào? Phân biệt Servlet `Filter` và Spring `HandlerInterceptor`?',
+    shortAnswer: 'Request đi qua: `Servlet Filter` -> `DispatcherServlet` -> `HandlerMapping` (tìm Controller) -> `HandlerInterceptor.preHandle` -> `HandlerAdapter` (parse JSON + Validate) -> `Controller` -> `postHandle` -> `afterCompletion` -> `Filter` -> Response.',
+    seniorDeepDive: '**`Filter`** thuộc chuẩn Servlet Container (Tomcat), chạy BÊN NGOÀI Spring MVC (chưa biết Controller method nào sẽ chạy) — lý tưởng cho CORS, nén Gzip, gắn `traceId` MDC, và Spring Security Filter Chain. **`HandlerInterceptor`** thuộc Spring MVC, có thể truy cập trực tiếp vào `HandlerMethod` (đọc custom annotation trên Controller) — lý tưởng cho logging nghiệp vụ, kiểm tra quyền theo annotation.',
+    trapWarning: 'Nếu một `Filter` ném Exception, `@RestControllerAdvice` của Spring MVC sẽ KHÔNG bắt được vì request chưa vào tới `DispatcherServlet`! Bạn phải xử lý lỗi trong Filter hoặc ủy quyền qua `HandlerExceptionResolver`.'
+  },
+  {
+    id: 'q-132',
+    category: 'Spring Boot',
+    level: 'Junior',
+    question: 'Thiết kế Global Exception Handling chuẩn Production trong Spring Boot 3 với `@RestControllerAdvice` và `ProblemDetail` (RFC 7807 / RFC 9457) như thế nào?',
+    shortAnswer: 'Thay vì lặp lại `try-catch` ở hàng chục Controller, ta tập trung xử lý lỗi tại một class `@RestControllerAdvice` với các method `@ExceptionHandler`, trả về payload lỗi thống nhất theo chuẩn quốc tế **RFC 9457 (`ProblemDetail`)** có sẵn từ Spring Boot 3.',
+    seniorDeepDive: 'Cấu trúc `ProblemDetail` gồm `type`, `title`, `status`, `detail`, `instance` và các trường mở rộng như `traceId`, `errorCode`, `fieldErrors` (cho lỗi `@Valid` `MethodArgumentNotValidException`). Với lỗi hệ thống `Exception.class` (500), LUÔN log đầy đủ stacktrace ở server nhưng CHỈ trả thông điệp chung chung kèm `traceId` cho client — tuyệt đối không rò rỉ tên bảng SQL hay stacktrace ra ngoài.',
+    trapWarning: 'Luôn kiểm tra thứ tự cụ thể của Exception Handler: Spring chọn handler khớp gần nhất (ví dụ `ResourceNotFoundException` trước `RuntimeException` trước `Exception`).'
+  },
+  {
+    id: 'q-133',
+    category: 'Spring Boot',
+    level: 'Middle',
+    question: 'Phân biệt `@Transactional` Propagation: `REQUIRED` vs `REQUIRES_NEW` vs `NESTED`? Tại sao lạm dụng `REQUIRES_NEW` dễ gây Deadlock Connection Pool?',
+    shortAnswer: '`REQUIRED` (mặc định) dùng chung transaction hiện có hoặc tạo mới nếu chưa có. `REQUIRES_NEW` tạm treo (suspend) transaction cha và mở 1 **JDBC Connection + Transaction hoàn toàn mới** độc lập (dùng cho ghi Audit Log phải lưu kể cả khi luồng chính rollback). `NESTED` dùng JDBC Savepoint trên CÙNG 1 connection.',
+    seniorDeepDive: '**Bẫy Pool Exhaustion Deadlock với `REQUIRES_NEW`**: Giả sử HikariCP có 10 connections và 10 request đồng thời mở transaction cha (chiếm hết 10/10 connections). Khi cả 10 request cùng gọi hàm con `REQUIRES_NEW`, hàm con yêu cầu thêm 1 connection mới từ pool trong khi chưa nhả connection cha ➔ Cả 10 request đứng chờ nhau đến khi timeout 30s! Quy tắc: chỉ dùng `REQUIRES_NEW` khi thực sự cần và đảm bảo `maximumPoolSize > 2 * maxConcurrentTx`.',
+    trapWarning: 'Nếu hàm con `REQUIRED` ném `RuntimeException` dù hàm cha đã `try-catch` nuốt lỗi đó, transaction chung vẫn bị đánh dấu `rollback-only` và sẽ ném `UnexpectedRollbackException` lúc commit!'
+  },
+  {
+    id: 'q-134',
+    category: 'Spring Boot',
+    level: 'Middle',
+    question: 'Spring AOP dùng JDK Dynamic Proxy hay CGLIB? Thứ tự thực thi khi một method vừa có `@Transactional` vừa có `@Cacheable` hoặc custom `@Aspect`?',
+    shortAnswer: 'Spring Boot 2+ mặc định dùng **CGLIB** (`spring.aop.proxy-target-class=true`) tạo subclass động (vì hỗ trợ proxy cả class không có interface). JDK Dynamic Proxy chỉ tạo proxy dựa trên interface.',
+    seniorDeepDive: 'Khi nhiều Aspect cùng bao quanh 1 method (vd `@Retryable` + `@Transactional` + `@Cacheable`), thứ tự bọc cực kỳ sống còn: `@Retryable` hoặc `@DistributedLock` PHẢI chạy **BÊN NGOÀI** `@Transactional` (tức `@Order` nhỏ hơn, ưu tiên cao hơn). Nếu `@DistributedLock` nằm bên trong `@Transactional`, khóa sẽ được nhả TRƯỚC KHI DB kịp commit ➔ Thread thứ 2 vào đọc dữ liệu cũ chưa commit gây mất nhất quán!',
+    trapWarning: 'Vì CGLIB tạo subclass bằng cách kế thừa, nó KHÔNG THỂ proxy class `final` hoặc method `final`/`private`.'
+  },
+  {
+    id: 'q-135',
+    category: 'Spring Boot',
+    level: 'Middle',
+    question: 'So sánh `@ConfigurationProperties` và `@Value`? Tại sao dự án Spring Boot 3 chuẩn nên bind cấu hình vào Java `record` kèm `@Validated`?',
+    shortAnswer: '`@Value` chỉ phù hợp tiêm 1–2 giá trị đơn lẻ, không hỗ trợ nhóm cấu hình phức tạp (Map/List/Nested Object) và khó kiểm tra lỗi sớm. `@ConfigurationProperties(prefix = "app.payment")` ánh xạ toàn bộ nhóm cấu hình có kiểu dữ liệu chặt chẽ (Type-Safe), hỗ trợ Relaxed Binding và IDE autocomplete.',
+    seniorDeepDive: 'Bind `@ConfigurationProperties` vào Java `record` kèm `@Validated` (`@NotBlank`, `@Min(100)`) giúp cấu hình **bất biến 100%** (immutable) và **Fail-Fast ngay lúc khởi động ứng dụng** nếu DevOps cấu hình thiếu hoặc sai kiểu biến môi trường trên Production — tốt hơn nhiều so với việc app khởi động xong rồi 3 tiếng sau mới nổ `NumberFormatException`.',
+    trapWarning: 'Đừng quên khai báo `@ConfigurationPropertiesScan` (hoặc `@EnableConfigurationProperties`) để Spring Boot quét và đăng ký các `record` cấu hình này.'
+  },
+  {
+    id: 'q-136',
+    category: 'Database / JPA',
+    level: 'Fresher',
+    question: 'Phân biệt `INNER JOIN` vs `LEFT JOIN`? Khi nào nên dùng `EXISTS` thay vì `IN` trong truy vấn SQL có bảng con lớn?',
+    shortAnswer: '`INNER JOIN` chỉ trả về các dòng khớp điều kiện ở cả 2 bảng. `LEFT JOIN` trả về toàn bộ dòng của bảng bên trái kèm giá trị `NULL` nếu bên phải không khớp. Với bảng con lớn hàng triệu dòng, **`EXISTS`** thường vượt trội vì nó chạy theo cơ chế **Short-Circuit** (tìm thấy 1 dòng khớp là dừng ngay) và an toàn với giá trị `NULL`.',
+    seniorDeepDive: '**Bẫy chết người của `NOT IN` với `NULL`**: Nếu subquery trong `WHERE id NOT IN (SELECT user_id FROM banned)` trả về dù chỉ MỘT dòng có `user_id IS NULL`, toàn bộ truy vấn `NOT IN` sẽ trả về **0 dòng (rỗng hoàn toàn)** do logic 3 giá trị của SQL (`x != NULL` là `UNKNOWN`)! Luôn dùng **`NOT EXISTS`** thay cho `NOT IN`.',
+    trapWarning: 'Khi viết `LEFT JOIN`, đặt điều kiện lọc của bảng bên phải vào mệnh đề `WHERE` (thay vì `ON`) sẽ vô tình biến `LEFT JOIN` thành `INNER JOIN` vì nó loại bỏ hết các dòng `NULL`!'
+  },
+  {
+    id: 'q-137',
+    category: 'Database / JPA',
+    level: 'Fresher',
+    question: 'Trình bày thứ tự thực thi logic của một câu SQL (`SELECT`, `FROM`, `WHERE`, `GROUP BY`, `HAVING`, `ORDER BY`, `LIMIT`) và phân biệt `WHERE` vs `HAVING`?',
+    shortAnswer: 'Thứ tự thực thi logic chuẩn SQL: `FROM / JOIN` -> `WHERE` -> `GROUP BY` -> `HAVING` -> `SELECT` -> `DISTINCT` -> `ORDER BY` -> `LIMIT / OFFSET`. `WHERE` lọc từng dòng dữ liệu thô **TRƯỚC** khi gom nhóm (không dùng được hàm tổng hợp như `SUM`, `COUNT`); `HAVING` lọc kết quả **SAU** khi `GROUP BY` (dùng được `COUNT(*) > 5`).',
+    seniorDeepDive: 'Hiểu thứ tự này giải thích ngay vì sao bạn KHÔNG dùng được alias định nghĩa trong `SELECT` ở mệnh đề `WHERE`, nhưng lại dùng được ở `ORDER BY`! Về tối ưu hiệu năng: luôn đẩy mọi điều kiện lọc không phải hàm tổng hợp lên `WHERE` thay vì `HAVING` để giảm tối đa số dòng trước khi gom nhóm và tận dụng được Index.',
+    trapWarning: 'Cẩn thận với `COUNT(*)` vs `COUNT(column)`: `COUNT(*)` đếm tất cả các dòng kể cả `NULL`, còn `COUNT(column)` bỏ qua các dòng có giá trị `NULL` ở cột đó.'
+  },
+  {
+    id: 'q-138',
+    category: 'Database / JPA',
+    level: 'Fresher',
+    question: 'Tại sao dùng UUIDv4 ngẫu nhiên làm Primary Key trên MySQL InnoDB lại làm giảm tốc độ INSERT nặng? UUIDv7 giải quyết vấn đề này như thế nào?',
+    shortAnswer: 'InnoDB lưu bảng theo cấu trúc **Clustered Index (B+Tree)** sắp xếp vật lý theo Primary Key. UUIDv4 hoàn toàn ngẫu nhiên nên mỗi lệnh INSERT chèn vào một trang B+Tree ngẫu nhiên ở giữa cây, gây liên tục **Page Split** (tách trang), phân mảnh đĩa và Buffer Pool Cache Miss. **UUIDv7** đặt Timestamp 48-bit lên đầu giúp các ID tăng dần theo thời gian (append-only) như `AUTO_INCREMENT` mà vẫn duy nhất toàn cục!',
+    seniorDeepDive: 'Ngoài việc gây Page Split, trên InnoDB mọi Secondary Index đều lưu kèm giá trị Primary Key ở leaf node. Nếu lưu UUID dạng `VARCHAR(36)` (36 bytes + UTF8) sẽ làm phình to toàn bộ các Secondary Index. Chuẩn Production: dùng UUIDv7 lưu dưới dạng `BINARY(16)` (MySQL) hoặc kiểu gốc `UUID` 16 bytes (PostgreSQL).',
+    trapWarning: 'Đừng dùng `AUTO_INCREMENT` lộ trực tiếp ra URL API (`/api/orders/1042`) vì đối thủ dễ đoán tổng số đơn hàng và tấn công IDOR; dùng UUIDv7 hoặc TSID/ULID vừa an toàn vừa đạt tốc độ B+Tree tối đa.'
+  },
+  {
+    id: 'q-139',
+    category: 'Database / JPA',
+    level: 'Junior',
+    question: 'Quy tắc Leftmost Prefix (Tiền tố bên trái nhất) của Composite Index `(a, b, c)` hoạt động ra sao? Covering Index là gì?',
+    shortAnswer: 'Với Composite Index `(a, b, c)`, DB chỉ dùng được Index khi điều kiện `WHERE` bắt đầu từ cột ngoài cùng bên trái: `(a)`, `(a, b)`, hoặc `(a, b, c)`. Nếu chỉ tìm theo `(b)` hoặc `(c)` thì Index bị vô hiệu hóa! Nếu cột `b` dùng điều kiện khoảng (`b > 10`), cột `c` đứng sau nó không dùng được để tìm kiếm nhanh nữa.',
+    seniorDeepDive: '**Covering Index (Index-Only Scan)**: Khi toàn bộ các cột xuất hiện trong `SELECT`, `WHERE` và `ORDER BY` đều đã nằm sẵn bên trong B+Tree Index, Database lấy trực tiếp kết quả từ Index mà **KHÔNG cần quay lại bảng chính (Heap/Clustered Table Lookup)** — giảm I/O ổ đĩa gấp nhiều lần. Quy tắc sắp xếp cột khi tạo Composite Index: **Equality (`=`) trước -> Range (`>`, `BETWEEN`) sau -> `ORDER BY` cuối**.',
+    trapWarning: 'Đừng đánh Index bừa bãi lên mọi cột! Mỗi Index mới sẽ làm chậm mọi câu `INSERT`/`UPDATE`/`DELETE` (Write Amplification) và chiếm thêm RAM của Buffer Pool.'
+  },
+  {
+    id: 'q-140',
+    category: 'Database / JPA',
+    level: 'Junior',
+    question: 'Phân biệt 4 mức Transaction Isolation trong SQL và 3 hiện tượng lỗi đồng thời (Dirty Read, Non-Repeatable Read, Phantom Read). PostgreSQL và MySQL mặc định dùng mức nào?',
+    shortAnswer: '4 mức tăng dần độ chặt: `READ UNCOMMITTED` (dính cả 3 lỗi) -> `READ COMMITTED` (chặn Dirty Read — **mặc định PostgreSQL/Oracle**) -> `REPEATABLE READ` (chặn Dirty + Non-Repeatable Read — **mặc định MySQL InnoDB**) -> `SERIALIZABLE` (chặn cả 3 + Write Skew).',
+    seniorDeepDive: 'Dirty Read là đọc dữ liệu chưa commit từ transaction khác. Non-Repeatable Read là đọc cùng 1 dòng 2 lần trong 1 transaction nhưng ra 2 giá trị khác nhau do bên kia vừa UPDATE commit. Phantom Read là chạy cùng 1 câu `WHERE` 2 lần nhưng xuất hiện thêm dòng mới do bên kia vừa INSERT commit. MySQL InnoDB dùng **Next-Key Lock (Record Lock + Gap Lock)** ở mức `REPEATABLE READ` để chặn cả Phantom Read cho các câu locking read.',
+    trapWarning: 'Mức `REPEATABLE READ` trong PostgreSQL (Snapshot Isolation) vẫn có thể dính lỗi **Write Skew** (2 bác sĩ cùng trực đọc thấy còn 2 người trực nên cả 2 cùng xin nghỉ) — muốn chặn triệt để phải dùng `SELECT ... FOR UPDATE` hoặc `SERIALIZABLE`.'
+  },
+  {
+    id: 'q-141',
+    category: 'Database / JPA',
+    level: 'Junior',
+    question: 'So sánh Optimistic Locking (`@Version`) và Pessimistic Locking (`SELECT ... FOR UPDATE`)? Khi nào chọn cơ chế nào?',
+    shortAnswer: '**Optimistic Locking** không khóa dòng trong DB; nó thêm cột `version` và chạy `UPDATE ... SET version = version + 1 WHERE id = ? AND version = ?`. Nếu số dòng cập nhật = 0 thì ném `OptimisticLockException` để retry. **Pessimistic Locking** khóa cứng dòng ngay lúc `SELECT ... FOR UPDATE`, buộc các transaction khác phải xếp hàng chờ.',
+    seniorDeepDive: 'Chọn **Optimistic Locking** khi tỷ lệ xung đột thấp (95% đọc, ít khi 2 người sửa cùng 1 bản ghi cùng lúc như cập nhật Profile/Sản phẩm) để đạt throughput cao nhất mà không giữ DB lock. Chọn **Pessimistic Locking** khi xung đột cực cao và chi phí retry đắt đỏ (như trừ tồn kho Flash Sale 1000 người mua 1 món cuối, hoặc trừ số dư ví tiền).',
+    trapWarning: 'Với Pessimistic Lock, LUÔN đặt `lock_timeout` ngắn (vd 3 giây) và sắp xếp thứ tự khóa theo ID tăng dần để tránh Deadlock hoặc treo toàn bộ HikariCP pool.'
+  },
+  {
+    id: 'q-142',
+    category: 'Database / JPA',
+    level: 'Middle',
+    question: 'Phân biệt `ROW_NUMBER()`, `RANK()` và `DENSE_RANK()` trong SQL Window Functions? Dùng chúng để lấy Top 3 nhân viên lương cao nhất MỖI phòng ban như thế nào?',
+    shortAnswer: 'Giả sử điểm số là `100, 100, 90`: `ROW_NUMBER()` đánh số liên tục không trùng `1, 2, 3`. `RANK()` đánh đồng hạng và bỏ qua số kế tiếp `1, 1, 3`. `DENSE_RANK()` đánh đồng hạng nhưng KHÔNG bỏ số `1, 1, 2`.',
+    seniorDeepDive: 'Window Function (`OVER (PARTITION BY dept_id ORDER BY salary DESC)`) tính toán xếp hạng trên từng nhóm mà **không làm gộp mất các dòng chi tiết** như `GROUP BY`. Kết hợp CTE (`WITH ranked AS (...) SELECT * FROM ranked WHERE rnk <= 3`) giúp giải quyết bài toán Top-N per group sạch sẽ trong 1 lượt quét duy nhất thay vì correlated subquery $O(N^2)$.',
+    trapWarning: 'Window Function chỉ chạy ở giai đoạn `SELECT`, nên KHÔNG thể đặt trực tiếp `WHERE ROW_NUMBER() OVER (...) <= 3` — bắt buộc phải bọc trong CTE hoặc Subquery (trừ một số DB hỗ trợ mệnh đề `QUALIFY`).'
+  },
+  {
+    id: 'q-143',
+    category: 'Database / JPA',
+    level: 'Middle',
+    question: 'Phân biệt Hibernate L1 Cache, L2 Cache và Query Cache? Tại sao chạy `@Modifying @Query` bulk update có thể làm ứng dụng đọc phải dữ liệu cũ (Stale Data)?',
+    shortAnswer: '**L1 Cache (PersistenceContext)** bật mặc định, sống theo từng Transaction/Session (không chia sẻ giữa các user). **L2 Cache** là tùy chọn (dùng Ehcache/Redis), chia sẻ toàn ứng dụng giữa các Session theo Entity ID. **Query Cache** lưu danh sách ID kết quả của 1 câu JPQL.',
+    seniorDeepDive: 'Khi bạn chạy bulk `UPDATE` / `DELETE` bằng `@Modifying @Query` hoặc Native SQL, Hibernate gửi thẳng câu SQL xuống DB và **bỏ qua hoàn toàn L1 Cache**! Các entity đã load sẵn trong L1 Cache trước đó vẫn giữ giá trị cũ. Giải pháp: luôn khai báo **`@Modifying(clearAutomatically = true, flushAutomatically = true)`** để đồng bộ hóa L1 Cache trước và sau khi chạy bulk query.',
+    trapWarning: 'Hạn chế bật Hibernate Query Cache cho các bảng có tần suất ghi cao: mỗi khi bảng có bất kỳ 1 lệnh UPDATE nào, Hibernate phải vô hiệu hóa toàn bộ Query Cache của bảng đó gây overhead nặng hơn cả việc không cache.'
+  },
+  {
+    id: 'q-144',
+    category: 'Database / JPA',
+    level: 'Middle',
+    question: 'Phân biệt `CascadeType.REMOVE` và `orphanRemoval = true` trong JPA? Tại sao đặt `CascadeType.ALL` trên quan hệ `@ManyToMany` lại là một thảm họa?',
+    shortAnswer: '`CascadeType.REMOVE` xóa các entity con khi bạn xóa entity cha (`parentRepo.delete(parent)`). `orphanRemoval = true` mạnh hơn: chỉ cần bạn gỡ 1 phần tử con ra khỏi danh sách của cha (`parent.getItems().remove(item)`) thì Hibernate tự động bắn câu `DELETE` xóa bản ghi con mồ côi đó khỏi DB lúc flush.',
+    seniorDeepDive: 'Tuyệt đối **CẤM dùng `CascadeType.ALL` hoặc `CascadeType.REMOVE` trên `@ManyToMany`** (ví dụ `Student` <-> `Course`): khi bạn xóa 1 sinh viên, Hibernate sẽ chạy cascade xóa luôn cả khóa học `Course` và xóa dây chuyền toàn bộ liên kết của các sinh viên khác! Với `@ManyToMany`, chỉ dùng `CascadeType.PERSIST` và `CascadeType.MERGE`.',
+    trapWarning: 'Trong quan hệ `@OneToMany` hai chiều, luôn viết helper method đồng bộ cả 2 đầu (`addItem` / `removeItem` cập nhật cả `list` của cha lẫn `child.setParent(this)`) để tránh lỗi dữ liệu lệch trong L1 Cache.'
+  },
+  {
+    id: 'q-145',
+    category: 'Hệ Thống & Tải Cao',
+    level: 'Fresher',
+    question: 'Phân biệt Vertical Scaling (Scale Up) và Horizontal Scaling (Scale Out)? Tại sao muốn Scale Out hiệu quả thì Backend Service phải thiết kế Stateless?',
+    shortAnswer: 'Vertical Scaling là nâng cấp cấu hình 1 máy chủ (thêm CPU, RAM) — đơn giản nhưng đắt đỏ, có trần phần cứng và là Single Point of Failure. Horizontal Scaling là thêm nhiều máy chủ chạy song song sau Load Balancer — mở rộng gần như vô hạn và chịu lỗi cao.',
+    seniorDeepDive: 'Nếu Backend lưu phiên đăng nhập (HTTP Session) hoặc file upload ngay trong RAM/ổ cứng nội bộ của từng Server (Stateful), khi Load Balancer định tuyến request thứ 2 của user sang Server B, user sẽ bị đá văng đăng nhập! Thiết kế **Stateless** đẩy toàn bộ trạng thái ra lớp dùng chung (Redis cho Session, S3 cho File, JWT cho Auth) để mọi Pod đều có thể thay thế nhau linh hoạt.',
+    trapWarning: 'Đừng nhầm dùng Sticky Session trên Load Balancer là giải pháp thay thế Stateless: Sticky Session gây lệch tải (hot server) và vẫn làm mất phiên người dùng khi Pod đó restart/deploy.'
+  },
+  {
+    id: 'q-146',
+    category: 'Hệ Thống & Tải Cao',
+    level: 'Fresher',
+    question: 'So sánh giao tiếp đồng bộ (REST / gRPC) và bất đồng bộ (Message Queue / Kafka)? Khi nào bắt buộc dùng đồng bộ và khi nào nên tách bất đồng bộ?',
+    shortAnswer: 'Đồng bộ (REST/gRPC) đơn giản, trả kết quả ngay lập tức nhưng tạo khớp nối chặt về thời gian (Temporal Coupling — nếu service B chết thì A lỗi theo). Bất đồng bộ (Kafka/RabbitMQ) tách rời Producer và Consumer, hấp thụ tốt lưu lượng đột biến (Peak Shaving) và chịu lỗi cao nhưng độ phức tạp vận hành lớn hơn (Eventual Consistency).',
+    seniorDeepDive: 'Dùng **đồng bộ** cho những bước người dùng cần kết quả ngay trên màn hình để đi tiếp (đăng nhập, kiểm tra số dư ví, tính phí giao hàng). Chuyển sang **bất đồng bộ** cho mọi tác vụ hậu kỳ (gửi email/push notification, xuất hóa đơn PDF, đồng bộ sang Elasticsearch, cập nhật điểm thưởng, phân tích dữ liệu).',
+    trapWarning: 'Tránh chuỗi gọi đồng bộ quá sâu (`A -> B -> C -> D -> E`): chỉ cần mỗi service có độ sẵn sàng 99% thì chuỗi 5 service chỉ còn $0.99^5 \\approx 95\\%$ độ sẵn sàng và cộng dồn độ trễ tail latency!'
+  },
+  {
+    id: 'q-147',
+    category: 'Hệ Thống & Tải Cao',
+    level: 'Junior',
+    question: 'So sánh 3 chiến lược Caching kinh điển: Cache-Aside (Lazy Loading), Write-Through và Write-Behind (Write-Back)?',
+    shortAnswer: '**Cache-Aside**: App tự kiểm tra Cache, nếu Miss thì đọc DB rồi nạp vào Cache; khi ghi thì ghi DB rồi xóa (invalidate) Cache. **Write-Through**: App ghi thẳng vào Cache và Cache đồng bộ ghi ngay xuống DB. **Write-Behind**: App ghi vào Cache rồi trả thành công ngay, Cache gom lô (batch) ghi bất đồng bộ xuống DB sau.',
+    seniorDeepDive: '90% hệ thống Backend dùng **Cache-Aside** vì đơn giản, chỉ cache dữ liệu thực sự được đọc và chịu được việc Redis chết (fallback về DB). **Write-Behind** cho tốc độ ghi siêu nhanh (phù hợp đếm lượt view/like, bảng xếp hạng game) nhưng có rủi ro **mất dữ liệu** nếu Cache crash trước khi kịp flush xuống DB.',
+    trapWarning: 'Trong Cache-Aside khi cập nhật dữ liệu: luôn chọn **Cập nhật DB trước ➔ Xóa (Delete) Cache sau** (thay vì Update Cache), để tránh Race Condition 2 luồng ghi đè nhau khiến Cache giữ giá trị cũ vĩnh viễn.'
+  },
+  {
+    id: 'q-148',
+    category: 'Hệ Thống & Tải Cao',
+    level: 'Junior',
+    question: 'Circuit Breaker (Cầu dao ngắt mạch) hoạt động qua 3 trạng thái như thế nào để bảo vệ hệ thống khỏi sập dây chuyền (Cascading Failure)?',
+    shortAnswer: '3 trạng thái chuẩn (Resilience4j): **CLOSED** (bình thường, cho request đi qua và đếm tỷ lệ lỗi/chậm) -> **OPEN** (khi lỗi vượt ngưỡng vd 50%, ngắt mạch lập tức, trả lỗi nhanh Fail-Fast hoặc Fallback mà KHÔNG gọi xuống service đang chết) -> **HALF-OPEN** (sau thời gian chờ `waitDurationInOpenState`, thả thử vài request thăm dò: nếu thành công thì đóng mạch về CLOSED, nếu vẫn lỗi thì mở lại OPEN).',
+    seniorDeepDive: 'Giá trị lớn nhất của Circuit Breaker không chỉ là bảo vệ Caller khỏi bị treo hết Thread Pool, mà còn **cho phép Downstream Service đang quá tải có thời gian "thở" để tự hồi phục** thay vì bị ngập chìm trong sóng request retry.',
+    trapWarning: 'Luôn cấu hình `ignoreExceptions` cho các lỗi nghiệp vụ 4xx (như `404 Not Found`, `400 Bad Request`) — nếu không, vài chục request nhập sai dữ liệu của user sẽ làm ngắt cầu dao nhầm toàn bộ hệ thống!'
+  },
+  {
+    id: 'q-149',
+    category: 'Hệ Thống & Tải Cao',
+    level: 'Junior',
+    question: 'Cơ chế HTTP Caching với `Cache-Control`, `ETag` và `304 Not Modified` giúp giảm băng thông và tải Server như thế nào?',
+    shortAnswer: '`Cache-Control: public, max-age=3600` cho phép trình duyệt và CDN dùng lại bản lưu cục bộ trong 1 giờ mà **không cần gửi request** về Server. Khi hết hạn, trình duyệt gửi kèm `If-None-Match: "<etag>"`; nếu dữ liệu chưa đổi, Server chỉ trả mã **`304 Not Modified`** (body rỗng, tốn vài trăm bytes) thay vì gửi lại toàn bộ payload vài MB.',
+    seniorDeepDive: 'Với tài sản tĩnh đã gắn mã băm nội dung trong tên file (vd `app.8f3a1c.js`), cấu hình `Cache-Control: public, max-age=31536000, immutable` để cache 1 năm trên CDN. Với dữ liệu nhạy cảm cá nhân (số dư tài khoản), bắt buộc đặt `Cache-Control: private, no-store` để CDN/Proxy không bao giờ lưu nhầm dữ liệu của User A rồi trả cho User B!',
+    trapWarning: 'Hiểu đúng `no-cache` vs `no-store`: `no-cache` VẪN cho phép lưu cache nhưng bắt buộc hỏi lại Server xác thực (`ETag`) trước khi dùng; chỉ `no-store` mới thực sự cấm lưu trữ ở mọi tầng.'
+  },
+  {
+    id: 'q-150',
+    category: 'Hệ Thống & Tải Cao',
+    level: 'Middle',
+    question: 'Áp dụng định lý CAP và mô hình PACELC vào thực tế: tại sao không thể chọn "CA" trong hệ thống phân tán và chọn PostgreSQL vs Cassandra khi nào?',
+    shortAnswer: 'Trong mạng phân tán, phân mảnh mạng (**P - Partition**) chắc chắn sẽ xảy ra, nên khi đứt mạng bạn chỉ được chọn **CP** (nhất quán mạnh, từ chối ghi nếu mất quorum — như PostgreSQL/CockroachDB/ZooKeeper) hoặc **AP** (luôn sẵn sàng trả về dữ liệu có thể hơi cũ — như Cassandra/DynamoDB).',
+    seniorDeepDive: '**PACELC** mở rộng CAP thực tế hơn: Nếu có Partition (P) chọn A hay C; **Ngược lại (Else - khi mạng bình thường 99.9% thời gian)** chọn **Latency (L)** hay **Consistency (C)**! Ví dụ: Hệ thống sổ cái ví tiền/chuyển khoản chọn **PC/EC** (PostgreSQL/Spanner); hệ thống giỏ hàng/feed mạng xã hội/IoT log chọn **PA/EL** (Cassandra/DynamoDB với độ trễ cực thấp).',
+    trapWarning: 'Đừng nói "MySQL là CA nên nó đạt cả C và A" trong phỏng vấn Middle/Senior: đơn node thì không phải hệ thống phân tán, còn khi đã có Replica qua mạng thì bắt buộc phải chịu đánh đổi CP hoặc AP.'
+  },
+  {
+    id: 'q-151',
+    category: 'Hệ Thống & Tải Cao',
+    level: 'Middle',
+    question: 'Mô hình CQRS là gì? Khi tách Read Replica để tăng tốc đọc, làm sao xử lý bài toán Read-Your-Own-Writes khi người dùng vừa cập nhật hồ sơ xong F5 lại vẫn thấy tên cũ?',
+    shortAnswer: '**CQRS** tách biệt luồng Ghi (Command — tối ưu tính toàn vẹn ACID/Normalized) khỏi luồng Đọc (Query — tối ưu tốc độ đọc qua Read Replica, Denormalized View hoặc Elasticsearch). Do Replication bất đồng bộ có độ trễ vài chục đến vài trăm mili-giây (**Replication Lag**), người dùng vừa ghi xong đọc ngay trên Replica có thể thấy dữ liệu cũ.',
+    seniorDeepDive: '3 cách xử lý **Read-Your-Own-Writes** chuẩn thực chiến: (1) Định tuyến các thao tác đọc dữ liệu cá nhân vừa sửa (như trang Profile sau khi Save) vào **Primary DB** trong cửa sổ 2–5 giây (lưu cờ `lastWriteTimestamp` trong session/cookie). (2) Trả thẳng object mới nhất từ response của API `PUT/POST` để Frontend cập nhật UI ngay. (3) So sánh LSN/GTID: chỉ đọc từ Replica khi Replica đã bắt kịp vị trí WAL/LSN của lệnh ghi vừa rồi.',
+    trapWarning: 'Đừng lạm dụng CQRS kết hợp Event Sourcing cho toàn bộ ứng dụng CRUD đơn giản — nó làm tăng gấp đôi độ phức tạp vận hành và debug.'
+  },
+  {
+    id: 'q-152',
+    category: 'Hệ Thống & Tải Cao',
+    level: 'Middle',
+    question: 'Khi nào cần Database Sharding (Phân mảnh ngang)? Nêu 3 nhược điểm đau đầu nhất sau khi Shard và cách chọn Shard Key tốt.',
+    shortAnswer: 'Chỉ Shard khi đã tối ưu hết Index, Caching, Read Replica và Partitioning nhưng **tốc độ GHI (Write IOPS) hoặc dung lượng lưu trữ vượt quá giới hạn 1 máy chủ vật lý**. Shard Key tốt phải có độ phân tán cao (High Cardinality), phân bố đều tải (tránh Hotspot) và khớp với mẫu truy vấn chính (vd `tenant_id` trong hệ thống SaaS hoặc `user_id`).',
+    seniorDeepDive: '3 nỗi đau lớn nhất sau khi Shard: (1) **Cross-Shard Joins** cực chậm (phải join ở tầng ứng dụng hoặc phi chuẩn hóa dữ liệu). (2) **Distributed Transactions** xuyên nhiều shard tốn kém (phải chuyển sang Saga/Outbox). (3) **Resharding & Celebrity/Hotspot Problem** khi 1 shard phình to hơn hẳn các shard khác (cần dùng Consistent Hashing hoặc Vitess/Citus/CockroachDB).',
+    trapWarning: 'Chọn `created_at` (thời gian) làm Shard Key sẽ tạo ra **Write Hotspot** khủng khiếp vì 100% lệnh INSERT mới đều đổ dồn vào duy nhất 1 shard của tháng hiện tại!'
+  },
+  {
+    id: 'q-153',
+    category: 'Hạ Tầng & Security',
+    level: 'Fresher',
+    question: 'HTTPS hoạt động như thế nào? Tại sao TLS 1.3 lại kết hợp cả mã hóa bất đối xứng (Asymmetric) lẫn mã hóa đối xứng (Symmetric)?',
+    shortAnswer: 'Mã hóa bất đối xứng (RSA/ECDHE) giải quyết bài toán trao đổi khóa an toàn qua mạng công cộng và xác thực danh tính Server bằng chứng chỉ SSL/TLS (CA), nhưng tính toán rất chậm. Vì vậy, sau khi bắt tay **TLS 1.3 (chỉ mất 1-RTT)** để thỏa thuận chung 1 khóa phiên bí mật, toàn bộ dữ liệu HTTP thật sự sẽ được mã hóa bằng thuật toán **đối xứng siêu nhanh (AES-256-GCM / ChaCha20)**.',
+    seniorDeepDive: 'TLS 1.3 loại bỏ toàn bộ các thuật toán mã hóa yếu cũ (RC4, SHA-1, RSA key exchange tĩnh) và bắt buộc dùng **ECDHE** mang lại tính chất **Perfect Forward Secrecy (PFS)**: kể cả khi kẻ tấn công đánh cắp được Private Key của Server trong tương lai, chúng vẫn KHÔNG THỂ giải mã được các gói tin đã ghi lén trong quá khứ.',
+    trapWarning: 'Kiểm tra chứng chỉ SSL (Certificate Chain) gồm 3 tầng: Leaf Cert (domain của bạn) -> Intermediate CA -> Root CA (cài sẵn trong trình duyệt/OS).'
+  },
+  {
+    id: 'q-154',
+    category: 'Hạ Tầng & Security',
+    level: 'Fresher',
+    question: 'SQL Injection và XSS (Cross-Site Scripting) xảy ra thế nào? Cách phòng chống triệt để trong ứng dụng Java Spring Boot?',
+    shortAnswer: '**SQL Injection** xảy ra khi nối trực tiếp chuỗi đầu vào của user vào câu SQL (`"WHERE name = \'" + input + "\'"`) cho phép attacker chèn thêm lệnh SQL độc hại. Phòng chống 100%: LUÔN dùng **PreparedStatement / Parameterized Query** (`?` hoặc `:param` trong JPA/JDBC) để DB tách biệt dữ liệu khỏi mã lệnh.',
+    seniorDeepDive: '**XSS** xảy ra khi ứng dụng lưu hoặc hiển thị mã `<script>` độc hại do user nhập lên trình duyệt của người khác để đánh cắp Cookie/Token. Phòng chống đa lớp: (1) Escape/Sanitize HTML output (React/Thymeleaf mặc định escape, tránh `dangerouslySetInnerHTML`), (2) Đặt cờ **`HttpOnly` + `Secure` + `SameSite`** cho Cookie chứa token để JavaScript không đọc được, (3) Bật header **Content-Security-Policy (CSP)**.',
+    trapWarning: 'Cẩn thận với mệnh đề **`ORDER BY`** động trong SQL/JPA: PreparedStatement KHÔNG thể bind tên cột vào `ORDER BY ?`! Nếu nhận tham số `sortBy` từ client, BẮT BUỘC phải kiểm tra đối chiếu với một **Allowlist (Danh sách tên cột hợp lệ)** trước khi đưa vào query.'
+  },
+  {
+    id: 'q-155',
+    category: 'Hạ Tầng & Security',
+    level: 'Junior',
+    question: 'Tại sao tuyệt đối KHÔNG dùng MD5 hay SHA-256 để lưu mật khẩu người dùng? `BCrypt` và `Argon2` bảo vệ mật khẩu tốt hơn ở điểm nào?',
+    shortAnswer: 'MD5 và SHA-256 được thiết kế để băm **cực nhanh** (GPU hiện đại có thể thử hàng tỷ mật khẩu/giây để Brute-force hoặc tra bảng Rainbow Table). `BCrypt` và `Argon2` là các thuật toán **Slow Key Derivation Functions** có chủ đích làm chậm quá trình tính toán (cost factor) và tự động gắn một chuỗi **Salt ngẫu nhiên** duy nhất cho mỗi user.',
+    seniorDeepDive: 'Nhờ có **Salt ngẫu nhiên**, 2 user đặt trùng mật khẩu `123456` sẽ sinh ra 2 chuỗi hash hoàn toàn khác nhau trong DB (vô hiệu hóa hoàn toàn Rainbow Table). **Argon2id** (chuẩn khuyến nghị số 1 của OWASP và được Spring Security hỗ trợ qua `Argon2PasswordEncoder`) còn chống cả tấn công bằng phần cứng chuyên dụng GPU/ASIC nhờ yêu cầu bộ nhớ RAM lớn (Memory-Hard).',
+    trapWarning: 'Trong Spring Security, dùng `PasswordEncoderFactories.createDelegatingPasswordEncoder()` để hỗ trợ nâng cấp mượt mà từ `bcrypt` sang `argon2` trong tương lai mà không bắt toàn bộ user phải đổi mật khẩu cùng lúc.'
+  },
+  {
+    id: 'q-156',
+    category: 'Hạ Tầng & Security',
+    level: 'Junior',
+    question: 'JWT là Stateless, vậy làm thế nào để đăng xuất (Logout) hoặc thu hồi (Revoke) Access Token ngay lập tức khi tài khoản người dùng bị hack?',
+    shortAnswer: 'Giải pháp chuẩn thực chiến kết hợp 2 tầng: (1) Giữ **Access Token sống rất ngắn** (5–15 phút) và dùng **Refresh Token Rotation** lưu trạng thái trong DB/Redis để cấp mới. (2) Khi user Logout / Đổi mật khẩu / Bị hack, xóa Refresh Token trong DB VÀ đưa `jti` (JWT ID) của Access Token vào **Redis Denylist (Blacklist)** với TTL đúng bằng thời gian sống còn lại của token đó.',
+    seniorDeepDive: 'Tại sao cách này vẫn siêu nhanh? Vì chỉ những token vừa bị thu hồi trong vòng 15 phút gần nhất mới nằm trong Redis Denylist (kích thước cực nhỏ), tra cứu `SISMEMBER` / `EXISTS` trên Redis mất < 0.5ms. Ngoài ra, lưu thêm trường `tokenVersion` hoặc `passwordChangedAt` của User giúp thu hồi tức thì toàn bộ phiên trên MỌI thiết bị chỉ bằng 1 lần tăng số version.',
+    trapWarning: 'Nếu phát hiện một Refresh Token CŨ đã từng bị xoay vòng (rotated) lại bị gửi lên lần nữa (Replay Attack), hệ thống phải lập tức nghi ngờ token đã bị đánh cắp và thu hồi toàn bộ **Token Family** của phiên đó!'
+  },
+  {
+    id: 'q-157',
+    category: 'Hạ Tầng & Security',
+    level: 'Middle',
+    question: 'Docker Image khác Container ở điểm nào? Giải thích cơ chế Multi-Stage Build giúp thu gọn image Java Spring Boot từ ~800MB xuống ~180MB.',
+    shortAnswer: '**Docker Image** là bản thiết kế tĩnh bất biến (Read-Only Layers) gồm OS, JVM và code đã đóng gói. **Container** là một tiến trình đang chạy từ Image đó, được gắn thêm 1 lớp đọc-ghi mỏng (Writable Container Layer) ở trên cùng và cô lập bằng Linux Namespaces & Cgroups.',
+    seniorDeepDive: 'Nếu dùng 1 stage duy nhất `FROM maven:3.9-eclipse-temurin-21`, image thành phẩm sẽ mang theo toàn bộ trình biên dịch JDK, Maven, mã nguồn `.java` và cache `.m2` (~800MB) lên Production — vừa tốn băng thông kéo image vừa mở rộng bề mặt tấn công! **Multi-Stage Build** dùng stage 1 (`maven`) để build ra file `.jar`, sau đó sang stage 2 chỉ dùng **`eclipse-temurin:21-jre-alpine`** hoặc **Distroless** (chỉ có JRE, không có Maven/JDK) và `COPY --from=builder` đúng file `.jar` sang.',
+    trapWarning: 'Thứ tự các lệnh trong Dockerfile quyết định tốc độ build cache: luôn `COPY pom.xml` và tải dependencies TRƯỚC khi `COPY src/` để Docker tái sử dụng layer dependencies mỗi khi bạn sửa code.'
+  },
+  {
+    id: 'q-158',
+    category: 'Hạ Tầng & Security',
+    level: 'Middle',
+    question: 'Phân biệt Reverse Proxy (Nginx), API Gateway (Kong / Spring Cloud Gateway) và Service Mesh (Istio/Envoy) trong kiến trúc Microservices?',
+    shortAnswer: '**Reverse Proxy** đứng ở biên mạng (L4/L7) làm Load Balancing, SSL Termination và nén Gzip. **API Gateway** mở rộng Reverse Proxy cho **North-South Traffic** (Client -> Hệ thống) với các tính năng nghiệp vụ API: xác thực JWT/OAuth2, Rate Limiting theo gói cước, định tuyến theo phiên bản, tổng hợp API. **Service Mesh** quản lý **East-West Traffic** (Service <-> Service nội bộ) bằng sidecar proxy (Envoy).',
+    seniorDeepDive: 'Service Mesh giải quyết các bài toán hạ tầng xuyên suốt hàng trăm microservices (như **mTLS tự động xoay chứng chỉ**, Distributed Tracing, Canary Traffic Splitting, Retry/Circuit Breaker) mà KHÔNG cần cài thêm thư viện vào code Java/Go/Node của từng service.',
+    trapWarning: 'Đừng biến API Gateway thành nơi chứa logic nghiệp vụ phức tạp (tránh Anti-pattern Enterprise Service Bus — ESB), vì Gateway là điểm nút cổ chai của toàn bộ traffic đi vào hệ thống.'
+  },
+  {
+    id: 'q-159',
+    category: 'Testing & QA',
+    level: 'Fresher',
+    question: 'Tháp kiểm thử (Test Pyramid) là gì? Phân biệt 3 annotation test quan trọng nhất của Spring Boot: `@WebMvcTest`, `@DataJpaTest` và `@SpringBootTest`.',
+    shortAnswer: 'Test Pyramid khuyến nghị viết nhiều **Unit Test** nhất (chạy tính bằng mili-giây, cô lập logic), lượng vừa phải **Integration Test** (kiểm tra kết nối DB/HTTP), và ít nhất **E2E Test** (chậm, dễ flaky).',
+    seniorDeepDive: '**`@WebMvcTest(OrderController.class)`** chỉ dựng tầng Web MVC (Controller, Filter, Advice, Jackson) để test HTTP status/validation cực nhanh mà không khởi tạo DB/Service. **`@DataJpaTest`** chỉ dựng tầng JPA/Repository (kèm tự động rollback sau mỗi test) để test custom `@Query`/Index. **`@SpringBootTest`** dựng TOÀN BỘ ApplicationContext (chậm nhất), chỉ nên dùng cho luồng Integration/E2E trọng yếu.',
+    trapWarning: 'Tránh lạm dụng `@SpringBootTest` cho mọi bài test đơn giản — nó khiến bộ test CI từ 15 giây phình lên 15 phút và làm chậm toàn bộ tốc độ phát triển của đội ngũ.'
+  },
+  {
+    id: 'q-160',
+    category: 'Testing & QA',
+    level: 'Junior',
+    question: 'Phân biệt 5 loại Test Doubles (Dummy, Stub, Fake, Mock, Spy)? Khi nào nên dùng Fake thay vì Mock?',
+    shortAnswer: '**Dummy**: object rỗng truyền vào cho đủ tham số. **Stub**: trả về dữ liệu dựng sẵn cố định (`when(...).thenReturn(...)`). **Mock**: vừa giả lập dữ liệu vừa xác minh hành vi gọi hàm (`verify(repo, times(1)).save(...)`). **Spy**: bọc object thật, chỉ mock một phần. **Fake**: một bản cài đặt rút gọn nhưng chạy logic thật (như `InMemoryOrderRepository` dùng `HashMap`).',
+    seniorDeepDive: 'Lạm dụng quá nhiều **Mock** (`verify()` từng bước gọi nội bộ) làm test bị gắn chặt vào chi tiết cài đặt (fragile tests): cứ refactor code là test gãy dù tính năng vẫn đúng. Dùng **Fake** (hoặc Testcontainers) cho các thành phần trạng thái giúp test kiểm chứng hành vi thực tế bền vững hơn rất nhiều.',
+    trapWarning: 'Không bao giờ viết Unit Test mà mọi thứ đều bị mock kể cả chính đối tượng đang test — bài test đó chỉ đang kiểm chứng lại cấu hình Mockito chứ không hề test logic thật!'
+  },
+  {
+    id: 'q-161',
+    category: 'Testing & QA',
+    level: 'Middle',
+    question: 'Consumer-Driven Contract Testing (Pact / Spring Cloud Contract) giải quyết nỗi đau nào trong hệ thống có 20 Microservices?',
+    shortAnswer: 'Trong kiến trúc Microservices, việc dựng cả 20 services lên môi trường Staging để chạy E2E Test rất chậm, tốn tài nguyên và dễ gãy. **Contract Testing** cho phép Service Consumer (người gọi API) định nghĩa một bản "Hợp đồng" (JSON Contract) mô tả chính xác request/response nó mong đợi; phía Provider chạy Contract Test độc lập trong CI để cam kết không bao giờ làm vỡ hợp đồng đó.',
+    seniorDeepDive: 'Nếu team `UserService` (Provider) vô tình đổi tên trường `fullName` thành `name` hoặc đổi kiểu dữ liệu, bước chạy CI của chính `UserService` sẽ **BÁO ĐỎ NGAY LẬP TỨC** trong vài giây trước khi kịp merge PR — phát hiện lỗi vỡ API ngay tại máy dev thay vì đợi lên Staging hoặc Production mới vỡ.',
+    trapWarning: 'Contract Test kiểm chứng **cấu trúc giao tiếp (Schema & Status Code)**, KHÔNG thay thế Unit Test nghiệp vụ hay Load Test.'
+  },
+  {
+    id: 'q-162',
+    category: 'Testing & QA',
+    level: 'Middle',
+    question: 'Phân biệt Load Testing, Stress Testing và Soak (Endurance) Testing? Loại nào giúp phát hiện Memory Leak và Connection Pool Leak hiệu quả nhất?',
+    shortAnswer: '**Load Testing** mô phỏng lưu lượng kỳ vọng (vd 1,000 req/s) để xác nhận hệ thống đạt SLA (p99 < 200ms). **Stress Testing** tăng tải vượt ngưỡng gấp nhiều lần để tìm điểm gãy (Breaking Point) và xem hệ thống có tự hồi phục sau khi giảm tải không. **Soak Testing** chạy tải trung bình-cao liên tục trong nhiều giờ (6–24 giờ).',
+    seniorDeepDive: '**Soak Testing** là vũ khí duy nhất phát hiện chính xác **Memory Leak chậm**, **Connection Leak**, cạn File Descriptor (`ulimit`), hoặc phình ổ đĩa log — những lỗi hoàn toàn không lộ ra trong bài Load Test ngắn 10 phút! Dùng k6 hoặc Gatling kết hợp theo dõi đồ thị Heap sau Full GC trên Grafana.',
+    trapWarning: 'Luôn kiểm tra kỹ máy chạy tool Load Test (Load Generator) xem có bị nghẽn CPU hoặc hết Ephemeral Port trước khi kết luận Server Backend bị chậm!'
+  },
+  {
+    id: 'q-163',
+    category: 'Kỹ Năng & Live Coding',
+    level: 'Fresher',
+    question: 'Khi tạo một Pull Request (PR) và khi đi Review Code cho đồng đội, những tiêu chí quan trọng nhất bạn luôn kiểm tra là gì?',
+    shortAnswer: 'Khi tạo PR: giữ PR nhỏ gọn (lý tưởng < 300–400 dòng, mỗi PR 1 mục tiêu duy nhất), tự review `git diff` trước, viết mô tả rõ *Tại sao làm -> Đã đổi gì -> Cách test* kèm bằng chứng ảnh/test xanh. Khi review code: tập trung vào tính đúng đắn, edge cases, hiệu năng/bảo mật, khả năng đọc hiểu và góp ý mang tính xây dựng (nhận xét về code, không công kích cá nhân).',
+    seniorDeepDive: 'Checklist thực chiến của Reviewer giỏi: (1) Có N+1 query hoặc thiếu Index DB không? (2) Có lỗi rò rỉ tài nguyên (`try-with-resources`), thiếu timeout HTTP, hay thiếu `@Transactional` không? (3) Có xử lý null/empty/race condition và log kèm ngữ cảnh không? (4) Phân loại góp ý rõ ràng bằng tiền tố **`[nit]`** (góp ý nhỏ không chặn merge) vs **`[blocking]`** (lỗi logic/bảo mật bắt buộc sửa).',
+    trapWarning: 'Tránh tạo PR khổng lồ 2,500 dòng thay đổi 40 file — không ai review kỹ nổi, dễ lọt bug lên Production và làm tắc tiến độ của cả team.'
+  },
+  {
+    id: 'q-164',
+    category: 'Kỹ Năng & Live Coding',
+    level: 'Junior',
+    question: 'Trong buổi phỏng vấn Live Coding (DSA) 30 phút, nếu bạn chưa nghĩ ra ngay thuật toán tối ưu O(N), bạn nên xử lý thế nào để vẫn ghi điểm cao?',
+    shortAnswer: 'Áp dụng quy trình 5 bước giao tiếp chủ động: (1) Hỏi lại biên dữ liệu & edge cases (mảng rỗng, số âm, trùng lặp, giới hạn $N$), (2) Nêu ngay lời giải **Brute-Force** rõ ràng + độ phức tạp thời gian/không gian để chứng minh bạn hiểu bài toán, (3) Phân tích nút thắt cổ chai ($O(N^2)$ nằm ở đâu) để tối ưu dần (HashMap, Two Pointers, Sliding Window, Heap), (4) Viết code sạch đặt tên biến rõ ràng, (5) Tự **Dry-Run** chạy tay qua 1 test thường + 1 edge case trước khi nói "Em xong rồi".',
+    seniorDeepDive: 'Phỏng vấn viên đánh giá cao kỹ năng **tư duy thành tiếng (Think Out Loud)** và khả năng cộng tác hơn là việc bạn im lặng 15 phút rồi gõ ra 1 đoạn code thuộc lòng. Khi bạn phân tích đúng nút thắt cổ chai, phỏng vấn viên thường sẵn sàng gợi ý 1 hướng nhỏ giúp bạn chốt được lời giải tối ưu.',
+    trapWarning: 'Sai lầm phổ biến nhất: vừa đọc xong đề đã lao vào gõ code ngay mà chưa thống nhất input/output và chưa tự chạy kiểm tra lại các trường hợp biên (empty array, 1 element, overflow).'
+  },
+  {
+    id: 'q-165',
+    category: 'Kỹ Năng & Live Coding',
+    level: 'Middle',
+    question: 'Trình bày khung 4 bước chuẩn để trả lời một bài phỏng vấn System Design (45 phút) ở mức Middle/Senior Backend Engineer.',
+    shortAnswer: 'Khung 4 bước chuẩn công nghiệp: **Bước 1 (5 phút)** Làm rõ yêu cầu chức năng (Functional), phi chức năng (Non-Functional: độ trễ, nhất quán vs sẵn sàng, quy mô) & ước lượng dung lượng nhanh (QPS, Storage). **Bước 2 (10 phút)** Thiết kế API Contract & Database Schema cốt lõi. **Bước 3 (15 phút)** Vẽ kiến trúc tổng quan High-Level Design (Client -> Gateway -> Services -> DB/Cache/Queue). **Bước 4 (15 phút)** Đào sâu nút thắt cổ chai (Deep Dive: Caching, Sharding, Idempotency, Failure Modes & Monitoring).',
+    seniorDeepDive: 'Sự khác biệt giữa Junior và Middle/Senior trong System Design nằm ở **Trade-offs**: không có kiến trúc nào "hoàn hảo nhất", mọi lựa chọn (SQL vs NoSQL, REST vs Kafka, Push vs Pull, Cache-Aside vs Write-Through) đều phải gắn với lý do đánh đổi cụ thể dựa trên yêu cầu bài toán và chỉ rõ "khi lưu lượng tăng gấp 10 lần thì điểm nào sẽ gãy đầu tiên".',
+    trapWarning: 'Tuyệt đối tránh vẽ ngay một sơ đồ đầy ắp Kubernetes, Kafka, Cassandra, Elasticsearch chỉ để làm đẹp khi chưa chứng minh bài toán thực sự cần tới chúng (Over-engineering).'
   }
 ];
 

@@ -10,6 +10,8 @@ tags:
 - phases
 - system-design
 ---
+import InteractiveFlowDiagram from '@site/src/components/InteractiveFlowDiagram';
+
 # Phase 3 — System Design
 
 ## Overview
@@ -69,26 +71,11 @@ LLD provides implementation-ready detail for each component.
 
 ### Package Structure (Spring Boot)
 
-```
-com.yourorg.service
-├── api
-│   ├── controller         # REST controllers (@RestController)
-│   ├── dto                # Request/response DTOs
-│   └── mapper             # DTO <-> Domain mappers (MapStruct)
-├── domain
-│   ├── model              # Domain entities
-│   ├── service            # Business logic (@Service)
-│   └── port               # Interfaces (hexagonal architecture)
-├── infrastructure
-│   ├── persistence        # JPA repositories, entity classes
-│   ├── messaging          # Kafka producers/consumers
-│   ├── external           # REST clients (OpenFeign / WebClient)
-│   └── config             # Spring configuration classes
-└── common
-    ├── exception          # Custom exceptions and handlers
-    ├── validation         # Custom validators
-    └── util               # Utility classes
-```
+<InteractiveFlowDiagram
+  title={"Package Structure (Spring Boot)"}
+  variant={"hierarchy"}
+  nodes={[{"label":"com.yourorg.service"},{"label":"api","level":1},{"label":"controller # REST controllers","sub":"@RestController","detail":"controller # REST controllers (@RestController)","level":2},{"label":"dto # Request/response DTOs","level":2},{"label":"mapper # DTO <-> Domain mappers","sub":"MapStruct","detail":"mapper # DTO <-> Domain mappers (MapStruct)","level":2},{"label":"domain","level":1},{"label":"model # Domain entities","level":2},{"label":"service # Business logic","sub":"@Service","detail":"service # Business logic (@Service)","level":2},{"label":"port # Interfaces","sub":"hexagonal architecture","detail":"port # Interfaces (hexagonal architecture) · Additional stages: infrastructure · persistence # JPA repositories, entity classes · messaging # Kafka producers/consumers · external # REST clients (OpenFeign / WebClient) · config # Spring configuration classes · common · exception # Custom exceptions and handlers · validation # Custom validators · util # Utility classes","level":2}]}
+/>
 
 ### API Contract Example (OpenAPI 3.0)
 

@@ -11,6 +11,8 @@ tags:
 - part3-derived-data
 - chapter-10
 ---
+import InteractiveFlowDiagram from '@site/src/components/InteractiveFlowDiagram';
+
 # Chapter 10: Batch Processing
 
 ## The Big Idea
@@ -158,15 +160,11 @@ MapReduce has significant overhead:
 - Only materialize to disk when the operator graph requires it (e.g., sorting for a join)
 - Fault tolerance via **re-computation** from a checkpoint, not by materializing everything
 
-```
-MapReduce workflow:
-  read HDFS → Map → write HDFS → read HDFS → Reduce → write HDFS
-
-Spark DAG:
-  read HDFS → Map → Reduce → write HDFS
-               ↑
-           in-memory pipeline, no intermediate writes
-```
+<InteractiveFlowDiagram
+  title={"Beyond MapReduce: Dataflow Engines"}
+  variant={"flow"}
+  nodes={[{"label":"MapReduce workflow:"},{"label":"read HDFS","sub":"Map → write HDFS → read HDFS → Reduce → write HDFS","detail":"read HDFS → Map → write HDFS → read HDFS → Reduce → write HDFS"},{"label":"Spark DAG:"},{"label":"read HDFS","sub":"Map → Reduce → write HDFS","detail":"read HDFS → Map → Reduce → write HDFS"},{"label":"in-memory pipeline, no intermediate writes"}]}
+/>
 
 **Result:** Spark jobs are typically 10-100x faster than equivalent MapReduce jobs for iterative algorithms (machine learning) and multi-step pipelines.
 
@@ -201,13 +199,11 @@ What does a batch job produce?
 
 Batch processing draws a clean line between:
 
-```
-Input data (immutable, read-only)
-         ↓
-Transformation (pure functions, no side effects)
-         ↓
-Output data (new datasets)
-```
+<InteractiveFlowDiagram
+  title={"Summary"}
+  variant={"flow"}
+  nodes={[{"label":"Input data","sub":"immutable, read-only","detail":"Input data (immutable, read-only)"},{"label":"Transformation","sub":"pure functions, no side effects","detail":"Transformation (pure functions, no side effects)"},{"label":"Output data","sub":"new datasets","detail":"Output data (new datasets)"}]}
+/>
 
 This functional approach — treating data as immutable and transformations as pure — is what makes batch jobs **easy to reason about, retry, and debug**. The same data can be reprocessed as requirements change (you keep the raw data forever, regenerate derived views).
 

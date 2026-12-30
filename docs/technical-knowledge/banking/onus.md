@@ -5,6 +5,8 @@ sidebar_label: On-Us Transactions
 description: Comprehensive senior architectural guide to on-us transaction mechanics, direct ledger book transfers, lexicographical lock ordering to prevent deadlocks, cross-shard 2PC, and card scheme bypass routing.
 tags: [banking, on-us, payments, ledger, concurrency, deadlocks, card-scheme]
 ---
+import InteractiveFlowDiagram from '@site/src/components/InteractiveFlowDiagram';
+
 
 # On-Us Transaction Processing — Internal Clearing & Architecture
 
@@ -20,26 +22,11 @@ However, executing high-throughput On-Us transfers introduces severe concurrency
 
 In an Off-Us payment, money must transition through intermediary clearing suspense accounts while waiting for central bank settlement. In contrast, an On-Us transfer executes as a **direct internal book transfer**:
 
-```
-┌────────────────────────────────────────────────────────────────────────────────────────┐
-│                        ON-US DIRECT LEDGER BOOK TRANSFER                               │
-│                                                                                        │
-│   ORIGINATOR (ALICE)                  CORE BANKING SYSTEM           BENEFICIARY (BOB)  │
-│   Account: #1001-A                    Single Relational Unit        Account: #2002-B   │
-│   ┌────────────────────┐              ┌──────────────────────┐      ┌────────────────┐ │
-│   │ Balance: $1,200.00 │ ───────────> │ ATOMIC TRANSACTION:  │ ───> │ Balance: $50.00│ │
-│   └────────────────────┘              │                      │      └────────────────┘ │
-│                                       │ 1. DR Alice -$200.00 │                         │
-│                                       │ 2. CR Bob   +$200.00 │                         │
-│                                       │                      │                         │
-│                                       │ Net Balance Delta:   │                         │
-│                                       │ Δ Liabilities = $0.00│                         │
-│                                       └──────────────────────┘                         │
-│                                                  │                                     │
-│   EXTERNAL CLEARING (ACH / SWIFT / VISA):        ▼                                     │
-│   BYPASSED COMPLETELY ($0 Scheme Fees, < 15ms Latency, Zero Interbank Credit Risk)     │
-└────────────────────────────────────────────────────────────────────────────────────────┘
-```
+<InteractiveFlowDiagram
+  title={"Physical Ledger Mechanics: The Direct Book Transfer"}
+  variant={"hierarchy"}
+  nodes={[{"label":"ON-US DIRECT LEDGER BOOK TRANSFER","level":3},{"label":"ORIGINATOR (ALICE) CORE BANKING SYSTEM BENEFICIARY (BOB)","level":1},{"label":"Account: #1001-A Single Relational Unit Account: #2002-B","level":1},{"label":"Balance: $1,200.00 > ATOMIC TRANSACTION: > Balance: $50.00","level":2},{"label":"1. DR Alice -$200.00","level":3},{"label":"2. CR Bob +$200.00","level":3},{"label":"Net Balance Delta:","level":3},{"label":"Δ Liabilities = $0.00","level":3},{"label":"EXTERNAL CLEARING (ACH / SWIFT / VISA):","detail":"EXTERNAL CLEARING (ACH / SWIFT / VISA): · Additional stages: BYPASSED COMPLETELY ($0 Scheme Fees, < 15ms Latency, Zero Interbank Credit Risk)","level":1}]}
+/>
 
 ### Double-Entry Accounting Representation
 In the general ledger (GL), customer deposits represent liabilities owed by the bank to depositors:
@@ -67,22 +54,11 @@ Consider two concurrent transfers between Alice (Account `1001`) and Bob (Accoun
   1. Acquires lock on Account `2002` (Bob).
   2. Attempts to acquire lock on Account `1001` (Alice).
 
-```
-┌────────────────────────────────────────────────────────────────────────────────────────┐
-│                        THE CONCURRENT TRANSFER DEADLOCK                                │
-│                                                                                        │
-│         Thread 1 (Alice -> Bob)                 Thread 2 (Bob -> Alice)                │
-│         ───────────────────────                 ───────────────────────                │
-│         1. LOCK Account 1001 (Alice)            1. LOCK Account 2002 (Bob)             │
-│            [GRANTED]                               [GRANTED]                           │
-│                                                                                        │
-│         2. LOCK Account 2002 (Bob)              2. LOCK Account 1001 (Alice)           │
-│            [BLOCKED - Waiting on Thread 2]         [BLOCKED - Waiting on Thread 1]     │
-│                                                                                        │
-│                                      DEADLOCK!                                         │
-│                      Database Engine Aborts One Transaction (40P01)                    │
-└────────────────────────────────────────────────────────────────────────────────────────┘
-```
+<InteractiveFlowDiagram
+  title={"The Circular Deadlock Trap"}
+  variant={"hierarchy"}
+  nodes={[{"label":"THE CONCURRENT TRANSFER DEADLOCK","level":3},{"label":"Thread 1 (Alice","sub":"Bob) Thread 2 (Bob -> Alice)","detail":"Thread 1 (Alice -> Bob) Thread 2 (Bob -> Alice)","level":3},{"label":"1. LOCK Account 1001 (Alice) 1. LOCK Account 2002 (Bob)","level":3},{"label":"[GRANTED] [GRANTED]","level":3},{"label":"2. LOCK Account 2002 (Bob) 2. LOCK Account 1001","sub":"Alice","detail":"2. LOCK Account 2002 (Bob) 2. LOCK Account 1001 (Alice)","level":3},{"label":"[BLOCKED","sub":"Waiting on Thread 2] [BLOCKED - Waiting on Thread 1]","detail":"[BLOCKED - Waiting on Thread 2] [BLOCKED - Waiting on Thread 1]","level":3},{"label":"DEADLOCK!","level":3},{"label":"Database Engine Aborts One Transaction","sub":"40P01","detail":"Database Engine Aborts One Transaction (40P01)","level":3}]}
+/>
 
 ### The Architectural Solution: Strict Lexicographical Lock Ordering
 To mathematically eliminate circular wait conditions, all threads must acquire locks in a globally deterministic order. The standard industry pattern is **Lexicographical Account ID Sorting**:
@@ -124,21 +100,11 @@ Modern cloud-native core banking systems (e.g. CockroachDB, YugabyteDB, or shard
 
 Even though both accounts belong to the same bank, they cannot be updated within a single node's local ACID transaction.
 
-```
-┌────────────────────────────────────────────────────────────────────────────────────────┐
-│                 CROSS-SHARD ON-US TRANSFER VIA INTER-ENTITY CLEARING                   │
-│                                                                                        │
-│   SHARD 1 (Retail Division)                         SHARD 2 (Commercial Division)      │
-│   ┌─────────────────────────────────────┐           ┌────────────────────────────────┐ │
-│   │ 1. DR Alice Account     -$500.00    │           │ 3. CR Bob Account     +$500.00 │ │
-│   │ 2. CR Inter-Entity Clrg +$500.00    │           │ 4. DR Inter-Entity Clrg-$500.00│ │
-│   │    (Suspense Account #9901)         │           │    (Suspense Account #9902)    │ │
-│   └─────────────────────────────────────┘           └────────────────────────────────┘ │
-│                      │                                               ▲                 │
-│                      └──────────── Distributed 2PC / Saga ───────────┘                 │
-│                        Net Inter-Entity Suspense Position: $0.00                       │
-└────────────────────────────────────────────────────────────────────────────────────────┘
-```
+<InteractiveFlowDiagram
+  title={"Sharded & Multi-Entity Ledgers: Cross-Partition On-Us Transfers"}
+  variant={"hierarchy"}
+  nodes={[{"label":"CROSS-SHARD ON-US TRANSFER VIA INTER-ENTITY CLEARING","level":3},{"label":"SHARD 1 (Retail Division) SHARD 2","sub":"Commercial Division","detail":"SHARD 1 (Retail Division) SHARD 2 (Commercial Division)","level":1},{"label":"1. DR Alice Account -$500.00 3. CR Bob Account +$500.00","level":2},{"label":"2. CR Inter-Entity Clrg +$500.00 4. DR Inter-Entity Clrg-$500.00","level":2},{"label":"(Suspense Account #9901)","sub":"Suspense Account #9902","detail":"(Suspense Account #9901) (Suspense Account #9902)","level":3},{"label":"Distributed 2PC / Saga","level":3},{"label":"Net Inter-Entity Suspense Position: $0.00","level":3}]}
+/>
 
 ### Settlement Approaches
 1. **Distributed Two-Phase Commit (2PC / Raft-backed Distributed SQL)**:
@@ -154,29 +120,11 @@ Even though both accounts belong to the same bank, they cannot be updated within
 
 In card payment acquiring (POS and e-commerce), On-Us processing unlocks massive economic savings:
 
-```
-┌────────────────────────────────────────────────────────────────────────────────────────┐
-│                      CARD SCHEME INTERCHANGE BYPASS ROUTING                            │
-│                                                                                        │
-│   MERCHANT POS TERMINAL (Acquired by Bank X)                                           │
-│   Customer swipes Debit Card (Issued by Bank X)                                        │
-│   ┌─────────────────────────────────────────────────────────┐                          │
-│   │ Transaction Request: $100.00 (BIN Range: 4111 22...)    │                          │
-│   └────────────────────────────┬────────────────────────────┘                          │
-│                                │                                                       │
-│                                ▼                                                       │
-│   ACQUIRING SWITCH (Bank X)                                                            │
-│   BIN Lookup: "Card Issuer BIN matches Bank X internal range!"                         │
-│                                │                                                       │
-│                ┌───────────────┴───────────────┐                                       │
-│                ▼                               ▼                                       │
-│   [TRADITIONAL OFF-US PATH]       [ON-US DIRECT BYPASS PATH]                           │
-│   Route to Visa / Mastercard Net  Bypass Card Scheme Network Entirely                  │
-│   • Merchant pays 1.8% Interchange • Merchant pays reduced 0.2% fee                    │
-│   • Bank pays scheme assessment fee• Zero scheme assessment fees                       │
-│   • Clearing takes 24–48 hours    • Immediate real-time internal settlement            │
-└────────────────────────────────────────────────────────────────────────────────────────┘
-```
+<InteractiveFlowDiagram
+  title={"Card Acquiring: On-Us Scheme Bypass Routing"}
+  variant={"hierarchy"}
+  nodes={[{"label":"CARD SCHEME INTERCHANGE BYPASS ROUTING","level":3},{"label":"MERCHANT POS TERMINAL","sub":"Acquired by Bank X","detail":"MERCHANT POS TERMINAL (Acquired by Bank X)","level":1},{"label":"Customer swipes Debit Card","sub":"Issued by Bank X","detail":"Customer swipes Debit Card (Issued by Bank X)","level":1},{"label":"Transaction Request: $100.00","sub":"BIN Range: 4111 22...","detail":"Transaction Request: $100.00 (BIN Range: 4111 22...)","level":2},{"label":"ACQUIRING SWITCH","sub":"Bank X","detail":"ACQUIRING SWITCH (Bank X)","level":1},{"label":"BIN Lookup: \"Card Issuer BIN matches Bank X internal range!\"","level":1},{"label":"[TRADITIONAL OFF-US PATH] [ON-US DIRECT BYPASS PATH]","level":1},{"label":"Route to Visa / Mastercard Net Bypass Card Scheme Network Entirely","level":1},{"label":"Merchant pays 1.8% Interchange • Merchant pays reduced 0.2% fee","detail":"Merchant pays 1.8% Interchange • Merchant pays reduced 0.2% fee · Additional stages: Bank pays scheme assessment fee• Zero scheme assessment fees · Clearing takes 24–48 hours • Immediate real-time internal settlement","level":1}]}
+/>
 
 ---
 

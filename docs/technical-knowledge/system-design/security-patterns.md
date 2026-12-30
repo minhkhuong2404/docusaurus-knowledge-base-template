@@ -1027,3 +1027,15 @@ public class AuditService {
 
 **A:** Layer defenses: (1) Network — mTLS internal traffic, WAF at edge blocking OWASP Top 10. (2) Identity — short-lived RS256 JWTs (5-min access tokens) with refresh rotation and device binding. (3) Authorization — ABAC with per-request ownership checks, not just role checks. (4) Input — JSON schema validation, parameterized queries, content-length limits. (5) Rate limiting — per-IP, per-user, per-API-key token bucket. (6) Audit — every mutation logged with before/after state, user identity, IP, and user agent. (7) Anomaly detection — ML-based fraud scoring on transaction patterns. Each layer must fail independently without causing a complete outage.
 
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [API Authentication & Authorization](/technical-knowledge/networking/api-authentication-security)
+- [Security Knowledge Base](/security)
+- [Authentication & Authorization](/technical-knowledge/security/authentication-authorization)
+- [Cookies vs Sessions vs JWT](/technical-knowledge/security/cookies-vs-sessions-vs-jwt)
+- [JWT, OAuth 2.1 & OpenID Connect (OIDC) — Principal Architecture Deep Dive](/technical-knowledge/security/jwt-oauth2-oidc-deep-dive)
+- [JWT Multi-Device Session Management, Invalidation & Security](/technical-knowledge/security/refresh-token-security-invalidation)

@@ -102,12 +102,8 @@ export default function McpAndAgenticAiDiagram(): React.JSX.Element {
             <div className="interactive-diagram-svg-wrapper interactive-diagram-grid-bg" style={{ borderRadius: '10px', overflow: 'hidden', marginBottom: '14px' }}>
               <svg viewBox="0 0 820 180" style={{ width: '100%', height: 'auto', display: 'block' }}>
                 <defs>
-                  <marker id="arrow-mcp-blue" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
-                    <path d="M 0 0 L 8 4 L 0 8 Z" fill="#38bdf8" />
-                  </marker>
-                  <marker id="arrow-mcp-green" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
-                    <path d="M 0 0 L 8 4 L 0 8 Z" fill="#34d399" />
-                  </marker>
+                  <marker id="arrow-mcp-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38bdf8" /></marker>
+                  <marker id="arrow-mcp-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#34d399" /></marker>
                 </defs>
 
                 {/* 1. AI Host / Client */}
@@ -115,13 +111,13 @@ export default function McpAndAgenticAiDiagram(): React.JSX.Element {
                   <rect x="0" y="0" width="160" height="110" rx="8" fill="rgba(56, 189, 248, 0.15)" stroke="#38bdf8" strokeWidth="1.5" />
                   <text x="15" y="28" fill="#38bdf8" fontSize="11" fontWeight="700">🤖 AI Host / Client</text>
                   <text x="15" y="48" fill="#e0f2fe" fontSize="10">Claude Desktop / IDE</text>
-                  <text x="15" y="68" fill="#93c5fd" fontSize="9">• LLM Reasoning Core</text>
-                  <text x="15" y="85" fill="#93c5fd" fontSize="9">• JSON-RPC Client</text>
+                  <text x="15" y="68" fill="#93c5fd" fontSize="10.5">• LLM Reasoning Core</text>
+                  <text x="15" y="85" fill="#93c5fd" fontSize="10.5">• JSON-RPC Client</text>
                 </g>
 
                 {/* Flow 1: Client to MCP */}
                 <path d="M 180 80 L 250 80" fill="none" stroke="#38bdf8" strokeWidth="2" markerEnd="url(#arrow-mcp-blue)" className="interactive-diagram-flowing-path" />
-                <text x="185" y="70" fill="#38bdf8" fontSize="9" fontWeight="700">JSON-RPC</text>
+                <text x="185" y="70" fill="#38bdf8" fontSize="10.5" fontWeight="700">JSON-RPC</text>
 
                 {/* 2. MCP Server */}
                 <g transform="translate(255, 15)">
@@ -130,21 +126,21 @@ export default function McpAndAgenticAiDiagram(): React.JSX.Element {
                   <text x="15" y="46" fill="#e2e8f0" fontSize="10">• Exposes `tools/list` schema</text>
                   <text x="15" y="64" fill="#e2e8f0" fontSize="10">• Translates `tools/call` arguments</text>
                   <text x="15" y="82" fill="#e2e8f0" fontSize="10">• Exposes Resources & Prompts</text>
-                  <text x="15" y="105" fill="#86efac" fontSize="9" fontWeight="700">Runs locally (stdio) or remote (SSE)</text>
+                  <text x="15" y="105" fill="#86efac" fontSize="10.5" fontWeight="700">Runs locally (stdio) or remote (SSE)</text>
                 </g>
 
                 {/* Flow 2: MCP to APIs */}
                 <path d="M 520 80 L 590 80" fill="none" stroke="#34d399" strokeWidth="2" markerEnd="url(#arrow-mcp-green)" className="interactive-diagram-flowing-path" />
-                <text x="525" y="70" fill="#34d399" fontSize="9" fontWeight="700">Native APIs</text>
+                <text x="525" y="70" fill="#34d399" fontSize="10.5" fontWeight="700">Native APIs</text>
 
                 {/* 3. Underlying Services & APIs */}
                 <g transform="translate(595, 20)">
                   <rect x="0" y="0" width="205" height="120" rx="8" fill="rgba(251, 191, 36, 0.15)" stroke="#fbbf24" strokeWidth="1.5" />
                   <text x="12" y="25" fill="#fbbf24" fontSize="11" fontWeight="700">⚙️ Real-World Endpoints</text>
-                  <text x="12" y="46" fill="#fef08a" fontSize="9">🌐 REST APIs (Stripe, GitHub)</text>
-                  <text x="12" y="66" fill="#fef08a" fontSize="9">🗄️ Databases (Postgres, Redis)</text>
-                  <text x="12" y="86" fill="#fef08a" fontSize="9">💻 Local Tools (Bash, Git, FS)</text>
-                  <text x="12" y="106" fill="#e2e8f0" fontSize="9">Business Logic & Auth</text>
+                  <text x="12" y="46" fill="#fef08a" fontSize="10.5">🌐 REST APIs (Stripe, GitHub)</text>
+                  <text x="12" y="66" fill="#fef08a" fontSize="10.5">🗄️ Databases (Postgres, Redis)</text>
+                  <text x="12" y="86" fill="#fef08a" fontSize="10.5">💻 Local Tools (Bash, Git, FS)</text>
+                  <text x="12" y="106" fill="#e2e8f0" fontSize="10.5">Business Logic & Auth</text>
                 </g>
               </svg>
             </div>

@@ -163,28 +163,8 @@ export default function CaseStudiesDataMigrationsDiagram(): React.JSX.Element {
           aria-label="Data migration dual-write and shadow validation pipeline"
         >
           <defs>
-            <marker
-              id="arrow-cyan-mig"
-              viewBox="0 0 10 10"
-              refX="7"
-              refY="5"
-              markerWidth="6"
-              markerHeight="6"
-              orient="auto-start-reverse"
-            >
-              <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#38bdf8" />
-            </marker>
-            <marker
-              id="arrow-green-mig"
-              viewBox="0 0 10 10"
-              refX="7"
-              refY="5"
-              markerWidth="6"
-              markerHeight="6"
-              orient="auto-start-reverse"
-            >
-              <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#34d399" />
-            </marker>
+            <marker id="arrow-cyan-mig" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38bdf8" /></marker>
+            <marker id="arrow-green-mig" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#34d399" /></marker>
           </defs>
 
           {/* Phase 1: Dual-Write Ingestion */}
@@ -194,7 +174,7 @@ export default function CaseStudiesDataMigrationsDiagram(): React.JSX.Element {
             <text x="55" y="77" textAnchor="middle" fill="#38bdf8" fontSize="12" fontWeight="800">1</text>
             <text x="115" y="70" textAnchor="middle" fill="var(--ifm-color-content)" fontSize="12" fontWeight="700">Dual-Write Ingest</text>
             <text x="115" y="88" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10">Kafka / CDC Event</text>
-            <text x="115" y="112" textAnchor="middle" fill="#38bdf8" fontSize="9.5" fontWeight="600">Old + New Target</text>
+            <text x="115" y="112" textAnchor="middle" fill="#38bdf8" fontSize="10.5" fontWeight="600">Old + New Target</text>
           </g>
 
           {/* Flow Lines to Legacy and Target Stores */}
@@ -222,14 +202,14 @@ export default function CaseStudiesDataMigrationsDiagram(): React.JSX.Element {
           <g>
             <rect x="335" y="30" width="160" height="42" rx="6" fill="rgba(15, 23, 42, 0.9)" stroke="#38bdf8" strokeWidth="1.2" />
             <text x="415" y="47" textAnchor="middle" fill="var(--ifm-color-content)" fontSize="11" fontWeight="700">Primary Source</text>
-            <text x="415" y="63" textAnchor="middle" fill="#38bdf8" fontSize="9.5">S3 / Cassandra JVM / MySQL</text>
+            <text x="415" y="63" textAnchor="middle" fill="#38bdf8" fontSize="10.5">S3 / Cassandra JVM / MySQL</text>
           </g>
 
           {/* Target Modern Store */}
           <g>
             <rect x="335" y="110" width="160" height="42" rx="6" fill="rgba(15, 23, 42, 0.9)" stroke="#34d399" strokeWidth="1.2" />
             <text x="415" y="127" textAnchor="middle" fill="var(--ifm-color-content)" fontSize="11" fontWeight="700">Target Datastore</text>
-            <text x="415" y="143" textAnchor="middle" fill="#34d399" fontSize="9.5">Magic Pocket / Scylla / Vitess</text>
+            <text x="415" y="143" textAnchor="middle" fill="#34d399" fontSize="10.5">Magic Pocket / Scylla / Vitess</text>
           </g>
 
           {/* Lines to Shadow Reconciliation */}
@@ -258,7 +238,7 @@ export default function CaseStudiesDataMigrationsDiagram(): React.JSX.Element {
             <text x="650" y="77" textAnchor="middle" fill="#fbbf24" fontSize="12" fontWeight="800">2</text>
             <text x="710" y="70" textAnchor="middle" fill="var(--ifm-color-content)" fontSize="12" fontWeight="700">Shadow Verifier</text>
             <text x="710" y="88" textAnchor="middle" fill="#fbbf24" fontSize="10">Bitwise Diff Check</text>
-            <text x="710" y="112" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="9.5">100% Match Ratio</text>
+            <text x="710" y="112" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">100% Match Ratio</text>
           </g>
 
           {/* Cutover Arrow */}
@@ -280,7 +260,7 @@ export default function CaseStudiesDataMigrationsDiagram(): React.JSX.Element {
             <circle cx="885" cy="72" r="14" fill="#34d39922" stroke="#34d399" strokeWidth="1.5" />
             <text x="885" y="77" textAnchor="middle" fill="#34d399" fontSize="12" fontWeight="800">✓</text>
             <text x="885" y="102" textAnchor="middle" fill="#34d399" fontSize="10.5" fontWeight="700">Live Cutover</text>
-            <text x="885" y="118" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="9">Zero Downtime</text>
+            <text x="885" y="118" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">Zero Downtime</text>
           </g>
         </svg>
       </div>

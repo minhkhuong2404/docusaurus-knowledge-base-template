@@ -549,3 +549,16 @@ In the first 60 seconds, establish clear architectural boundaries before drawing
 - [Cookies vs. Sessions vs. JWT](./cookies-vs-sessions-vs-jwt.md) — Stateful vs. stateless session architectures and Spring Session Redis integration.
 - [JWT Multi-Device Session Management & Invalidation](./refresh-token-security-invalidation.md) — Single-device vs. global logout, Refresh Token Rotation family trees, and Redis `revoked_before` watermarks.
 - [Spring Security — Complete Guide](../spring/spring-security.md) — `SecurityFilterChain`, `AuthorizationFilter`, and `@PreAuthorize` internals.
+
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [API Authentication & Authorization](/technical-knowledge/networking/api-authentication-security)
+- [Security Knowledge Base](/security)
+- [Authentication & Authorization](/technical-knowledge/security/authentication-authorization)
+- [Cookies vs Sessions vs JWT](/technical-knowledge/security/cookies-vs-sessions-vs-jwt)
+- [JWT Multi-Device Session Management, Invalidation & Security](/technical-knowledge/security/refresh-token-security-invalidation)
+- [Security Patterns](/technical-knowledge/system-design/security-patterns)

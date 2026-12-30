@@ -99,15 +99,9 @@ export default function NearbyFriendsDiagram(): React.JSX.Element {
             <div style={{ backgroundColor: 'var(--ifm-card-background-color, #f7fdf9)', borderRadius: '10px', padding: '12px', border: '1px solid rgba(152, 162, 179, 0.3)', marginBottom: '14px' }}>
               <svg viewBox="0 0 860 210" width="100%" height="auto" style={{ overflow: 'visible' }}>
                 <defs>
-                  <marker id="arrow-nf-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-                    <path d="M 0 1 L 9 5 L 0 9 z" fill="#0284c7" />
-                  </marker>
-                  <marker id="arrow-nf-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-                    <path d="M 0 1 L 9 5 L 0 9 z" fill="#15803d" />
-                  </marker>
-                  <marker id="arrow-nf-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-                    <path d="M 0 1 L 9 5 L 0 9 z" fill="#7c3aed" />
-                  </marker>
+                  <marker id="arrow-nf-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0284c7" /></marker>
+                  <marker id="arrow-nf-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#15803d" /></marker>
+                  <marker id="arrow-nf-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#7c3aed" /></marker>
                   <style>{`
                     @keyframes flowDashesNearby {
                       0% { stroke-dashoffset: 24; }
@@ -123,9 +117,9 @@ export default function NearbyFriendsDiagram(): React.JSX.Element {
                 <g transform="translate(10, 60)">
                   <rect width="140" height="85" rx="8" fill="var(--ifm-background-color, #ffffff)" stroke="#0ea5e9" strokeWidth="2"/>
                   <text x="70" y="24" textAnchor="middle" fill="var(--ifm-color-content)" fontWeight="700" fontSize="12">User A (Mobile)</text>
-                  <text x="70" y="42" textAnchor="middle" fill="#64748b" fontSize="10">GPS: 37.77, -122.41</text>
+                  <text x="70" y="42" textAnchor="middle" fill="#94a3b8" fontSize="10">GPS: 37.77, -122.41</text>
                   <rect x="10" y="52" width="120" height="24" rx="4" fill="rgba(14, 165, 233, 0.1)"/>
-                  <text x="70" y="68" textAnchor="middle" fill="#0284c7" fontSize="9" fontWeight="600">Emits every 30s</text>
+                  <text x="70" y="68" textAnchor="middle" fill="#0284c7" fontSize="10.5" fontWeight="600">Emits every 30s</text>
                 </g>
 
                 {/* Arrow to WS Server 1 */}
@@ -138,10 +132,10 @@ export default function NearbyFriendsDiagram(): React.JSX.Element {
                 <g transform="translate(210, 45)">
                   <rect width="160" height="110" rx="8" fill="var(--ifm-background-color, #ffffff)" stroke="#0ea5e9" strokeWidth="2"/>
                   <text x="80" y="24" textAnchor="middle" fill="var(--ifm-color-content)" fontWeight="700" fontSize="12">WebSocket Node #12</text>
-                  <text x="80" y="42" textAnchor="middle" fill="#64748b" fontSize="10">Holds Persistent TCP</text>
+                  <text x="80" y="42" textAnchor="middle" fill="#94a3b8" fontSize="10">Holds Persistent TCP</text>
                   <rect x="15" y="52" width="130" height="46" rx="4" fill="var(--ifm-background-color, #f2f4f7)" stroke="rgba(152, 162, 179, 0.3)"/>
-                  <text x="25" y="68" fill="#334155" fontSize="9">1. Writes Location Cache</text>
-                  <text x="25" y="86" fill="#334155" fontSize="9">2. Publishes to Channel A</text>
+                  <text x="25" y="68" fill="#cbd5e1" fontSize="10.5">1. Writes Location Cache</text>
+                  <text x="25" y="86" fill="#cbd5e1" fontSize="10.5">2. Publishes to Channel A</text>
                 </g>
 
                 {/* Arrow to Redis Cluster */}
@@ -156,11 +150,11 @@ export default function NearbyFriendsDiagram(): React.JSX.Element {
                   <text x="95" y="24" textAnchor="middle" fill="var(--ifm-color-content)" fontWeight="700" fontSize="12">Redis Sharded Cluster</text>
                   <rect x="15" y="34" width="160" height="42" rx="4" fill="rgba(16, 185, 129, 0.1)" stroke="#10b981" strokeWidth="1"/>
                   <text x="95" y="50" textAnchor="middle" fill="#15803d" fontWeight="600" fontSize="10">Location Cache (TTL 10m)</text>
-                  <text x="95" y="66" textAnchor="middle" fill="#334155" fontSize="9">key: user:A -&gt; (lat, lon, ts)</text>
+                  <text x="95" y="66" textAnchor="middle" fill="#cbd5e1" fontSize="10.5">key: user:A -&gt; (lat, lon, ts)</text>
 
                   <rect x="15" y="84" width="160" height="40" rx="4" fill="rgba(245, 158, 11, 0.1)" stroke="#f59e0b" strokeWidth="1"/>
                   <text x="95" y="99" textAnchor="middle" fill="#92400e" fontWeight="600" fontSize="10">Redis Pub/Sub Channel</text>
-                  <text x="95" y="115" textAnchor="middle" fill="#78350f" fontSize="9">PUBLISH channel_A payload</text>
+                  <text x="95" y="115" textAnchor="middle" fill="#78350f" fontSize="10.5">PUBLISH channel_A payload</text>
                 </g>
 
                 {/* Arrow to WS Server 2 */}
@@ -175,8 +169,8 @@ export default function NearbyFriendsDiagram(): React.JSX.Element {
                   <text x="80" y="24" textAnchor="middle" fill="var(--ifm-color-content)" fontWeight="700" fontSize="12">WebSocket Node #85</text>
                   <text x="80" y="42" textAnchor="middle" fill="#6b21a8" fontSize="10">Subscribed to Channel A</text>
                   <rect x="15" y="52" width="130" height="46" rx="4" fill="var(--ifm-background-color, #f2f4f7)" stroke="rgba(152, 162, 179, 0.3)"/>
-                  <text x="25" y="68" fill="#334155" fontSize="9">Calculates Distance</text>
-                  <text x="25" y="86" fill="#15803d" fontWeight="600" fontSize="9">Pushes to Friend B (&lt;5mi)</text>
+                  <text x="25" y="68" fill="#cbd5e1" fontSize="10.5">Calculates Distance</text>
+                  <text x="25" y="86" fill="#15803d" fontWeight="600" fontSize="10.5">Pushes to Friend B (&lt;5mi)</text>
                 </g>
               </svg>
             </div>

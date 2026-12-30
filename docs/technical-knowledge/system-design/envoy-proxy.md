@@ -192,3 +192,17 @@ Unlike active health checking (which pings `/health` every 5 seconds), outlier d
 - [Consumer-Driven Contract Testing in Microservices](./contract-testing.md)
 - [Advanced Consensus Protocols & BFT](./advanced-consensus-bft.md)
 - [Split-Brain & Multi-Leader Divergence in Distributed Databases](./split-brain-multi-leader-divergence.md)
+
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [Proxies, Firewalls, NAT & VPNs](/technical-knowledge/networking/proxies-nat-firewalls)
+- [Load Balancing & Service Reliability](/technical-knowledge/system-design/load-balancing-reliability)
+- [Nginx Internals & Architecture](/technical-knowledge/system-design/nginx-internals)
+- [Reverse Proxy vs. Load Balancer vs. API Gateway](/technical-knowledge/system-design/reverse-proxy-load-balancer-api-gateway)
+- [Service Discovery](/technical-knowledge/system-design/service-discovery)
+- [Service Mesh](/technical-knowledge/system-design/service-mesh)
+- [Sidecar Pattern](/technical-knowledge/system-design/sidecar-pattern)

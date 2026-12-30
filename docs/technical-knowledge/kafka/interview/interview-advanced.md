@@ -147,3 +147,13 @@ tags:
 > 
 >
 > Key design decisions: (1) Use `orderId` as partition key for all events — ensures per-order ordering. (2) Each service has its own consumer group — independent scaling. (3) Use Schema Registry with FULL_TRANSITIVE for schema safety. (4) Each service publishes to its own topic with `acks=all` + idempotence. (5) Use DLT (Dead Letter Topic) for failed processing. (6) Consider Kafka Streams for the join between payment and inventory events.
+
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [Kafka Scenario-Based Interview Questions (Experienced)](/technical-knowledge/kafka/interview/kafka-scenario-based-interview-questions)
+- [Kafka Core Interview Questions](/technical-knowledge/kafka/interview/interview-core)
+- [Kafka Producer & Consumer Interview Questions](/technical-knowledge/kafka/interview/interview-producer-consumer)

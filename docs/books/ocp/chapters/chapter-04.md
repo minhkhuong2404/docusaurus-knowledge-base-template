@@ -12,6 +12,8 @@ tags:
   - period-duration
   - java-21
 ---
+import InteractiveFlowDiagram from '@site/src/components/InteractiveFlowDiagram';
+
 
 # Chapter 4 — Core APIs
 
@@ -193,14 +195,11 @@ int[] numbers3 = {42, 55, 99}; // Anonymous array shortcut
 
 To save memory, the JVM stores compile-time string literals and constants in the **String Pool**.
 
-```
-    [ STACK ]                          [ HEAP ]
-+---------------------+           +------------------------+
-| x: reference  ------+-----------> "Hello World" (Pool)   |
-| y: reference  ------+----------/                        |
-| z: reference  ------+-----------> "Hello World" (Object) |
-+---------------------+           +------------------------+
-```
+<InteractiveFlowDiagram
+  title={"String Pool and Interning"}
+  variant={"flow"}
+  nodes={[{"label":"[ STACK ] [ HEAP ]"},{"label":"| x: reference ------+-----------> \"Hello World\" (Pool) |"},{"label":"| y: reference ------+----------/ |"},{"label":"| z: reference ------+-----------> \"Hello World\" (Object) |"}]}
+/>
 
 ```java
 var x = "Hello World";

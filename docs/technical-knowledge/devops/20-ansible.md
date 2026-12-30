@@ -5,6 +5,8 @@ sidebar_label: Ansible
 description: An exhaustive, 1000-line deep dive into Ansible covering Architecture, Playbooks, Jinja2, custom module Python code, and execution strategies with full examples.
 tags: [devops, configuration-management, ansible, automation, beginner, advanced, deep-dive]
 ---
+import InteractiveFlowDiagram from '@site/src/components/InteractiveFlowDiagram';
+
 
 # Ansible: The Exhaustive Guide & Cookbook
 
@@ -363,23 +365,11 @@ For tasks that take longer than the SSH timeout (e.g., massive database dumps).
 ## Interview Questions
 
 ### Directory Layout Best Practice
-```text
-project/
-├── ansible.cfg             # Local Ansible configuration overrides
-├── inventory/
-│   ├── production.ini
-│   └── staging.ini
-├── group_vars/
-│   ├── all/
-│   │   ├── vars.yml
-│   │   └── vault.yml       # Encrypted secrets
-│   └── webservers.yml
-├── roles/
-│   ├── common/             # NTP, SSH config, monitoring agents
-│   └── webapp/             # The actual application deployment
-├── site.yml                # Master playbook
-└── deploy_webapp.yml       # Specific playbook
-```
+<InteractiveFlowDiagram
+  title={"Directory Layout Best Practice"}
+  variant={"hierarchy"}
+  nodes={[{"label":"project/"},{"label":"ansible.cfg # Local Ansible configuration overrides","level":1},{"label":"inventory/","level":1},{"label":"production.ini","level":2},{"label":"staging.ini","level":2},{"label":"group_vars/","level":1},{"label":"all/","level":2},{"label":"vars.yml","level":3},{"label":"vault.yml # Encrypted secrets","detail":"vault.yml # Encrypted secrets · Additional stages: webservers.yml · roles/ · common/ # NTP, SSH config, monitoring agents · webapp/ # The actual application deployment · site.yml # Master playbook · deploy_webapp.yml # Specific playbook","level":3}]}
+/>
 
 ### Interview Questions
 

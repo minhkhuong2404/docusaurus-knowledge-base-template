@@ -162,3 +162,16 @@ FOR UPDATE SKIP LOCKED;
 | **Job Queue Task Polling** | `FOR UPDATE SKIP LOCKED` | Workers claim available jobs in parallel without blocking each other or claiming duplicates. |
 | **Flash Sales / Concert Ticketing** | `Redis Lua + Async Queue` | Massive concurrency ($>10,000$ RPS); sheds 99% of failures at the cache tier in $<2\text{ms}$. |
 | **Single-Instance Distributed Cron** | `Advisory Lock / ShedLock` | Application-level cluster mutex that automatically clears upon task completion or connection termination. |
+
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [Database ACID Properties](/technical-knowledge/database/acid)
+- [Database Isolation Levels — How to Get It Right](/technical-knowledge/database/isolation-levels)
+- [How Long Transactions Kill Services: Undo Log Bloat, Rollback Traps & The MDL Cascade](/technical-knowledge/database/long-transactions-undo-mdl-meltdown)
+- [Why You Deadlock Touching Only 1 Row: Gap Locks & The 3 Access Paths of WHERE](/technical-knowledge/database/mysql-deadlocks-gap-locks-internals)
+- [What PostgreSQL Locks on UPDATE: In-Place xmax, 4 Row Lock Modes, EvalPlanQual & SSI](/technical-knowledge/database/postgresql-update-locking-mechanics)
+- [Transactions & Concurrency Control](/technical-knowledge/database/transactions-concurrency)

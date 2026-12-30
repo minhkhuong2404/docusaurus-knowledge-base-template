@@ -136,9 +136,7 @@ export default function DsaWeek1ArraysDiagram(): React.JSX.Element {
             <pattern id="dot-grid-w1" width="16" height="16" patternUnits="userSpaceOnUse">
               <circle cx="2" cy="2" r="1" fill="rgba(255,255,255,0.04)" />
             </pattern>
-            <marker id="arrow-w1" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-              <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8" />
-            </marker>
+            <marker id="arrow-w1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38bdf8" /></marker>
           </defs>
           <rect width="100%" height="100%" fill="url(#dot-grid-w1)" rx="8" />
 
@@ -150,14 +148,14 @@ export default function DsaWeek1ArraysDiagram(): React.JSX.Element {
               <g key={`num-${i}`} transform={`translate(${120 + i * 65}, 15)`}>
                 <rect width="52" height="34" rx="6" fill={isHighlight ? 'rgba(56,189,248,0.22)' : 'rgba(255,255,255,0.03)'} stroke={isHighlight ? '#38bdf8' : 'rgba(255,255,255,0.12)'} strokeWidth={isHighlight ? 2 : 1} />
                 <text x="26" y="22" textAnchor="middle" fill={isHighlight ? '#38bdf8' : '#e2e8f0'} fontSize="13" fontWeight="700">{num}</text>
-                <text x="26" y="46" textAnchor="middle" fill="#64748b" fontSize="9">i={i}</text>
+                <text x="26" y="46" textAnchor="middle" fill="#94a3b8" fontSize="10.5">i={i}</text>
               </g>
             );
           })}
 
           {/* Animated Transition Arrow */}
           {activeMode === 'build' && (
-            <path d={`M ${146 + activeBuild.idx * 65} 55 L ${146 + activeBuild.idx * 65} 95`} stroke="#38bdf8" strokeWidth="2" strokeDasharray="3 3" markerEnd="url(#arrow-w1)" />
+            <path d={`M ${146 + activeBuild.idx * 65} 55 L ${146 + activeBuild.idx * 65} 95`} stroke="#38bdf8" strokeWidth="2" strokeDasharray="3 3" markerEnd="url(#arrow-w1)"  className="interactive-diagram-flowing-path"/>
           )}
 
           {/* Prefix Sum Array Row */}
@@ -171,7 +169,7 @@ export default function DsaWeek1ArraysDiagram(): React.JSX.Element {
                 <text x="26" y="22" textAnchor="middle" fill={isFilled ? '#34d399' : '#475569'} fontSize="13" fontWeight="700">
                   {isFilled ? pVal : '-'}
                 </text>
-                <text x="26" y="46" textAnchor="middle" fill="#64748b" fontSize="9">P[{i}]</text>
+                <text x="26" y="46" textAnchor="middle" fill="#94a3b8" fontSize="10.5">P[{i}]</text>
               </g>
             );
           })}

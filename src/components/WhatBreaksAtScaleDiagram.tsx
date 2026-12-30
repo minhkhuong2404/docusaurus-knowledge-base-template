@@ -255,15 +255,9 @@ export default function WhatBreaksAtScaleDiagram() {
 
           <svg viewBox="0 0 460 260" className="interactive-diagram-svg" style={{ maxHeight: '250px' }}>
             <defs>
-              <marker id="arrow-sky" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-                <path d="M0,0 L0,6 L6,3 z" fill="#38bdf8" />
-              </marker>
-              <marker id="arrow-emerald" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-                <path d="M0,0 L0,6 L6,3 z" fill="#34d399" />
-              </marker>
-              <marker id="arrow-red" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-                <path d="M0,0 L0,6 L6,3 z" fill="#f87171" />
-              </marker>
+              <marker id="arrow-sky" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38bdf8" /></marker>
+              <marker id="arrow-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#34d399" /></marker>
+              <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#f87171" /></marker>
             </defs>
 
             {/* Stage 1: Single Instance */}
@@ -272,25 +266,25 @@ export default function WhatBreaksAtScaleDiagram() {
                 <rect x="20" y="90" width="70" height="40" rx="6" fill="#1e293b" stroke="#38bdf8" strokeWidth="1.5" />
                 <text x="55" y="114" fill="#38bdf8" fontSize="10" textAnchor="middle" fontWeight="bold">Clients (1k)</text>
 
-                <path d="M96 110 L154 110" stroke={showResolvedView ? "#34d399" : "#f87171"} strokeWidth="2" strokeDasharray={showResolvedView ? "none" : "4 3"} markerEnd={showResolvedView ? "url(#arrow-emerald)" : "url(#arrow-red)"} />
+                <path d="M96 110 L154 110" stroke={showResolvedView ? "#34d399" : "#f87171"} strokeWidth="2" strokeDasharray={showResolvedView ? "none" : "4 3"} markerEnd={showResolvedView ? "url(#arrow-emerald)" : "url(#arrow-red)"}  className="interactive-diagram-flowing-path"/>
 
                 <rect x="160" y="60" width="130" height="100" rx="8" fill={showResolvedView ? "#13232a" : "#2d1619"} stroke={showResolvedView ? "#34d399" : "#f87171"} strokeWidth="2" />
                 <text x="225" y="80" fill={showResolvedView ? "#34d399" : "#f87171"} fontSize="11" textAnchor="middle" fontWeight="bold">
                   {showResolvedView ? "Nginx / ALB" : "Single VPS ($10)"}
                 </text>
-                <text x="225" y="102" fill="var(--ifm-color-content-secondary)" fontSize="9" textAnchor="middle">
+                <text x="225" y="102" fill="var(--ifm-color-content-secondary)" fontSize="10.5" textAnchor="middle">
                   {showResolvedView ? "SSL + Round Robin" : "Colocated Node + Postgres"}
                 </text>
-                <text x="225" y="122" fill={showResolvedView ? "#38bdf8" : "#f87171"} fontSize="9" textAnchor="middle" fontWeight="600">
+                <text x="225" y="122" fill={showResolvedView ? "#38bdf8" : "#f87171"} fontSize="10.5" textAnchor="middle" fontWeight="600">
                   {showResolvedView ? "Healthy Gateway" : "CPU 100% | OOM Crash"}
                 </text>
 
-                <path d="M296 110 L344 110" stroke="#38bdf8" strokeWidth="1.5" markerEnd="url(#arrow-sky)" />
+                <path d="M296 110 L344 110" stroke="#38bdf8" strokeWidth="1.5" markerEnd="url(#arrow-sky)"  className="interactive-diagram-flowing-path"/>
                 <rect x="350" y="80" width="90" height="60" rx="6" fill="#1e293b" stroke={showResolvedView ? "#34d399" : "#f87171"} strokeWidth="1.5" />
                 <text x="395" y="105" fill={showResolvedView ? "#34d399" : "#f87171"} fontSize="10" textAnchor="middle" fontWeight="bold">
                   {showResolvedView ? "Managed RDS" : "Local Postgres"}
                 </text>
-                <text x="395" y="123" fill="var(--ifm-color-content-secondary)" fontSize="8" textAnchor="middle">
+                <text x="395" y="123" fill="var(--ifm-color-content-secondary)" fontSize="10.5" textAnchor="middle">
                   {showResolvedView ? "Isolated RAM/I/O" : "RAM Contention"}
                 </text>
               </g>
@@ -300,34 +294,34 @@ export default function WhatBreaksAtScaleDiagram() {
             {stage.id === 'horizontal-app' && (
               <g>
                 <rect x="10" y="100" width="60" height="36" rx="6" fill="#1e293b" stroke="#38bdf8" strokeWidth="1.5" />
-                <text x="40" y="122" fill="#38bdf8" fontSize="9" textAnchor="middle" fontWeight="bold">Load Balancer</text>
+                <text x="40" y="122" fill="#38bdf8" fontSize="10.5" textAnchor="middle" fontWeight="bold">Load Balancer</text>
 
-                <path d="M74 105 L114 65" stroke="#38bdf8" strokeWidth="1.5" markerEnd="url(#arrow-sky)" />
-                <path d="M74 135 L114 175" stroke="#38bdf8" strokeWidth="1.5" markerEnd="url(#arrow-sky)" />
+                <path d="M74 105 L114 65" stroke="#38bdf8" strokeWidth="1.5" markerEnd="url(#arrow-sky)"  className="interactive-diagram-flowing-path"/>
+                <path d="M74 135 L114 175" stroke="#38bdf8" strokeWidth="1.5" markerEnd="url(#arrow-sky)"  className="interactive-diagram-flowing-path"/>
 
                 {/* App 1 */}
                 <rect x="120" y="45" width="100" height="42" rx="6" fill="#1e293b" stroke={showResolvedView ? "#34d399" : "#f87171"} strokeWidth="1.5" />
                 <text x="170" y="65" fill={showResolvedView ? "#34d399" : "#f87171"} fontSize="10" textAnchor="middle" fontWeight="bold">App Pod #1</text>
-                <text x="170" y="78" fill="var(--ifm-color-content-secondary)" fontSize="8" textAnchor="middle">
+                <text x="170" y="78" fill="var(--ifm-color-content-secondary)" fontSize="10.5" textAnchor="middle">
                   {showResolvedView ? "Stateless JWT / R2" : "Local /uploads (Broken!)"}
                 </text>
 
                 {/* App 2 */}
                 <rect x="120" y="155" width="100" height="42" rx="6" fill="#1e293b" stroke={showResolvedView ? "#34d399" : "#f87171"} strokeWidth="1.5" />
                 <text x="170" y="175" fill={showResolvedView ? "#34d399" : "#f87171"} fontSize="10" textAnchor="middle" fontWeight="bold">App Pod #2</text>
-                <text x="170" y="188" fill="var(--ifm-color-content-secondary)" fontSize="8" textAnchor="middle">
+                <text x="170" y="188" fill="var(--ifm-color-content-secondary)" fontSize="10.5" textAnchor="middle">
                   {showResolvedView ? "Stateless JWT / R2" : "Session Missing (401!)"}
                 </text>
 
                 {/* Shared Cloud State */}
-                <path d="M224 65 L284 100" stroke={showResolvedView ? "#34d399" : "#f87171"} strokeWidth="1.5" markerEnd={showResolvedView ? "url(#arrow-emerald)" : "url(#arrow-red)"} />
-                <path d="M224 175 L284 140" stroke={showResolvedView ? "#34d399" : "#f87171"} strokeWidth="1.5" markerEnd={showResolvedView ? "url(#arrow-emerald)" : "url(#arrow-red)"} />
+                <path d="M224 65 L284 100" stroke={showResolvedView ? "#34d399" : "#f87171"} strokeWidth="1.5" markerEnd={showResolvedView ? "url(#arrow-emerald)" : "url(#arrow-red)"}  className="interactive-diagram-flowing-path"/>
+                <path d="M224 175 L284 140" stroke={showResolvedView ? "#34d399" : "#f87171"} strokeWidth="1.5" markerEnd={showResolvedView ? "url(#arrow-emerald)" : "url(#arrow-red)"}  className="interactive-diagram-flowing-path"/>
 
                 <rect x="290" y="85" width="150" height="70" rx="8" fill={showResolvedView ? "#13232a" : "#2d1619"} stroke={showResolvedView ? "#34d399" : "#f87171"} strokeWidth="2" />
                 <text x="365" y="110" fill={showResolvedView ? "#34d399" : "#f87171"} fontSize="11" textAnchor="middle" fontWeight="bold">
                   {showResolvedView ? "Shared State Layer" : "State Collision"}
                 </text>
-                <text x="365" y="128" fill="var(--ifm-color-content-secondary)" fontSize="9" textAnchor="middle">
+                <text x="365" y="128" fill="var(--ifm-color-content-secondary)" fontSize="10.5" textAnchor="middle">
                   {showResolvedView ? "Redis Sessions + S3/R2 Bucket" : "Disjoint Memory & Files"}
                 </text>
               </g>
@@ -338,33 +332,33 @@ export default function WhatBreaksAtScaleDiagram() {
               <g>
                 <rect x="10" y="90" width="80" height="45" rx="6" fill="#1e293b" stroke="#38bdf8" strokeWidth="1.5" />
                 <text x="50" y="112" fill="#38bdf8" fontSize="10" textAnchor="middle" fontWeight="bold">20 App Pods</text>
-                <text x="50" y="126" fill="var(--ifm-color-content-secondary)" fontSize="8" textAnchor="middle">400 Connections</text>
+                <text x="50" y="126" fill="var(--ifm-color-content-secondary)" fontSize="10.5" textAnchor="middle">400 Connections</text>
 
-                <path d="M94 112 L144 112" stroke={showResolvedView ? "#34d399" : "#f87171"} strokeWidth="2" markerEnd={showResolvedView ? "url(#arrow-emerald)" : "url(#arrow-red)"} />
+                <path d="M94 112 L144 112" stroke={showResolvedView ? "#34d399" : "#f87171"} strokeWidth="2" markerEnd={showResolvedView ? "url(#arrow-emerald)" : "url(#arrow-red)"}  className="interactive-diagram-flowing-path"/>
 
                 {/* Pooler or direct crash */}
                 <rect x="150" y="70" width="120" height="85" rx="8" fill={showResolvedView ? "#13232a" : "#2d1619"} stroke={showResolvedView ? "#34d399" : "#f87171"} strokeWidth="2" />
                 <text x="210" y="94" fill={showResolvedView ? "#34d399" : "#f87171"} fontSize="11" textAnchor="middle" fontWeight="bold">
                   {showResolvedView ? "PgBouncer / Supavisor" : "Direct DB Connect"}
                 </text>
-                <text x="210" y="115" fill="var(--ifm-color-content-secondary)" fontSize="8" textAnchor="middle">
+                <text x="210" y="115" fill="var(--ifm-color-content-secondary)" fontSize="10.5" textAnchor="middle">
                   {showResolvedView ? "Multiplexed Pool: 50" : "max_connections Exceeded!"}
                 </text>
-                <text x="210" y="132" fill={showResolvedView ? "#38bdf8" : "#f87171"} fontSize="8" textAnchor="middle">
+                <text x="210" y="132" fill={showResolvedView ? "#38bdf8" : "#f87171"} fontSize="10.5" textAnchor="middle">
                   {showResolvedView ? "Transaction Mode Pooling" : "FATAL Connection Drop"}
                 </text>
 
                 {/* DBs */}
-                <path d="M274 95 L314 65" stroke="#38bdf8" strokeWidth="1.5" markerEnd="url(#arrow-sky)" />
-                <path d="M274 130 L314 160" stroke="#38bdf8" strokeWidth="1.5" markerEnd="url(#arrow-sky)" />
+                <path d="M274 95 L314 65" stroke="#38bdf8" strokeWidth="1.5" markerEnd="url(#arrow-sky)"  className="interactive-diagram-flowing-path"/>
+                <path d="M274 130 L314 160" stroke="#38bdf8" strokeWidth="1.5" markerEnd="url(#arrow-sky)"  className="interactive-diagram-flowing-path"/>
 
                 <rect x="320" y="45" width="125" height="42" rx="6" fill="#1e293b" stroke="#38bdf8" strokeWidth="1.5" />
                 <text x="382" y="65" fill="#38bdf8" fontSize="10" textAnchor="middle" fontWeight="bold">Primary DB (Writes)</text>
-                <text x="382" y="78" fill="var(--ifm-color-content-secondary)" fontSize="8" textAnchor="middle">ACID Transactions</text>
+                <text x="382" y="78" fill="var(--ifm-color-content-secondary)" fontSize="10.5" textAnchor="middle">ACID Transactions</text>
 
                 <rect x="320" y="145" width="125" height="42" rx="6" fill="#1e293b" stroke={showResolvedView ? "#34d399" : "#fbbf24"} strokeWidth="1.5" />
                 <text x="382" y="165" fill={showResolvedView ? "#34d399" : "#fbbf24"} fontSize="10" textAnchor="middle" fontWeight="bold">Read Replicas (80%)</text>
-                <text x="382" y="178" fill="var(--ifm-color-content-secondary)" fontSize="8" textAnchor="middle">
+                <text x="382" y="178" fill="var(--ifm-color-content-secondary)" fontSize="10.5" textAnchor="middle">
                   {showResolvedView ? "Causal Consistency Check" : "Replication Lag 200ms"}
                 </text>
               </g>
@@ -375,25 +369,25 @@ export default function WhatBreaksAtScaleDiagram() {
               <g>
                 <rect x="10" y="90" width="80" height="45" rx="6" fill="#1e293b" stroke="#38bdf8" strokeWidth="1.5" />
                 <text x="50" y="112" fill="#38bdf8" fontSize="10" textAnchor="middle" fontWeight="bold">10,000 Users</text>
-                <text x="50" y="125" fill="var(--ifm-color-content-secondary)" fontSize="8" textAnchor="middle">Simultaneous Reads</text>
+                <text x="50" y="125" fill="var(--ifm-color-content-secondary)" fontSize="10.5" textAnchor="middle">Simultaneous Reads</text>
 
-                <path d="M94 112 L144 112" stroke="#38bdf8" strokeWidth="2" markerEnd="url(#arrow-sky)" />
+                <path d="M94 112 L144 112" stroke="#38bdf8" strokeWidth="2" markerEnd="url(#arrow-sky)"  className="interactive-diagram-flowing-path"/>
 
                 {/* Redis */}
                 <rect x="150" y="65" width="130" height="95" rx="8" fill={showResolvedView ? "#13232a" : "#2d1619"} stroke={showResolvedView ? "#34d399" : "#f87171"} strokeWidth="2" />
                 <text x="215" y="88" fill={showResolvedView ? "#34d399" : "#f87171"} fontSize="11" textAnchor="middle" fontWeight="bold">Redis Cache</text>
-                <text x="215" y="108" fill="var(--ifm-color-content-secondary)" fontSize="8" textAnchor="middle">
+                <text x="215" y="108" fill="var(--ifm-color-content-secondary)" fontSize="10.5" textAnchor="middle">
                   {showResolvedView ? "Mutex Lock + Early Refresh" : "Hot Key Expired (TTL 0s)!"}
                 </text>
-                <text x="215" y="128" fill={showResolvedView ? "#34d399" : "#f87171"} fontSize="8" textAnchor="middle" fontWeight="bold">
+                <text x="215" y="128" fill={showResolvedView ? "#34d399" : "#f87171"} fontSize="10.5" textAnchor="middle" fontWeight="bold">
                   {showResolvedView ? "Only 1 DB Query Allowed" : "Thundering Herd Miss!"}
                 </text>
 
-                <path d="M284 112 L334 112" stroke={showResolvedView ? "#34d399" : "#f87171"} strokeWidth={showResolvedView ? "1.5" : "3"} markerEnd={showResolvedView ? "url(#arrow-emerald)" : "url(#arrow-red)"} />
+                <path d="M284 112 L334 112" stroke={showResolvedView ? "#34d399" : "#f87171"} strokeWidth={showResolvedView ? "1.5" : "3"} markerEnd={showResolvedView ? "url(#arrow-emerald)" : "url(#arrow-red)"}  className="interactive-diagram-flowing-path"/>
 
                 <rect x="340" y="80" width="105" height="65" rx="6" fill="#1e293b" stroke={showResolvedView ? "#34d399" : "#f87171"} strokeWidth="1.5" />
                 <text x="392" y="105" fill={showResolvedView ? "#34d399" : "#f87171"} fontSize="10" textAnchor="middle" fontWeight="bold">Postgres DB</text>
-                <text x="392" y="122" fill="var(--ifm-color-content-secondary)" fontSize="8" textAnchor="middle">
+                <text x="392" y="122" fill="var(--ifm-color-content-secondary)" fontSize="10.5" textAnchor="middle">
                   {showResolvedView ? "Normal Load (1 Query)" : "10k DB Queries Crash!"}
                 </text>
               </g>
@@ -404,31 +398,31 @@ export default function WhatBreaksAtScaleDiagram() {
               <g>
                 <rect x="10" y="90" width="75" height="45" rx="6" fill="#1e293b" stroke="#38bdf8" strokeWidth="1.5" />
                 <text x="47" y="112" fill="#38bdf8" fontSize="10" textAnchor="middle" fontWeight="bold">Client App</text>
-                <text x="47" y="125" fill="var(--ifm-color-content-secondary)" fontSize="8" textAnchor="middle">Long AI/PDF Job</text>
+                <text x="47" y="125" fill="var(--ifm-color-content-secondary)" fontSize="10.5" textAnchor="middle">Long AI/PDF Job</text>
 
-                <path d="M89 112 L134 112" stroke="#38bdf8" strokeWidth="2" markerEnd="url(#arrow-sky)" />
+                <path d="M89 112 L134 112" stroke="#38bdf8" strokeWidth="2" markerEnd="url(#arrow-sky)"  className="interactive-diagram-flowing-path"/>
 
                 {/* Web Tier */}
                 <rect x="140" y="70" width="115" height="85" rx="8" fill="#1e293b" stroke="#38bdf8" strokeWidth="1.5" />
                 <text x="197" y="92" fill="#38bdf8" fontSize="10" textAnchor="middle" fontWeight="bold">API Gateway</text>
-                <text x="197" y="110" fill="var(--ifm-color-content-secondary)" fontSize="8" textAnchor="middle">
+                <text x="197" y="110" fill="var(--ifm-color-content-secondary)" fontSize="10.5" textAnchor="middle">
                   {showResolvedView ? "Returns HTTP 202 in 15ms" : "Synchronous Block 15s"}
                 </text>
-                <text x="197" y="128" fill={showResolvedView ? "#34d399" : "#f87171"} fontSize="8" textAnchor="middle" fontWeight="bold">
+                <text x="197" y="128" fill={showResolvedView ? "#34d399" : "#f87171"} fontSize="10.5" textAnchor="middle" fontWeight="bold">
                   {showResolvedView ? "Job ID: job_9981" : "504 Timeout on Client"}
                 </text>
 
                 {/* Queue or Direct LLM */}
-                <path d="M259 112 L304 112" stroke={showResolvedView ? "#34d399" : "#f87171"} strokeWidth="2" markerEnd={showResolvedView ? "url(#arrow-emerald)" : "url(#arrow-red)"} />
+                <path d="M259 112 L304 112" stroke={showResolvedView ? "#34d399" : "#f87171"} strokeWidth="2" markerEnd={showResolvedView ? "url(#arrow-emerald)" : "url(#arrow-red)"}  className="interactive-diagram-flowing-path"/>
 
                 <rect x="310" y="70" width="135" height="85" rx="8" fill={showResolvedView ? "#13232a" : "#2d1619"} stroke={showResolvedView ? "#34d399" : "#f87171"} strokeWidth="2" />
                 <text x="377" y="95" fill={showResolvedView ? "#34d399" : "#f87171"} fontSize="11" textAnchor="middle" fontWeight="bold">
                   {showResolvedView ? "BullMQ / SQS Workers" : "OpenAI / Claude API"}
                 </text>
-                <text x="377" y="115" fill="var(--ifm-color-content-secondary)" fontSize="8" textAnchor="middle">
+                <text x="377" y="115" fill="var(--ifm-color-content-secondary)" fontSize="10.5" textAnchor="middle">
                   {showResolvedView ? "Decoupled Async Fleet" : "Ties Up Web Worker Thread"}
                 </text>
-                <text x="377" y="132" fill={showResolvedView ? "#34d399" : "#f87171"} fontSize="8" textAnchor="middle">
+                <text x="377" y="132" fill={showResolvedView ? "#34d399" : "#f87171"} fontSize="10.5" textAnchor="middle">
                   {showResolvedView ? "Push via WebSocket / SSE" : "Cascading Failures"}
                 </text>
               </g>
@@ -439,26 +433,26 @@ export default function WhatBreaksAtScaleDiagram() {
               <g>
                 <rect x="15" y="90" width="80" height="45" rx="6" fill="#1e293b" stroke="#38bdf8" strokeWidth="1.5" />
                 <text x="55" y="112" fill="#38bdf8" fontSize="10" textAnchor="middle" fontWeight="bold">User Query</text>
-                <text x="55" y="125" fill="var(--ifm-color-content-secondary)" fontSize="8" textAnchor="middle">1536-dim Vector</text>
+                <text x="55" y="125" fill="var(--ifm-color-content-secondary)" fontSize="10.5" textAnchor="middle">1536-dim Vector</text>
 
-                <path d="M99 112 L144 112" stroke="#38bdf8" strokeWidth="2" markerEnd="url(#arrow-sky)" />
+                <path d="M99 112 L144 112" stroke="#38bdf8" strokeWidth="2" markerEnd="url(#arrow-sky)"  className="interactive-diagram-flowing-path"/>
 
                 {/* Vector Indexing */}
                 <rect x="150" y="65" width="140" height="95" rx="8" fill={showResolvedView ? "#13232a" : "#2d1619"} stroke={showResolvedView ? "#34d399" : "#f87171"} strokeWidth="2" />
                 <text x="220" y="88" fill={showResolvedView ? "#34d399" : "#f87171"} fontSize="11" textAnchor="middle" fontWeight="bold">
                   {showResolvedView ? "HNSW Index (pgvector)" : "Sequential Cosine Scan"}
                 </text>
-                <text x="220" y="108" fill="var(--ifm-color-content-secondary)" fontSize="8" textAnchor="middle">
+                <text x="220" y="108" fill="var(--ifm-color-content-secondary)" fontSize="10.5" textAnchor="middle">
                   {showResolvedView ? "O(log N) Graph Hop" : "O(N) Full Table Distance"}
                 </text>
-                <text x="220" y="125" fill={showResolvedView ? "#34d399" : "#f87171"} fontSize="8" textAnchor="middle" fontWeight="bold">
+                <text x="220" y="125" fill={showResolvedView ? "#34d399" : "#f87171"} fontSize="10.5" textAnchor="middle" fontWeight="bold">
                   {showResolvedView ? "Latency: 4ms (98% Recall)" : "Latency: 2800ms (CPU 100%)"}
                 </text>
 
-                <path d="M294 112 L344 112" stroke="#38bdf8" strokeWidth="1.5" markerEnd="url(#arrow-sky)" />
+                <path d="M294 112 L344 112" stroke="#38bdf8" strokeWidth="1.5" markerEnd="url(#arrow-sky)"  className="interactive-diagram-flowing-path"/>
                 <rect x="350" y="80" width="95" height="65" rx="6" fill="#1e293b" stroke="#34d399" strokeWidth="1.5" />
                 <text x="397" y="105" fill="#34d399" fontSize="10" textAnchor="middle" fontWeight="bold">Semantic Cache</text>
-                <text x="397" y="122" fill="var(--ifm-color-content-secondary)" fontSize="8" textAnchor="middle">Redis Embeddings</text>
+                <text x="397" y="122" fill="var(--ifm-color-content-secondary)" fontSize="10.5" textAnchor="middle">Redis Embeddings</text>
               </g>
             )}
           </svg>

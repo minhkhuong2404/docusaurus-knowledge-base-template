@@ -60,9 +60,7 @@ export default function GeospatialIndexingDiagram({ initialTab = 'hilbert' }: { 
             <div className="interactive-diagram-svg-wrapper interactive-diagram-grid-bg" style={{ borderRadius: '10px', overflow: 'hidden', marginBottom: '14px' }}>
               <svg viewBox="0 0 760 260" style={{ width: '100%', height: 'auto', display: 'block' }}>
                 <defs>
-                  <marker id="geo-arr" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto">
-                    <path d="M 0 0 L 6 3 L 0 6 Z" fill="#38bdf8" />
-                  </marker>
+                  <marker id="geo-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38bdf8" /></marker>
                 </defs>
 
                 {/* Left 4x4 Grid with continuous Hilbert path */}
@@ -120,10 +118,10 @@ export default function GeospatialIndexingDiagram({ initialTab = 'hilbert' }: { 
                   <g transform="translate(0, 95)">
                     <rect x="0" y="0" width="320" height="120" rx="8" fill="rgba(15, 23, 42, 0.85)" stroke="rgba(255,255,255,0.08)" />
                     <text x="16" y="24" fill="#38bdf8" fontSize="11" fontWeight="700">How B-Tree Queries 2D Proximity:</text>
-                    <text x="16" y="46" fill="#cbd5e1" fontSize="9.5">1. Target point (e.g. Cell 7) maps to 1D index 7.</text>
-                    <text x="16" y="66" fill="#cbd5e1" fontSize="9.5">2. Neighbor points [4, 6, 8] are clustered in 1D sequence.</text>
-                    <text x="16" y="86" fill="#34d399" fontSize="9.5" fontWeight="700">3. Standard SQL: SELECT * FROM points</text>
-                    <text x="32" y="104" fill="#34d399" fontSize="9" fontFamily="monospace">WHERE hilbert_id BETWEEN 4 AND 8;</text>
+                    <text x="16" y="46" fill="#cbd5e1" fontSize="10.5">1. Target point (e.g. Cell 7) maps to 1D index 7.</text>
+                    <text x="16" y="66" fill="#cbd5e1" fontSize="10.5">2. Neighbor points [4, 6, 8] are clustered in 1D sequence.</text>
+                    <text x="16" y="86" fill="#34d399" fontSize="10.5" fontWeight="700">3. Standard SQL: SELECT * FROM points</text>
+                    <text x="32" y="104" fill="#34d399" fontSize="10.5" fontFamily="monospace">WHERE hilbert_id BETWEEN 4 AND 8;</text>
                   </g>
                 </g>
               </svg>
@@ -169,17 +167,17 @@ export default function GeospatialIndexingDiagram({ initialTab = 'hilbert' }: { 
 
                     {/* Edge distance line (1.0) */}
                     <line x1="74" y1="74" x2="74" y2="24" stroke="#34d399" strokeWidth="2" />
-                    <text x="80" y="52" fill="#34d399" fontSize="9" fontWeight="700">1.0</text>
+                    <text x="80" y="52" fill="#34d399" fontSize="10.5" fontWeight="700">1.0</text>
 
                     {/* Corner distance line (1.414) */}
                     <line x1="74" y1="74" x2="24" y2="24" stroke="#f87171" strokeWidth="2" strokeDasharray="2 2" />
-                    <text x="32" y="58" fill="#f87171" fontSize="9" fontWeight="700">1.414</text>
+                    <text x="32" y="58" fill="#f87171" fontSize="10.5" fontWeight="700">1.414</text>
                   </g>
 
                   <text x="120" y="195" textAnchor="middle" fill="#fca5a5" fontSize="10">
                     Corner neighbor is 41.4% farther than edge!
                   </text>
-                  <text x="120" y="210" textAnchor="middle" fill="#94a3b8" fontSize="9">
+                  <text x="120" y="210" textAnchor="middle" fill="#94a3b8" fontSize="10.5">
                     Causes distortion in radial proximity queries
                   </text>
                 </g>
@@ -217,7 +215,7 @@ export default function GeospatialIndexingDiagram({ initialTab = 'hilbert' }: { 
                           stroke="#34d399"
                           strokeWidth="1.5"
                         />
-                        <text x="0" y="4" textAnchor="middle" fill="#86efac" fontSize="9" fontWeight="700">
+                        <text x="0" y="4" textAnchor="middle" fill="#86efac" fontSize="10.5" fontWeight="700">
                           1.0
                         </text>
                       </g>
@@ -227,7 +225,7 @@ export default function GeospatialIndexingDiagram({ initialTab = 'hilbert' }: { 
                   <text x="120" y="195" textAnchor="middle" fill="#86efac" fontSize="10" fontWeight="700">
                     All 6 neighbors are strictly equidistant (1.0)
                   </text>
-                  <text x="120" y="210" textAnchor="middle" fill="#94a3b8" fontSize="9">
+                  <text x="120" y="210" textAnchor="middle" fill="#94a3b8" fontSize="10.5">
                     Enables invariant, circular concentric ring expansion
                   </text>
                 </g>

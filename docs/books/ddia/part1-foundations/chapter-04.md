@@ -12,6 +12,8 @@ tags:
 - part1-foundations
 - chapter-04
 ---
+import InteractiveFlowDiagram from '@site/src/components/InteractiveFlowDiagram';
+
 # Chapter 4: Encoding and Evolution
 
 ## The Big Idea
@@ -105,12 +107,11 @@ Key difference from JSON: **field tags (numbers)** replace field names in the en
 
 Avro takes a different approach — there are **no field tags** in the schema or the binary encoding. Instead, the writer's and reader's schemas are compared side by side:
 
-```
-Writer schema:        Reader schema:
-name (string)     →  name (string)
-age (int)         →  (no 'age' field → ignored)
-(no 'email')      ←  email (string, default null)
-```
+<InteractiveFlowDiagram
+  title={"Apache Avro"}
+  variant={"flow"}
+  nodes={[{"label":"Writer schema: Reader schema:"},{"label":"name (string)","sub":"name (string)","detail":"name (string) → name (string)"},{"label":"age (int)","sub":"(no 'age' field → ignored)","detail":"age (int) → (no 'age' field → ignored)"},{"label":"(no 'email')","sub":"email (string, default null)","detail":"(no 'email') ← email (string, default null)"}]}
+/>
 
 Avro can resolve schema differences automatically. This makes it ideal for **Hadoop / data pipelines** where data is written once and read by many different consumers over time.
 
@@ -183,3 +184,16 @@ Message brokers (Kafka, RabbitMQ, ActiveMQ) sit between producer and consumer:
 - Never remove required fields
 - Never repurpose existing field numbers/names
 - Always think about what happens when old code reads new data, and vice versa
+
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [Designing Data-Intensive Applications](/books/ddia/intro)
+- [Chapter 1: Reliable, Scalable, and Maintainable Applications](/books/ddia/part1-foundations/chapter-01)
+- [Chapter 3: Storage and Retrieval](/books/ddia/part1-foundations/chapter-03)
+- [Chapter 7: Transactions](/books/ddia/part2-distributed-data/chapter-07)
+- [Storage Engines & Data Structures](/technical-knowledge/database/storage-engines-data-structures)
+- [11 Core System Design Lessons (DDIA Masterclass)](/technical-knowledge/system-design/ddia-11-system-design-lessons)

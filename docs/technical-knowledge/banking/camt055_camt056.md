@@ -10,6 +10,8 @@ tags:
 - banking
 - camt055_camt056
 ---
+import InteractiveFlowDiagram from '@site/src/components/InteractiveFlowDiagram';
+
 # camt.055 & camt.056 — Payment Cancellation Requests
 
 ## Overview
@@ -29,13 +31,11 @@ These two messages form the **formal payment cancellation (recall) workflow**, a
 
 Sent by a **customer** to their bank when they want to cancel a payment they initiated via `pain.001`.
 
-```
-pain.001  ──────────────────────────► Bank (payment sent)
-
-Later:
-
-Customer ──[camt.055]──► Debtor Bank    "Please cancel this payment"
-```
+<InteractiveFlowDiagram
+  title={"camt.055 — Customer Cancellation Request"}
+  variant={"flow"}
+  nodes={[{"label":"pain.001 Bank","sub":"payment sent","detail":"pain.001 Bank (payment sent)"},{"label":"Later:"},{"label":"Customer [camt.055] Debtor Bank \"Please cancel this payment\""}]}
+/>
 
 ### When to use camt.055
 
@@ -53,40 +53,21 @@ Customer ──[camt.055]──► Debtor Bank    "Please cancel this payment"
 
 Sent by the **Debtor Bank** to the **Creditor Bank** to formally request cancellation/recall of a `pacs.008`.
 
-```
-Debtor Bank ──[camt.056]──► Creditor Bank    "Please return this payment"
-Creditor Bank ──[pacs.004 FOCR]──► Debtor Bank   (if agreed)
-              OR
-Creditor Bank ──[camt.029]──► Debtor Bank   (resolution of investigation — refusal)
-```
+<InteractiveFlowDiagram
+  title={"camt.056 — FI-to-FI Cancellation Request"}
+  variant={"flow"}
+  nodes={[{"label":"Debtor Bank [camt.056] Creditor Bank \"Please return this payment\""},{"label":"Creditor Bank [pacs.004 FOCR] Debtor Bank","sub":"if agreed","detail":"Creditor Bank [pacs.004 FOCR] Debtor Bank (if agreed)"},{"label":"OR"},{"label":"Creditor Bank [camt.029] Debtor Bank (resolution of investigation","sub":"refusal)","detail":"Creditor Bank [camt.029] Debtor Bank (resolution of investigation — refusal)"}]}
+/>
 
 ---
 
 ## camt.056 Message Structure
 
-```
-camt.056
-├── Assgnmt (Assignment)
-│   ├── Id                           Assignment ID
-│   ├── Assgnr                       Requester (debtor bank)
-│   ├── Assgne                       Respondent (creditor bank)
-│   └── CreDtTm
-│
-└── Undrlyg (Underlying)             ← 1..n
-    ├── OrgnlGrpInfAndCxl
-    │   ├── OrgnlMsgId               pacs.008 MsgId
-    │   └── OrgnlMsgNmId
-    │
-    └── TxInf                        ← 1..n
-        ├── CxlId                    Cancellation instruction ID
-        ├── OrgnlInstrId             Original InstrId
-        ├── OrgnlEndToEndId          Original EndToEndId
-        ├── OrgnlTxId                Original TxId
-        ├── OrgnlUETR                Original UETR (SWIFT gpi)
-        ├── CxlRsnInf
-        │   └── Rsn → Cd            Cancellation reason code
-        └── OrgnlTxRef              Echoed parties from original
-```
+<InteractiveFlowDiagram
+  title={"camt.056 Message Structure"}
+  variant={"hierarchy"}
+  nodes={[{"label":"camt.056"},{"label":"Assgnmt","sub":"Assignment","detail":"Assgnmt (Assignment)","level":1},{"label":"Id Assignment ID","level":2},{"label":"Assgnr Requester","sub":"debtor bank","detail":"Assgnr Requester (debtor bank)","level":2},{"label":"Assgne Respondent","sub":"creditor bank","detail":"Assgne Respondent (creditor bank)","level":2},{"label":"CreDtTm","level":2},{"label":"Undrlyg (Underlying)","sub":"1..n","detail":"Undrlyg (Underlying) ← 1..n","level":1},{"label":"OrgnlGrpInfAndCxl","level":2},{"label":"OrgnlMsgId pacs.008 MsgId","detail":"OrgnlMsgId pacs.008 MsgId · Additional stages: OrgnlMsgNmId · TxInf ← 1..n · CxlId Cancellation instruction ID · OrgnlInstrId Original InstrId · OrgnlEndToEndId Original EndToEndId · OrgnlTxId Original TxId · OrgnlUETR Original UETR (SWIFT gpi) · CxlRsnInf · Rsn → Cd Cancellation reason code · OrgnlTxRef Echoed parties from original","level":3}]}
+/>
 
 ---
 
@@ -107,34 +88,11 @@ camt.056
 
 ## Full Recall Workflow
 
-```
-T+0   Customer submits payment (pain.001)
-      Debtor Bank sends pacs.008 → Creditor Bank
-      Payment settles via NPP/SWIFT
-
-T+1   Customer notices wrong account entered
-      ↓
-      Customer submits camt.055 to Debtor Bank
-      ↓
-      Debtor Bank validates and sends camt.056 to Creditor Bank
-      ↓
-      Creditor Bank receives camt.056:
-
-      Scenario A — Funds still in beneficiary account:
-        Creditor Bank agrees → sends pacs.004 (FOCR)
-        Debtor Bank credits customer → sends camt.054
-        Debtor Bank responds to customer with pain.002 / camt.029
-
-      Scenario B — Funds already withdrawn by beneficiary:
-        Creditor Bank contacts beneficiary for consent
-        Beneficiary refuses → Creditor Bank sends camt.029 (refusal)
-        Debtor Bank notifies customer → funds not recoverable via scheme
-
-      Scenario C — FRAUD flagged:
-        Immediate escalation — Creditor Bank may freeze beneficiary account
-        Police referral possible
-        Creditor Bank returns funds under fraud protocols
-```
+<InteractiveFlowDiagram
+  title={"Full Recall Workflow"}
+  variant={"flow"}
+  nodes={[{"label":"T+0 Customer submits payment","sub":"pain.001","detail":"T+0 Customer submits payment (pain.001)"},{"label":"Debtor Bank sends pacs.008","sub":"Creditor Bank","detail":"Debtor Bank sends pacs.008 → Creditor Bank"},{"label":"Payment settles via NPP/SWIFT"},{"label":"T+1 Customer notices wrong account entered"},{"label":"Customer submits camt.055 to Debtor Bank"},{"label":"Debtor Bank validates and sends camt.056 to Creditor Bank"},{"label":"Creditor Bank receives camt.056:"},{"label":"Scenario A","sub":"Funds still in beneficiary account:","detail":"Scenario A — Funds still in beneficiary account:"},{"label":"Creditor Bank agrees","sub":"sends pacs.004 (FOCR)","detail":"Creditor Bank agrees → sends pacs.004 (FOCR) · Additional stages: Debtor Bank credits customer → sends camt.054 · Debtor Bank responds to customer with pain.002 / camt.029 · Scenario B — Funds already withdrawn by beneficiary: · Creditor Bank contacts beneficiary for consent · Beneficiary refuses → Creditor Bank sends camt.029 (refusal) · Debtor Bank notifies customer → funds not recoverable via scheme · Scenario C — FRAUD flagged: · Immediate escalation — Creditor Bank may freeze beneficiary account · Police referral possible · Creditor Bank returns funds under fraud protocols"}]}
+/>
 
 ---
 
@@ -142,15 +100,11 @@ T+1   Customer notices wrong account entered
 
 `camt.029` is the **response message** from the creditor bank to a camt.056 recall request:
 
-```
-camt.056 ──────────────────────────► Creditor Bank
-          ◄────────────── camt.029  (resolution)
-
-camt.029 resolution codes:
-  ACCP  — Accepted, funds returned via pacs.004
-  RJCT  — Rejected (beneficiary refused, already withdrawn, etc.)
-  PDNG  — Pending (investigation ongoing)
-```
+<InteractiveFlowDiagram
+  title={"camt.029 — Resolution of Investigation"}
+  variant={"flow"}
+  nodes={[{"label":"camt.056 Creditor Bank"},{"label":"camt.029","sub":"resolution","detail":"camt.029 (resolution)"},{"label":"camt.029 resolution codes:"},{"label":"ACCP","sub":"Accepted, funds returned via pacs.004","detail":"ACCP — Accepted, funds returned via pacs.004"},{"label":"RJCT","sub":"Rejected (beneficiary refused, already withdrawn, etc.)","detail":"RJCT — Rejected (beneficiary refused, already withdrawn, etc.)"},{"label":"PDNG","sub":"Pending (investigation ongoing)","detail":"PDNG — Pending (investigation ongoing)"}]}
+/>
 
 ---
 

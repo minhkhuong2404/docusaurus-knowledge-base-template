@@ -249,3 +249,16 @@ When asked how microservices discover and route to each other at scale, frame yo
 | **gRPC / HTTP/2 Routing** | "Put a Kubernetes ClusterIP Service in front of the gRPC pods." | "Recognize that L4 `ClusterIP` pins multiplexed HTTP/2 streams to a single pod; use **Headless Services + gRPC xDS/client-side LB** or an L7 Service Mesh proxy." |
 | **Mass Failure Protection** | "Evict every instance that fails its health check." | "Enforce a **50% Panic Threshold / Self-Preservation Mode** to freeze evictions during network partitions and prevent cascading overload of surviving pods." |
 
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [Proxies, Firewalls, NAT & VPNs](/technical-knowledge/networking/proxies-nat-firewalls)
+- [Envoy Proxy — Threading Model, Filter Pipeline & Dynamic xDS Control Planes](/technical-knowledge/system-design/envoy-proxy)
+- [Load Balancing & Service Reliability](/technical-knowledge/system-design/load-balancing-reliability)
+- [Nginx Internals & Architecture](/technical-knowledge/system-design/nginx-internals)
+- [Reverse Proxy vs. Load Balancer vs. API Gateway](/technical-knowledge/system-design/reverse-proxy-load-balancer-api-gateway)
+- [Service Mesh](/technical-knowledge/system-design/service-mesh)
+- [Sidecar Pattern](/technical-knowledge/system-design/sidecar-pattern)

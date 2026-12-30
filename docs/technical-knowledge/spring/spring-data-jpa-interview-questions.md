@@ -4,6 +4,7 @@ description: Curated senior-level Spring Data JPA and Hibernate interview questi
 tags: [spring-data-jpa, interview, hibernate, spring]
 ---
 import JpaEntityLifecycleDiagram from '@site/src/components/JpaEntityLifecycleDiagram';
+import SpringDataJpaRepositoryLifecycleDiagram from '@site/src/components/SpringDataJpaRepositoryLifecycleDiagram';
 
 # Spring Data JPA Interview Questions & Answers
 
@@ -16,23 +17,9 @@ These questions cover core Spring Data JPA and Hibernate mechanisms, transaction
 ### 1. What is the difference between `CrudRepository`, `PagingAndSortingRepository`, and `JpaRepository`? How does Spring Data generate repository implementations under the hood?
 
 #### Class Hierarchy
-The interfaces form a hierarchy, each extending the previous to add specific capabilities:
+The interfaces form a hierarchy, each extending the previous to add specific capabilities. Explore the **Interface Hierarchy**, **Runtime Proxy Pipeline**, and **`save()` vs `saveAndFlush()`** mechanics below:
 
-```
-          Repository<T, ID>
-                 ▲
-                 │
-        CrudRepository<T, ID> (Basic CRUD operations)
-                 ▲
-                 │
-   PagingAndSortingRepository<T, ID> (Pagination and sorting methods)
-                 ▲
-                 │
-  ListPagingAndSortingRepository<T, ID> (Spring Data 3.x, returns List instead of Iterable)
-                 ▲
-                 │
-        JpaRepository<T, ID> (JPA-specific methods: flush, batch deletes, etc.)
-```
+<SpringDataJpaRepositoryLifecycleDiagram initialTab="hierarchy" />
 
 *   **`CrudRepository`**: Offers basic CRUD operations (`save`, `findById`, `delete`, etc.) returning `Iterable`.
 *   **`PagingAndSortingRepository`**: Adds methods to retrieve entities using pagination and sorting (`findAll(Pageable pageable)`).

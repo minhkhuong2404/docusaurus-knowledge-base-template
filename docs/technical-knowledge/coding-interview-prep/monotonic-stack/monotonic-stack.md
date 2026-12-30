@@ -4,6 +4,7 @@ title: Monotonic Stack
 sidebar_position: 20
 description: Next greater/smaller element and span problems using monotonic stacks
 ---
+import InteractiveFlowDiagram from '@site/src/components/InteractiveFlowDiagram';
 
 # 📈 Monotonic Stack
 
@@ -27,10 +28,11 @@ Every element is pushed and popped **at most once**, so the total time complexit
 
 ## Four Variants
 
-```
-Increasing Stack  → top is SMALLEST → finds NEXT GREATER to the right
-Decreasing Stack  → top is LARGEST  → finds NEXT SMALLER to the right
-```
+<InteractiveFlowDiagram
+  title={"Four Variants"}
+  variant={"flow"}
+  nodes={[{"label":"Increasing Stack","detail":"Increasing Stack → top is SMALLEST → finds NEXT GREATER to the right"},{"label":"top is SMALLEST","detail":"Increasing Stack → top is SMALLEST → finds NEXT GREATER to the right"},{"label":"finds NEXT GREATER to the right","detail":"Increasing Stack → top is SMALLEST → finds NEXT GREATER to the right"},{"label":"Decreasing Stack","detail":"Decreasing Stack → top is LARGEST → finds NEXT SMALLER to the right"},{"label":"top is LARGEST","detail":"Decreasing Stack → top is LARGEST → finds NEXT SMALLER to the right"},{"label":"finds NEXT SMALLER to the right","detail":"Decreasing Stack → top is LARGEST → finds NEXT SMALLER to the right"}]}
+/>
 
 To find "previous" instead of "next": iterate right to left.
 
@@ -197,3 +199,12 @@ public int[] dailyTemperatures(int[] temperatures) {
 | 84 | [Largest Rectangle in Histogram](https://leetcode.com/problems/largest-rectangle-in-histogram/) | Width span |
 | 85 | [Maximal Rectangle](https://leetcode.com/problems/maximal-rectangle/) | Row-by-row histogram |
 | 1856 | [Maximum Subarray Min-Product](https://leetcode.com/problems/maximum-subarray-min-product/) | Span × prefix sum |
+
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [Stack](/technical-knowledge/coding-interview-prep/stack/)
+- [Week 5: Stacks, Queues & Monotonic Stack](/technical-knowledge/dsa/week-5-stacks-queues-monotonic)

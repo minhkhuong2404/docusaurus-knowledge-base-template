@@ -124,28 +124,8 @@ export default function CaseStudiesOutagesDiagram(): React.JSX.Element {
           aria-label="Cascading failure and root cause propagation timeline"
         >
           <defs>
-            <marker
-              id="arrow-red-outage"
-              viewBox="0 0 10 10"
-              refX="7"
-              refY="5"
-              markerWidth="6"
-              markerHeight="6"
-              orient="auto-start-reverse"
-            >
-              <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#f87171" />
-            </marker>
-            <marker
-              id="arrow-green-outage"
-              viewBox="0 0 10 10"
-              refX="7"
-              refY="5"
-              markerWidth="6"
-              markerHeight="6"
-              orient="auto-start-reverse"
-            >
-              <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#34d399" />
-            </marker>
+            <marker id="arrow-red-outage" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#f87171" /></marker>
+            <marker id="arrow-green-outage" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#34d399" /></marker>
           </defs>
 
           {/* Step 1: Trigger / Configuration Change */}
@@ -155,7 +135,7 @@ export default function CaseStudiesOutagesDiagram(): React.JSX.Element {
             <text x="55" y="77" textAnchor="middle" fill="#38bdf8" fontSize="12" fontWeight="800">1</text>
             <text x="120" y="70" textAnchor="middle" fill="var(--ifm-color-content)" fontSize="12" fontWeight="700">Trigger Event</text>
             <text x="120" y="88" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10">Fleet Change / Script</text>
-            <text x="120" y="112" textAnchor="middle" fill="#38bdf8" fontSize="9.5" fontWeight="600">Audit / Config / GC</text>
+            <text x="120" y="112" textAnchor="middle" fill="#38bdf8" fontSize="10.5" fontWeight="600">Audit / Config / GC</text>
           </g>
 
           {/* Flow Line 1 to 2 */}
@@ -178,7 +158,7 @@ export default function CaseStudiesOutagesDiagram(): React.JSX.Element {
             <text x="320" y="77" textAnchor="middle" fill="#f87171" fontSize="12" fontWeight="800">2</text>
             <text x="390" y="70" textAnchor="middle" fill="var(--ifm-color-content)" fontSize="12" fontWeight="700">Threshold Breached</text>
             <text x="390" y="88" textAnchor="middle" fill="#f87171" fontSize="10">OS ulimit / BGP Drop</text>
-            <text x="390" y="112" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="9.5">O(N^2) Connection Saturation</text>
+            <text x="390" y="112" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">O(N^2) Connection Saturation</text>
           </g>
 
           {/* Flow Line 2 to 3 */}
@@ -201,7 +181,7 @@ export default function CaseStudiesOutagesDiagram(): React.JSX.Element {
             <text x="585" y="77" textAnchor="middle" fill="#fbbf24" fontSize="12" fontWeight="800">3</text>
             <text x="650" y="70" textAnchor="middle" fill="var(--ifm-color-content)" fontSize="12" fontWeight="700">Cascading Fall</text>
             <text x="650" y="88" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10">DNS / Auth / Health</text>
-            <text x="650" y="112" textAnchor="middle" fill="#fbbf24" fontSize="9.5" fontWeight="600">Circular Dependency</text>
+            <text x="650" y="112" textAnchor="middle" fill="#fbbf24" fontSize="10.5" fontWeight="600">Circular Dependency</text>
           </g>
 
           {/* Flow Line 3 to 4 */}
@@ -223,8 +203,8 @@ export default function CaseStudiesOutagesDiagram(): React.JSX.Element {
             <circle cx="818" cy="72" r="14" fill="#34d39922" stroke="#34d399" strokeWidth="1.5" />
             <text x="818" y="77" textAnchor="middle" fill="#34d399" fontSize="12" fontWeight="800">4</text>
             <text x="860" y="70" textAnchor="middle" fill="var(--ifm-color-content)" fontSize="11" fontWeight="700">Hardening</text>
-            <text x="860" y="88" textAnchor="middle" fill="#34d399" fontSize="9.5">OOB / Rust / Idemp</text>
-            <text x="860" y="112" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="9">Air-Gapped</text>
+            <text x="860" y="88" textAnchor="middle" fill="#34d399" fontSize="10.5">OOB / Rust / Idemp</text>
+            <text x="860" y="112" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">Air-Gapped</text>
           </g>
         </svg>
       </div>

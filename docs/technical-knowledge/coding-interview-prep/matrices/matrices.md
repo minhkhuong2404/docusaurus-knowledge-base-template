@@ -220,3 +220,14 @@ public int maximalSquare(char[][] matrix) {
 | 85 | [Maximal Rectangle](https://leetcode.com/problems/maximal-rectangle/) | Histogram + stack |
 | 221 | [Maximal Square](https://leetcode.com/problems/maximal-square/) | Square DP |
 | 329 | [Longest Increasing Path in Matrix](https://leetcode.com/problems/longest-increasing-path-in-a-matrix/) | DFS + memo |
+
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [Array](/technical-knowledge/coding-interview-prep/array/)
+- [Prefix Sum](/technical-knowledge/coding-interview-prep/prefix-sum/)
+- [Sorting](/technical-knowledge/coding-interview-prep/sorting/)
+- [Week 1: Arrays, Strings & Prefix Sums](/technical-knowledge/dsa/week-1-arrays-strings-prefix-sums)

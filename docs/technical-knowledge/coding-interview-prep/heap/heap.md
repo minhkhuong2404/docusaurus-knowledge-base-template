@@ -219,3 +219,12 @@ public int leastInterval(char[] tasks, int n) {
 | 295 | [Find Median from Data Stream](https://leetcode.com/problems/find-median-from-data-stream/) | Two heaps |
 | 480 | [Sliding Window Median](https://leetcode.com/problems/sliding-window-median/) | Two heaps + window |
 | 632 | [Smallest Range Covering Elements from K Lists](https://leetcode.com/problems/smallest-range-covering-elements-from-k-lists/) | Min-heap + max tracking |
+
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [Greedy](/technical-knowledge/coding-interview-prep/greedy/)
+- [Week 12: Heaps (Priority Queues) & Greedy Algorithms](/technical-knowledge/dsa/week-12-heaps-greedy)

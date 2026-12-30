@@ -12,6 +12,8 @@ tags:
   - policy
   - architecture
 ---
+import InteractiveFlowDiagram from '@site/src/components/InteractiveFlowDiagram';
+
 
 # Chapters 17–20: Boundaries, Business Rules & Policy
 
@@ -78,14 +80,11 @@ Every piece of software is a **policy** — a statement of how to transform inpu
 
 The dependency rule restated as a level rule: **source code dependencies should point toward higher levels** (further from I/O, more stable).
 
-```
-Low Level (volatile, close to I/O)
-  File reader → Data parser → Business rule calculator → Report formatter → File writer
-                                ↑ highest level — most stable
-
-Dependencies should point: → toward the calculator ←
-The calculator should know nothing about files or formatting.
-```
+<InteractiveFlowDiagram
+  title={"Chapter 19: Policy and Level"}
+  variant={"flow"}
+  nodes={[{"label":"Low Level","sub":"volatile, close to I/O","detail":"Low Level (volatile, close to I/O)"},{"label":"File reader","sub":"Data parser → Business rule calculator → Report formatter → File writer","detail":"File reader → Data parser → Business rule calculator → Report formatter → File writer"},{"label":"↑ highest level","sub":"most stable","detail":"↑ highest level — most stable"},{"label":"Dependencies should point:","sub":"toward the calculator ←","detail":"Dependencies should point: → toward the calculator ←"},{"label":"The calculator should know nothing about files or formatting."}]}
+/>
 
 ### Chapter 20: Business Rules
 
@@ -138,17 +137,11 @@ Many developers think of their Spring application as: "The database is the cente
 
 Martin explicitly inverts this: **the database is a detail**. It is a low-level policy. The business rules — entities and use cases — are the center.
 
-```
-Wrong:
-  DB Tables → JPA Entities → Services → Controllers → (User)
-  (database-centric)
-
-Right:
-  (User) → Controllers → Use Cases → Domain Entities → [DB Interface]
-                                                              ↓
-                                                         [JPA Repository]
-  (domain-centric — dependencies point inward)
-```
+<InteractiveFlowDiagram
+  title={"The Database Is Not the Center"}
+  variant={"flow"}
+  nodes={[{"label":"Wrong:"},{"label":"DB Tables","sub":"JPA Entities → Services → Controllers → (User)","detail":"DB Tables → JPA Entities → Services → Controllers → (User)"},{"label":"(database-centric)"},{"label":"Right:"},{"label":"(User)","sub":"Controllers → Use Cases → Domain Entities → [DB Interface]","detail":"(User) → Controllers → Use Cases → Domain Entities → [DB Interface]"},{"label":"[JPA Repository]"},{"label":"(domain-centric","sub":"dependencies point inward)","detail":"(domain-centric — dependencies point inward)"}]}
+/>
 
 In a database-centric Spring application, the database schema drives the domain model (`@Entity` classes are shaped by tables). In a domain-centric architecture, the domain model drives the database schema. The JPA mapping layer translates between them.
 
@@ -195,15 +188,11 @@ More code, but: the domain entity is testable without a database, the JPA entity
 
 Applying the "level" concept to a Spring application:
 
-```
-Level 0 (lowest): HTTP request/response parsing     → @RestController body parsing
-Level 1:          Request validation                → @Valid, custom validators
-Level 2:          Use case orchestration            → @Service / use case class
-Level 3:          Domain entity logic               → pure Java domain objects  ← highest level
-Level 2:          Persistence                       → @Repository / JPA
-Level 1:          External service calls            → HTTP clients, SDK calls
-Level 0 (lowest): Network I/O                       → Spring's embedded Tomcat
-```
+<InteractiveFlowDiagram
+  title={"Level in Spring: Where Should Logic Live?"}
+  variant={"flow"}
+  nodes={[{"label":"Level 0 (lowest): HTTP request/response parsing","sub":"@RestController body parsing","detail":"Level 0 (lowest): HTTP request/response parsing → @RestController body parsing"},{"label":"Level 1: Request validation","sub":"@Valid, custom validators","detail":"Level 1: Request validation → @Valid, custom validators"},{"label":"Level 2: Use case orchestration","sub":"@Service / use case class","detail":"Level 2: Use case orchestration → @Service / use case class"},{"label":"Level 3: Domain entity logic → pure Java domain objects","sub":"highest level","detail":"Level 3: Domain entity logic → pure Java domain objects ← highest level"},{"label":"Level 2: Persistence","sub":"@Repository / JPA","detail":"Level 2: Persistence → @Repository / JPA"},{"label":"Level 1: External service calls","sub":"HTTP clients, SDK calls","detail":"Level 1: External service calls → HTTP clients, SDK calls"},{"label":"Level 0 (lowest): Network I/O","sub":"Spring's embedded Tomcat","detail":"Level 0 (lowest): Network I/O → Spring's embedded Tomcat"}]}
+/>
 
 Business logic at Level 3 (highest) should have zero dependencies on anything at Levels 0–2. It should only depend on its own domain model.
 

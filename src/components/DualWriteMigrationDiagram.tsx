@@ -85,9 +85,9 @@ export default function DualWriteMigrationDiagram({ initialTab = 'consolidation'
             <div className="interactive-diagram-svg-wrapper interactive-diagram-grid-bg" style={{ borderRadius: '10px', overflow: 'hidden', marginBottom: '14px' }}>
               <svg viewBox="0 0 760 240" style={{ width: '100%', height: 'auto', display: 'block' }}>
                 <defs>
-                  <marker id="split-red" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto"><path d="M 0 0 L 6 3 L 0 6 Z" fill="#f87171" /></marker>
-                  <marker id="split-green" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto"><path d="M 0 0 L 6 3 L 0 6 Z" fill="#34d399" /></marker>
-                  <marker id="split-amber" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto"><path d="M 0 0 L 6 3 L 0 6 Z" fill="#fbbf24" /></marker>
+                  <marker id="split-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#f87171" /></marker>
+                  <marker id="split-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#34d399" /></marker>
+                  <marker id="split-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#fbbf24" /></marker>
                 </defs>
 
                 {/* Left Half: Split Architecture */}
@@ -102,12 +102,12 @@ export default function DualWriteMigrationDiagram({ initialTab = 'consolidation'
                   {/* Redis Hold */}
                   <rect x="20" y="130" width="140" height="60" rx="6" fill="rgba(239, 68, 68, 0.15)" stroke="#ef4444" />
                   <text x="90" y="152" textAnchor="middle" fill="#fca5a5" fontSize="11" fontWeight="700">Redis (Holds)</text>
-                  <text x="90" y="172" textAnchor="middle" fill="#86efac" fontSize="9">Step 1: DECR stock ✅</text>
+                  <text x="90" y="172" textAnchor="middle" fill="#86efac" fontSize="10.5">Step 1: DECR stock ✅</text>
 
                   {/* MySQL Ledger */}
                   <rect x="200" y="130" width="140" height="60" rx="6" fill="rgba(56, 189, 248, 0.15)" stroke="#38bdf8" />
                   <text x="270" y="152" textAnchor="middle" fill="#38bdf8" fontSize="11" fontWeight="700">MySQL (Ledger)</text>
-                  <text x="270" y="172" textAnchor="middle" fill={testScenario === 'db_fail' ? '#f87171' : '#86efac'} fontSize="9" fontWeight="700">
+                  <text x="270" y="172" textAnchor="middle" fill={testScenario === 'db_fail' ? '#f87171' : '#86efac'} fontSize="10.5" fontWeight="700">
                     {testScenario === 'db_fail' ? 'Step 2: TIMEOUT 💥' : 'Step 2: Commit OK ✅'}
                   </text>
 
@@ -116,7 +116,7 @@ export default function DualWriteMigrationDiagram({ initialTab = 'consolidation'
                   <path d="M 220 82 L 270 125" fill="none" stroke={testScenario === 'db_fail' ? '#f87171' : '#38bdf8'} strokeWidth="1.5" markerEnd={testScenario === 'db_fail' ? 'url(#split-red)' : 'url(#split-green)'} className="interactive-diagram-flowing-path" />
 
                   {testScenario === 'db_fail' && (
-                    <text x="180" y="210" textAnchor="middle" fill="#f87171" fontSize="9" fontWeight="700">
+                    <text x="180" y="210" textAnchor="middle" fill="#f87171" fontSize="10.5" fontWeight="700">
                       🚨 Ghost hold in Redis! Inventory locked forever (Underselling).
                     </text>
                   )}
@@ -134,13 +134,13 @@ export default function DualWriteMigrationDiagram({ initialTab = 'consolidation'
                   {/* Consolidated RDBMS */}
                   <rect x="60" y="120" width="240" height="75" rx="8" fill="rgba(52, 211, 153, 0.15)" stroke="#34d399" strokeWidth="1.8" />
                   <text x="180" y="144" textAnchor="middle" fill="#86efac" fontSize="12" fontWeight="700">Single MySQL / Postgres Cluster</text>
-                  <text x="180" y="162" textAnchor="middle" fill="#cbd5e1" fontSize="9.5">BEGIN TRANSACTION</text>
-                  <text x="180" y="178" textAnchor="middle" fill="#fef08a" fontSize="8.5">SELECT FOR UPDATE ➔ INSERT ledger ➔ COMMIT</text>
+                  <text x="180" y="162" textAnchor="middle" fill="#cbd5e1" fontSize="10.5">BEGIN TRANSACTION</text>
+                  <text x="180" y="178" textAnchor="middle" fill="#fef08a" fontSize="10.5">SELECT FOR UPDATE ➔ INSERT ledger ➔ COMMIT</text>
 
                   {/* Flow Path */}
                   <path d="M 180 82 L 180 115" fill="none" stroke="#34d399" strokeWidth="2.5" markerEnd="url(#split-green)" className="interactive-diagram-flowing-path" />
 
-                  <text x="180" y="210" textAnchor="middle" fill="#86efac" fontSize="9" fontWeight="700">
+                  <text x="180" y="210" textAnchor="middle" fill="#86efac" fontSize="10.5" fontWeight="700">
                     🛡️ Atomicity Guaranteed: DB crash rolls back everything instantly!
                   </text>
                 </g>
@@ -188,16 +188,16 @@ export default function DualWriteMigrationDiagram({ initialTab = 'consolidation'
             <div className="interactive-diagram-svg-wrapper interactive-diagram-grid-bg" style={{ borderRadius: '10px', overflow: 'hidden', marginBottom: '14px' }}>
               <svg viewBox="0 0 760 210" style={{ width: '100%', height: 'auto', display: 'block' }}>
                 <defs>
-                  <marker id="cut-blue" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto"><path d="M 0 0 L 6 3 L 0 6 Z" fill="#38bdf8" /></marker>
-                  <marker id="cut-green" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto"><path d="M 0 0 L 6 3 L 0 6 Z" fill="#34d399" /></marker>
-                  <marker id="cut-purple" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto"><path d="M 0 0 L 6 3 L 0 6 Z" fill="#a78bfa" /></marker>
+                  <marker id="cut-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38bdf8" /></marker>
+                  <marker id="cut-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#34d399" /></marker>
+                  <marker id="cut-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#a78bfa" /></marker>
                 </defs>
 
                 {/* Application Box */}
                 <g transform="translate(40, 70)">
                   <rect width="180" height="75" rx="8" fill="rgba(15, 23, 42, 0.9)" stroke="#38bdf8" strokeWidth="1.5" />
                   <text x="90" y="32" textAnchor="middle" fill="#38bdf8" fontSize="12" fontWeight="700">Application Pod</text>
-                  <text x="90" y="52" textAnchor="middle" fill="#cbd5e1" fontSize="9">Dual-Write Controller</text>
+                  <text x="90" y="52" textAnchor="middle" fill="#cbd5e1" fontSize="10.5">Dual-Write Controller</text>
                 </g>
 
                 {/* Primary Store (Top Right) */}
@@ -213,10 +213,10 @@ export default function DualWriteMigrationDiagram({ initialTab = 'consolidation'
                   <text x="130" y="28" textAnchor="middle" fill={phase === 1 ? '#38bdf8' : '#34d399'} fontSize="12" fontWeight="800">
                     {phase === 1 ? '🔴 Redis (Active Primary Source)' : '🟢 MySQL (NEW Active Primary Source)'}
                   </text>
-                  <text x="130" y="48" textAnchor="middle" fill="#e2e8f0" fontSize="9.5">
+                  <text x="130" y="48" textAnchor="middle" fill="#e2e8f0" fontSize="10.5">
                     Controls checkout decisions &amp; returns response
                   </text>
-                  <text x="130" y="64" textAnchor="middle" fill="#86efac" fontSize="8.5">
+                  <text x="130" y="64" textAnchor="middle" fill="#86efac" fontSize="10.5">
                     100% Authoritative
                   </text>
                 </g>
@@ -235,10 +235,10 @@ export default function DualWriteMigrationDiagram({ initialTab = 'consolidation'
                   <text x="130" y="28" textAnchor="middle" fill="#a78bfa" fontSize="12" fontWeight="700">
                     {phase === 1 ? '⚙️ MySQL (Shadow / Validation)' : '🛡️ Redis (Shadow / Kill Switch Fallback)'}
                   </text>
-                  <text x="130" y="48" textAnchor="middle" fill="#cbd5e1" fontSize="9.5">
+                  <text x="130" y="48" textAnchor="middle" fill="#cbd5e1" fontSize="10.5">
                     {phase === 1 ? 'Validates lock behavior under real load' : 'Hot standby: instant rollback if anomaly occurs'}
                   </text>
-                  <text x="130" y="64" textAnchor="middle" fill="#c4b5fd" fontSize="8.5">
+                  <text x="130" y="64" textAnchor="middle" fill="#c4b5fd" fontSize="10.5">
                     {phase === 1 ? 'Async shadow writes' : 'Synchronized backup'}
                   </text>
                 </g>

@@ -76,28 +76,8 @@ export default function CrdtCollaborativeDiagram(): React.JSX.Element {
           aria-label="CRDT Peer-to-Peer Convergence Flow Diagram"
         >
           <defs>
-            <marker
-              id="arrow-crdt-green"
-              viewBox="0 0 10 10"
-              refX="7"
-              refY="5"
-              markerWidth="6"
-              markerHeight="6"
-              orient="auto-start-reverse"
-            >
-              <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#34d399" />
-            </marker>
-            <marker
-              id="arrow-crdt-blue"
-              viewBox="0 0 10 10"
-              refX="7"
-              refY="5"
-              markerWidth="6"
-              markerHeight="6"
-              orient="auto-start-reverse"
-            >
-              <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#38bdf8" />
-            </marker>
+            <marker id="arrow-crdt-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#34d399" /></marker>
+            <marker id="arrow-crdt-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38bdf8" /></marker>
           </defs>
 
           {/* Peer A (Top Left) */}
@@ -150,7 +130,7 @@ export default function CrdtCollaborativeDiagram(): React.JSX.Element {
             <text x="545" y="88" textAnchor="middle" fill="#34d399" fontSize="10.5" fontWeight="600">
               S_merged = S_A ⊔ S_B
             </text>
-            <text x="545" y="112" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="9.5">
+            <text x="545" y="112" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">
               Associative • Commutative • Idempotent
             </text>
           </g>
@@ -175,7 +155,7 @@ export default function CrdtCollaborativeDiagram(): React.JSX.Element {
             <text x="765" y="80" textAnchor="middle" fill="#34d399" fontSize="12" fontWeight="800">✓</text>
             <text x="830" y="70" textAnchor="middle" fill="var(--ifm-color-content)" fontSize="12.5" fontWeight="700">Guaranteed Convergence</text>
             <text x="830" y="90" textAnchor="middle" fill="#34d399" fontSize="11" fontWeight="700">Value = {mergedValue}</text>
-            <text x="830" y="112" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="9.5">No Locks • No Central Server</text>
+            <text x="830" y="112" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">No Locks • No Central Server</text>
           </g>
         </svg>
       </div>

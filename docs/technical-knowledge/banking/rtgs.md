@@ -6,6 +6,8 @@ sidebar_position: 12
 description: Complete guide to Real-Time Gross Settlement (RTGS) in Australia — RITS, HVCS, ESA management, liquidity, gridlock resolution, and high-value payment engineering.
 tags: [banking, rtgs, hvcs, rits, rba, settlement, high-value, liquidity]
 ---
+import InteractiveFlowDiagram from '@site/src/components/InteractiveFlowDiagram';
+
 
 # ⚡ RTGS — Real-Time Gross Settlement
 
@@ -72,31 +74,11 @@ The HVCS is the clearing layer above RITS:
 
 ## Payment Flow Through RITS
 
-```
-Corporate customer submits high-value AUD payment
-
-Debtor Bank
-  │ Validates payment, sanctions, fraud, balance
-  │
-  ▼ Sends SWIFT MT202 (or pacs.009) to RBA RITS
-RBA RITS
-  │
-  ├── Check debtor bank's ESA balance sufficient?
-  │     YES → proceed
-  │     NO → payment queues (see queuing below)
-  │
-  ├── Debit debtor bank's ESA
-  ├── Credit creditor bank's ESA
-  │
-  ▼ Settlement confirmed (irrevocable)
-  │
-  ▼ RBA sends MT910 / pacs.002 confirmation to debtor bank
-  │
-Creditor Bank
-  │ Receives MT910 / pacs.002 → posts credit to customer account
-  ▼
-Creditor Customer notified
-```
+<InteractiveFlowDiagram
+  title={"Payment Flow Through RITS"}
+  variant={"hierarchy"}
+  nodes={[{"label":"Corporate customer submits high-value AUD payment"},{"label":"Debtor Bank"},{"label":"Validates payment, sanctions, fraud, balance","level":1},{"label":"Sends SWIFT MT202 (or pacs.009) to RBA RITS"},{"label":"RBA RITS"},{"label":"Check debtor bank's ESA balance sufficient?","level":2},{"label":"YES","sub":"proceed","detail":"YES → proceed","level":2},{"label":"NO → payment queues","sub":"see queuing below","detail":"NO → payment queues (see queuing below)","level":2},{"label":"Debit debtor bank's ESA","detail":"Debit debtor bank's ESA · Additional stages: Credit creditor bank's ESA · Settlement confirmed (irrevocable) · RBA sends MT910 / pacs.002 confirmation to debtor bank · Creditor Bank · Receives MT910 / pacs.002 → posts credit to customer account · Creditor Customer notified","level":2}]}
+/>
 
 ---
 
@@ -140,15 +122,11 @@ Payments are queued with two priority levels:
 
 RITS runs a sophisticated **Liquidity Saving Mechanism** to resolve gridlock:
 
-```
-Bank A wants to pay Bank B $10M — ESA insufficient, queues
-Bank B wants to pay Bank A $8M — ESA insufficient, queues
-Bank C wants to pay Bank A $3M — ESA sufficient, settles
-
-LSM detects: A→B and B→A can partially offset
-LSM simulation: settle A→B and B→A simultaneously, net $2M needed
-If net liquidity available: ALL THREE settle simultaneously
-```
+<InteractiveFlowDiagram
+  title={"LSM — Liquidity Saving Mechanism"}
+  variant={"flow"}
+  nodes={[{"label":"Bank A wants to pay Bank B $10M","sub":"ESA insufficient, queues","detail":"Bank A wants to pay Bank B $10M — ESA insufficient, queues"},{"label":"Bank B wants to pay Bank A $8M","sub":"ESA insufficient, queues","detail":"Bank B wants to pay Bank A $8M — ESA insufficient, queues"},{"label":"Bank C wants to pay Bank A $3M","sub":"ESA sufficient, settles","detail":"Bank C wants to pay Bank A $3M — ESA sufficient, settles"},{"label":"LSM detects: A→B and B→A can partially offset"},{"label":"LSM simulation: settle A→B and B→A simultaneously, net $2M needed"},{"label":"If net liquidity available: ALL THREE settle simultaneously"}]}
+/>
 
 **LSM runs continuously**, checking queued payments for bilateral and multilateral offset opportunities every few seconds.
 

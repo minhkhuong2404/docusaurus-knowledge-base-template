@@ -64,9 +64,7 @@ export default function KafkaReplicationIsrDiagram(): React.JSX.Element {
             <svg viewBox="0 0 660 285" style={{ width: '100%', height: 'auto' }}>
               <defs>
                 {['#38bdf8', '#34d399', '#a78bfa', '#fbbf24', '#f97316'].map(c => (
-                  <marker key={c} id={`isr-arr-${c.slice(1)}`} markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto">
-                    <path d="M0,0 L0,6 L7,3 z" fill={c} />
-                  </marker>
+                  <marker key={c} id={`isr-arr-${c.slice(1)}`} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill={c} /></marker>
                 ))}
               </defs>
 
@@ -82,7 +80,7 @@ export default function KafkaReplicationIsrDiagram(): React.JSX.Element {
                     strokeDasharray={e.dashed ? '5 3' : undefined}
                     opacity={hovered ? (isHovered ? 1 : 0.12) : 0.55}
                     markerEnd={`url(#isr-arr-${e.color.slice(1)})`}
-                    style={{ transition: 'opacity 0.3s ease' }} />
+                    style={{ transition: 'opacity 0.3s ease' }}  className="interactive-diagram-flowing-path"/>
                 );
               })}
 
@@ -103,7 +101,7 @@ export default function KafkaReplicationIsrDiagram(): React.JSX.Element {
                       </text>
                     ))}
                     <text x={node.x + node.w / 2} y={node.y + node.h - 8}
-                      textAnchor="middle" fill={node.color} fontSize="9.5" opacity={(hovered && !isActive) ? 0.3 : 0.7}>
+                      textAnchor="middle" fill={node.color} fontSize="10.5" opacity={(hovered && !isActive) ? 0.3 : 0.7}>
                       {node.subtitle}
                     </text>
                   </g>
@@ -111,12 +109,12 @@ export default function KafkaReplicationIsrDiagram(): React.JSX.Element {
               })}
 
               {/* B3 Lag indicator */}
-              <text x="565" y="140" textAnchor="middle" fill="#f97316" fontSize="9.5" fontWeight="600">⚠ Out of ISR</text>
-              <text x="565" y="152" textAnchor="middle" fill="#f97316" fontSize="9" opacity="0.7">lag &gt; 30s</text>
+              <text x="565" y="140" textAnchor="middle" fill="#f97316" fontSize="10.5" fontWeight="600">⚠ Out of ISR</text>
+              <text x="565" y="152" textAnchor="middle" fill="#f97316" fontSize="10.5" opacity="0.7">lag &gt; 30s</text>
 
               {/* HW line annotation */}
               <line x1="30" y1="228" x2="630" y2="228" stroke="#fbbf24" strokeWidth="1" strokeDasharray="4 3" opacity="0.4" />
-              <text x="35" y="244" fill="#fbbf24" fontSize="9.5" opacity="0.8">Consumer read boundary (HW = offset 1045)</text>
+              <text x="35" y="244" fill="#fbbf24" fontSize="10.5" opacity="0.8">Consumer read boundary (HW = offset 1045)</text>
             </svg>
           </div>
 

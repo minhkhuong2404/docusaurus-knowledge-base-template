@@ -71,27 +71,27 @@ export default function ConnectionHoldTimeDiagram(): React.JSX.Element {
                   <g transform="translate(6, 34)">
                     {/* BEGIN */}
                     <rect x="0" y="0" width="80" height="30" rx="3" fill="rgba(15, 23, 42, 0.8)" stroke="rgba(255,255,255,0.15)" />
-                    <text x="40" y="19" textAnchor="middle" fill="#cbd5e1" fontSize="9">@Transactional</text>
+                    <text x="40" y="19" textAnchor="middle" fill="#cbd5e1" fontSize="10.5">@Transactional</text>
 
                     {/* App Calc */}
                     <rect x="88" y="0" width="120" height="30" rx="3" fill="rgba(251, 191, 36, 0.15)" stroke="#fbbf24" />
-                    <text x="148" y="19" textAnchor="middle" fill="#fef08a" fontSize="9">Cart Pricing Calc (15ms)</text>
+                    <text x="148" y="19" textAnchor="middle" fill="#fef08a" fontSize="10.5">Cart Pricing Calc (15ms)</text>
 
                     {/* JSON Parse */}
                     <rect x="216" y="0" width="110" height="30" rx="3" fill="rgba(251, 191, 36, 0.15)" stroke="#fbbf24" />
-                    <text x="271" y="19" textAnchor="middle" fill="#fef08a" fontSize="9">JSON Serialization (12ms)</text>
+                    <text x="271" y="19" textAnchor="middle" fill="#fef08a" fontSize="10.5">JSON Serialization (12ms)</text>
 
                     {/* SQL 1 */}
                     <rect x="334" y="0" width="80" height="30" rx="3" fill="rgba(52, 211, 153, 0.25)" stroke="#34d399" />
-                    <text x="374" y="19" textAnchor="middle" fill="#86efac" fontSize="9" fontWeight="700">SQL Query (2ms)</text>
+                    <text x="374" y="19" textAnchor="middle" fill="#86efac" fontSize="10.5" fontWeight="700">SQL Query (2ms)</text>
 
                     {/* Response transform */}
                     <rect x="422" y="0" width="160" height="30" rx="3" fill="rgba(251, 191, 36, 0.15)" stroke="#fbbf24" />
-                    <text x="502" y="19" textAnchor="middle" fill="#fef08a" fontSize="9">DTO Transform / Logging (25ms)</text>
+                    <text x="502" y="19" textAnchor="middle" fill="#fef08a" fontSize="10.5">DTO Transform / Logging (25ms)</text>
 
                     {/* COMMIT */}
                     <rect x="590" y="0" width="98" height="30" rx="3" fill="rgba(15, 23, 42, 0.8)" stroke="rgba(255,255,255,0.15)" />
-                    <text x="639" y="19" textAnchor="middle" fill="#cbd5e1" fontSize="9">COMMIT / Release</text>
+                    <text x="639" y="19" textAnchor="middle" fill="#cbd5e1" fontSize="10.5">COMMIT / Release</text>
                   </g>
                 </g>
 

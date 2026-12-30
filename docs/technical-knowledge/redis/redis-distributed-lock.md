@@ -321,7 +321,6 @@ To make Redlock 100% safe, Redis must return a strictly increasing **Fencing Tok
 
 *Always use Fencing Tokens at the Database level if your lock protects critical state.*
 
-
 Redisson implements Redlock automatically:
 
 ```java
@@ -373,3 +372,17 @@ try {
 
 ### Q: Which production signals indicate lock contention problems?
 **A:** Increasing lock acquisition latency, high timeout rates, and elevated retry loops in critical paths.
+
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [Redis Clustering, Replication & High Availability](/technical-knowledge/redis/redis-clustering-replication)
+- [Redis as Distributed Cache](/technical-knowledge/redis/redis-distributed-cache)
+- [Redis Eviction Policies](/technical-knowledge/redis/redis-eviction-policies)
+- [Redis: Overview & Architecture](/technical-knowledge/redis/redis-overview)
+- [Rate Limiting](/technical-knowledge/redis/redis-rate-limiting)
+- [Caching Strategies](/technical-knowledge/system-design/caching-strategies)
+- [Design a Distributed In-Memory Cache Like Redis](/technical-knowledge/system-design/problem-breakdowns/distributed-cache)

@@ -170,15 +170,9 @@ export default function ReshardingStrategiesDiagram(): React.JSX.Element {
             <div className="interactive-diagram-svg-wrapper interactive-diagram-grid-bg" style={{ minHeight: '260px' }}>
               <svg width="100%" height="260" viewBox="0 0 740 260">
                 <defs>
-                  <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                    <path d="M 0 1 L 9 5 L 0 9 z" fill="#38bdf8" />
-                  </marker>
-                  <marker id="arrow-yellow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                    <path d="M 0 1 L 9 5 L 0 9 z" fill="#fbbf24" />
-                  </marker>
-                  <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                    <path d="M 0 1 L 9 5 L 0 9 z" fill="#34d399" />
-                  </marker>
+                  <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38bdf8" /></marker>
+                  <marker id="arrow-yellow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#fbbf24" /></marker>
+                  <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#34d399" /></marker>
                 </defs>
 
                 {/* Application Layer Node */}
@@ -186,7 +180,7 @@ export default function ReshardingStrategiesDiagram(): React.JSX.Element {
                   <rect x="0" y="0" width="140" height="70" rx="8" fill="#131929" stroke="#38bdf8" strokeWidth="1.5" />
                   <text x="70" y="28" fill="#38bdf8" fontSize="12" fontWeight="700" textAnchor="middle">App Service</text>
                   <text x="70" y="46" fill="#e2e8f0" fontSize="10" textAnchor="middle">Sharding Router</text>
-                  <text x="70" y="58" fill="#64748b" fontSize="9" textAnchor="middle">Feature Flag Controlled</text>
+                  <text x="70" y="58" fill="#94a3b8" fontSize="10.5" textAnchor="middle">Feature Flag Controlled</text>
                 </g>
 
                 {/* Old Shards (Source) */}
@@ -271,7 +265,7 @@ export default function ReshardingStrategiesDiagram(): React.JSX.Element {
                       className="interactive-diagram-flowing-path"
                     />
                     <rect x="525" y="118" width="130" height="22" rx="4" fill="#1e1b18" stroke="#fbbf24" strokeWidth="1" />
-                    <text x="590" y="133" fill="#fbbf24" fontSize="9" fontWeight="600" textAnchor="middle">
+                    <text x="590" y="133" fill="#fbbf24" fontSize="10.5" fontWeight="600" textAnchor="middle">
                       Bulk Backfill + CDC Lag
                     </text>
                   </g>

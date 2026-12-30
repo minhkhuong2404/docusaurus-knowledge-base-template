@@ -36,7 +36,6 @@ This final week is not about learning new algorithms. It is about **Synthesis**.
 
 <DsaWeek20LruCacheDiagram />
 
-
 Understanding *why* these structures exist makes them easier to remember, and dramatically boosts your signal in system design interviews when you can connect the dots out loud.
 
 ### 2.1 Linear Structures
@@ -971,3 +970,12 @@ These are the problems and concepts that appear most frequently across top-tier 
 *You have completed the 20-week roadmap. You are now equipped not only to solve complex algorithms but to explain them, optimize them, and map them to real-world software architecture. You can speak fluently about why a LinkedHashMap is an LRU cache, why Kafka is an append-only array, why Spring uses topological sort, and why Dijkstra powers Google Maps. That dual fluency — algorithmic depth AND systems breadth — is what separates a strong hire from an exceptional one.*
 
 *Best of luck on your interviews. The work you put in over these 20 weeks compounds.*
+
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [DSA Patterns Handbook (Quick Reference)](/technical-knowledge/coding-interview-prep/dsa-patterns-handbook)
+- [Coding Interview Preparation Guide: Strategy, Languages, Cheatsheets & Rubrics](/technical-knowledge/coding-interview-prep/intro)

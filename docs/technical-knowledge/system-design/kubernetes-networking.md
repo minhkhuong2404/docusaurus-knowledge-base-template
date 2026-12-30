@@ -436,3 +436,13 @@ When asked to design Kubernetes networking or diagnose a cluster outage, a Staff
 - [Split-Brain & Multi-Leader Divergence in Distributed Databases](./split-brain-multi-leader-divergence.md)
 - [Distributed Resilience Patterns in Financial Systems](./distributed-resilience-banking-ticketing.md)
 - [Advanced Consensus Protocols & BFT](./advanced-consensus-bft.md)
+
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [Docker Networking Under the Hood](/technical-knowledge/devops/docker-networking)
+- [Services & Networking](/technical-knowledge/devops/kubernetes-networking)
+- [IP Addressing & Routing](/technical-knowledge/networking/ip-addressing-routing)

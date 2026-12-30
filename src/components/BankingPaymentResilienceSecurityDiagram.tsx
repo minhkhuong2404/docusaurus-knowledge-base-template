@@ -391,18 +391,10 @@ export default function BankingPaymentResilienceSecurityDiagram(): React.JSX.Ele
                     <pattern id="dot-grid-resilience" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse">
                       <circle cx="2" cy="2" r="1" fill="#334155" opacity="0.25" />
                     </pattern>
-                    <marker id="arrow-mint" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                      <path d="M 0 1 L 10 5 L 0 9 z" fill="#34d399" />
-                    </marker>
-                    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                      <path d="M 0 1 L 10 5 L 0 9 z" fill="#fbbf24" />
-                    </marker>
-                    <marker id="arrow-crimson" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                      <path d="M 0 1 L 10 5 L 0 9 z" fill="#f87171" />
-                    </marker>
-                    <marker id="arrow-cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8" />
-                    </marker>
+                    <marker id="arrow-mint" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#34d399" /></marker>
+                    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#fbbf24" /></marker>
+                    <marker id="arrow-crimson" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#f87171" /></marker>
+                    <marker id="arrow-cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38bdf8" /></marker>
                   </defs>
 
                   <rect width="620" height="280" fill="url(#dot-grid-resilience)" rx="8" />
@@ -412,16 +404,16 @@ export default function BankingPaymentResilienceSecurityDiagram(): React.JSX.Ele
                   <g transform="translate(10, 30)">
                     <rect width="120" height="64" rx="6" fill="#1e293b" stroke={currentScenario.flowStep >= 1 ? '#38bdf8' : '#475569'} strokeWidth="1.5" />
                     <text x="60" y="24" textAnchor="middle" fill="#ffffff" fontSize="11" fontWeight="700">Client Ingress</text>
-                    <text x="60" y="42" textAnchor="middle" fill="#94a3b8" fontSize="9">POST /payments</text>
-                    <text x="60" y="54" textAnchor="middle" fill="#38bdf8" fontSize="8">Idempotency-Key</text>
+                    <text x="60" y="42" textAnchor="middle" fill="#94a3b8" fontSize="10.5">POST /payments</text>
+                    <text x="60" y="54" textAnchor="middle" fill="#38bdf8" fontSize="10.5">Idempotency-Key</text>
                   </g>
 
                   {/* Node 2: API Gateway Fingerprint */}
                   <g transform="translate(170, 30)">
                     <rect width="130" height="64" rx="6" fill="#1e293b" stroke={currentScenario.flowStep >= 1 ? currentScenario.color : '#475569'} strokeWidth="1.5" />
                     <text x="65" y="24" textAnchor="middle" fill="#ffffff" fontSize="11" fontWeight="700">API Gateway Filter</text>
-                    <text x="65" y="42" textAnchor="middle" fill="#94a3b8" fontSize="9">Payload SHA-256</text>
-                    <text x="65" y="54" textAnchor="middle" fill={selectedScenarioId === 'tampered_payload' ? '#f87171' : '#34d399'} fontSize="8">
+                    <text x="65" y="42" textAnchor="middle" fill="#94a3b8" fontSize="10.5">Payload SHA-256</text>
+                    <text x="65" y="54" textAnchor="middle" fill={selectedScenarioId === 'tampered_payload' ? '#f87171' : '#34d399'} fontSize="10.5">
                       {selectedScenarioId === 'tampered_payload' ? 'Hash Mismatch (409)' : 'Fingerprint Matched'}
                     </text>
                   </g>
@@ -430,8 +422,8 @@ export default function BankingPaymentResilienceSecurityDiagram(): React.JSX.Ele
                   <g transform="translate(340, 30)">
                     <rect width="130" height="64" rx="6" fill="#1e293b" stroke={currentScenario.flowStep >= 2 ? currentScenario.color : '#475569'} strokeWidth="1.5" />
                     <text x="65" y="24" textAnchor="middle" fill="#ffffff" fontSize="11" fontWeight="700">Redis State Lock</text>
-                    <text x="65" y="42" textAnchor="middle" fill="#94a3b8" fontSize="9">SETNX key status EX</text>
-                    <text x="65" y="54" textAnchor="middle" fill={currentScenario.color} fontSize="8">
+                    <text x="65" y="42" textAnchor="middle" fill="#94a3b8" fontSize="10.5">SETNX key status EX</text>
+                    <text x="65" y="54" textAnchor="middle" fill={currentScenario.color} fontSize="10.5">
                       {selectedScenarioId === 'first_attempt' ? 'Lock Acquired (OK)' : selectedScenarioId === 'inflight_duplicate' ? 'Lock Busy (PENDING)' : 'Cache HIT (COMPLETED)'}
                     </text>
                   </g>
@@ -440,8 +432,8 @@ export default function BankingPaymentResilienceSecurityDiagram(): React.JSX.Ele
                   <g transform="translate(500, 30)">
                     <rect width="110" height="64" rx="6" fill="#1e293b" stroke={currentScenario.flowStep >= 3 ? '#34d399' : '#475569'} strokeWidth="1.5" />
                     <text x="55" y="24" textAnchor="middle" fill="#ffffff" fontSize="11" fontWeight="700">Core Ledger DB</text>
-                    <text x="55" y="42" textAnchor="middle" fill="#94a3b8" fontSize="9">ACID Double-Entry</text>
-                    <text x="55" y="54" textAnchor="middle" fill="#34d399" fontSize="8">UNIQUE(key, acct)</text>
+                    <text x="55" y="42" textAnchor="middle" fill="#94a3b8" fontSize="10.5">ACID Double-Entry</text>
+                    <text x="55" y="54" textAnchor="middle" fill="#34d399" fontSize="10.5">UNIQUE(key, acct)</text>
                   </g>
 
                   {/* Connecting Flow Paths */}
@@ -505,7 +497,7 @@ export default function BankingPaymentResilienceSecurityDiagram(): React.JSX.Ele
                     <rect width="590" height="70" rx="6" fill="#090b14" stroke="#1e293b" />
                     <text x="14" y="22" fill="#38bdf8" fontSize="10" fontWeight="700">EXECUTION STATUS & VERDICT:</text>
                     <text x="14" y="42" fill="#ffffff" fontSize="11">{currentScenario.responseDesc}</text>
-                    <text x="14" y="58" fill="#94a3b8" fontSize="9">
+                    <text x="14" y="58" fill="#94a3b8" fontSize="10.5">
                       {selectedScenarioId === 'first_attempt' ? 'Execution State: PENDING -> EXECUTING -> COMMITTED. Core DB write verified.' :
                        selectedScenarioId === 'inflight_duplicate' ? 'Zero duplicate debits. Concurrent race protected via distributed atomic lock.' :
                        selectedScenarioId === 'completed_duplicate' ? 'Zero ledger execution. Result fetched from durable Redis idempotency store in 1.4ms.' :

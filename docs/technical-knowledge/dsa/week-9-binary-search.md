@@ -48,7 +48,6 @@ Binary search on 1 billion items takes **30 operations**. This is why it's used 
 
 <DsaWeek9BinarySearchDiagram />
 
-
 ### 2.1 What Is Binary Search? — The "Encyclopedia" Model
 
 Imagine you're looking up a word in a physical encyclopedia. You don't start from page 1. You open to the **middle**, check if the word comes before or after, then open to the middle of the relevant half, and repeat.
@@ -736,3 +735,11 @@ Week 9 (Binary Search on Answer Space) + System Design:
 - The key skill: knowing when to binary search (monotonic threshold) vs when to greedy (provably optimal local choice).
 
 **The meta-skill binary search teaches:** Whenever you see a brute-force "try all values from 1 to N," ask: "Is there a monotonic threshold?" If yes, you've just turned an $O(N)$ or $O(N^2)$ solution into $O(\log N)$ or $O(N \log N)$. This reflex will serve you in almost every domain of algorithm design.
+
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [Binary Search](/technical-knowledge/coding-interview-prep/binary-search/)

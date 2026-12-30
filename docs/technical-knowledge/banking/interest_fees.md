@@ -10,6 +10,8 @@ tags:
 - banking
 - interest_fees
 ---
+import InteractiveFlowDiagram from '@site/src/components/InteractiveFlowDiagram';
+
 # Interest & Fees
 
 ## Overview
@@ -137,25 +139,11 @@ CAPITALISATION: Accrued interest is added to the principal balance
 
 When a fee is charged, a **debit posting** is made to the customer's account:
 
-```
-Fee event trigger (e.g., end of month, dishonour event)
-        │
-        ▼
-Fee calculation engine
-  (looks up product config, calculates fee)
-        │
-        ▼
-Post debit to customer account:
-  DR  Customer Account     $10.00  (Fee: Dishonour fee)
-  CR  Fee Income Account   $10.00  (Bank's P&L)
-        │
-        ▼
-camt.054 notification:
-  CdtDbtInd: DBIT
-  BkTxCd: PMNT/FEES/SRVC
-  Amount: $10.00
-  Narrative: "Dishonour fee - DD returned insufficient funds"
-```
+<InteractiveFlowDiagram
+  title={"Fee Posting in the System"}
+  variant={"hierarchy"}
+  nodes={[{"label":"Fee event trigger","sub":"e.g., end of month, dishonour event","detail":"Fee event trigger (e.g., end of month, dishonour event)"},{"label":"Fee calculation engine"},{"label":"(looks up product config, calculates fee)"},{"label":"Post debit to customer account:"},{"label":"DR Customer Account $10.00","sub":"Fee: Dishonour fee","detail":"DR Customer Account $10.00 (Fee: Dishonour fee)"},{"label":"CR Fee Income Account $10.00","sub":"Bank's P&L","detail":"CR Fee Income Account $10.00 (Bank's P&L)"},{"label":"camt.054 notification:"},{"label":"CdtDbtInd: DBIT"},{"label":"BkTxCd: PMNT/FEES/SRVC","detail":"BkTxCd: PMNT/FEES/SRVC · Additional stages: Amount: $10.00 · Narrative: \"Dishonour fee - DD returned insufficient funds\""}]}
+/>
 
 ---
 
@@ -202,23 +190,11 @@ Over 30 years:
 
 The **RBA Cash Rate** is the benchmark interest rate set by the Reserve Bank of Australia. It flows through to customer rates:
 
-```
-RBA Cash Rate (e.g., 4.35%)
-         │
-         ▼
-Bank Funding Cost (deposits, wholesale)
-         │
-         ▼
-Retail Lending Rates (mortgages, personal loans)
-  = Cash rate + Bank's margin
-
-Retail Deposit Rates (savings)
-  = Cash rate − Bank's margin
-
-When RBA raises rates:
-  ├── Variable mortgage rates increase (bad for borrowers)
-  └── Savings rates increase (good for savers)
-```
+<InteractiveFlowDiagram
+  title={"RBA Cash Rate and Its Effect"}
+  variant={"hierarchy"}
+  nodes={[{"label":"RBA Cash Rate","sub":"e.g., 4.35%","detail":"RBA Cash Rate (e.g., 4.35%)"},{"label":"Bank Funding Cost","sub":"deposits, wholesale","detail":"Bank Funding Cost (deposits, wholesale)"},{"label":"Retail Lending Rates","sub":"mortgages, personal loans","detail":"Retail Lending Rates (mortgages, personal loans)"},{"label":"= Cash rate + Bank's margin"},{"label":"Retail Deposit Rates","sub":"savings","detail":"Retail Deposit Rates (savings)"},{"label":"= Cash rate − Bank's margin"},{"label":"When RBA raises rates:"},{"label":"Variable mortgage rates increase","sub":"bad for borrowers","detail":"Variable mortgage rates increase (bad for borrowers)","level":2},{"label":"Savings rates increase","sub":"good for savers","detail":"Savings rates increase (good for savers)","level":2}]}
+/>
 
 ---
 

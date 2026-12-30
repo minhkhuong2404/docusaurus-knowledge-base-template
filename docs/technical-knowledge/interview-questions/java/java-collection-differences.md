@@ -5,6 +5,7 @@ sidebar_label: Collections Differences
 description: "Comparison guide for Array, ArrayList, Vector, and LinkedList with interview-focused trade-offs."
 tags: [java, interview, collections, data-structures]
 ---
+import InteractiveFlowDiagram from '@site/src/components/InteractiveFlowDiagram';
 
 # Java Collections Framework: Key Differences
 
@@ -93,13 +94,11 @@ if (!v.contains("item")) {     // Thread A checks: false
 
 Modern CPUs have a **prefetcher** that loads adjacent memory into L1/L2 cache lines (typically 64 bytes). ArrayList's contiguous array benefits enormously:
 
-```
-ArrayList (contiguous): [elem0][elem1][elem2][elem3][elem4]...
-→ CPU cache line loads 8-16 references at once → sequential access is FAST
-
-LinkedList (scattered):  Node@0x100 → Node@0x500 → Node@0x200 → Node@0x800
-→ Each next() is a potential cache miss → 100-300 cycle penalty per access
-```
+<InteractiveFlowDiagram
+  title={"The Cache Locality Advantage (Critical for Interviews)"}
+  variant={"flow"}
+  nodes={[{"label":"ArrayList (contiguous): [elem0][elem1][elem2][elem3][elem4]..."},{"label":"→ CPU cache line loads 8-16 references at once","sub":"sequential access is FAST","detail":"→ CPU cache line loads 8-16 references at once → sequential access is FAST"},{"label":"LinkedList (scattered): Node@0x100","sub":"Node@0x500 → Node@0x200 → Node@0x800","detail":"LinkedList (scattered): Node@0x100 → Node@0x500 → Node@0x200 → Node@0x800"},{"label":"→ Each next() is a potential cache miss","sub":"100-300 cycle penalty per access","detail":"→ Each next() is a potential cache miss → 100-300 cycle penalty per access"}]}
+/>
 
 **Benchmarks consistently show:** For lists under ~100,000 elements, ArrayList is faster than LinkedList for **ALL** operations — including insertions in the middle. The O(n) `System.arraycopy()` is a highly optimized native memory block copy that is faster than traversing a linked list with cache misses.
 
@@ -136,3 +135,14 @@ LinkedList (scattered):  Node@0x100 → Node@0x500 → Node@0x200 → Node@0x800
 | Constant-time removal during iteration | **LinkedList** | Iterator.remove() is O(1) |
 
 ---
+
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [50+ Real & Tricky Java Collection Framework Interview Questions](/technical-knowledge/interview-questions/genz-career/java-collections-interview-questions)
+- [Java Collections Interview Q&A (Part 2)](/technical-knowledge/interview-questions/java/java-collections-interview-p2)
+- [Java Collections Framework Interview Questions](/technical-knowledge/interview-questions/java/java-collections-interview)
+- [Java Collections Framework: Deep Dive](/technical-knowledge/java/java-collections)

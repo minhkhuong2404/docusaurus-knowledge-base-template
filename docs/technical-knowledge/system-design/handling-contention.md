@@ -5,6 +5,8 @@ sidebar_label: Handling Contention
 description: Strategies for dealing with race conditions, concurrent writes, hot spots, and lock contention in distributed systems including optimistic locking, MVCC, distributed locks, and queue-based serialization.
 tags: [contention, locking, mvcc, optimistic-locking, distributed-lock, race-condition, concurrency]
 ---
+import InteractiveFlowDiagram from '@site/src/components/InteractiveFlowDiagram';
+
 
 # Handling Contention
 
@@ -356,11 +358,11 @@ public class RetryableService {
 
 Databases maintain multiple versions of a row. Readers never block writers.
 
-```
-T1 reads:  Sees snapshot at T1 start → no blocking
-T2 writes: Creates new version → T1 still reads old version
-T1 reads:  Still sees old version (consistent snapshot)
-```
+<InteractiveFlowDiagram
+  title={"MVCC (Multi-Version Concurrency Control)"}
+  variant={"flow"}
+  nodes={[{"label":"T1 reads: Sees snapshot at T1 start","sub":"no blocking","detail":"T1 reads: Sees snapshot at T1 start → no blocking"},{"label":"T2 writes: Creates new version","sub":"T1 still reads old version","detail":"T2 writes: Creates new version → T1 still reads old version"},{"label":"T1 reads: Still sees old version","sub":"consistent snapshot","detail":"T1 reads: Still sees old version (consistent snapshot)"}]}
+/>
 
 **Used by**: PostgreSQL, Oracle, MySQL (InnoDB).
 
@@ -368,23 +370,11 @@ T1 reads:  Still sees old version (consistent snapshot)
 
 MVCC maintains multiple versions of each row, allowing readers to access a consistent snapshot without blocking writers.
 
-```
-Row: accounts(id=1, balance=1000, version=1)
-
-Transaction T1 (READ COMMITTED):
-1. BEGIN
-2. SELECT balance FROM accounts WHERE id=1 → 1000 (version 1)
-3. -- T2 updates balance to 900 (version 2)
-4. SELECT balance FROM accounts WHERE id=1 → 900 (version 2) -- sees new version
-5. COMMIT
-
-Transaction T2 (REPEATABLE READ):
-1. BEGIN
-2. SELECT balance FROM accounts WHERE id=1 → 1000 (version 1)
-3. -- T3 updates balance to 900 (version 2)
-4. SELECT balance FROM accounts WHERE id=1 → 1000 (version 1) -- still sees old version
-5. COMMIT
-```
+<InteractiveFlowDiagram
+  title={"How MVCC Works"}
+  variant={"flow"}
+  nodes={[{"label":"Row: accounts(id=1, balance=1000, version=1)"},{"label":"Transaction T1 (READ COMMITTED):"},{"label":"1. BEGIN"},{"label":"2. SELECT balance FROM accounts WHERE id=1","sub":"1000 (version 1)","detail":"2. SELECT balance FROM accounts WHERE id=1 → 1000 (version 1)"},{"label":"3. -- T2 updates balance to 900","sub":"version 2","detail":"3. -- T2 updates balance to 900 (version 2)"},{"label":"4. SELECT balance FROM accounts WHERE id=1","sub":"900 (version 2) -- sees new version","detail":"4. SELECT balance FROM accounts WHERE id=1 → 900 (version 2) -- sees new version"},{"label":"5. COMMIT"},{"label":"Transaction T2 (REPEATABLE READ):"},{"label":"1. BEGIN","detail":"1. BEGIN · Additional stages: 2. SELECT balance FROM accounts WHERE id=1 → 1000 (version 1) · 3. -- T3 updates balance to 900 (version 2) · 4. SELECT balance FROM accounts WHERE id=1 → 1000 (version 1) -- still sees old version · 5. COMMIT"}]}
+/>
 
 ### Isolation Levels
 
@@ -606,15 +596,11 @@ public class LeaseLockService {
 
 Funnel all writes for a hot resource through a single queue.
 
-```
-Multiple clients
-    ↓ (all writes)
-Queue (FIFO)
-    ↓
-Single consumer → processes sequentially
-    ↓
-Account / resource
-```
+<InteractiveFlowDiagram
+  title={"Queue-Based Serialization"}
+  variant={"flow"}
+  nodes={[{"label":"Multiple clients"},{"label":"↓","sub":"all writes","detail":"↓ (all writes)"},{"label":"Queue","sub":"FIFO","detail":"Queue (FIFO)"},{"label":"Single consumer","sub":"processes sequentially","detail":"Single consumer → processes sequentially"},{"label":"Account / resource"}]}
+/>
 
 **Used for**: Ticket sales, flash sales, sequential seat booking.
 

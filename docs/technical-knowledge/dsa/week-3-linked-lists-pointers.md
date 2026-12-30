@@ -32,7 +32,6 @@ Welcome to Week 3! After spending two weeks mastering arrays and strings (contig
 
 <DsaWeek3LinkedListDiagram />
 
-
 ### 2.1 Mental Model: Arrays vs. Linked Lists in Memory
 
 This is the single most important conceptual shift of Week 3. Understanding *why* the memory layout differs explains every performance trade-off that follows.
@@ -1084,3 +1083,11 @@ int length = 0;
 ListNode curr = head;
 while (curr != null) { length++; curr = curr.next; }
 ```
+
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [Linked List](/technical-knowledge/coding-interview-prep/linked-list/)

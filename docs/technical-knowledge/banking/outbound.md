@@ -6,6 +6,8 @@ sidebar_position: 2
 description: Complete guide to outbound payment processing — initiation, validation, dual approval, payment factory, channel selection, and engineering patterns.
 tags: [banking, outbound, payments, stp, pain001, pacs008, payment-factory]
 ---
+import InteractiveFlowDiagram from '@site/src/components/InteractiveFlowDiagram';
+
 
 # 📤 Outbound Payments
 
@@ -29,83 +31,11 @@ An **outbound payment** is a credit transfer initiated by a bank on behalf of on
 
 ## Outbound Payment Processing — End to End
 
-```
-Customer submits payment instruction (pain.001 / API / online banking)
-        │
-        ▼
-1. RECEIPT & PARSING
-   - Parse pain.001 XML or API request
-   - Assign InstrId, TxId, MsgId
-   - Validate schema and business rules
-        │
-        ▼
-2. AUTHENTICATION & AUTHORISATION
-   - Customer authenticated (OAuth, biometric, OTP)?
-   - Payment within customer's authorised limits?
-   - Dual approval required (corporate)? → approval queue
-        │
-        ▼
-3. DUPLICATE DETECTION
-   - Check EndToEndId (customer-provided)
-   - Check content hash (amount + accounts + date)
-   - Reject with AM05 if duplicate found
-        │
-        ▼
-4. BENEFICIARY VALIDATION
-   - Account format valid?
-   - PayID lookup (NPP)
-   - Confirmation of Payee (CoP) name check (if enabled)
-        │
-        ▼
-5. COMPLIANCE CHECKS (parallel)
-   ├── Sanctions screening (debtor, creditor, remittance text)
-   ├── Fraud rules (velocity, amount, counterparty patterns)
-   └── AML / transaction monitoring
-        │
-        ├── PASS → proceed
-        └── FAIL → hold/reject with reason
-        │
-        ▼
-6. BALANCE / LIMIT CHECK
-   - Customer account balance ≥ payment amount + fees?
-   - Daily limit not exceeded?
-   - Credit facility check (if overdrawn)
-        │
-        ▼
-7. CHANNEL SELECTION
-   - Domestic real-time? → NPP
-   - High-value? → RTGS/HVCS
-   - Bulk? → BECS
-   - International? → SWIFT
-   - Bill? → BPAY
-        │
-        ▼
-8. DEBIT POSTING
-   - Hold/debit customer account (pre-funding)
-   - Create debit journal entry
-        │
-        ▼
-9. PAYMENT INSTRUCTION BUILD
-   - Construct pacs.008 (or MT103 / DE record)
-   - Set UETR (SWIFT gpi), InstrId, TxId
-   - Include EndToEndId from customer instruction
-        │
-        ▼
-10. NETWORK SUBMISSION
-    - Submit to NPP / RITS / BECS clearing / SWIFT
-    - Record submission timestamp and reference
-        │
-        ▼
-11. STATUS TRACKING
-    - Receive pacs.002 acknowledgement
-    - Update payment status (ACTC → ACSP → ACSC)
-    - Handle rejections (RJCT → return credit to customer)
-        │
-        ▼
-12. CUSTOMER NOTIFICATION
-    - Send payment confirmation (camt.054 DBIT notification)
-    - Update internet/mobile banking status
-```
+<InteractiveFlowDiagram
+  title={"Outbound Payment Processing — End to End"}
+  variant={"hierarchy"}
+  nodes={[{"label":"Customer submits payment instruction","sub":"pain.001 / API / online banking","detail":"Customer submits payment instruction (pain.001 / API / online banking)"},{"label":"1. RECEIPT & PARSING"},{"label":"Parse pain.001 XML or API request","level":1},{"label":"Assign InstrId, TxId, MsgId","level":1},{"label":"Validate schema and business rules","level":1},{"label":"2. AUTHENTICATION & AUTHORISATION"},{"label":"Customer authenticated (OAuth, biometric, OTP)?","level":1},{"label":"Payment within customer's authorised limits?","level":1},{"label":"Dual approval required (corporate)?","sub":"approval queue","detail":"Dual approval required (corporate)? → approval queue · Additional stages: 3. DUPLICATE DETECTION · Check EndToEndId (customer-provided) · Check content hash (amount + accounts + date) · Reject with AM05 if duplicate found · 4. BENEFICIARY VALIDATION · Account format valid? · PayID lookup (NPP) · Confirmation of Payee (CoP) name check (if enabled) · 5. COMPLIANCE CHECKS (parallel) · Sanctions screening (debtor, creditor, remittance text) · Fraud rules (velocity, amount, counterparty patterns) · AML / transaction monitoring · PASS → proceed · FAIL → hold/reject with reason · 6. BALANCE / LIMIT CHECK · Customer account balance ≥ payment amount + fees? · Daily limit not exceeded? · Credit facility check (if overdrawn) · 7. CHANNEL SELECTION · Domestic real-time? → NPP · High-value? → RTGS/HVCS · Bulk? → BECS · International? → SWIFT · Bill? → BPAY · 8. DEBIT POSTING · Hold/debit customer account (pre-funding) · Create debit journal entry · 9. PAYMENT INSTRUCTION BUILD · Construct pacs.008 (or MT103 / DE record) · Set UETR (SWIFT gpi), InstrId, TxId · Include EndToEndId from customer instruction · 10. NETWORK SUBMISSION · Submit to NPP / RITS / BECS clearing / SWIFT · Record submission timestamp and reference · 11. STATUS TRACKING · Receive pacs.002 acknowledgement · Update payment status (ACTC → ACSP → ACSC) · Handle rejections (RJCT → return credit to customer) · 12. CUSTOMER NOTIFICATION · Send payment confirmation (camt.054 DBIT notification) · Update internet/mobile banking status","level":1}]}
+/>
 
 ---
 
@@ -199,20 +129,11 @@ public PaymentChannel selectChannel(PaymentInstruction instruction) {
 
 ## Outbound Payment States
 
-```
-CREATED     → Received and stored
-VALIDATED   → Schema and business rules passed
-PENDING_APPROVAL → Dual approval required
-APPROVED    → Approval obtained
-COMPLIANCE_REVIEW → Held for compliance
-SUBMITTED   → Sent to clearing/network
-ACKNOWLEDGED → pacs.002 ACTC received
-IN_PROGRESS → pacs.002 ACSP (settlement in process)
-SETTLED     → pacs.002 ACSC (settlement complete) — FINAL
-REJECTED    → pacs.002 RJCT — credit returned to customer
-RETURNED    → pacs.004 received from beneficiary bank — credit returned
-CANCELLED   → Cancelled before submission
-```
+<InteractiveFlowDiagram
+  title={"Outbound Payment States"}
+  variant={"flow"}
+  nodes={[{"label":"CREATED","sub":"Received and stored","detail":"CREATED → Received and stored"},{"label":"VALIDATED","sub":"Schema and business rules passed","detail":"VALIDATED → Schema and business rules passed"},{"label":"PENDING_APPROVAL","sub":"Dual approval required","detail":"PENDING_APPROVAL → Dual approval required"},{"label":"APPROVED","sub":"Approval obtained","detail":"APPROVED → Approval obtained"},{"label":"COMPLIANCE_REVIEW","sub":"Held for compliance","detail":"COMPLIANCE_REVIEW → Held for compliance"},{"label":"SUBMITTED","sub":"Sent to clearing/network","detail":"SUBMITTED → Sent to clearing/network"},{"label":"ACKNOWLEDGED","sub":"pacs.002 ACTC received","detail":"ACKNOWLEDGED → pacs.002 ACTC received"},{"label":"IN_PROGRESS","sub":"pacs.002 ACSP (settlement in process)","detail":"IN_PROGRESS → pacs.002 ACSP (settlement in process)"},{"label":"SETTLED","sub":"pacs.002 ACSC (settlement complete) — FINAL","detail":"SETTLED → pacs.002 ACSC (settlement complete) — FINAL · Additional stages: REJECTED → pacs.002 RJCT — credit returned to customer · RETURNED → pacs.004 received from beneficiary bank — credit returned · CANCELLED → Cancelled before submission"}]}
+/>
 
 ---
 

@@ -128,15 +128,9 @@ export default function RlvrVerificationFlowDiagram(): React.JSX.Element {
             >
               <svg width="100%" height="150" viewBox="0 0 760 150" style={{ display: 'block', overflow: 'visible' }}>
                 <defs>
-                  <marker id="rlvr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-                    <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#34d399" />
-                  </marker>
-                  <marker id="rlvr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-                    <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#f87171" />
-                  </marker>
-                  <marker id="rlvr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-                    <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38bdf8" />
-                  </marker>
+                  <marker id="rlvr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#34d399" /></marker>
+                  <marker id="rlvr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#f87171" /></marker>
+                  <marker id="rlvr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38bdf8" /></marker>
                 </defs>
 
                 {/* Prompt Node */}
@@ -177,7 +171,7 @@ export default function RlvrVerificationFlowDiagram(): React.JSX.Element {
                     strokeWidth={selectedRollout === 'rollout-1' ? '2.5' : '1.2'}
                   />
                   <text x="360" y="28" textAnchor="middle" fill="#34d399" fontSize="11" fontWeight="700">Rollout y₁ (Pass)</text>
-                  <text x="360" y="44" textAnchor="middle" fill="#94a3b8" fontSize="9.5">CoT Reasoning Sequence</text>
+                  <text x="360" y="44" textAnchor="middle" fill="#94a3b8" fontSize="10.5">CoT Reasoning Sequence</text>
                 </g>
 
                 {/* Rollout 2 Node (Fail) */}
@@ -193,7 +187,7 @@ export default function RlvrVerificationFlowDiagram(): React.JSX.Element {
                     strokeWidth={selectedRollout === 'rollout-2' ? '2.5' : '1.2'}
                   />
                   <text x="360" y="116" textAnchor="middle" fill="#f87171" fontSize="11" fontWeight="700">Rollout y₂ (Fail)</text>
-                  <text x="360" y="132" textAnchor="middle" fill="#94a3b8" fontSize="9.5">Defective Logic Branch</text>
+                  <text x="360" y="132" textAnchor="middle" fill="#94a3b8" fontSize="10.5">Defective Logic Branch</text>
                 </g>
 
                 {/* Conduits from Rollouts to Sandbox Verifiers */}
@@ -219,11 +213,11 @@ export default function RlvrVerificationFlowDiagram(): React.JSX.Element {
                 {/* Verifier Nodes */}
                 <rect x="530" y="10" width="220" height="42" rx="6" fill="rgba(52, 211, 153, 0.15)" stroke="#34d399" strokeWidth="1.5" />
                 <text x="640" y="28" textAnchor="middle" fill="#34d399" fontSize="11" fontWeight="700">Isolated Sandbox (PyTest Pass)</text>
-                <text x="640" y="44" textAnchor="middle" fill="#cbd5e1" fontSize="9.5">Reward r(y₁) = +1.0 | A₁ = +0.707</text>
+                <text x="640" y="44" textAnchor="middle" fill="#cbd5e1" fontSize="10.5">Reward r(y₁) = +1.0 | A₁ = +0.707</text>
 
                 <rect x="530" y="98" width="220" height="42" rx="6" fill="rgba(248, 113, 113, 0.15)" stroke="#f87171" strokeWidth="1.5" />
                 <text x="640" y="116" textAnchor="middle" fill="#f87171" fontSize="11" fontWeight="700">Isolated Sandbox (Assertion Fail)</text>
-                <text x="640" y="132" textAnchor="middle" fill="#cbd5e1" fontSize="9.5">Reward r(y₂) = -1.0 | A₂ = -0.707</text>
+                <text x="640" y="132" textAnchor="middle" fill="#cbd5e1" fontSize="10.5">Reward r(y₂) = -1.0 | A₂ = -0.707</text>
               </svg>
             </div>
 

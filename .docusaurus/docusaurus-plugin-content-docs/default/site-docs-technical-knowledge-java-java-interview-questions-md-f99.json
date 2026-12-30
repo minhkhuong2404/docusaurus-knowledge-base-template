@@ -32,7 +32,7 @@
   ],
   "version": "current",
   "lastUpdatedBy": "Lữ Minh Khương",
-  "lastUpdatedAt": 1792078241000,
+  "lastUpdatedAt": 1797177612000,
   "frontMatter": {
     "id": "java-interview-questions",
     "title": "Java Interview Questions & Answers",
@@ -51,7 +51,7 @@
     "permalink": "/technical-knowledge/java/java-new-features"
   },
   "next": {
-    "title": "Spring Knowledge Base Overview",
-    "permalink": "/technical-knowledge/spring/spring-overview"
+    "title": "Crack Your Java Interview With Most-Asked Questions | Java Fundamentals",
+    "permalink": "/technical-knowledge/java/interviews/java-fundamentals-interview-questions"
   }
 }

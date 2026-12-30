@@ -107,43 +107,43 @@ export default function CapTriangleDiagram(): React.JSX.Element {
             {/* CA Edge Button */}
             <g onClick={() => setSelectedCombo('CA')} style={{ cursor: 'pointer' }}>
               <circle cx="120" cy="135" r="14" fill={selectedCombo === 'CA' ? '#fbbf24' : 'rgba(15,23,42,0.85)'} stroke="#fbbf24" strokeWidth="1" />
-              <text x="120" y="139" textAnchor="middle" fill={selectedCombo === 'CA' ? '#000' : '#fbbf24'} fontSize="9" fontWeight="900">CA</text>
+              <text x="120" y="139" textAnchor="middle" fill={selectedCombo === 'CA' ? '#000' : '#fbbf24'} fontSize="10.5" fontWeight="900">CA</text>
             </g>
 
             {/* CP Edge Button */}
             <g onClick={() => setSelectedCombo('CP')} style={{ cursor: 'pointer' }}>
               <circle cx="230" cy="135" r="14" fill={selectedCombo === 'CP' ? '#34d399' : 'rgba(15,23,42,0.85)'} stroke="#34d399" strokeWidth="1" />
-              <text x="230" y="139" textAnchor="middle" fill={selectedCombo === 'CP' ? '#000' : '#34d399'} fontSize="9" fontWeight="900">CP</text>
+              <text x="230" y="139" textAnchor="middle" fill={selectedCombo === 'CP' ? '#000' : '#34d399'} fontSize="10.5" fontWeight="900">CP</text>
             </g>
 
             {/* AP Edge Button */}
             <g onClick={() => setSelectedCombo('AP')} style={{ cursor: 'pointer' }}>
               <circle cx="175" cy="225" r="14" fill={selectedCombo === 'AP' ? '#f472b6' : 'rgba(15,23,42,0.85)'} stroke="#f472b6" strokeWidth="1" />
-              <text x="175" y="229" textAnchor="middle" fill={selectedCombo === 'AP' ? '#000' : '#f472b6'} fontSize="9" fontWeight="900">AP</text>
+              <text x="175" y="229" textAnchor="middle" fill={selectedCombo === 'AP' ? '#000' : '#f472b6'} fontSize="10.5" fontWeight="900">AP</text>
             </g>
 
             {/* Vertex: Consistency (C) */}
             <g onClick={() => { setSelectedCorner('C'); }} style={{ cursor: 'pointer' }}>
               <circle cx="175" cy="45" r="22" fill={selectedCorner === 'C' ? 'rgba(56,189,248,0.2)' : 'rgba(15,23,42,0.9)'} stroke="#38bdf8" strokeWidth={selectedCorner === 'C' ? '2.5' : '1.2'} />
               <text x="175" y="49" textAnchor="middle" fill="#38bdf8" fontSize="11" fontWeight="bold">C</text>
-              <text x="175" y="15" textAnchor="middle" fill={selectedCorner === 'C' ? '#38bdf8' : '#94a3b8'} fontSize="8" fontWeight="bold">Consistency</text>
+              <text x="175" y="15" textAnchor="middle" fill={selectedCorner === 'C' ? '#38bdf8' : '#94a3b8'} fontSize="10.5" fontWeight="bold">Consistency</text>
             </g>
 
             {/* Vertex: Availability (A) */}
             <g onClick={() => { setSelectedCorner('A'); }} style={{ cursor: 'pointer' }}>
               <circle cx="65" cy="225" r="22" fill={selectedCorner === 'A' ? 'rgba(251,191,36,0.2)' : 'rgba(15,23,42,0.9)'} stroke="#fbbf24" strokeWidth={selectedCorner === 'A' ? '2.5' : '1.2'} />
               <text x="65" y="229" textAnchor="middle" fill="#fbbf24" fontSize="11" fontWeight="bold">A</text>
-              <text x="65" y="260" textAnchor="middle" fill={selectedCorner === 'A' ? '#fbbf24' : '#94a3b8'} fontSize="8" fontWeight="bold">Availability</text>
+              <text x="65" y="260" textAnchor="middle" fill={selectedCorner === 'A' ? '#fbbf24' : '#94a3b8'} fontSize="10.5" fontWeight="bold">Availability</text>
             </g>
 
             {/* Vertex: Partition Tolerance (P) */}
             <g onClick={() => { setSelectedCorner('P'); }} style={{ cursor: 'pointer' }}>
               <circle cx="285" cy="225" r="22" fill={selectedCorner === 'P' ? 'rgba(167,135,250,0.2)' : 'rgba(15,23,42,0.9)'} stroke="#a78bfa" strokeWidth={selectedCorner === 'P' ? '2.5' : '1.2'} />
               <text x="285" y="229" textAnchor="middle" fill="#a78bfa" fontSize="11" fontWeight="bold">P</text>
-              <text x="285" y="260" textAnchor="middle" fill={selectedCorner === 'P' ? '#a78bfa' : '#94a3b8'} fontSize="8" fontWeight="bold">Partition Tolerance</text>
+              <text x="285" y="260" textAnchor="middle" fill={selectedCorner === 'P' ? '#a78bfa' : '#94a3b8'} fontSize="10.5" fontWeight="bold">Partition Tolerance</text>
             </g>
 
-            <text x="175" y="288" textAnchor="middle" fill="#475569" fontSize="8.2" fontStyle="italic">
+            <text x="175" y="288" textAnchor="middle" fill="#cbd5e1" fontSize="8.2" fontStyle="italic">
               💡 Click vertices (C, A, P) or edges (CP, AP, CA) for details.
             </text>
           </svg>

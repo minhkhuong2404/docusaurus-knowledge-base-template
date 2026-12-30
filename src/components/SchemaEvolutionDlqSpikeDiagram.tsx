@@ -90,18 +90,14 @@ export default function SchemaEvolutionDlqSpikeDiagram(): React.JSX.Element {
         <div className="interactive-diagram-svg-wrapper interactive-diagram-grid-bg">
           <svg viewBox="0 0 350 200" className="interactive-diagram-svg">
             <defs>
-              <marker id="spk-arr" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
-                <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="rgba(148,163,184,0.3)" />
-              </marker>
-              <marker id="spk-arr-color" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
-                <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill={current.color} />
-              </marker>
+              <marker id="spk-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="rgba(148,163,184,0.3)" /></marker>
+              <marker id="spk-arr-color" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill={current.color} /></marker>
             </defs>
 
             {/* Producer */}
             <g>
               <rect x="15" y="40" width="80" height="40" rx="5" fill="rgba(255,255,255,0.02)" stroke="rgba(255,255,255,0.15)" strokeWidth="1.2" />
-              <text x="55" y="58" textAnchor="middle" fill="#cbd5e1" fontSize="8" fontWeight="bold">Producer</text>
+              <text x="55" y="58" textAnchor="middle" fill="#cbd5e1" fontSize="10.5" fontWeight="bold">Producer</text>
               <text x="55" y="70" textAnchor="middle" fill="#f472b6" fontSize="6.5">OrderV2 Schema</text>
             </g>
 
@@ -110,17 +106,17 @@ export default function SchemaEvolutionDlqSpikeDiagram(): React.JSX.Element {
               <g>
                 {/* Main Topic */}
                 <rect x="135" y="40" width="80" height="40" rx="5" fill="rgba(56,189,248,0.06)" stroke="#38bdf8" strokeWidth="1.2" />
-                <text x="175" y="58" textAnchor="middle" fill="#38bdf8" fontSize="8" fontWeight="bold">Main Topic</text>
+                <text x="175" y="58" textAnchor="middle" fill="#38bdf8" fontSize="10.5" fontWeight="bold">Main Topic</text>
                 <text x="175" y="70" textAnchor="middle" fill="#ef4444" fontSize="6.5">100k Poison Pills</text>
 
                 {/* Legacy Consumer */}
                 <rect x="255" y="40" width="80" height="40" rx="5" fill="rgba(239,68,68,0.1)" stroke="#ef4444" strokeWidth="1.5" />
-                <text x="295" y="58" textAnchor="middle" fill="#ef4444" fontSize="8" fontWeight="bold">Consumer V1</text>
+                <text x="295" y="58" textAnchor="middle" fill="#ef4444" fontSize="10.5" fontWeight="bold">Consumer V1</text>
                 <text x="295" y="70" textAnchor="middle" fill="#cbd5e1" fontSize="6.5">Deserialization Fail 💥</text>
 
                 {/* DLQ */}
                 <rect x="135" y="130" width="80" height="40" rx="5" fill="rgba(244,114,182,0.15)" stroke="#f472b6" strokeWidth="1.5" />
-                <text x="175" y="148" textAnchor="middle" fill="#f472b6" fontSize="8" fontWeight="bold">DLQ</text>
+                <text x="175" y="148" textAnchor="middle" fill="#f472b6" fontSize="10.5" fontWeight="bold">DLQ</text>
                 <text x="175" y="160" textAnchor="middle" fill="#ef4444" fontSize="6.5" fontWeight="black">SPIKING: 100,000 depth 📈</text>
 
                 {/* Paths */}
@@ -137,7 +133,7 @@ export default function SchemaEvolutionDlqSpikeDiagram(): React.JSX.Element {
               <g>
                 {/* Schema Registry Box */}
                 <rect x="135" y="40" width="80" height="50" rx="6" fill="rgba(52,211,153,0.1)" stroke="#34d399" strokeWidth="1.5" />
-                <text x="175" y="60" textAnchor="middle" fill="#34d399" fontSize="8" fontWeight="800">Schema Registry</text>
+                <text x="175" y="60" textAnchor="middle" fill="#34d399" fontSize="10.5" fontWeight="800">Schema Registry</text>
                 <text x="175" y="72" textAnchor="middle" fill="#ef4444" fontSize="6.5" fontWeight="bold">is_compatible: false</text>
                 <text x="175" y="82" textAnchor="middle" fill="#94a3b8" fontSize="6" fontStyle="italic">REJECTED 🛑</text>
 

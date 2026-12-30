@@ -16,6 +16,8 @@ tags:
   - domain-2
   - domain-4
 ---
+import InteractiveFlowDiagram from '@site/src/components/InteractiveFlowDiagram';
+
 
 # AWS CloudTrail
 
@@ -79,13 +81,11 @@ Detects **unusual API activity**:
 
 ## Integration with CloudWatch
 
-```
-CloudTrail → S3 (raw events) → CloudWatch Logs (via trail config)
-                                    ↓
-                              Metric Filter → "Unauthorized API calls"
-                                    ↓
-                              CloudWatch Alarm → SNS → PagerDuty
-```
+<InteractiveFlowDiagram
+  title={"Integration with CloudWatch"}
+  variant={"flow"}
+  nodes={[{"label":"CloudTrail","detail":"CloudTrail → S3 (raw events) → CloudWatch Logs (via trail config)"},{"label":"S3 (raw events)","detail":"CloudTrail → S3 (raw events) → CloudWatch Logs (via trail config)"},{"label":"CloudWatch Logs (via trail config)","detail":"CloudTrail → S3 (raw events) → CloudWatch Logs (via trail config)"},{"label":"Metric Filter","sub":"\"Unauthorized API calls\"","detail":"Metric Filter → \"Unauthorized API calls\""},{"label":"CloudWatch Alarm","detail":"CloudWatch Alarm → SNS → PagerDuty"},{"label":"SNS","detail":"CloudWatch Alarm → SNS → PagerDuty"},{"label":"PagerDuty","detail":"CloudWatch Alarm → SNS → PagerDuty"}]}
+/>
 
 ---
 

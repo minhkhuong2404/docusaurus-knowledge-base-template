@@ -99,9 +99,7 @@ export default function TaskStateMachineDiagram(): React.JSX.Element {
         <div className="interactive-diagram-svg-wrapper interactive-diagram-grid-bg">
           <svg viewBox="0 0 350 200" className="interactive-diagram-svg">
             <defs>
-              <marker id="state-mach-arr" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                <path d="M 0 1 L 10 5 L 0 9 z" fill="none" stroke="rgba(148,163,184,0.5)" strokeWidth="1.5" />
-              </marker>
+              <marker id="state-mach-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="none" /></marker>
             </defs>
 
             {/* Transitions */}
@@ -124,19 +122,19 @@ export default function TaskStateMachineDiagram(): React.JSX.Element {
             {/* FAILED -> QUEUED */}
             <path id="t-fail-qu" d="M 160 105 L 160 55" fill="none" stroke="rgba(148,163,184,0.3)" strokeWidth="1.5" markerEnd="url(#state-mach-arr)"
                   className={selectedState === 'FAILED' || selectedState === 'QUEUED' ? 'interactive-diagram-flowing-path active-path-cyan' : ''} />
-            <text x="135" y="80" fill="#64748b" fontSize="7" fontWeight="bold">retry &lt; max</text>
+            <text x="135" y="80" fill="#94a3b8" fontSize="7" fontWeight="bold">retry &lt; max</text>
 
             {/* FAILED -> DEAD */}
             <path id="t-fail-dead" d="M 125 120 L 95 120" fill="none" stroke="rgba(148,163,184,0.3)" strokeWidth="1.5" markerEnd="url(#state-mach-arr)"
                   className={selectedState === 'FAILED' || selectedState === 'DEAD' ? 'interactive-diagram-flowing-path active-path-red' : ''} />
-            <text x="110" y="130" fill="#64748b" fontSize="7" fontWeight="bold">retry ≥ max</text>
+            <text x="110" y="130" fill="#94a3b8" fontSize="7" fontWeight="bold">retry ≥ max</text>
 
             {/* PENDING State Node */}
             <g onClick={() => setSelectedState('PENDING')} style={{ cursor: 'pointer' }}>
               <rect x="15" y="20" width="80" height="30" rx="5"
                     fill={selectedState === 'PENDING' ? 'rgba(251,191,36,0.15)' : 'rgba(15,23,42,0.6)'}
                     stroke={selectedState === 'PENDING' ? '#fbbf24' : 'rgba(255,255,255,0.08)'} strokeWidth="1.5" style={{ transition: 'all 0.2s' }} />
-              <text x="55" y="38" textAnchor="middle" fill="#fbbf24" fontSize="9.5" fontWeight="800">
+              <text x="55" y="38" textAnchor="middle" fill="#fbbf24" fontSize="10.5" fontWeight="800">
                 PENDING
               </text>
             </g>
@@ -146,7 +144,7 @@ export default function TaskStateMachineDiagram(): React.JSX.Element {
               <rect x="125" y="20" width="80" height="30" rx="5"
                     fill={selectedState === 'QUEUED' ? 'rgba(56,189,248,0.15)' : 'rgba(15,23,42,0.6)'}
                     stroke={selectedState === 'QUEUED' ? '#38bdf8' : 'rgba(255,255,255,0.08)'} strokeWidth="1.5" style={{ transition: 'all 0.2s' }} />
-              <text x="165" y="38" textAnchor="middle" fill="#38bdf8" fontSize="9.5" fontWeight="800">
+              <text x="165" y="38" textAnchor="middle" fill="#38bdf8" fontSize="10.5" fontWeight="800">
                 QUEUED
               </text>
             </g>
@@ -156,7 +154,7 @@ export default function TaskStateMachineDiagram(): React.JSX.Element {
               <rect x="235" y="20" width="80" height="30" rx="5"
                     fill={selectedState === 'RUNNING' ? 'rgba(167,135,250,0.15)' : 'rgba(15,23,42,0.6)'}
                     stroke={selectedState === 'RUNNING' ? '#a78bfa' : 'rgba(255,255,255,0.08)'} strokeWidth="1.5" style={{ transition: 'all 0.2s' }} />
-              <text x="275" y="38" textAnchor="middle" fill="#a78bfa" fontSize="9.5" fontWeight="800">
+              <text x="275" y="38" textAnchor="middle" fill="#a78bfa" fontSize="10.5" fontWeight="800">
                 RUNNING
               </text>
             </g>
@@ -166,7 +164,7 @@ export default function TaskStateMachineDiagram(): React.JSX.Element {
               <rect x="235" y="110" width="80" height="30" rx="5"
                     fill={selectedState === 'COMPLETED' ? 'rgba(52,211,153,0.15)' : 'rgba(15,23,42,0.6)'}
                     stroke={selectedState === 'COMPLETED' ? '#34d399' : 'rgba(255,255,255,0.08)'} strokeWidth="1.5" style={{ transition: 'all 0.2s' }} />
-              <text x="275" y="128" textAnchor="middle" fill="#34d399" fontSize="9.5" fontWeight="800">
+              <text x="275" y="128" textAnchor="middle" fill="#34d399" fontSize="10.5" fontWeight="800">
                 COMPLETED
               </text>
             </g>
@@ -176,7 +174,7 @@ export default function TaskStateMachineDiagram(): React.JSX.Element {
               <rect x="125" y="110" width="80" height="30" rx="5"
                     fill={selectedState === 'FAILED' ? 'rgba(249,115,22,0.15)' : 'rgba(15,23,42,0.6)'}
                     stroke={selectedState === 'FAILED' ? '#f97316' : 'rgba(255,255,255,0.08)'} strokeWidth="1.5" style={{ transition: 'all 0.2s' }} />
-              <text x="165" y="128" textAnchor="middle" fill="#f97316" fontSize="9.5" fontWeight="800">
+              <text x="165" y="128" textAnchor="middle" fill="#f97316" fontSize="10.5" fontWeight="800">
                 FAILED
               </text>
             </g>
@@ -186,7 +184,7 @@ export default function TaskStateMachineDiagram(): React.JSX.Element {
               <rect x="15" y="110" width="80" height="30" rx="5"
                     fill={selectedState === 'DEAD' ? 'rgba(248,113,113,0.15)' : 'rgba(15,23,42,0.6)'}
                     stroke={selectedState === 'DEAD' ? '#f87171' : 'rgba(255,255,255,0.08)'} strokeWidth="1.5" style={{ transition: 'all 0.2s' }} />
-              <text x="55" y="128" textAnchor="middle" fill="#f87171" fontSize="9.5" fontWeight="800">
+              <text x="55" y="128" textAnchor="middle" fill="#f87171" fontSize="10.5" fontWeight="800">
                 DEAD
               </text>
             </g>

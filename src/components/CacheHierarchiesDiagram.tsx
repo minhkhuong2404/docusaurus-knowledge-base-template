@@ -64,9 +64,7 @@ export default function CacheHierarchiesDiagram(): React.JSX.Element {
         <div className="interactive-diagram-svg-wrapper interactive-diagram-grid-bg">
           <svg viewBox="0 0 360 220" className="interactive-diagram-svg">
             <defs>
-              <marker id="ch-arr-marker" viewBox="0 0 10 10" refX="6" refY="3" orient="auto" markerWidth="6" markerHeight="6">
-                <path d="M0,0 L0,6 L8,3 z" fill="context-fill" />
-              </marker>
+              <marker id="ch-arr-marker" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="context-fill" /></marker>
             </defs>
 
             {/* Application boundary */}

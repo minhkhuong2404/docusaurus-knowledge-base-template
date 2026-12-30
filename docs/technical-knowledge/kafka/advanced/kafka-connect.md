@@ -560,3 +560,11 @@ Use this as a review when designing a Kafka Connect pipeline for production:
 - [Debezium — CDC Connectors](https://debezium.io/documentation/)
 - [Incremental Cooperative Rebalancing — KIP-415](https://cwiki.apache.org/confluence/display/KAFKA/KIP-415%3A+Incremental+Cooperative+Rebalancing+in+Kafka+Connect)
 - [Exactly-Once Source Connectors — KIP-618](https://cwiki.apache.org/confluence/display/KAFKA/KIP-618%3A+Exactly-Once+Support+for+Source+Connectors)
+
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [Kafka Connect — Single Message Transforms (SMTs)](/technical-knowledge/kafka/advanced/kafka-connect-smts)

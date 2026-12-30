@@ -228,3 +228,20 @@ index=auth_service action="login_failed"
 - [x] **Avoid Leading Wildcards**: Use `error*` or exact tokens rather than `*error*`.
 - [x] **Strip Fields**: Use `fields +` before running heavy transformations to reduce memory footprint.
 - [x] **Group by Meaningful Cardinality**: When using `stats ... by x, y`, verify that `x` and `y` do not have millions of unique values (high cardinality creates Search Head memory exhaustion).
+
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [Full-Text Search](/technical-knowledge/database/full-text-search)
+- [Observability Stack](/technical-knowledge/devops/devops-observability)
+- [Elasticsearch Internals: Inverted Index & Cluster Architecture](/technical-knowledge/elasticsearch/elasticsearch-internals)
+- [Elasticsearch & The ELK Stack Overview](/technical-knowledge/elasticsearch/elasticsearch-overview)
+- [Elasticsearch Senior Deep Dive: Performance & Scaling](/technical-knowledge/elasticsearch/elasticsearch-senior-deep-dive)
+- [Log Aggregation](/technical-knowledge/system-design/log-aggregation)
+- [Observability & Monitoring](/technical-knowledge/system-design/observability)
+- [OpenSearch Architecture Deep Dive & Splunk-to-OpenSearch Migration Guide](/technical-knowledge/system-design/opensearch-splunk-migration-guide)
+- [OpenTelemetry Sampling Strategies (Tail-based vs Head-based)](/technical-knowledge/system-design/opentelemetry-sampling-strategies)
+- [Search Systems](/technical-knowledge/system-design/search-systems)

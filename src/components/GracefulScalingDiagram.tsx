@@ -105,7 +105,7 @@ export default function GracefulScalingDiagram() {
                   <>
                     <circle cx={sD.x} cy={sD.y} r="13" fill="#1e293b" stroke="#fbbf24" strokeWidth="2.5" />
                     <text x={sD.x} y={sD.y + 4} fill="#fbbf24" fontSize="10" textAnchor="middle" fontWeight="bold">D</text>
-                    <text x={sD.x + 22} y={sD.y + 4} fill="#fbbf24" fontSize="9" fontWeight="bold">NEW</text>
+                    <text x={sD.x + 22} y={sD.y + 4} fill="#fbbf24" fontSize="10.5" fontWeight="bold">NEW</text>
                   </>
                 )}
               </>
@@ -125,8 +125,8 @@ export default function GracefulScalingDiagram() {
             )}
 
             <circle cx="140" cy="140" r="24" fill="#0f172a" stroke="rgba(255,255,255,0.1)" strokeWidth="1" />
-            <text x="140" y="144" fill="#94a3b8" fontSize="8" textAnchor="middle">RING</text>
-            <text x="140" y="154" fill="#e2e8f0" fontSize="9" textAnchor="middle" fontWeight="bold">TOPOLOGY</text>
+            <text x="140" y="144" fill="#94a3b8" fontSize="10.5" textAnchor="middle">RING</text>
+            <text x="140" y="154" fill="#e2e8f0" fontSize="10.5" textAnchor="middle" fontWeight="bold">TOPOLOGY</text>
           </svg>
         </div>
 

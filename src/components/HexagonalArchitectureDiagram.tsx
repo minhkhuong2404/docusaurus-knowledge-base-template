@@ -74,36 +74,32 @@ export default function HexagonalArchitectureDiagram(): React.JSX.Element {
             <div className="interactive-diagram-svg-wrapper interactive-diagram-grid-bg" style={{ borderRadius: '10px', overflow: 'hidden', marginBottom: '14px' }}>
               <svg viewBox="0 0 820 220" style={{ width: '100%', height: 'auto', display: 'block' }}>
                 <defs>
-                  <marker id="hex-arrow-blue" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
-                    <path d="M 0 0 L 8 4 L 0 8 Z" fill="#38bdf8" />
-                  </marker>
-                  <marker id="hex-arrow-purple" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
-                    <path d="M 0 0 L 8 4 L 0 8 Z" fill="#a78bfa" />
-                  </marker>
+                  <marker id="hex-arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38bdf8" /></marker>
+                  <marker id="hex-arrow-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#a78bfa" /></marker>
                 </defs>
 
                 {/* Driving Adapters (Left) */}
                 <g transform="translate(15, 20)">
                   <rect x="0" y="0" width="160" height="180" rx="8" fill="rgba(56, 189, 248, 0.08)" stroke="#38bdf8" strokeWidth="1.5" />
                   <text x="12" y="24" fill="#38bdf8" fontSize="11" fontWeight="700">Driving Adapters</text>
-                  <text x="12" y="38" fill="#94a3b8" fontSize="8">(Primary / Input)</text>
+                  <text x="12" y="38" fill="#94a3b8" fontSize="10.5">(Primary / Input)</text>
 
                   <rect x="10" y="48" width="140" height="26" rx="4" fill="rgba(15, 23, 42, 0.8)" stroke="#38bdf8" />
-                  <text x="16" y="65" fill="#ffffff" fontSize="8.5">🌐 REST Controller</text>
+                  <text x="16" y="65" fill="#ffffff" fontSize="10.5">🌐 REST Controller</text>
 
                   <rect x="10" y="80" width="140" height="26" rx="4" fill="rgba(15, 23, 42, 0.8)" stroke="#38bdf8" />
-                  <text x="16" y="97" fill="#ffffff" fontSize="8.5">⚡ GraphQL Endpoint</text>
+                  <text x="16" y="97" fill="#ffffff" fontSize="10.5">⚡ GraphQL Endpoint</text>
 
                   <rect x="10" y="112" width="140" height="26" rx="4" fill="rgba(15, 23, 42, 0.8)" stroke="#38bdf8" />
-                  <text x="16" y="129" fill="#ffffff" fontSize="8.5">💻 CLI Command</text>
+                  <text x="16" y="129" fill="#ffffff" fontSize="10.5">💻 CLI Command</text>
 
                   <rect x="10" y="144" width="140" height="26" rx="4" fill="rgba(15, 23, 42, 0.8)" stroke="#38bdf8" />
-                  <text x="16" y="161" fill="#ffffff" fontSize="8.5">📩 Event Listener</text>
+                  <text x="16" y="161" fill="#ffffff" fontSize="10.5">📩 Event Listener</text>
                 </g>
 
                 {/* Inward Flow Arrows to Input Port */}
                 <path d="M 180 110 L 260 110" fill="none" stroke="#38bdf8" strokeWidth="2" markerEnd="url(#hex-arrow-blue)" className="interactive-diagram-flowing-path" />
-                <text x="185" y="100" fill="#38bdf8" fontSize="8.5" fontWeight="700">Calls Inward</text>
+                <text x="185" y="100" fill="#38bdf8" fontSize="10.5" fontWeight="700">Calls Inward</text>
 
                 {/* Hexagon Domain Core & Ports (Center) */}
                 <g transform="translate(265, 10)">
@@ -112,40 +108,40 @@ export default function HexagonalArchitectureDiagram(): React.JSX.Element {
 
                   {/* Input Port Interface */}
                   <rect x="15" y="38" width="260" height="34" rx="4" fill="rgba(56, 189, 248, 0.15)" stroke="#38bdf8" />
-                  <text x="25" y="58" fill="#38bdf8" fontSize="9" fontWeight="700">«input port» OrderUseCase (Interface)</text>
+                  <text x="25" y="58" fill="#38bdf8" fontSize="10.5" fontWeight="700">«input port» OrderUseCase (Interface)</text>
 
                   {/* Domain Entities */}
                   <rect x="15" y="80" width="260" height="50" rx="4" fill="rgba(52, 211, 153, 0.15)" stroke="#34d399" />
-                  <text x="25" y="100" fill="#ffffff" fontSize="9.5" fontWeight="700">Entities & Business Logic (POJOs)</text>
-                  <text x="25" y="118" fill="#86efac" fontSize="8">ZERO framework dependencies, 100% testable</text>
+                  <text x="25" y="100" fill="#ffffff" fontSize="10.5" fontWeight="700">Entities & Business Logic (POJOs)</text>
+                  <text x="25" y="118" fill="#86efac" fontSize="10.5">ZERO framework dependencies, 100% testable</text>
 
                   {/* Output Port Interface */}
                   <rect x="15" y="138" width="260" height="48" rx="4" fill="rgba(167, 139, 250, 0.15)" stroke="#a78bfa" />
-                  <text x="25" y="156" fill="#a78bfa" fontSize="9" fontWeight="700">«output port» OrderRepository (Interface)</text>
-                  <text x="25" y="174" fill="#c4b5fd" fontSize="8">Domain OWNS this interface contract (DIP)</text>
+                  <text x="25" y="156" fill="#a78bfa" fontSize="10.5" fontWeight="700">«output port» OrderRepository (Interface)</text>
+                  <text x="25" y="174" fill="#c4b5fd" fontSize="10.5">Domain OWNS this interface contract (DIP)</text>
                 </g>
 
                 {/* Inward Dependency Arrows from Output Adapters */}
                 <path d="M 645 110 L 565 110" fill="none" stroke="#a78bfa" strokeWidth="2" markerEnd="url(#hex-arrow-purple)" className="interactive-diagram-flowing-path" />
-                <text x="575" y="100" fill="#a78bfa" fontSize="8.5" fontWeight="700">Implements</text>
+                <text x="575" y="100" fill="#a78bfa" fontSize="10.5" fontWeight="700">Implements</text>
 
                 {/* Driven Adapters (Right) */}
                 <g transform="translate(650, 20)">
                   <rect x="0" y="0" width="155" height="180" rx="8" fill="rgba(167, 139, 250, 0.08)" stroke="#a78bfa" strokeWidth="1.5" />
                   <text x="12" y="24" fill="#a78bfa" fontSize="11" fontWeight="700">Driven Adapters</text>
-                  <text x="12" y="38" fill="#94a3b8" fontSize="8">(Secondary / Output)</text>
+                  <text x="12" y="38" fill="#94a3b8" fontSize="10.5">(Secondary / Output)</text>
 
                   <rect x="10" y="48" width="135" height="26" rx="4" fill="rgba(15, 23, 42, 0.8)" stroke="#a78bfa" />
-                  <text x="16" y="65" fill="#ffffff" fontSize="8.5">🗄️ PostgreSQL Repo</text>
+                  <text x="16" y="65" fill="#ffffff" fontSize="10.5">🗄️ PostgreSQL Repo</text>
 
                   <rect x="10" y="80" width="135" height="26" rx="4" fill="rgba(15, 23, 42, 0.8)" stroke="#a78bfa" />
-                  <text x="16" y="97" fill="#ffffff" fontSize="8.5">⚡ Redis Cache</text>
+                  <text x="16" y="97" fill="#ffffff" fontSize="10.5">⚡ Redis Cache</text>
 
                   <rect x="10" y="112" width="135" height="26" rx="4" fill="rgba(15, 23, 42, 0.8)" stroke="#a78bfa" />
-                  <text x="16" y="129" fill="#ffffff" fontSize="8.5">💳 Stripe Gateway</text>
+                  <text x="16" y="129" fill="#ffffff" fontSize="10.5">💳 Stripe Gateway</text>
 
                   <rect x="10" y="144" width="135" height="26" rx="4" fill="rgba(15, 23, 42, 0.8)" stroke="#a78bfa" />
-                  <text x="16" y="161" fill="#ffffff" fontSize="8.5">📦 Kafka Producer</text>
+                  <text x="16" y="161" fill="#ffffff" fontSize="10.5">📦 Kafka Producer</text>
                 </g>
               </svg>
             </div>

@@ -45,45 +45,45 @@ export default function WalWritePathDiagram(): React.JSX.Element {
       <div className="interactive-diagram-svg-wrapper interactive-diagram-grid-bg">
         <svg viewBox="0 0 680 230" className="interactive-diagram-svg">
           <defs>
-            <marker id="wal-arr-blue" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#38bdf8" /></marker>
-            <marker id="wal-arr-amber" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#fbbf24" /></marker>
-            <marker id="wal-arr-green" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#34d399" /></marker>
-            <marker id="wal-arr-purple" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#a78bfa" /></marker>
+            <marker id="wal-arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38bdf8" /></marker>
+            <marker id="wal-arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#fbbf24" /></marker>
+            <marker id="wal-arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#34d399" /></marker>
+            <marker id="wal-arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#a78bfa" /></marker>
           </defs>
 
           {/* Client Node */}
           <g>
             <rect x="20" y="85" width="100" height="50" rx="6" fill="rgba(56, 189, 248, 0.08)" stroke="#38bdf8" strokeWidth="1.5" />
             <text x="70" y="110" textAnchor="middle" fill="#38bdf8" fontSize="11" fontWeight="800">Client Thread</text>
-            <text x="70" y="122" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="8.5">COMMIT</text>
+            <text x="70" y="122" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">COMMIT</text>
           </g>
 
           {/* WAL Buffer Node (RAM) */}
           <g>
             <rect x="200" y="25" width="130" height="50" rx="6" fill="rgba(251, 191, 36, 0.08)" stroke="#fbbf24" strokeWidth="1.5" />
             <text x="265" y="50" textAnchor="middle" fill="#fbbf24" fontSize="11" fontWeight="800">WAL Buffer</text>
-            <text x="265" y="62" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="8.5">RAM (LSN Append)</text>
+            <text x="265" y="62" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">RAM (LSN Append)</text>
           </g>
 
           {/* WAL Segment Node (Disk) */}
           <g>
             <rect x="430" y="25" width="130" height="50" rx="6" fill="rgba(52, 211, 153, 0.08)" stroke="#34d399" strokeWidth="1.5" />
             <text x="495" y="50" textAnchor="middle" fill="#34d399" fontSize="11" fontWeight="800">WAL Files (pg_wal)</text>
-            <text x="495" y="62" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="8.5">Non-Volatile Disk</text>
+            <text x="495" y="62" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">Non-Volatile Disk</text>
           </g>
 
           {/* Shared Buffers / OS Cache (RAM) */}
           <g>
             <rect x="200" y="145" width="130" height="50" rx="6" fill="rgba(167, 139, 250, 0.08)" stroke="#a78bfa" strokeWidth="1.5" />
             <text x="265" y="170" textAnchor="middle" fill="#a78bfa" fontSize="11" fontWeight="800">Buffer Pool</text>
-            <text x="265" y="182" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="8.5">RAM (Dirty Pages)</text>
+            <text x="265" y="182" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">RAM (Dirty Pages)</text>
           </g>
 
           {/* Heap Tables Node (Disk) */}
           <g>
             <rect x="430" y="145" width="130" height="50" rx="6" fill="rgba(167, 139, 250, 0.08)" stroke="#a78bfa" strokeWidth="1.5" />
             <text x="495" y="170" textAnchor="middle" fill="#a78bfa" fontSize="11" fontWeight="800">Table Heap Pages</text>
-            <text x="495" y="182" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="8.5">Random I/O Disk</text>
+            <text x="495" y="182" textAnchor="middle" fill="var(--ifm-color-content-secondary)" fontSize="10.5">Random I/O Disk</text>
           </g>
 
           {/* Paths */}
@@ -155,7 +155,7 @@ export default function WalWritePathDiagram(): React.JSX.Element {
           <path d="M 128 115 Q 160 170 192 170" fill="none" stroke="rgba(255,255,255,0.05)" strokeWidth="1" strokeDasharray="3,3" />
 
           {/* Checkpoint text tag */}
-          <text x="379" y="193" textAnchor="middle" fill="#a78bfa" fontSize="8" fontWeight="bold">Checkpoint Thread</text>
+          <text x="379" y="193" textAnchor="middle" fill="#a78bfa" fontSize="10.5" fontWeight="bold">Checkpoint Thread</text>
         </svg>
       </div>
 

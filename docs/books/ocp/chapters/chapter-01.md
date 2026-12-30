@@ -13,6 +13,8 @@ tags:
   - building-blocks
   - exam-foundation
 ---
+import InteractiveFlowDiagram from '@site/src/components/InteractiveFlowDiagram';
+
 
 # Chapter 1 — Building Blocks
 
@@ -393,16 +395,11 @@ An object is eligible for garbage collection when it is no longer reachable. Thi
 
 A developer must understand where items are allocated to prevent memory leaks and predict behavior.
 
-```
-       [ STACK ]                          [ HEAP ]
-+---------------------+           +------------------------+
-| main() frame        |           |                        |
-|   a: reference  ----+-----------+---> "hello" (Pool)     |
-|   b: reference  ----+-----------+---/                    |
-|   c: reference  ----+-----------+---> [ String Object ]  |
-+---------------------+           |       value: "hello"   |
-                                  +------------------------+
-```
+<InteractiveFlowDiagram
+  title={"JVM Memory Model Internals"}
+  variant={"flow"}
+  nodes={[{"label":"[ STACK ] [ HEAP ]"},{"label":"| main() frame | | |"},{"label":"| a: reference ----+-----------+---> \"hello\" (Pool) |"},{"label":"| b: reference ----+-----------+---/ |"},{"label":"| c: reference ----+-----------+---> [ String Object ] |"},{"label":"+---------------------+ | value: \"hello\" |"}]}
+/>
 
 1. **Stack:** Stores local variables, reference variables, and method call frames. Allocated per thread and popped automatically when the method returns. No GC occurs here.
 2. **Heap:** Stores all objects (including arrays and wrapper objects). Garbage collected.

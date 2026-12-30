@@ -60,15 +60,9 @@ export default function EnvoyProxyDiagram(): React.JSX.Element {
         <div className="interactive-diagram-svg-wrapper interactive-diagram-grid-bg" style={{ borderRadius: '10px', overflow: 'hidden', marginBottom: '14px' }}>
           <svg viewBox="0 0 800 240" style={{ width: '100%', height: 'auto', display: 'block' }}>
             <defs>
-              <marker id="arr-blue" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
-                <path d="M 0 0 L 8 4 L 0 8 Z" fill="#38bdf8" />
-              </marker>
-              <marker id="arr-green" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
-                <path d="M 0 0 L 8 4 L 0 8 Z" fill="#34d399" />
-              </marker>
-              <marker id="arr-purple" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
-                <path d="M 0 0 L 8 4 L 0 8 Z" fill="#a78bfa" />
-              </marker>
+              <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38bdf8" /></marker>
+              <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#34d399" /></marker>
+              <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#a78bfa" /></marker>
             </defs>
 
             {/* Top: Control Plane (Istio / xDS) */}
@@ -81,7 +75,7 @@ export default function EnvoyProxyDiagram(): React.JSX.Element {
 
             {/* xDS Streaming Downward Arrows */}
             <path d="M 400 54 L 400 80" fill="none" stroke="#a78bfa" strokeWidth="2" strokeDasharray="3 3" markerEnd="url(#arr-purple)" className="interactive-diagram-flowing-path" />
-            <text x="410" y="70" fill="#a78bfa" fontSize="9" fontWeight="700">xDS gRPC Streaming (0-Downtime Updates)</text>
+            <text x="410" y="70" fill="#a78bfa" fontSize="10.5" fontWeight="700">xDS gRPC Streaming (0-Downtime Updates)</text>
 
             {/* Main Envoy Data Plane Container */}
             <rect x="20" y="85" width="760" height="145" rx="10" fill="rgba(15, 23, 42, 0.85)" stroke="#38bdf8" strokeWidth="1.5" />
@@ -91,9 +85,9 @@ export default function EnvoyProxyDiagram(): React.JSX.Element {
             <g transform="translate(40, 115)">
               <rect x="0" y="0" width="140" height="95" rx="6" fill="rgba(56, 189, 248, 0.12)" stroke="#38bdf8" />
               <text x="12" y="22" fill="#38bdf8" fontSize="11" fontWeight="700">1. Listeners (LDS)</text>
-              <text x="12" y="42" fill="#cbd5e1" fontSize="9.5">TCP Socket :443</text>
-              <text x="12" y="58" fill="#94a3b8" fontSize="8.5">Downstream TLS Term.</text>
-              <text x="12" y="74" fill="#64748b" fontSize="8">Worker Thread Accept</text>
+              <text x="12" y="42" fill="#cbd5e1" fontSize="10.5">TCP Socket :443</text>
+              <text x="12" y="58" fill="#94a3b8" fontSize="10.5">Downstream TLS Term.</text>
+              <text x="12" y="74" fill="#94a3b8" fontSize="10.5">Worker Thread Accept</text>
             </g>
 
             {/* Flow 1 -> 2 */}
@@ -103,9 +97,9 @@ export default function EnvoyProxyDiagram(): React.JSX.Element {
             <g transform="translate(230, 115)">
               <rect x="0" y="0" width="160" height="95" rx="6" fill="rgba(52, 211, 153, 0.12)" stroke="#34d399" />
               <text x="12" y="22" fill="#34d399" fontSize="11" fontWeight="700">2. Filters & Routes (RDS)</text>
-              <text x="12" y="42" fill="#cbd5e1" fontSize="9.5">HTTP Connection Mgr</text>
-              <text x="12" y="58" fill="#94a3b8" fontSize="8.5">Rate Limiting • JWT Auth</text>
-              <text x="12" y="74" fill="#64748b" fontSize="8">VirtualHost Path Routing</text>
+              <text x="12" y="42" fill="#cbd5e1" fontSize="10.5">HTTP Connection Mgr</text>
+              <text x="12" y="58" fill="#94a3b8" fontSize="10.5">Rate Limiting • JWT Auth</text>
+              <text x="12" y="74" fill="#94a3b8" fontSize="10.5">VirtualHost Path Routing</text>
             </g>
 
             {/* Flow 2 -> 3 */}
@@ -115,9 +109,9 @@ export default function EnvoyProxyDiagram(): React.JSX.Element {
             <g transform="translate(440, 115)">
               <rect x="0" y="0" width="150" height="95" rx="6" fill="rgba(251, 191, 36, 0.12)" stroke="#fbbf24" />
               <text x="12" y="22" fill="#fbbf24" fontSize="11" fontWeight="700">3. Cluster Mgr (CDS)</text>
-              <text x="12" y="42" fill="#cbd5e1" fontSize="9.5">Upstream Service Pool</text>
-              <text x="12" y="58" fill="#94a3b8" fontSize="8.5">Load Balancing Algorithm</text>
-              <text x="12" y="74" fill="#64748b" fontSize="8">Circuit Breaking • Retries</text>
+              <text x="12" y="42" fill="#cbd5e1" fontSize="10.5">Upstream Service Pool</text>
+              <text x="12" y="58" fill="#94a3b8" fontSize="10.5">Load Balancing Algorithm</text>
+              <text x="12" y="74" fill="#94a3b8" fontSize="10.5">Circuit Breaking • Retries</text>
             </g>
 
             {/* Flow 3 -> 4 */}
@@ -127,9 +121,9 @@ export default function EnvoyProxyDiagram(): React.JSX.Element {
             <g transform="translate(635, 115)">
               <rect x="0" y="0" width="130" height="95" rx="6" fill="rgba(167, 139, 250, 0.12)" stroke="#a78bfa" />
               <text x="10" y="22" fill="#a78bfa" fontSize="11" fontWeight="700">4. Endpoints (EDS)</text>
-              <text x="10" y="42" fill="#cbd5e1" fontSize="9.5">Pod IPs & Health</text>
-              <text x="10" y="58" fill="#94a3b8" fontSize="8.5">10.244.1.4:8080</text>
-              <text x="10" y="74" fill="#64748b" fontSize="8">Active Health Checks</text>
+              <text x="10" y="42" fill="#cbd5e1" fontSize="10.5">Pod IPs & Health</text>
+              <text x="10" y="58" fill="#94a3b8" fontSize="10.5">10.244.1.4:8080</text>
+              <text x="10" y="74" fill="#94a3b8" fontSize="10.5">Active Health Checks</text>
             </g>
           </svg>
         </div>

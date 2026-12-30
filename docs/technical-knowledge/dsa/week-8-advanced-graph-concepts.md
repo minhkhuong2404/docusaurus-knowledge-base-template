@@ -35,7 +35,6 @@ You will focus heavily on **Directed Acyclic Graphs (DAGs)**. These structures a
 
 <DsaWeek8TopologicalSortDiagram />
 
-
 ### 2.1 Mental Model: Why Directed Graphs?
 
 Last week's undirected graphs modeled **symmetric relationships**: if city A connects to city B, then B also connects to A. But many real-world relationships are **one-way**:
@@ -1252,3 +1251,15 @@ if (--inDegree[neighbor] == 0) queue.offer(neighbor);
 // inDegree[neighbor]--;
 // if (inDegree[neighbor] == 0) queue.offer(neighbor);
 ```
+
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+> Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
+
+- [BFS (Breadth-First Search)](/technical-knowledge/coding-interview-prep/bfs/)
+- [DFS (Depth-First Search)](/technical-knowledge/coding-interview-prep/dfs/)
+- [Graph](/technical-knowledge/coding-interview-prep/graph/)
+- [Week 17: Shortest Paths & MST](/technical-knowledge/dsa/week-17-shortest-paths-mst)
+- [Week 7: Graph Foundations](/technical-knowledge/dsa/week-7-graph-foundations)
