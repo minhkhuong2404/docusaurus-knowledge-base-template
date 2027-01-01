@@ -64,11 +64,11 @@ export default [
   },
   {
     path: '/',
-    component: ComponentCreator('/', '693'),
+    component: ComponentCreator('/', 'edf'),
     routes: [
       {
         path: '/',
-        component: ComponentCreator('/', '958'),
+        component: ComponentCreator('/', 'f40'),
         routes: [
           {
             path: '/tags',
@@ -601,6 +601,11 @@ export default [
             exact: true
           },
           {
+            path: '/tags/auto-commit',
+            component: ComponentCreator('/tags/auto-commit', '7e0'),
+            exact: true
+          },
+          {
             path: '/tags/auto-configuration',
             component: ComponentCreator('/tags/auto-configuration', '2b4'),
             exact: true
@@ -628,6 +633,11 @@ export default [
           {
             path: '/tags/autoresearch',
             component: ComponentCreator('/tags/autoresearch', '7bd'),
+            exact: true
+          },
+          {
+            path: '/tags/autoscaling',
+            component: ComponentCreator('/tags/autoscaling', 'b88'),
             exact: true
           },
           {
@@ -703,6 +713,11 @@ export default [
           {
             path: '/tags/backoff',
             component: ComponentCreator('/tags/backoff', '3b7'),
+            exact: true
+          },
+          {
+            path: '/tags/backpressure',
+            component: ComponentCreator('/tags/backpressure', '9cf'),
             exact: true
           },
           {
@@ -931,6 +946,11 @@ export default [
             exact: true
           },
           {
+            path: '/tags/blockingqueue',
+            component: ComponentCreator('/tags/blockingqueue', 'ba2'),
+            exact: true
+          },
+          {
             path: '/tags/bloom-filter',
             component: ComponentCreator('/tags/bloom-filter', '893'),
             exact: true
@@ -1018,6 +1038,11 @@ export default [
           {
             path: '/tags/buffer-pool',
             component: ComponentCreator('/tags/buffer-pool', '975'),
+            exact: true
+          },
+          {
+            path: '/tags/bugs',
+            component: ComponentCreator('/tags/bugs', '550'),
             exact: true
           },
           {
@@ -1883,6 +1908,11 @@ export default [
           {
             path: '/tags/concurrency',
             component: ComponentCreator('/tags/concurrency', '800'),
+            exact: true
+          },
+          {
+            path: '/tags/condition',
+            component: ComponentCreator('/tags/condition', '0fa'),
             exact: true
           },
           {
@@ -2821,6 +2851,11 @@ export default [
             exact: true
           },
           {
+            path: '/tags/dotnet',
+            component: ComponentCreator('/tags/dotnet', '7fc'),
+            exact: true
+          },
+          {
             path: '/tags/double-entry',
             component: ComponentCreator('/tags/double-entry', '13f'),
             exact: true
@@ -2848,6 +2883,11 @@ export default [
           {
             path: '/tags/dsa',
             component: ComponentCreator('/tags/dsa', '4ff'),
+            exact: true
+          },
+          {
+            path: '/tags/dual-write',
+            component: ComponentCreator('/tags/dual-write', '4e8'),
             exact: true
           },
           {
@@ -3456,6 +3496,11 @@ export default [
             exact: true
           },
           {
+            path: '/tags/filesort',
+            component: ComponentCreator('/tags/filesort', 'cf9'),
+            exact: true
+          },
+          {
             path: '/tags/filters',
             component: ComponentCreator('/tags/filters', '505'),
             exact: true
@@ -3751,6 +3796,11 @@ export default [
             exact: true
           },
           {
+            path: '/tags/gin',
+            component: ComponentCreator('/tags/gin', '548'),
+            exact: true
+          },
+          {
             path: '/tags/git',
             component: ComponentCreator('/tags/git', 'ff3'),
             exact: true
@@ -3788,6 +3838,11 @@ export default [
           {
             path: '/tags/google',
             component: ComponentCreator('/tags/google', 'ef1'),
+            exact: true
+          },
+          {
+            path: '/tags/gorm',
+            component: ComponentCreator('/tags/gorm', 'b47'),
             exact: true
           },
           {
@@ -3963,6 +4018,11 @@ export default [
           {
             path: '/tags/heaps',
             component: ComponentCreator('/tags/heaps', 'bbb'),
+            exact: true
+          },
+          {
+            path: '/tags/heartbeat',
+            component: ComponentCreator('/tags/heartbeat', 'd5e'),
             exact: true
           },
           {
@@ -4686,8 +4746,18 @@ export default [
             exact: true
           },
           {
+            path: '/tags/json',
+            component: ComponentCreator('/tags/json', 'cef'),
+            exact: true
+          },
+          {
             path: '/tags/json-logs',
             component: ComponentCreator('/tags/json-logs', '64e'),
+            exact: true
+          },
+          {
+            path: '/tags/jsonb',
+            component: ComponentCreator('/tags/jsonb', '29b'),
             exact: true
           },
           {
@@ -4783,6 +4853,11 @@ export default [
           {
             path: '/tags/kinesis',
             component: ComponentCreator('/tags/kinesis', '538'),
+            exact: true
+          },
+          {
+            path: '/tags/kip-62',
+            component: ComponentCreator('/tags/kip-62', '208'),
             exact: true
           },
           {
@@ -4988,6 +5063,11 @@ export default [
           {
             path: '/tags/liability-shift',
             component: ComponentCreator('/tags/liability-shift', '45c'),
+            exact: true
+          },
+          {
+            path: '/tags/librdkafka',
+            component: ComponentCreator('/tags/librdkafka', '2da'),
             exact: true
           },
           {
@@ -5686,6 +5766,11 @@ export default [
             exact: true
           },
           {
+            path: '/tags/multi-tenant',
+            component: ComponentCreator('/tags/multi-tenant', 'bcd'),
+            exact: true
+          },
+          {
             path: '/tags/multipart',
             component: ComponentCreator('/tags/multipart', 'ae8'),
             exact: true
@@ -5758,6 +5843,11 @@ export default [
           {
             path: '/tags/native-memory',
             component: ComponentCreator('/tags/native-memory', '85f'),
+            exact: true
+          },
+          {
+            path: '/tags/neo-4-j',
+            component: ComponentCreator('/tags/neo-4-j', 'b57'),
             exact: true
           },
           {
@@ -6161,6 +6251,11 @@ export default [
             exact: true
           },
           {
+            path: '/tags/order-by',
+            component: ComponentCreator('/tags/order-by', 'df4'),
+            exact: true
+          },
+          {
             path: '/tags/order-messages',
             component: ComponentCreator('/tags/order-messages', '83c'),
             exact: true
@@ -6368,6 +6463,11 @@ export default [
           {
             path: '/tags/part-3-derived-data',
             component: ComponentCreator('/tags/part-3-derived-data', '2ed'),
+            exact: true
+          },
+          {
+            path: '/tags/partial-update',
+            component: ComponentCreator('/tags/partial-update', '9bc'),
             exact: true
           },
           {
@@ -6636,6 +6736,11 @@ export default [
             exact: true
           },
           {
+            path: '/tags/poll',
+            component: ComponentCreator('/tags/poll', '2fb'),
+            exact: true
+          },
+          {
             path: '/tags/polling',
             component: ComponentCreator('/tags/polling', 'd26'),
             exact: true
@@ -6788,6 +6893,11 @@ export default [
           {
             path: '/tags/producer-acks',
             component: ComponentCreator('/tags/producer-acks', '494'),
+            exact: true
+          },
+          {
+            path: '/tags/producer-consumer',
+            component: ComponentCreator('/tags/producer-consumer', 'ca7'),
             exact: true
           },
           {
@@ -7191,6 +7301,11 @@ export default [
             exact: true
           },
           {
+            path: '/tags/reentrantlock',
+            component: ComponentCreator('/tags/reentrantlock', 'e8b'),
+            exact: true
+          },
+          {
             path: '/tags/reference',
             component: ComponentCreator('/tags/reference', '0a6'),
             exact: true
@@ -7443,6 +7558,11 @@ export default [
           {
             path: '/tags/rits',
             component: ComponentCreator('/tags/rits', '07a'),
+            exact: true
+          },
+          {
+            path: '/tags/rls',
+            component: ComponentCreator('/tags/rls', 'dc3'),
             exact: true
           },
           {
@@ -8956,6 +9076,11 @@ export default [
             exact: true
           },
           {
+            path: '/tags/toast',
+            component: ComponentCreator('/tags/toast', 'ad8'),
+            exact: true
+          },
+          {
             path: '/tags/tokenization',
             component: ComponentCreator('/tags/tokenization', 'c90'),
             exact: true
@@ -9717,7 +9842,7 @@ export default [
           },
           {
             path: '/',
-            component: ComponentCreator('/', '30b'),
+            component: ComponentCreator('/', '567'),
             routes: [
               {
                 path: '/aws',
@@ -10387,31 +10512,31 @@ export default [
               },
               {
                 path: '/company/accenture-java-developer-interview-questions',
-                component: ComponentCreator('/company/accenture-java-developer-interview-questions', '130'),
+                component: ComponentCreator('/company/accenture-java-developer-interview-questions', '8ed'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/company/airtel-java-developer-interview-questions',
-                component: ComponentCreator('/company/airtel-java-developer-interview-questions', '71c'),
+                component: ComponentCreator('/company/airtel-java-developer-interview-questions', '621'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/company/bajaj-finserv-java-developer-interview-questions',
-                component: ComponentCreator('/company/bajaj-finserv-java-developer-interview-questions', '839'),
+                component: ComponentCreator('/company/bajaj-finserv-java-developer-interview-questions', '433'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/company/capgemini-java-developer-interview-questions',
-                component: ComponentCreator('/company/capgemini-java-developer-interview-questions', '27e'),
+                component: ComponentCreator('/company/capgemini-java-developer-interview-questions', 'bc0'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/company/citi-java-developer-interview-questions',
-                component: ComponentCreator('/company/citi-java-developer-interview-questions', '794'),
+                component: ComponentCreator('/company/citi-java-developer-interview-questions', '675'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
@@ -10423,31 +10548,31 @@ export default [
               },
               {
                 path: '/company/cognizant-fresher-java-developer-interview',
-                component: ComponentCreator('/company/cognizant-fresher-java-developer-interview', '2ac'),
+                component: ComponentCreator('/company/cognizant-fresher-java-developer-interview', 'ad3'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/company/deloitte-java-developer-interview-questions',
-                component: ComponentCreator('/company/deloitte-java-developer-interview-questions', '00b'),
+                component: ComponentCreator('/company/deloitte-java-developer-interview-questions', 'e0b'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/company/epam-java-developer-interview-22lpa',
-                component: ComponentCreator('/company/epam-java-developer-interview-22lpa', 'f49'),
+                component: ComponentCreator('/company/epam-java-developer-interview-22lpa', 'beb'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/company/exl-java-developer-interview-questions',
-                component: ComponentCreator('/company/exl-java-developer-interview-questions', '998'),
+                component: ComponentCreator('/company/exl-java-developer-interview-questions', '6ce'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/company/genpact-java-developer-interview-questions',
-                component: ComponentCreator('/company/genpact-java-developer-interview-questions', '8a2'),
+                component: ComponentCreator('/company/genpact-java-developer-interview-questions', 'fea'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
@@ -10459,7 +10584,7 @@ export default [
               },
               {
                 path: '/company/hcl-java-fullstack-developer-interview',
-                component: ComponentCreator('/company/hcl-java-fullstack-developer-interview', '4b3'),
+                component: ComponentCreator('/company/hcl-java-fullstack-developer-interview', 'd4c'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
@@ -10471,7 +10596,7 @@ export default [
               },
               {
                 path: '/company/infosys-java-developer-interview-17lpa',
-                component: ComponentCreator('/company/infosys-java-developer-interview-17lpa', '8c7'),
+                component: ComponentCreator('/company/infosys-java-developer-interview-17lpa', 'ea3'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
@@ -10489,13 +10614,13 @@ export default [
               },
               {
                 path: '/company/mastercard-java-developer-interview-questions',
-                component: ComponentCreator('/company/mastercard-java-developer-interview-questions', '20d'),
+                component: ComponentCreator('/company/mastercard-java-developer-interview-questions', '74b'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/company/mphasis-java-developer-interview-questions',
-                component: ComponentCreator('/company/mphasis-java-developer-interview-questions', '320'),
+                component: ComponentCreator('/company/mphasis-java-developer-interview-questions', 'd32'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
@@ -10513,49 +10638,49 @@ export default [
               },
               {
                 path: '/company/oracle-java-developer-interview-questions',
-                component: ComponentCreator('/company/oracle-java-developer-interview-questions', 'a29'),
+                component: ComponentCreator('/company/oracle-java-developer-interview-questions', '203'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/company/paytm-java-developer-interview-questions',
-                component: ComponentCreator('/company/paytm-java-developer-interview-questions', '8a2'),
+                component: ComponentCreator('/company/paytm-java-developer-interview-questions', 'd7d'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/company/photon-java-developer-interview-questions',
-                component: ComponentCreator('/company/photon-java-developer-interview-questions', 'a84'),
+                component: ComponentCreator('/company/photon-java-developer-interview-questions', '2e9'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/company/pwc-java-developer-interview-questions',
-                component: ComponentCreator('/company/pwc-java-developer-interview-questions', '380'),
+                component: ComponentCreator('/company/pwc-java-developer-interview-questions', 'de6'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/company/sopra-steria-java-developer-interview-questions',
-                component: ComponentCreator('/company/sopra-steria-java-developer-interview-questions', '3e4'),
+                component: ComponentCreator('/company/sopra-steria-java-developer-interview-questions', 'ad3'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/company/tcs-java-developer-interview-13lpa',
-                component: ComponentCreator('/company/tcs-java-developer-interview-13lpa', 'b17'),
+                component: ComponentCreator('/company/tcs-java-developer-interview-13lpa', '804'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/company/tech-mahindra-java-developer-interview',
-                component: ComponentCreator('/company/tech-mahindra-java-developer-interview', 'a54'),
+                component: ComponentCreator('/company/tech-mahindra-java-developer-interview', '047'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/company/ukg-java-developer-interview-questions',
-                component: ComponentCreator('/company/ukg-java-developer-interview-questions', '555'),
+                component: ComponentCreator('/company/ukg-java-developer-interview-questions', 'e06'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
@@ -10567,7 +10692,7 @@ export default [
               },
               {
                 path: '/company/wipro-fullstack-java-developer-interview',
-                component: ComponentCreator('/company/wipro-fullstack-java-developer-interview', 'aa6'),
+                component: ComponentCreator('/company/wipro-fullstack-java-developer-interview', '7f4'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
@@ -10759,7 +10884,7 @@ export default [
               },
               {
                 path: '/technical-knowledge/ai-agents/ai-ml-fundamentals',
-                component: ComponentCreator('/technical-knowledge/ai-agents/ai-ml-fundamentals', 'c16'),
+                component: ComponentCreator('/technical-knowledge/ai-agents/ai-ml-fundamentals', 'faf'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
@@ -10783,13 +10908,13 @@ export default [
               },
               {
                 path: '/technical-knowledge/ai-agents/llm-internals-deep-dive',
-                component: ComponentCreator('/technical-knowledge/ai-agents/llm-internals-deep-dive', '70e'),
+                component: ComponentCreator('/technical-knowledge/ai-agents/llm-internals-deep-dive', '730'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/technical-knowledge/ai-agents/llm-training-rlhf-rlvr-jev',
-                component: ComponentCreator('/technical-knowledge/ai-agents/llm-training-rlhf-rlvr-jev', '063'),
+                component: ComponentCreator('/technical-knowledge/ai-agents/llm-training-rlhf-rlvr-jev', '150'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
@@ -10807,7 +10932,7 @@ export default [
               },
               {
                 path: '/technical-knowledge/ai-agents/overview',
-                component: ComponentCreator('/technical-knowledge/ai-agents/overview', 'eab'),
+                component: ComponentCreator('/technical-knowledge/ai-agents/overview', '89a'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
@@ -10831,7 +10956,7 @@ export default [
               },
               {
                 path: '/technical-knowledge/ai-agents/reinforcement-learning-fundamentals',
-                component: ComponentCreator('/technical-knowledge/ai-agents/reinforcement-learning-fundamentals', '2f9'),
+                component: ComponentCreator('/technical-knowledge/ai-agents/reinforcement-learning-fundamentals', 'ea1'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
@@ -11826,6 +11951,12 @@ export default [
                 sidebar: "tutorialSidebar"
               },
               {
+                path: '/technical-knowledge/database/json-columns-mysql-postgresql-internals',
+                component: ComponentCreator('/technical-knowledge/database/json-columns-mysql-postgresql-internals', '87c'),
+                exact: true,
+                sidebar: "tutorialSidebar"
+              },
+              {
                 path: '/technical-knowledge/database/long-transactions-undo-mdl-meltdown',
                 component: ComponentCreator('/technical-knowledge/database/long-transactions-undo-mdl-meltdown', '6ba'),
                 exact: true,
@@ -11840,6 +11971,12 @@ export default [
               {
                 path: '/technical-knowledge/database/mysql-indexing-beyond-equality',
                 component: ComponentCreator('/technical-knowledge/database/mysql-indexing-beyond-equality', '833'),
+                exact: true,
+                sidebar: "tutorialSidebar"
+              },
+              {
+                path: '/technical-knowledge/database/non-deterministic-order-by-pagination-bugs',
+                component: ComponentCreator('/technical-knowledge/database/non-deterministic-order-by-pagination-bugs', '9a4'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
@@ -11882,6 +12019,12 @@ export default [
               {
                 path: '/technical-knowledge/database/postgresql-heap-storage-architecture',
                 component: ComponentCreator('/technical-knowledge/database/postgresql-heap-storage-architecture', 'ab6'),
+                exact: true,
+                sidebar: "tutorialSidebar"
+              },
+              {
+                path: '/technical-knowledge/database/postgresql-row-level-security-multi-tenant',
+                component: ComponentCreator('/technical-knowledge/database/postgresql-row-level-security-multi-tenant', 'e8d'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
@@ -11930,6 +12073,12 @@ export default [
               {
                 path: '/technical-knowledge/database/schema-migrations',
                 component: ComponentCreator('/technical-knowledge/database/schema-migrations', 'b9a'),
+                exact: true,
+                sidebar: "tutorialSidebar"
+              },
+              {
+                path: '/technical-knowledge/database/sql-vs-nosql-access-patterns',
+                component: ComponentCreator('/technical-knowledge/database/sql-vs-nosql-access-patterns', '8e3'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
@@ -12007,13 +12156,13 @@ export default [
               },
               {
                 path: '/technical-knowledge/design-patterns/design-patterns-interview-questions',
-                component: ComponentCreator('/technical-knowledge/design-patterns/design-patterns-interview-questions', 'af4'),
+                component: ComponentCreator('/technical-knowledge/design-patterns/design-patterns-interview-questions', '2c9'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/technical-knowledge/design-patterns/design-patterns-overview',
-                component: ComponentCreator('/technical-knowledge/design-patterns/design-patterns-overview', '936'),
+                component: ComponentCreator('/technical-knowledge/design-patterns/design-patterns-overview', '06b'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
@@ -16867,55 +17016,61 @@ export default [
               },
               {
                 path: '/technical-knowledge/java/interviews/core-java-revision-practice',
-                component: ComponentCreator('/technical-knowledge/java/interviews/core-java-revision-practice', 'c60'),
+                component: ComponentCreator('/technical-knowledge/java/interviews/core-java-revision-practice', 'daf'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/technical-knowledge/java/interviews/java-13-advanced-concepts-interview',
-                component: ComponentCreator('/technical-knowledge/java/interviews/java-13-advanced-concepts-interview', '5f7'),
+                component: ComponentCreator('/technical-knowledge/java/interviews/java-13-advanced-concepts-interview', '4d1'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/technical-knowledge/java/interviews/java-30-days-interview-plan',
-                component: ComponentCreator('/technical-knowledge/java/interviews/java-30-days-interview-plan', 'aca'),
+                component: ComponentCreator('/technical-knowledge/java/interviews/java-30-days-interview-plan', 'd1e'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/technical-knowledge/java/interviews/java-8-tricky-interview-questions',
-                component: ComponentCreator('/technical-knowledge/java/interviews/java-8-tricky-interview-questions', 'e21'),
+                component: ComponentCreator('/technical-knowledge/java/interviews/java-8-tricky-interview-questions', 'cc3'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/technical-knowledge/java/interviews/java-82-tricky-interview-questions',
-                component: ComponentCreator('/technical-knowledge/java/interviews/java-82-tricky-interview-questions', '261'),
+                component: ComponentCreator('/technical-knowledge/java/interviews/java-82-tricky-interview-questions', '474'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/technical-knowledge/java/interviews/java-fundamentals-interview-questions',
-                component: ComponentCreator('/technical-knowledge/java/interviews/java-fundamentals-interview-questions', '212'),
+                component: ComponentCreator('/technical-knowledge/java/interviews/java-fundamentals-interview-questions', 'c07'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/technical-knowledge/java/interviews/java-project-explanation-interview',
-                component: ComponentCreator('/technical-knowledge/java/interviews/java-project-explanation-interview', '54a'),
+                component: ComponentCreator('/technical-knowledge/java/interviews/java-project-explanation-interview', '2fd'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/technical-knowledge/java/interviews/jdk-jre-jvm-interview-questions',
-                component: ComponentCreator('/technical-knowledge/java/interviews/jdk-jre-jvm-interview-questions', 'fba'),
+                component: ComponentCreator('/technical-knowledge/java/interviews/jdk-jre-jvm-interview-questions', 'd7b'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/technical-knowledge/java/java-aqs-internals',
                 component: ComponentCreator('/technical-knowledge/java/java-aqs-internals', '63b'),
+                exact: true,
+                sidebar: "tutorialSidebar"
+              },
+              {
+                path: '/technical-knowledge/java/java-blocking-queue-backpressure',
+                component: ComponentCreator('/technical-knowledge/java/java-blocking-queue-backpressure', '743'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
@@ -16987,7 +17142,7 @@ export default [
               },
               {
                 path: '/technical-knowledge/java/java-interview-questions',
-                component: ComponentCreator('/technical-knowledge/java/java-interview-questions', '77f'),
+                component: ComponentCreator('/technical-knowledge/java/java-interview-questions', '5cc'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
@@ -17107,193 +17262,193 @@ export default [
               },
               {
                 path: '/technical-knowledge/java/mock-interviews/fresher-1-2-years/fresher-1-2-yrs-vol-1',
-                component: ComponentCreator('/technical-knowledge/java/mock-interviews/fresher-1-2-years/fresher-1-2-yrs-vol-1', 'df2'),
+                component: ComponentCreator('/technical-knowledge/java/mock-interviews/fresher-1-2-years/fresher-1-2-yrs-vol-1', 'cba'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/technical-knowledge/java/mock-interviews/fresher-1-2-years/fresher-1-2-yrs-vol-2',
-                component: ComponentCreator('/technical-knowledge/java/mock-interviews/fresher-1-2-years/fresher-1-2-yrs-vol-2', '48a'),
+                component: ComponentCreator('/technical-knowledge/java/mock-interviews/fresher-1-2-years/fresher-1-2-yrs-vol-2', '3ce'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/technical-knowledge/java/mock-interviews/fresher-1-2-years/fresher-1-2-yrs-vol-3',
-                component: ComponentCreator('/technical-knowledge/java/mock-interviews/fresher-1-2-years/fresher-1-2-yrs-vol-3', 'b43'),
+                component: ComponentCreator('/technical-knowledge/java/mock-interviews/fresher-1-2-years/fresher-1-2-yrs-vol-3', '389'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/technical-knowledge/java/mock-interviews/mid-level-3-years/mid-level-3-yrs-vol-1',
-                component: ComponentCreator('/technical-knowledge/java/mock-interviews/mid-level-3-years/mid-level-3-yrs-vol-1', '4d0'),
+                component: ComponentCreator('/technical-knowledge/java/mock-interviews/mid-level-3-years/mid-level-3-yrs-vol-1', '233'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/technical-knowledge/java/mock-interviews/mid-level-3-years/mid-level-3-yrs-vol-2',
-                component: ComponentCreator('/technical-knowledge/java/mock-interviews/mid-level-3-years/mid-level-3-yrs-vol-2', 'ef4'),
+                component: ComponentCreator('/technical-knowledge/java/mock-interviews/mid-level-3-years/mid-level-3-yrs-vol-2', 'cc2'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/technical-knowledge/java/mock-interviews/mid-level-3-years/mid-level-3-yrs-vol-3',
-                component: ComponentCreator('/technical-knowledge/java/mock-interviews/mid-level-3-years/mid-level-3-yrs-vol-3', 'aa0'),
+                component: ComponentCreator('/technical-knowledge/java/mock-interviews/mid-level-3-years/mid-level-3-yrs-vol-3', 'eb1'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/technical-knowledge/java/mock-interviews/mid-level-3-years/mid-level-3-yrs-vol-4',
-                component: ComponentCreator('/technical-knowledge/java/mock-interviews/mid-level-3-years/mid-level-3-yrs-vol-4', 'a25'),
+                component: ComponentCreator('/technical-knowledge/java/mock-interviews/mid-level-3-years/mid-level-3-yrs-vol-4', 'ab7'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/technical-knowledge/java/mock-interviews/mid-level-3-years/mid-level-3-yrs-vol-5',
-                component: ComponentCreator('/technical-knowledge/java/mock-interviews/mid-level-3-years/mid-level-3-yrs-vol-5', 'a20'),
+                component: ComponentCreator('/technical-knowledge/java/mock-interviews/mid-level-3-years/mid-level-3-yrs-vol-5', 'cb0'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/technical-knowledge/java/mock-interviews/mid-level-3-years/mid-level-3-yrs-vol-6',
-                component: ComponentCreator('/technical-knowledge/java/mock-interviews/mid-level-3-years/mid-level-3-yrs-vol-6', '937'),
+                component: ComponentCreator('/technical-knowledge/java/mock-interviews/mid-level-3-years/mid-level-3-yrs-vol-6', 'ce1'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/technical-knowledge/java/mock-interviews/mid-senior-4-years/mid-senior-4-yrs-vol-1',
-                component: ComponentCreator('/technical-knowledge/java/mock-interviews/mid-senior-4-years/mid-senior-4-yrs-vol-1', 'a21'),
+                component: ComponentCreator('/technical-knowledge/java/mock-interviews/mid-senior-4-years/mid-senior-4-yrs-vol-1', '733'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/technical-knowledge/java/mock-interviews/mid-senior-4-years/mid-senior-4-yrs-vol-2',
-                component: ComponentCreator('/technical-knowledge/java/mock-interviews/mid-senior-4-years/mid-senior-4-yrs-vol-2', 'b56'),
+                component: ComponentCreator('/technical-knowledge/java/mock-interviews/mid-senior-4-years/mid-senior-4-yrs-vol-2', '70d'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/technical-knowledge/java/mock-interviews/mid-senior-4-years/mid-senior-4-yrs-vol-3',
-                component: ComponentCreator('/technical-knowledge/java/mock-interviews/mid-senior-4-years/mid-senior-4-yrs-vol-3', '238'),
+                component: ComponentCreator('/technical-knowledge/java/mock-interviews/mid-senior-4-years/mid-senior-4-yrs-vol-3', 'e87'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/technical-knowledge/java/mock-interviews/mid-senior-4-years/mid-senior-4-yrs-vol-4',
-                component: ComponentCreator('/technical-knowledge/java/mock-interviews/mid-senior-4-years/mid-senior-4-yrs-vol-4', '154'),
+                component: ComponentCreator('/technical-knowledge/java/mock-interviews/mid-senior-4-years/mid-senior-4-yrs-vol-4', 'e6e'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/technical-knowledge/java/mock-interviews/senior-5-7-years/senior-5-7-yrs-vol-1',
-                component: ComponentCreator('/technical-knowledge/java/mock-interviews/senior-5-7-years/senior-5-7-yrs-vol-1', 'db0'),
+                component: ComponentCreator('/technical-knowledge/java/mock-interviews/senior-5-7-years/senior-5-7-yrs-vol-1', '883'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/technical-knowledge/java/mock-interviews/senior-5-7-years/senior-5-7-yrs-vol-2',
-                component: ComponentCreator('/technical-knowledge/java/mock-interviews/senior-5-7-years/senior-5-7-yrs-vol-2', 'a22'),
+                component: ComponentCreator('/technical-knowledge/java/mock-interviews/senior-5-7-years/senior-5-7-yrs-vol-2', '56e'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/technical-knowledge/java/mock-interviews/senior-5-7-years/senior-5-7-yrs-vol-3',
-                component: ComponentCreator('/technical-knowledge/java/mock-interviews/senior-5-7-years/senior-5-7-yrs-vol-3', '022'),
+                component: ComponentCreator('/technical-knowledge/java/mock-interviews/senior-5-7-years/senior-5-7-yrs-vol-3', 'b39'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/technical-knowledge/java/mock-interviews/senior-5-7-years/senior-5-7-yrs-vol-4',
-                component: ComponentCreator('/technical-knowledge/java/mock-interviews/senior-5-7-years/senior-5-7-yrs-vol-4', '7f2'),
+                component: ComponentCreator('/technical-knowledge/java/mock-interviews/senior-5-7-years/senior-5-7-yrs-vol-4', '4f0'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/technical-knowledge/java/mock-interviews/senior-8-plus-years/senior-10-yrs-best-skills-marathon',
-                component: ComponentCreator('/technical-knowledge/java/mock-interviews/senior-8-plus-years/senior-10-yrs-best-skills-marathon', '7ae'),
+                component: ComponentCreator('/technical-knowledge/java/mock-interviews/senior-8-plus-years/senior-10-yrs-best-skills-marathon', 'edd'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/technical-knowledge/java/mock-interviews/senior-8-plus-years/senior-10-yrs-lead-developer-interview',
-                component: ComponentCreator('/technical-knowledge/java/mock-interviews/senior-8-plus-years/senior-10-yrs-lead-developer-interview', 'e4a'),
+                component: ComponentCreator('/technical-knowledge/java/mock-interviews/senior-8-plus-years/senior-10-yrs-lead-developer-interview', '8ca'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/technical-knowledge/java/mock-interviews/senior-8-plus-years/senior-10-yrs-mock-interview-1',
-                component: ComponentCreator('/technical-knowledge/java/mock-interviews/senior-8-plus-years/senior-10-yrs-mock-interview-1', '036'),
+                component: ComponentCreator('/technical-knowledge/java/mock-interviews/senior-8-plus-years/senior-10-yrs-mock-interview-1', '10d'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/technical-knowledge/java/mock-interviews/senior-8-plus-years/senior-10-yrs-mock-interview-2-dont-miss',
-                component: ComponentCreator('/technical-knowledge/java/mock-interviews/senior-8-plus-years/senior-10-yrs-mock-interview-2-dont-miss', '31e'),
+                component: ComponentCreator('/technical-knowledge/java/mock-interviews/senior-8-plus-years/senior-10-yrs-mock-interview-2-dont-miss', 'b68'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/technical-knowledge/java/mock-interviews/senior-8-plus-years/senior-11-5-yrs-mock-interview',
-                component: ComponentCreator('/technical-knowledge/java/mock-interviews/senior-8-plus-years/senior-11-5-yrs-mock-interview', '302'),
+                component: ComponentCreator('/technical-knowledge/java/mock-interviews/senior-8-plus-years/senior-11-5-yrs-mock-interview', '6f3'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/technical-knowledge/java/mock-interviews/senior-8-plus-years/senior-11-yrs-mock-interview-1',
-                component: ComponentCreator('/technical-knowledge/java/mock-interviews/senior-8-plus-years/senior-11-yrs-mock-interview-1', '90c'),
+                component: ComponentCreator('/technical-knowledge/java/mock-interviews/senior-8-plus-years/senior-11-yrs-mock-interview-1', '25c'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/technical-knowledge/java/mock-interviews/senior-8-plus-years/senior-11-yrs-mock-interview-2',
-                component: ComponentCreator('/technical-knowledge/java/mock-interviews/senior-8-plus-years/senior-11-yrs-mock-interview-2', '08e'),
+                component: ComponentCreator('/technical-knowledge/java/mock-interviews/senior-8-plus-years/senior-11-yrs-mock-interview-2', '5d9'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/technical-knowledge/java/mock-interviews/senior-8-plus-years/senior-13-yrs-mock-interview',
-                component: ComponentCreator('/technical-knowledge/java/mock-interviews/senior-8-plus-years/senior-13-yrs-mock-interview', '036'),
+                component: ComponentCreator('/technical-knowledge/java/mock-interviews/senior-8-plus-years/senior-13-yrs-mock-interview', '771'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/technical-knowledge/java/mock-interviews/senior-8-plus-years/senior-15-yrs-tricky-spring-boot',
-                component: ComponentCreator('/technical-knowledge/java/mock-interviews/senior-8-plus-years/senior-15-yrs-tricky-spring-boot', '26e'),
+                component: ComponentCreator('/technical-knowledge/java/mock-interviews/senior-8-plus-years/senior-15-yrs-tricky-spring-boot', 'd4a'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/technical-knowledge/java/mock-interviews/senior-8-plus-years/senior-18-yrs-architect-interview',
-                component: ComponentCreator('/technical-knowledge/java/mock-interviews/senior-8-plus-years/senior-18-yrs-architect-interview', '70d'),
+                component: ComponentCreator('/technical-knowledge/java/mock-interviews/senior-8-plus-years/senior-18-yrs-architect-interview', '46f'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/technical-knowledge/java/mock-interviews/senior-8-plus-years/senior-8-yrs-mock-interview',
-                component: ComponentCreator('/technical-knowledge/java/mock-interviews/senior-8-plus-years/senior-8-yrs-mock-interview', 'fc4'),
+                component: ComponentCreator('/technical-knowledge/java/mock-interviews/senior-8-plus-years/senior-8-yrs-mock-interview', '1bf'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/technical-knowledge/java/mock-interviews/senior-8-plus-years/senior-9-5-yrs-mock-interview',
-                component: ComponentCreator('/technical-knowledge/java/mock-interviews/senior-8-plus-years/senior-9-5-yrs-mock-interview', '0c1'),
+                component: ComponentCreator('/technical-knowledge/java/mock-interviews/senior-8-plus-years/senior-9-5-yrs-mock-interview', 'f0b'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/technical-knowledge/java/mock-interviews/senior-8-plus-years/senior-9-yrs-mock-interview-1',
-                component: ComponentCreator('/technical-knowledge/java/mock-interviews/senior-8-plus-years/senior-9-yrs-mock-interview-1', '27d'),
+                component: ComponentCreator('/technical-knowledge/java/mock-interviews/senior-8-plus-years/senior-9-yrs-mock-interview-1', '8cd'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/technical-knowledge/java/mock-interviews/senior-8-plus-years/senior-9-yrs-mock-interview-2',
-                component: ComponentCreator('/technical-knowledge/java/mock-interviews/senior-8-plus-years/senior-9-yrs-mock-interview-2', '8b8'),
+                component: ComponentCreator('/technical-knowledge/java/mock-interviews/senior-8-plus-years/senior-9-yrs-mock-interview-2', '81c'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/technical-knowledge/java/mock-interviews/senior-8-plus-years/senior-9-yrs-mock-interview-3-dont-miss',
-                component: ComponentCreator('/technical-knowledge/java/mock-interviews/senior-8-plus-years/senior-9-yrs-mock-interview-3-dont-miss', '9c7'),
+                component: ComponentCreator('/technical-knowledge/java/mock-interviews/senior-8-plus-years/senior-9-yrs-mock-interview-3-dont-miss', 'f47'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
@@ -17436,6 +17591,18 @@ export default [
                 sidebar: "tutorialSidebar"
               },
               {
+                path: '/technical-knowledge/kafka/consumer/kafka-consumer-poll-loop-configs',
+                component: ComponentCreator('/technical-knowledge/kafka/consumer/kafka-consumer-poll-loop-configs', '265'),
+                exact: true,
+                sidebar: "tutorialSidebar"
+              },
+              {
+                path: '/technical-knowledge/kafka/consumer/kafka-multi-pod-duplicate-processing',
+                component: ComponentCreator('/technical-knowledge/kafka/consumer/kafka-multi-pod-duplicate-processing', 'a8f'),
+                exact: true,
+                sidebar: "tutorialSidebar"
+              },
+              {
                 path: '/technical-knowledge/kafka/consumer/parallel-consumer',
                 component: ComponentCreator('/technical-knowledge/kafka/consumer/parallel-consumer', '1ee'),
                 exact: true,
@@ -17515,7 +17682,7 @@ export default [
               },
               {
                 path: '/technical-knowledge/kafka/interview/interview-advanced',
-                component: ComponentCreator('/technical-knowledge/kafka/interview/interview-advanced', 'df2'),
+                component: ComponentCreator('/technical-knowledge/kafka/interview/interview-advanced', '405'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
@@ -17533,7 +17700,7 @@ export default [
               },
               {
                 path: '/technical-knowledge/kafka/interview/kafka-scenario-based-interview-questions',
-                component: ComponentCreator('/technical-knowledge/kafka/interview/kafka-scenario-based-interview-questions', '71c'),
+                component: ComponentCreator('/technical-knowledge/kafka/interview/kafka-scenario-based-interview-questions', 'f4c'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
@@ -18175,7 +18342,7 @@ export default [
               },
               {
                 path: '/technical-knowledge/spring/spring-aop-proxies-interview-questions',
-                component: ComponentCreator('/technical-knowledge/spring/spring-aop-proxies-interview-questions', '3e7'),
+                component: ComponentCreator('/technical-knowledge/spring/spring-aop-proxies-interview-questions', 'cb8'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
@@ -18187,7 +18354,7 @@ export default [
               },
               {
                 path: '/technical-knowledge/spring/spring-beans-interview-questions',
-                component: ComponentCreator('/technical-knowledge/spring/spring-beans-interview-questions', '251'),
+                component: ComponentCreator('/technical-knowledge/spring/spring-beans-interview-questions', 'c00'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
@@ -18223,19 +18390,19 @@ export default [
               },
               {
                 path: '/technical-knowledge/spring/spring-boot-interview-questions',
-                component: ComponentCreator('/technical-knowledge/spring/spring-boot-interview-questions', '403'),
+                component: ComponentCreator('/technical-knowledge/spring/spring-boot-interview-questions', '2df'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/technical-knowledge/spring/spring-boot-top-40-scenarios-2-5-yrs',
-                component: ComponentCreator('/technical-knowledge/spring/spring-boot-top-40-scenarios-2-5-yrs', '53a'),
+                component: ComponentCreator('/technical-knowledge/spring/spring-boot-top-40-scenarios-2-5-yrs', '7fb'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/technical-knowledge/spring/spring-boot-top-40-scenarios-5-10-yrs',
-                component: ComponentCreator('/technical-knowledge/spring/spring-boot-top-40-scenarios-5-10-yrs', '229'),
+                component: ComponentCreator('/technical-knowledge/spring/spring-boot-top-40-scenarios-5-10-yrs', '129'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
@@ -18289,13 +18456,13 @@ export default [
               },
               {
                 path: '/technical-knowledge/spring/spring-interview-questions',
-                component: ComponentCreator('/technical-knowledge/spring/spring-interview-questions', '108'),
+                component: ComponentCreator('/technical-knowledge/spring/spring-interview-questions', 'b15'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/technical-knowledge/spring/spring-ioc-di-interview-questions',
-                component: ComponentCreator('/technical-knowledge/spring/spring-ioc-di-interview-questions', '19e'),
+                component: ComponentCreator('/technical-knowledge/spring/spring-ioc-di-interview-questions', '5d1'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
@@ -18439,7 +18606,7 @@ export default [
               },
               {
                 path: '/technical-knowledge/system-design/common-interview-questions',
-                component: ComponentCreator('/technical-knowledge/system-design/common-interview-questions', '3bf'),
+                component: ComponentCreator('/technical-knowledge/system-design/common-interview-questions', '67a'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
@@ -18546,6 +18713,12 @@ export default [
                 sidebar: "tutorialSidebar"
               },
               {
+                path: '/technical-knowledge/system-design/eod-statement-pipeline-dual-write-redesign',
+                component: ComponentCreator('/technical-knowledge/system-design/eod-statement-pipeline-dual-write-redesign', '934'),
+                exact: true,
+                sidebar: "tutorialSidebar"
+              },
+              {
                 path: '/technical-knowledge/system-design/event-driven-microservices',
                 component: ComponentCreator('/technical-knowledge/system-design/event-driven-microservices', '9bf'),
                 exact: true,
@@ -18637,19 +18810,19 @@ export default [
               },
               {
                 path: '/technical-knowledge/system-design/microservices-60-scenario-interview-questions',
-                component: ComponentCreator('/technical-knowledge/system-design/microservices-60-scenario-interview-questions', 'd3e'),
+                component: ComponentCreator('/technical-knowledge/system-design/microservices-60-scenario-interview-questions', 'aab'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/technical-knowledge/system-design/microservices-distributed-transactions-saga-interview',
-                component: ComponentCreator('/technical-knowledge/system-design/microservices-distributed-transactions-saga-interview', 'eb6'),
+                component: ComponentCreator('/technical-knowledge/system-design/microservices-distributed-transactions-saga-interview', 'e57'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
               {
                 path: '/technical-knowledge/system-design/microservices-full-scenario-interview-questions',
-                component: ComponentCreator('/technical-knowledge/system-design/microservices-full-scenario-interview-questions', '19f'),
+                component: ComponentCreator('/technical-knowledge/system-design/microservices-full-scenario-interview-questions', '3d8'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },
@@ -18661,7 +18834,7 @@ export default [
               },
               {
                 path: '/technical-knowledge/system-design/microservices-tricky-scenario-interview-questions',
-                component: ComponentCreator('/technical-knowledge/system-design/microservices-tricky-scenario-interview-questions', '0fb'),
+                component: ComponentCreator('/technical-knowledge/system-design/microservices-tricky-scenario-interview-questions', '726'),
                 exact: true,
                 sidebar: "tutorialSidebar"
               },

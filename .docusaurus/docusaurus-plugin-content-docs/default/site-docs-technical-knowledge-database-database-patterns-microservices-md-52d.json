@@ -78,8 +78,8 @@
   },
   "sidebar": "tutorialSidebar",
   "previous": {
-    "title": "NoSQL & Distributed Databases",
-    "permalink": "/technical-knowledge/database/nosql-distributed"
+    "title": "SQL vs. NoSQL Access Patterns",
+    "permalink": "/technical-knowledge/database/sql-vs-nosql-access-patterns"
   },
   "next": {
     "title": "Full-Text Search",

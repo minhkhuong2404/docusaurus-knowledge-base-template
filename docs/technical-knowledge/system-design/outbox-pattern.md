@@ -950,3 +950,4 @@ Most teams use option 1 with `tenant_id` as part of the partition key for Kafka,
 - [Saga Pattern (Distributed Workflows)](/technical-knowledge/system-design/saga-pattern)
 - [Temporal & Durable Execution in System Design Interviews](/technical-knowledge/system-design/temporal-durable-execution)
 - [Two-Phase Commit (2PC) & Three-Phase Commit (3PC)](/technical-knowledge/system-design/two-phase-commit)
+- [Redesigning an EOD Statement Pipeline (5 Dual-Write Bugs)](/technical-knowledge/system-design/eod-statement-pipeline-dual-write-redesign)

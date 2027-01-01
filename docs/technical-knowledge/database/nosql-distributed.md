@@ -1101,3 +1101,5 @@ Start here: What is the primary access pattern?
 > Cross-references across overlapping system design, internals, and interview guides so shared concepts remain single-source-of-truth:
 
 - [NoSQL & MongoDB — Complete Guide](/technical-knowledge/system-design/mongodb-deep-dive)
+- [SQL vs. NoSQL: Choosing Databases by Access Pattern](/technical-knowledge/database/sql-vs-nosql-access-patterns)
+- [JSON Columns in MySQL and PostgreSQL](/technical-knowledge/database/json-columns-mysql-postgresql-internals)

@@ -1606,6 +1606,11 @@
               "sidebar": "tutorialSidebar"
             },
             {
+              "id": "technical-knowledge/database/json-columns-mysql-postgresql-internals",
+              "path": "/technical-knowledge/database/json-columns-mysql-postgresql-internals",
+              "sidebar": "tutorialSidebar"
+            },
+            {
               "id": "technical-knowledge/database/long-transactions-undo-mdl-meltdown",
               "path": "/technical-knowledge/database/long-transactions-undo-mdl-meltdown",
               "sidebar": "tutorialSidebar"
@@ -1618,6 +1623,11 @@
             {
               "id": "technical-knowledge/database/mysql-indexing-beyond-equality",
               "path": "/technical-knowledge/database/mysql-indexing-beyond-equality",
+              "sidebar": "tutorialSidebar"
+            },
+            {
+              "id": "technical-knowledge/database/non-deterministic-order-by-pagination-bugs",
+              "path": "/technical-knowledge/database/non-deterministic-order-by-pagination-bugs",
               "sidebar": "tutorialSidebar"
             },
             {
@@ -1653,6 +1663,11 @@
             {
               "id": "technical-knowledge/database/postgresql-heap-storage-architecture",
               "path": "/technical-knowledge/database/postgresql-heap-storage-architecture",
+              "sidebar": "tutorialSidebar"
+            },
+            {
+              "id": "technical-knowledge/database/postgresql-row-level-security-multi-tenant",
+              "path": "/technical-knowledge/database/postgresql-row-level-security-multi-tenant",
               "sidebar": "tutorialSidebar"
             },
             {
@@ -1693,6 +1708,11 @@
             {
               "id": "technical-knowledge/database/schema-migrations",
               "path": "/technical-knowledge/database/schema-migrations",
+              "sidebar": "tutorialSidebar"
+            },
+            {
+              "id": "technical-knowledge/database/sql-vs-nosql-access-patterns",
+              "path": "/technical-knowledge/database/sql-vs-nosql-access-patterns",
               "sidebar": "tutorialSidebar"
             },
             {
@@ -5856,6 +5876,11 @@
               "sidebar": "tutorialSidebar"
             },
             {
+              "id": "technical-knowledge/java/java-blocking-queue-backpressure",
+              "path": "/technical-knowledge/java/java-blocking-queue-backpressure",
+              "sidebar": "tutorialSidebar"
+            },
+            {
               "id": "technical-knowledge/java/java-classloaders-metaspace",
               "path": "/technical-knowledge/java/java-classloaders-metaspace",
               "sidebar": "tutorialSidebar"
@@ -6283,6 +6308,16 @@
             {
               "id": "technical-knowledge/kafka/consumer/consumer-overview",
               "path": "/technical-knowledge/kafka/consumer/consumer-overview",
+              "sidebar": "tutorialSidebar"
+            },
+            {
+              "id": "technical-knowledge/kafka/consumer/kafka-consumer-poll-loop-configs",
+              "path": "/technical-knowledge/kafka/consumer/kafka-consumer-poll-loop-configs",
+              "sidebar": "tutorialSidebar"
+            },
+            {
+              "id": "technical-knowledge/kafka/consumer/kafka-multi-pod-duplicate-processing",
+              "path": "/technical-knowledge/kafka/consumer/kafka-multi-pod-duplicate-processing",
               "sidebar": "tutorialSidebar"
             },
             {
@@ -7223,6 +7258,11 @@
             {
               "id": "technical-knowledge/system-design/envoy-proxy",
               "path": "/technical-knowledge/system-design/envoy-proxy",
+              "sidebar": "tutorialSidebar"
+            },
+            {
+              "id": "technical-knowledge/system-design/eod-statement-pipeline-dual-write-redesign",
+              "path": "/technical-knowledge/system-design/eod-statement-pipeline-dual-write-redesign",
               "sidebar": "tutorialSidebar"
             },
             {

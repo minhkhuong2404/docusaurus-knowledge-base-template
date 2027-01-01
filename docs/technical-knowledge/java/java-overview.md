@@ -24,6 +24,7 @@ Dành riêng cho Intern, Fresher và Junior học Java thực chiến để ứn
 | 5 | [Concurrency & Utilities](./java-concurrency) | Concurrent utilities, thread pools, async patterns |
 |   | └─ [Threads & Processes](./java-threads) | Thread lifecycle, coordination, deadlocks, livelocks |
 |   | └─ [Locks & Synchronization](./java-locks) | Monitor locks, ReentrantLock, ReadWriteLock, StampedLock |
+|   | └─ [BlockingQueue & Backpressure](./java-blocking-queue-backpressure) | Ring buffer, dual Conditions, sizing math, poison pills & batching |
 | 6 | [Java Memory Model](./java-jmm-memory-model) | Happens-Before relationship, StampedLock, and ThreadLocal internals |
 | 7 | [JVM Internals](./java-jvm) | Class loading, memory areas, GC, JIT, tuning basics |
 | 8 | [Diagnostics & Troubleshooting](./java-diagnostics-troubleshooting) | Production troubleshooting, thread contention, and memory analysis |

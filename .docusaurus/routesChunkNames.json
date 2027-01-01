@@ -82,13 +82,13 @@
     },
     "config": "5e9f5e1a"
   },
-  "/-693": {
+  "/-edf": {
     "__comp": "5e95c892",
     "__context": {
       "plugin": "aba21aa0"
     }
   },
-  "/-958": {
+  "/-f40": {
     "__comp": "a7bd4aaa",
     "__props": "22dd74f7"
   },
@@ -516,6 +516,10 @@
     "__comp": "df203c0f",
     "__props": "cc9d964a"
   },
+  "/tags/auto-commit-7e0": {
+    "__comp": "df203c0f",
+    "__props": "310186dc"
+  },
   "/tags/auto-configuration-2b4": {
     "__comp": "df203c0f",
     "__props": "567932a8"
@@ -539,6 +543,10 @@
   "/tags/autoresearch-7bd": {
     "__comp": "df203c0f",
     "__props": "f6c7765a"
+  },
+  "/tags/autoscaling-b88": {
+    "__comp": "df203c0f",
+    "__props": "964486d5"
   },
   "/tags/availability-21c": {
     "__comp": "df203c0f",
@@ -599,6 +607,10 @@
   "/tags/backoff-3b7": {
     "__comp": "df203c0f",
     "__props": "ea5afe8a"
+  },
+  "/tags/backpressure-9cf": {
+    "__comp": "df203c0f",
+    "__props": "92170789"
   },
   "/tags/backtracking-629": {
     "__comp": "df203c0f",
@@ -780,6 +792,10 @@
     "__comp": "df203c0f",
     "__props": "dabd5c88"
   },
+  "/tags/blockingqueue-ba2": {
+    "__comp": "df203c0f",
+    "__props": "8dc8f5c8"
+  },
   "/tags/bloom-filter-893": {
     "__comp": "df203c0f",
     "__props": "be068b83"
@@ -851,6 +867,10 @@
   "/tags/buffer-pool-975": {
     "__comp": "df203c0f",
     "__props": "55251362"
+  },
+  "/tags/bugs-550": {
+    "__comp": "df203c0f",
+    "__props": "a405fb73"
   },
   "/tags/build-abe": {
     "__comp": "df203c0f",
@@ -1543,6 +1563,10 @@
   "/tags/concurrency-800": {
     "__comp": "df203c0f",
     "__props": "037d5664"
+  },
+  "/tags/condition-0fa": {
+    "__comp": "df203c0f",
+    "__props": "9bc30c49"
   },
   "/tags/config-aliases-5f7": {
     "__comp": "df203c0f",
@@ -2292,6 +2316,10 @@
     "__comp": "df203c0f",
     "__props": "50d408cf"
   },
+  "/tags/dotnet-7fc": {
+    "__comp": "df203c0f",
+    "__props": "bc96d901"
+  },
   "/tags/double-entry-13f": {
     "__comp": "df203c0f",
     "__props": "7fbd3d78"
@@ -2315,6 +2343,10 @@
   "/tags/dsa-4ff": {
     "__comp": "df203c0f",
     "__props": "dc911be7"
+  },
+  "/tags/dual-write-4e8": {
+    "__comp": "df203c0f",
+    "__props": "883bcf9f"
   },
   "/tags/dukpt-0c0": {
     "__comp": "df203c0f",
@@ -2800,6 +2832,10 @@
     "__comp": "df203c0f",
     "__props": "7b44fdc6"
   },
+  "/tags/filesort-cf9": {
+    "__comp": "df203c0f",
+    "__props": "74ff27d5"
+  },
   "/tags/filters-505": {
     "__comp": "df203c0f",
     "__props": "d5bf9af1"
@@ -3036,6 +3072,10 @@
     "__comp": "df203c0f",
     "__props": "501925d1"
   },
+  "/tags/gin-548": {
+    "__comp": "df203c0f",
+    "__props": "d491ee40"
+  },
   "/tags/git-ff3": {
     "__comp": "df203c0f",
     "__props": "6095d2ed"
@@ -3067,6 +3107,10 @@
   "/tags/google-ef1": {
     "__comp": "df203c0f",
     "__props": "ffc67835"
+  },
+  "/tags/gorm-b47": {
+    "__comp": "df203c0f",
+    "__props": "c9ef84c4"
   },
   "/tags/goto-e19": {
     "__comp": "df203c0f",
@@ -3207,6 +3251,10 @@
   "/tags/heaps-bbb": {
     "__comp": "df203c0f",
     "__props": "3c598cbd"
+  },
+  "/tags/heartbeat-d5e": {
+    "__comp": "df203c0f",
+    "__props": "df5499be"
   },
   "/tags/hello-interview-fbe": {
     "__comp": "df203c0f",
@@ -3784,9 +3832,17 @@
     "__comp": "df203c0f",
     "__props": "b1e6ce8c"
   },
+  "/tags/json-cef": {
+    "__comp": "df203c0f",
+    "__props": "3d532566"
+  },
   "/tags/json-logs-64e": {
     "__comp": "df203c0f",
     "__props": "2f8dcd85"
+  },
+  "/tags/jsonb-29b": {
+    "__comp": "df203c0f",
+    "__props": "aa0069c3"
   },
   "/tags/junit-5-19c": {
     "__comp": "df203c0f",
@@ -3863,6 +3919,10 @@
   "/tags/kinesis-538": {
     "__comp": "df203c0f",
     "__props": "44ab17ff"
+  },
+  "/tags/kip-62-208": {
+    "__comp": "df203c0f",
+    "__props": "501e9f3b"
   },
   "/tags/kms-82c": {
     "__comp": "df203c0f",
@@ -4027,6 +4087,10 @@
   "/tags/liability-shift-45c": {
     "__comp": "df203c0f",
     "__props": "2bdff25d"
+  },
+  "/tags/librdkafka-2da": {
+    "__comp": "df203c0f",
+    "__props": "f0154fc5"
   },
   "/tags/lifecycle-2ba": {
     "__comp": "df203c0f",
@@ -4584,6 +4648,10 @@
     "__comp": "df203c0f",
     "__props": "da00a015"
   },
+  "/tags/multi-tenant-bcd": {
+    "__comp": "df203c0f",
+    "__props": "b3660c42"
+  },
   "/tags/multipart-ae8": {
     "__comp": "df203c0f",
     "__props": "d4aeb4df"
@@ -4643,6 +4711,10 @@
   "/tags/native-memory-85f": {
     "__comp": "df203c0f",
     "__props": "213c2533"
+  },
+  "/tags/neo-4-j-b57": {
+    "__comp": "df203c0f",
+    "__props": "96703de9"
   },
   "/tags/nested-classes-da0": {
     "__comp": "df203c0f",
@@ -4964,6 +5036,10 @@
     "__comp": "df203c0f",
     "__props": "462cb3aa"
   },
+  "/tags/order-by-df4": {
+    "__comp": "df203c0f",
+    "__props": "dfd4be9e"
+  },
   "/tags/order-messages-83c": {
     "__comp": "df203c0f",
     "__props": "4675e2ec"
@@ -5131,6 +5207,10 @@
   "/tags/part-3-derived-data-2ed": {
     "__comp": "df203c0f",
     "__props": "33cecc28"
+  },
+  "/tags/partial-update-9bc": {
+    "__comp": "df203c0f",
+    "__props": "f4c37a5d"
   },
   "/tags/partiql-bb8": {
     "__comp": "df203c0f",
@@ -5344,6 +5424,10 @@
     "__comp": "df203c0f",
     "__props": "79927a4c"
   },
+  "/tags/poll-2fb": {
+    "__comp": "df203c0f",
+    "__props": "de75bd9f"
+  },
   "/tags/polling-d26": {
     "__comp": "df203c0f",
     "__props": "0c5ebbc0"
@@ -5467,6 +5551,10 @@
   "/tags/producer-acks-494": {
     "__comp": "df203c0f",
     "__props": "0bd5a285"
+  },
+  "/tags/producer-consumer-ca7": {
+    "__comp": "df203c0f",
+    "__props": "933c86f9"
   },
   "/tags/producer-idempotency-433": {
     "__comp": "df203c0f",
@@ -5788,6 +5876,10 @@
     "__comp": "df203c0f",
     "__props": "c7751047"
   },
+  "/tags/reentrantlock-e8b": {
+    "__comp": "df203c0f",
+    "__props": "6a659c0b"
+  },
   "/tags/reference-0a6": {
     "__comp": "df203c0f",
     "__props": "66fde120"
@@ -5991,6 +6083,10 @@
   "/tags/rits-07a": {
     "__comp": "df203c0f",
     "__props": "dc12b22f"
+  },
+  "/tags/rls-dc3": {
+    "__comp": "df203c0f",
+    "__props": "85c1274b"
   },
   "/tags/roadmap-c95": {
     "__comp": "df203c0f",
@@ -7200,6 +7296,10 @@
     "__comp": "df203c0f",
     "__props": "03c9eb49"
   },
+  "/tags/toast-ad8": {
+    "__comp": "df203c0f",
+    "__props": "9175b108"
+  },
   "/tags/tokenization-c90": {
     "__comp": "df203c0f",
     "__props": "de8a9063"
@@ -7808,7 +7908,7 @@
     "__comp": "df203c0f",
     "__props": "e05b6b95"
   },
-  "/-30b": {
+  "/-567": {
     "__comp": "a94703ab"
   },
   "/aws-d86": {
@@ -8255,23 +8355,23 @@
     "__comp": "14eb3368",
     "__props": "ce409f81"
   },
-  "/company/accenture-java-developer-interview-questions-130": {
+  "/company/accenture-java-developer-interview-questions-8ed": {
     "__comp": "17896441",
     "content": "f63d5996"
   },
-  "/company/airtel-java-developer-interview-questions-71c": {
+  "/company/airtel-java-developer-interview-questions-621": {
     "__comp": "17896441",
     "content": "39257677"
   },
-  "/company/bajaj-finserv-java-developer-interview-questions-839": {
+  "/company/bajaj-finserv-java-developer-interview-questions-433": {
     "__comp": "17896441",
     "content": "0384d264"
   },
-  "/company/capgemini-java-developer-interview-questions-27e": {
+  "/company/capgemini-java-developer-interview-questions-bc0": {
     "__comp": "17896441",
     "content": "b4237323"
   },
-  "/company/citi-java-developer-interview-questions-794": {
+  "/company/citi-java-developer-interview-questions-675": {
     "__comp": "17896441",
     "content": "ede9b5a0"
   },
@@ -8279,23 +8379,23 @@
     "__comp": "17896441",
     "content": "842ad432"
   },
-  "/company/cognizant-fresher-java-developer-interview-2ac": {
+  "/company/cognizant-fresher-java-developer-interview-ad3": {
     "__comp": "17896441",
     "content": "415d396d"
   },
-  "/company/deloitte-java-developer-interview-questions-00b": {
+  "/company/deloitte-java-developer-interview-questions-e0b": {
     "__comp": "17896441",
     "content": "c413bb45"
   },
-  "/company/epam-java-developer-interview-22lpa-f49": {
+  "/company/epam-java-developer-interview-22lpa-beb": {
     "__comp": "17896441",
     "content": "674ec4d1"
   },
-  "/company/exl-java-developer-interview-questions-998": {
+  "/company/exl-java-developer-interview-questions-6ce": {
     "__comp": "17896441",
     "content": "f355cbf4"
   },
-  "/company/genpact-java-developer-interview-questions-8a2": {
+  "/company/genpact-java-developer-interview-questions-fea": {
     "__comp": "17896441",
     "content": "5efb77f9"
   },
@@ -8303,7 +8403,7 @@
     "__comp": "17896441",
     "content": "f44fe246"
   },
-  "/company/hcl-java-fullstack-developer-interview-4b3": {
+  "/company/hcl-java-fullstack-developer-interview-d4c": {
     "__comp": "17896441",
     "content": "6e3d413b"
   },
@@ -8311,7 +8411,7 @@
     "__comp": "17896441",
     "content": "d2610dcc"
   },
-  "/company/infosys-java-developer-interview-17lpa-8c7": {
+  "/company/infosys-java-developer-interview-17lpa-ea3": {
     "__comp": "17896441",
     "content": "0f97ed56"
   },
@@ -8323,11 +8423,11 @@
     "__comp": "17896441",
     "content": "b2f1b3d1"
   },
-  "/company/mastercard-java-developer-interview-questions-20d": {
+  "/company/mastercard-java-developer-interview-questions-74b": {
     "__comp": "17896441",
     "content": "ab9ae6a4"
   },
-  "/company/mphasis-java-developer-interview-questions-320": {
+  "/company/mphasis-java-developer-interview-questions-d32": {
     "__comp": "17896441",
     "content": "eac54721"
   },
@@ -8339,35 +8439,35 @@
     "__comp": "17896441",
     "content": "6e9ccea3"
   },
-  "/company/oracle-java-developer-interview-questions-a29": {
+  "/company/oracle-java-developer-interview-questions-203": {
     "__comp": "17896441",
     "content": "91fb0716"
   },
-  "/company/paytm-java-developer-interview-questions-8a2": {
+  "/company/paytm-java-developer-interview-questions-d7d": {
     "__comp": "17896441",
     "content": "9bef428e"
   },
-  "/company/photon-java-developer-interview-questions-a84": {
+  "/company/photon-java-developer-interview-questions-2e9": {
     "__comp": "17896441",
     "content": "23abfca1"
   },
-  "/company/pwc-java-developer-interview-questions-380": {
+  "/company/pwc-java-developer-interview-questions-de6": {
     "__comp": "17896441",
     "content": "a053e6c9"
   },
-  "/company/sopra-steria-java-developer-interview-questions-3e4": {
+  "/company/sopra-steria-java-developer-interview-questions-ad3": {
     "__comp": "17896441",
     "content": "7ceccffa"
   },
-  "/company/tcs-java-developer-interview-13lpa-b17": {
+  "/company/tcs-java-developer-interview-13lpa-804": {
     "__comp": "17896441",
     "content": "9b740a62"
   },
-  "/company/tech-mahindra-java-developer-interview-a54": {
+  "/company/tech-mahindra-java-developer-interview-047": {
     "__comp": "17896441",
     "content": "ab0901ee"
   },
-  "/company/ukg-java-developer-interview-questions-555": {
+  "/company/ukg-java-developer-interview-questions-e06": {
     "__comp": "17896441",
     "content": "387e869e"
   },
@@ -8375,7 +8475,7 @@
     "__comp": "17896441",
     "content": "c6512f2f"
   },
-  "/company/wipro-fullstack-java-developer-interview-aa6": {
+  "/company/wipro-fullstack-java-developer-interview-7f4": {
     "__comp": "17896441",
     "content": "25a0d60e"
   },
@@ -8503,7 +8603,7 @@
     "__comp": "17896441",
     "content": "dae42d5a"
   },
-  "/technical-knowledge/ai-agents/ai-ml-fundamentals-c16": {
+  "/technical-knowledge/ai-agents/ai-ml-fundamentals-faf": {
     "__comp": "17896441",
     "content": "004c169c"
   },
@@ -8519,11 +8619,11 @@
     "__comp": "17896441",
     "content": "23da8883"
   },
-  "/technical-knowledge/ai-agents/llm-internals-deep-dive-70e": {
+  "/technical-knowledge/ai-agents/llm-internals-deep-dive-730": {
     "__comp": "17896441",
     "content": "cb9ae56d"
   },
-  "/technical-knowledge/ai-agents/llm-training-rlhf-rlvr-jev-063": {
+  "/technical-knowledge/ai-agents/llm-training-rlhf-rlvr-jev-150": {
     "__comp": "17896441",
     "content": "a055b305"
   },
@@ -8535,7 +8635,7 @@
     "__comp": "17896441",
     "content": "3add54b6"
   },
-  "/technical-knowledge/ai-agents/overview-eab": {
+  "/technical-knowledge/ai-agents/overview-89a": {
     "__comp": "17896441",
     "content": "88b58d73"
   },
@@ -8551,7 +8651,7 @@
     "__comp": "17896441",
     "content": "1de9e428"
   },
-  "/technical-knowledge/ai-agents/reinforcement-learning-fundamentals-2f9": {
+  "/technical-knowledge/ai-agents/reinforcement-learning-fundamentals-ea1": {
     "__comp": "17896441",
     "content": "a55ea7e1"
   },
@@ -9215,6 +9315,10 @@
     "__comp": "17896441",
     "content": "30b10c44"
   },
+  "/technical-knowledge/database/json-columns-mysql-postgresql-internals-87c": {
+    "__comp": "17896441",
+    "content": "9d233988"
+  },
   "/technical-knowledge/database/long-transactions-undo-mdl-meltdown-6ba": {
     "__comp": "17896441",
     "content": "4b4bf2f2"
@@ -9226,6 +9330,10 @@
   "/technical-knowledge/database/mysql-indexing-beyond-equality-833": {
     "__comp": "17896441",
     "content": "03debe4c"
+  },
+  "/technical-knowledge/database/non-deterministic-order-by-pagination-bugs-9a4": {
+    "__comp": "17896441",
+    "content": "ae4d8341"
   },
   "/technical-knowledge/database/nosql-distributed-32f": {
     "__comp": "17896441",
@@ -9254,6 +9362,10 @@
   "/technical-knowledge/database/postgresql-heap-storage-architecture-ab6": {
     "__comp": "17896441",
     "content": "50a41c4d"
+  },
+  "/technical-knowledge/database/postgresql-row-level-security-multi-tenant-e8d": {
+    "__comp": "17896441",
+    "content": "e018979c"
   },
   "/technical-knowledge/database/postgresql-update-locking-mechanics-eaa": {
     "__comp": "17896441",
@@ -9286,6 +9398,10 @@
   "/technical-knowledge/database/schema-migrations-b9a": {
     "__comp": "17896441",
     "content": "008ae538"
+  },
+  "/technical-knowledge/database/sql-vs-nosql-access-patterns-8e3": {
+    "__comp": "17896441",
+    "content": "856cfcca"
   },
   "/technical-knowledge/database/storage-engines-data-structures-26e": {
     "__comp": "17896441",
@@ -9335,11 +9451,11 @@
     "__comp": "17896441",
     "content": "4387012b"
   },
-  "/technical-knowledge/design-patterns/design-patterns-interview-questions-af4": {
+  "/technical-knowledge/design-patterns/design-patterns-interview-questions-2c9": {
     "__comp": "17896441",
     "content": "75d6cc16"
   },
-  "/technical-knowledge/design-patterns/design-patterns-overview-936": {
+  "/technical-knowledge/design-patterns/design-patterns-overview-06b": {
     "__comp": "17896441",
     "content": "17fe6fad"
   },
@@ -12575,41 +12691,45 @@
     "__comp": "17896441",
     "content": "e2052292"
   },
-  "/technical-knowledge/java/interviews/core-java-revision-practice-c60": {
+  "/technical-knowledge/java/interviews/core-java-revision-practice-daf": {
     "__comp": "17896441",
     "content": "f1cb826c"
   },
-  "/technical-knowledge/java/interviews/java-13-advanced-concepts-interview-5f7": {
+  "/technical-knowledge/java/interviews/java-13-advanced-concepts-interview-4d1": {
     "__comp": "17896441",
     "content": "31799e74"
   },
-  "/technical-knowledge/java/interviews/java-30-days-interview-plan-aca": {
+  "/technical-knowledge/java/interviews/java-30-days-interview-plan-d1e": {
     "__comp": "17896441",
     "content": "cfc8f857"
   },
-  "/technical-knowledge/java/interviews/java-8-tricky-interview-questions-e21": {
+  "/technical-knowledge/java/interviews/java-8-tricky-interview-questions-cc3": {
     "__comp": "17896441",
     "content": "d75cf7b0"
   },
-  "/technical-knowledge/java/interviews/java-82-tricky-interview-questions-261": {
+  "/technical-knowledge/java/interviews/java-82-tricky-interview-questions-474": {
     "__comp": "17896441",
     "content": "143277b9"
   },
-  "/technical-knowledge/java/interviews/java-fundamentals-interview-questions-212": {
+  "/technical-knowledge/java/interviews/java-fundamentals-interview-questions-c07": {
     "__comp": "17896441",
     "content": "e316cf78"
   },
-  "/technical-knowledge/java/interviews/java-project-explanation-interview-54a": {
+  "/technical-knowledge/java/interviews/java-project-explanation-interview-2fd": {
     "__comp": "17896441",
     "content": "46e7c75f"
   },
-  "/technical-knowledge/java/interviews/jdk-jre-jvm-interview-questions-fba": {
+  "/technical-knowledge/java/interviews/jdk-jre-jvm-interview-questions-d7b": {
     "__comp": "17896441",
     "content": "f0bae412"
   },
   "/technical-knowledge/java/java-aqs-internals-63b": {
     "__comp": "17896441",
     "content": "2695042f"
+  },
+  "/technical-knowledge/java/java-blocking-queue-backpressure-743": {
+    "__comp": "17896441",
+    "content": "816267bd"
   },
   "/technical-knowledge/java/java-classloaders-metaspace-ab1": {
     "__comp": "17896441",
@@ -12655,7 +12775,7 @@
     "__comp": "17896441",
     "content": "e5f93e6e"
   },
-  "/technical-knowledge/java/java-interview-questions-77f": {
+  "/technical-knowledge/java/java-interview-questions-5cc": {
     "__comp": "17896441",
     "content": "f99a0434"
   },
@@ -12735,131 +12855,131 @@
     "__comp": "17896441",
     "content": "b128d433"
   },
-  "/technical-knowledge/java/mock-interviews/fresher-1-2-years/fresher-1-2-yrs-vol-1-df2": {
+  "/technical-knowledge/java/mock-interviews/fresher-1-2-years/fresher-1-2-yrs-vol-1-cba": {
     "__comp": "17896441",
     "content": "f139505f"
   },
-  "/technical-knowledge/java/mock-interviews/fresher-1-2-years/fresher-1-2-yrs-vol-2-48a": {
+  "/technical-knowledge/java/mock-interviews/fresher-1-2-years/fresher-1-2-yrs-vol-2-3ce": {
     "__comp": "17896441",
     "content": "b76b42d2"
   },
-  "/technical-knowledge/java/mock-interviews/fresher-1-2-years/fresher-1-2-yrs-vol-3-b43": {
+  "/technical-knowledge/java/mock-interviews/fresher-1-2-years/fresher-1-2-yrs-vol-3-389": {
     "__comp": "17896441",
     "content": "7b30fa4d"
   },
-  "/technical-knowledge/java/mock-interviews/mid-level-3-years/mid-level-3-yrs-vol-1-4d0": {
+  "/technical-knowledge/java/mock-interviews/mid-level-3-years/mid-level-3-yrs-vol-1-233": {
     "__comp": "17896441",
     "content": "f60ff33e"
   },
-  "/technical-knowledge/java/mock-interviews/mid-level-3-years/mid-level-3-yrs-vol-2-ef4": {
+  "/technical-knowledge/java/mock-interviews/mid-level-3-years/mid-level-3-yrs-vol-2-cc2": {
     "__comp": "17896441",
     "content": "7307e217"
   },
-  "/technical-knowledge/java/mock-interviews/mid-level-3-years/mid-level-3-yrs-vol-3-aa0": {
+  "/technical-knowledge/java/mock-interviews/mid-level-3-years/mid-level-3-yrs-vol-3-eb1": {
     "__comp": "17896441",
     "content": "3fe92fde"
   },
-  "/technical-knowledge/java/mock-interviews/mid-level-3-years/mid-level-3-yrs-vol-4-a25": {
+  "/technical-knowledge/java/mock-interviews/mid-level-3-years/mid-level-3-yrs-vol-4-ab7": {
     "__comp": "17896441",
     "content": "0a017374"
   },
-  "/technical-knowledge/java/mock-interviews/mid-level-3-years/mid-level-3-yrs-vol-5-a20": {
+  "/technical-knowledge/java/mock-interviews/mid-level-3-years/mid-level-3-yrs-vol-5-cb0": {
     "__comp": "17896441",
     "content": "662f82e2"
   },
-  "/technical-knowledge/java/mock-interviews/mid-level-3-years/mid-level-3-yrs-vol-6-937": {
+  "/technical-knowledge/java/mock-interviews/mid-level-3-years/mid-level-3-yrs-vol-6-ce1": {
     "__comp": "17896441",
     "content": "539c896d"
   },
-  "/technical-knowledge/java/mock-interviews/mid-senior-4-years/mid-senior-4-yrs-vol-1-a21": {
+  "/technical-knowledge/java/mock-interviews/mid-senior-4-years/mid-senior-4-yrs-vol-1-733": {
     "__comp": "17896441",
     "content": "c1b6e28c"
   },
-  "/technical-knowledge/java/mock-interviews/mid-senior-4-years/mid-senior-4-yrs-vol-2-b56": {
+  "/technical-knowledge/java/mock-interviews/mid-senior-4-years/mid-senior-4-yrs-vol-2-70d": {
     "__comp": "17896441",
     "content": "b6f73ab6"
   },
-  "/technical-knowledge/java/mock-interviews/mid-senior-4-years/mid-senior-4-yrs-vol-3-238": {
+  "/technical-knowledge/java/mock-interviews/mid-senior-4-years/mid-senior-4-yrs-vol-3-e87": {
     "__comp": "17896441",
     "content": "0103d65a"
   },
-  "/technical-knowledge/java/mock-interviews/mid-senior-4-years/mid-senior-4-yrs-vol-4-154": {
+  "/technical-knowledge/java/mock-interviews/mid-senior-4-years/mid-senior-4-yrs-vol-4-e6e": {
     "__comp": "17896441",
     "content": "1a2e1881"
   },
-  "/technical-knowledge/java/mock-interviews/senior-5-7-years/senior-5-7-yrs-vol-1-db0": {
+  "/technical-knowledge/java/mock-interviews/senior-5-7-years/senior-5-7-yrs-vol-1-883": {
     "__comp": "17896441",
     "content": "7ea7d56f"
   },
-  "/technical-knowledge/java/mock-interviews/senior-5-7-years/senior-5-7-yrs-vol-2-a22": {
+  "/technical-knowledge/java/mock-interviews/senior-5-7-years/senior-5-7-yrs-vol-2-56e": {
     "__comp": "17896441",
     "content": "e35e7a83"
   },
-  "/technical-knowledge/java/mock-interviews/senior-5-7-years/senior-5-7-yrs-vol-3-022": {
+  "/technical-knowledge/java/mock-interviews/senior-5-7-years/senior-5-7-yrs-vol-3-b39": {
     "__comp": "17896441",
     "content": "2d79b1de"
   },
-  "/technical-knowledge/java/mock-interviews/senior-5-7-years/senior-5-7-yrs-vol-4-7f2": {
+  "/technical-knowledge/java/mock-interviews/senior-5-7-years/senior-5-7-yrs-vol-4-4f0": {
     "__comp": "17896441",
     "content": "5fb92c4e"
   },
-  "/technical-knowledge/java/mock-interviews/senior-8-plus-years/senior-10-yrs-best-skills-marathon-7ae": {
+  "/technical-knowledge/java/mock-interviews/senior-8-plus-years/senior-10-yrs-best-skills-marathon-edd": {
     "__comp": "17896441",
     "content": "8c92953c"
   },
-  "/technical-knowledge/java/mock-interviews/senior-8-plus-years/senior-10-yrs-lead-developer-interview-e4a": {
+  "/technical-knowledge/java/mock-interviews/senior-8-plus-years/senior-10-yrs-lead-developer-interview-8ca": {
     "__comp": "17896441",
     "content": "685bc031"
   },
-  "/technical-knowledge/java/mock-interviews/senior-8-plus-years/senior-10-yrs-mock-interview-1-036": {
+  "/technical-knowledge/java/mock-interviews/senior-8-plus-years/senior-10-yrs-mock-interview-1-10d": {
     "__comp": "17896441",
     "content": "a643d7c5"
   },
-  "/technical-knowledge/java/mock-interviews/senior-8-plus-years/senior-10-yrs-mock-interview-2-dont-miss-31e": {
+  "/technical-knowledge/java/mock-interviews/senior-8-plus-years/senior-10-yrs-mock-interview-2-dont-miss-b68": {
     "__comp": "17896441",
     "content": "50bb4512"
   },
-  "/technical-knowledge/java/mock-interviews/senior-8-plus-years/senior-11-5-yrs-mock-interview-302": {
+  "/technical-knowledge/java/mock-interviews/senior-8-plus-years/senior-11-5-yrs-mock-interview-6f3": {
     "__comp": "17896441",
     "content": "d7e59bd4"
   },
-  "/technical-knowledge/java/mock-interviews/senior-8-plus-years/senior-11-yrs-mock-interview-1-90c": {
+  "/technical-knowledge/java/mock-interviews/senior-8-plus-years/senior-11-yrs-mock-interview-1-25c": {
     "__comp": "17896441",
     "content": "6b539903"
   },
-  "/technical-knowledge/java/mock-interviews/senior-8-plus-years/senior-11-yrs-mock-interview-2-08e": {
+  "/technical-knowledge/java/mock-interviews/senior-8-plus-years/senior-11-yrs-mock-interview-2-5d9": {
     "__comp": "17896441",
     "content": "9867fae7"
   },
-  "/technical-knowledge/java/mock-interviews/senior-8-plus-years/senior-13-yrs-mock-interview-036": {
+  "/technical-knowledge/java/mock-interviews/senior-8-plus-years/senior-13-yrs-mock-interview-771": {
     "__comp": "17896441",
     "content": "1c5ea74a"
   },
-  "/technical-knowledge/java/mock-interviews/senior-8-plus-years/senior-15-yrs-tricky-spring-boot-26e": {
+  "/technical-knowledge/java/mock-interviews/senior-8-plus-years/senior-15-yrs-tricky-spring-boot-d4a": {
     "__comp": "17896441",
     "content": "593dfb6d"
   },
-  "/technical-knowledge/java/mock-interviews/senior-8-plus-years/senior-18-yrs-architect-interview-70d": {
+  "/technical-knowledge/java/mock-interviews/senior-8-plus-years/senior-18-yrs-architect-interview-46f": {
     "__comp": "17896441",
     "content": "b6b1c632"
   },
-  "/technical-knowledge/java/mock-interviews/senior-8-plus-years/senior-8-yrs-mock-interview-fc4": {
+  "/technical-knowledge/java/mock-interviews/senior-8-plus-years/senior-8-yrs-mock-interview-1bf": {
     "__comp": "17896441",
     "content": "9166d470"
   },
-  "/technical-knowledge/java/mock-interviews/senior-8-plus-years/senior-9-5-yrs-mock-interview-0c1": {
+  "/technical-knowledge/java/mock-interviews/senior-8-plus-years/senior-9-5-yrs-mock-interview-f0b": {
     "__comp": "17896441",
     "content": "752548b3"
   },
-  "/technical-knowledge/java/mock-interviews/senior-8-plus-years/senior-9-yrs-mock-interview-1-27d": {
+  "/technical-knowledge/java/mock-interviews/senior-8-plus-years/senior-9-yrs-mock-interview-1-8cd": {
     "__comp": "17896441",
     "content": "bdaf9e4f"
   },
-  "/technical-knowledge/java/mock-interviews/senior-8-plus-years/senior-9-yrs-mock-interview-2-8b8": {
+  "/technical-knowledge/java/mock-interviews/senior-8-plus-years/senior-9-yrs-mock-interview-2-81c": {
     "__comp": "17896441",
     "content": "bb11c1e2"
   },
-  "/technical-knowledge/java/mock-interviews/senior-8-plus-years/senior-9-yrs-mock-interview-3-dont-miss-9c7": {
+  "/technical-knowledge/java/mock-interviews/senior-8-plus-years/senior-9-yrs-mock-interview-3-dont-miss-f47": {
     "__comp": "17896441",
     "content": "d6ad4b54"
   },
@@ -12955,6 +13075,14 @@
     "__comp": "17896441",
     "content": "67ecd1fe"
   },
+  "/technical-knowledge/kafka/consumer/kafka-consumer-poll-loop-configs-265": {
+    "__comp": "17896441",
+    "content": "8ae39cd4"
+  },
+  "/technical-knowledge/kafka/consumer/kafka-multi-pod-duplicate-processing-a8f": {
+    "__comp": "17896441",
+    "content": "31e55350"
+  },
   "/technical-knowledge/kafka/consumer/parallel-consumer-1ee": {
     "__comp": "17896441",
     "content": "ad28df9b"
@@ -13007,7 +13135,7 @@
     "__comp": "17896441",
     "content": "da3cc1f6"
   },
-  "/technical-knowledge/kafka/interview/interview-advanced-df2": {
+  "/technical-knowledge/kafka/interview/interview-advanced-405": {
     "__comp": "17896441",
     "content": "69651a4c"
   },
@@ -13019,7 +13147,7 @@
     "__comp": "17896441",
     "content": "1cb248e8"
   },
-  "/technical-knowledge/kafka/interview/kafka-scenario-based-interview-questions-71c": {
+  "/technical-knowledge/kafka/interview/kafka-scenario-based-interview-questions-f4c": {
     "__comp": "17896441",
     "content": "a6e287db"
   },
@@ -13447,7 +13575,7 @@
     "__comp": "17896441",
     "content": "690a1177"
   },
-  "/technical-knowledge/spring/spring-aop-proxies-interview-questions-3e7": {
+  "/technical-knowledge/spring/spring-aop-proxies-interview-questions-cb8": {
     "__comp": "17896441",
     "content": "492a7d66"
   },
@@ -13455,7 +13583,7 @@
     "__comp": "17896441",
     "content": "ca667498"
   },
-  "/technical-knowledge/spring/spring-beans-interview-questions-251": {
+  "/technical-knowledge/spring/spring-beans-interview-questions-c00": {
     "__comp": "17896441",
     "content": "6355fbd2"
   },
@@ -13479,15 +13607,15 @@
     "__comp": "17896441",
     "content": "3177d0e7"
   },
-  "/technical-knowledge/spring/spring-boot-interview-questions-403": {
+  "/technical-knowledge/spring/spring-boot-interview-questions-2df": {
     "__comp": "17896441",
     "content": "c7ff582f"
   },
-  "/technical-knowledge/spring/spring-boot-top-40-scenarios-2-5-yrs-53a": {
+  "/technical-knowledge/spring/spring-boot-top-40-scenarios-2-5-yrs-7fb": {
     "__comp": "17896441",
     "content": "91c08a16"
   },
-  "/technical-knowledge/spring/spring-boot-top-40-scenarios-5-10-yrs-229": {
+  "/technical-knowledge/spring/spring-boot-top-40-scenarios-5-10-yrs-129": {
     "__comp": "17896441",
     "content": "a86dedcf"
   },
@@ -13523,11 +13651,11 @@
     "__comp": "17896441",
     "content": "cc970964"
   },
-  "/technical-knowledge/spring/spring-interview-questions-108": {
+  "/technical-knowledge/spring/spring-interview-questions-b15": {
     "__comp": "17896441",
     "content": "91850dbd"
   },
-  "/technical-knowledge/spring/spring-ioc-di-interview-questions-19e": {
+  "/technical-knowledge/spring/spring-ioc-di-interview-questions-5d1": {
     "__comp": "17896441",
     "content": "e0ab958c"
   },
@@ -13623,7 +13751,7 @@
     "__comp": "17896441",
     "content": "e9b2b501"
   },
-  "/technical-knowledge/system-design/common-interview-questions-3bf": {
+  "/technical-knowledge/system-design/common-interview-questions-67a": {
     "__comp": "17896441",
     "content": "6efb14ae"
   },
@@ -13695,6 +13823,10 @@
     "__comp": "17896441",
     "content": "ec34228d"
   },
+  "/technical-knowledge/system-design/eod-statement-pipeline-dual-write-redesign-934": {
+    "__comp": "17896441",
+    "content": "40e643cc"
+  },
   "/technical-knowledge/system-design/event-driven-microservices-9bf": {
     "__comp": "17896441",
     "content": "9ebe4bab"
@@ -13755,15 +13887,15 @@
     "__comp": "17896441",
     "content": "a6472fd5"
   },
-  "/technical-knowledge/system-design/microservices-60-scenario-interview-questions-d3e": {
+  "/technical-knowledge/system-design/microservices-60-scenario-interview-questions-aab": {
     "__comp": "17896441",
     "content": "3ce2a2ae"
   },
-  "/technical-knowledge/system-design/microservices-distributed-transactions-saga-interview-eb6": {
+  "/technical-knowledge/system-design/microservices-distributed-transactions-saga-interview-e57": {
     "__comp": "17896441",
     "content": "1a32132e"
   },
-  "/technical-knowledge/system-design/microservices-full-scenario-interview-questions-19f": {
+  "/technical-knowledge/system-design/microservices-full-scenario-interview-questions-3d8": {
     "__comp": "17896441",
     "content": "7ddcb8ed"
   },
@@ -13771,7 +13903,7 @@
     "__comp": "17896441",
     "content": "a912936e"
   },
-  "/technical-knowledge/system-design/microservices-tricky-scenario-interview-questions-0fb": {
+  "/technical-knowledge/system-design/microservices-tricky-scenario-interview-questions-726": {
     "__comp": "17896441",
     "content": "38de53bb"
   },

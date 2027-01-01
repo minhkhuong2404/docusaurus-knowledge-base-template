@@ -88,7 +88,7 @@
     "permalink": "/technical-knowledge/database/replication-partitioning"
   },
   "next": {
-    "title": "Database Patterns for Microservices",
-    "permalink": "/technical-knowledge/database/database-patterns-microservices"
+    "title": "SQL vs. NoSQL Access Patterns",
+    "permalink": "/technical-knowledge/database/sql-vs-nosql-access-patterns"
   }
 }

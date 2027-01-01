@@ -359,6 +359,7 @@ Monitoring:
 3. Automate credential rotation and break-glass procedures.
 
 ### Compare Next
+- [PostgreSQL Row Level Security & MySQL Tenant Guard](/technical-knowledge/database/postgresql-row-level-security-multi-tenant)
 - [Backup & Recovery](./backup-recovery.md)
 - [Database Patterns for Microservices](./database-patterns-microservices.md)
 - [Performance & Monitoring](./performance-monitoring.md)

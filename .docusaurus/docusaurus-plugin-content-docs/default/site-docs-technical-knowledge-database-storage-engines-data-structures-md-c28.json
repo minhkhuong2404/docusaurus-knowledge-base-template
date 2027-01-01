@@ -76,7 +76,7 @@
     "permalink": "/technical-knowledge/database/long-transactions-undo-mdl-meltdown"
   },
   "next": {
-    "title": "PostgreSQL Heap Storage Architecture & Internals",
-    "permalink": "/technical-knowledge/database/postgresql-heap-storage-architecture"
+    "title": "JSON Columns (MySQL & PG)",
+    "permalink": "/technical-knowledge/database/json-columns-mysql-postgresql-internals"
   }
 }

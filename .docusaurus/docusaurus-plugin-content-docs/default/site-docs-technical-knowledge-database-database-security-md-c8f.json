@@ -76,7 +76,7 @@
     "permalink": "/technical-knowledge/database/backup-recovery"
   },
   "next": {
-    "title": "Redis: Overview & Architecture",
-    "permalink": "/technical-knowledge/redis/redis-overview"
+    "title": "PostgreSQL RLS & Tenant Guard",
+    "permalink": "/technical-knowledge/database/postgresql-row-level-security-multi-tenant"
   }
 }

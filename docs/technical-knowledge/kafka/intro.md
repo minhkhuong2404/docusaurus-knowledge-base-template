@@ -120,6 +120,13 @@ public class OrderEventConsumer {
 
 ---
 
+## Deep-Dive Consumer & Scaling Guides
+
+- [Kafka Consumer `poll()` Loop & Configurations](/technical-knowledge/kafka/consumer/kafka-consumer-poll-loop-configs) — Java vs. `librdkafka` auto-commit, `JoinGroup`/`SyncGroup`, and KIP-62 timers.
+- [Multi-Pod Duplicate Processing & 3-Layer Fix](/technical-knowledge/kafka/consumer/kafka-multi-pod-duplicate-processing) — Eliminating duplicates when scaling 1 &rarr; 2 pods without Redis locks.
+
+---
+
 ## See Also
 
 - [Kafka Architecture Overview](./core/kafka-overview.md)

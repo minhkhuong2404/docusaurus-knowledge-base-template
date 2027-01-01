@@ -531,3 +531,5 @@ When an interviewer asks you to design or debug a Kafka consumer architecture, i
 
 - [Kafka Producers & Consumers](/technical-knowledge/kafka/core/kafka-producers-consumers)
 - [Kafka Producer](/technical-knowledge/kafka/producer/producer-overview)
+- [Kafka Consumer `poll()` Loop & Configurations](/technical-knowledge/kafka/consumer/kafka-consumer-poll-loop-configs)
+- [Kafka Multi-Pod Duplicate Processing](/technical-knowledge/kafka/consumer/kafka-multi-pod-duplicate-processing)

@@ -40,7 +40,7 @@ function buildRouteMap() {
     if (slugM) {
       const slugVal = slugM[1].trim().replace(/^['"]|['"]$/g, '');
       route = slugVal.startsWith('/') ? slugVal : '/' + (relDir === '.' ? slugVal : `${relDir}/${slugVal}`);
-    } else if (id === 'index' && relDir !== '.') {
+    } else if ((id === 'index' || baseNoExt === 'index') && relDir !== '.') {
       route = `/${relDir}`;
     } else if (id === path.basename(relDir) && relDir !== '.') {
       route = `/${relDir}/`;

@@ -29,6 +29,7 @@ tags: [system-design, overview, architecture, interview-prep]
 | [Large Blob Storage](/technical-knowledge/system-design/large-blobs) | Object storage, chunking, CDN delivery |
 | [Multi-Step Processes](/technical-knowledge/system-design/saga-pattern) | Sagas, orchestration, choreography |
 | [Long-Running Tasks](/technical-knowledge/system-design/long-running-tasks) | Job queues, async patterns, progress tracking |
+| [EOD Statement Pipeline Redesign](/technical-knowledge/system-design/eod-statement-pipeline-dual-write-redesign) | Eliminating 5 dual-write bugs with PostgreSQL state machines, `SKIP LOCKED` & fencing tokens |
 | [Temporal & Durable Execution](/technical-knowledge/system-design/temporal-durable-execution) | Workflows vs Activities, Event History, deterministic replay, Sticky Queues, Signals, durable timers & Sagas |
 | [Microservices Patterns](/technical-knowledge/system-design/microservices-patterns) | Service mesh, circuit breaker, API gateway |
 | [Database Design](/technical-knowledge/database/database-design) | Normalization, indexing, partitioning |

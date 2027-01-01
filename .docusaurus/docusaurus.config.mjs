@@ -718,13 +718,6 @@ export default {
       "disableSwitch": false,
       "respectPrefersColorScheme": true
     },
-    "mermaid": {
-      "theme": {
-        "dark": "dark",
-        "light": "default"
-      },
-      "options": {}
-    },
     "blog": {
       "sidebar": {
         "groupByYear": true
@@ -733,6 +726,13 @@ export default {
     "tableOfContents": {
       "minHeadingLevel": 2,
       "maxHeadingLevel": 3
+    },
+    "mermaid": {
+      "theme": {
+        "dark": "dark",
+        "light": "default"
+      },
+      "options": {}
     }
   },
   "baseUrlIssueBanner": true,

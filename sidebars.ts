@@ -83,6 +83,7 @@ const sidebars: SidebarsConfig = {
 									items: [
 										'technical-knowledge/java/java-threads',
 										'technical-knowledge/java/java-locks',
+										'technical-knowledge/java/java-blocking-queue-backpressure',
 										'technical-knowledge/java/java-aqs-internals',
 										'technical-knowledge/java/java-lock-free-varhandle',
 										'technical-knowledge/java/java-lmax-disruptor'
@@ -507,6 +508,7 @@ const sidebars: SidebarsConfig = {
 								'technical-knowledge/system-design/two-phase-commit',
 								'technical-knowledge/system-design/saga-pattern',
 								'technical-knowledge/system-design/outbox-pattern',
+								'technical-knowledge/system-design/eod-statement-pipeline-dual-write-redesign',
 								'technical-knowledge/system-design/event-driven-microservices',
 								'technical-knowledge/system-design/data-driven-vs-event-driven',
 								'technical-knowledge/system-design/dead-letter-queue',
@@ -919,8 +921,10 @@ const sidebars: SidebarsConfig = {
 							collapsed: true,
 							items: [
 								'technical-knowledge/kafka/consumer/consumer-overview',
+								'technical-knowledge/kafka/consumer/kafka-consumer-poll-loop-configs',
 								'technical-knowledge/kafka/consumer/consumer-group',
 								'technical-knowledge/kafka/consumer/consumer-lag',
+								'technical-knowledge/kafka/consumer/kafka-multi-pod-duplicate-processing',
 								'technical-knowledge/kafka/consumer/parallel-consumer'
 							]
 						},
@@ -1002,6 +1006,7 @@ const sidebars: SidebarsConfig = {
 								'technical-knowledge/database/indexing-query-optimization',
 								'technical-knowledge/database/mysql-indexing-beyond-equality',
 								'technical-knowledge/database/exporting-large-datasets-streaming-internals',
+								'technical-knowledge/database/non-deterministic-order-by-pagination-bugs',
 								'technical-knowledge/database/query-optimization-beyond-indexes-upsert-traps',
 								'technical-knowledge/database/postgresql-brin-index-guide',
 								'technical-knowledge/database/query-planner-optimizer',
@@ -1020,6 +1025,7 @@ const sidebars: SidebarsConfig = {
 								'technical-knowledge/database/mysql-deadlocks-gap-locks-internals',
 								'technical-knowledge/database/long-transactions-undo-mdl-meltdown',
 								'technical-knowledge/database/storage-engines-data-structures',
+								'technical-knowledge/database/json-columns-mysql-postgresql-internals',
 								'technical-knowledge/database/postgresql-heap-storage-architecture',
 								'technical-knowledge/database/postgresql-update-locking-mechanics',
 								'technical-knowledge/database/postgresql-checkpoint-wal-tuning',
@@ -1033,6 +1039,7 @@ const sidebars: SidebarsConfig = {
 							items: [
 								'technical-knowledge/database/replication-partitioning',
 								'technical-knowledge/database/nosql-distributed',
+								'technical-knowledge/database/sql-vs-nosql-access-patterns',
 								'technical-knowledge/database/database-patterns-microservices',
 							],
 						},
@@ -1054,6 +1061,7 @@ const sidebars: SidebarsConfig = {
 							items: [
 								'technical-knowledge/database/backup-recovery',
 								'technical-knowledge/database/database-security',
+								'technical-knowledge/database/postgresql-row-level-security-multi-tenant',
 							],
 						}
 					]
