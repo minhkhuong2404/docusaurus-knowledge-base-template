@@ -2,199 +2,363 @@
 id: top-k
 title: Design a Real-Time Top K Heavy Hitters System Like YouTube
 sidebar_label: 12. YouTube Top K (Heavy Hitters)
-description: Staff-level system design breakdown for a real-time streaming Top K heavy hitters system using Count-Min Sketch and distributed stream processing.
+description: Staff-level system design breakdown for a real-time Top K heavy hitters platform at 700k+ views/sec using partitioned stream aggregation, sliding bucket deltas, Count-Min Sketch, and precomputed Redis leaderboards.
+tags: [system-design, problem-breakdowns, scaling-writes, scaling-reads, kafka, flink, count-min-sketch, redis, olap]
 ---
 
 import SystemDesignArchitectureDiagram from '@site/src/components/SystemDesignArchitectureDiagram';
+import {
+  ProblemBreakdownHeader,
+  TryItYourselfPrompt,
+  SolutionTierAccordion,
+  PatternCallout,
+  LevelExpectationsGrid,
+} from '@site/src/components/ProblemBreakdownWidgets';
 
-# Design a Real-Time Top K Heavy Hitters System Like YouTube
+# YouTube Top K (Heavy Hitters)
 
-A Top K Heavy Hitters system (e.g., YouTube Trending Videos, Twitter/X Trending Hashtags, Spotify Top 50, Google Trending Searches) identifies the most frequent $K$ elements in an unbounded, massive stream of real-time events over a sliding time window (e.g., "Top 100 most watched videos in the last 1 hour").
-
----
+<ProblemBreakdownHeader
+  category="Common Problems"
+  difficulty="Hard"
+  patterns={[
+    { label: 'Scaling Reads', href: '/technical-knowledge/system-design/scaling-reads' },
+    { label: 'Scaling Writes', href: '/technical-knowledge/system-design/scaling-writes' },
+  ]}
+  companies={['Meta', 'LinkedIn', 'Google', 'Monzo', 'YouTube']}
+  estimatedTime="45 min"
+/>
 
 ## 1. Understanding the Problem
 
+:::info[What is a Real-Time Top K Heavy Hitters System?]
+A Top K Heavy Hitters platform (such as YouTube Trending, Spotify Top Charts, or X/Twitter Trending Topics) continuously ingests billions of raw engagement events and identifies the `K` highest-frequency items (`K <= 1,000`) over rolling or tumbling time windows—serving global and segmented leaderboards in milliseconds without exhausting cluster memory.
+:::
+
 ### Functional Requirements
-1. **Real-Time Top K Queries**: Return the top $K$ (e.g. $K=100$) most viewed videos over a configurable sliding time window (e.g., past 1 hour, past 24 hours).
-2. **Category & Geo Filtering**: Query Top K globally or filtered by geographic country (e.g., Top 50 in Japan) and category (Gaming, Music, Tech).
-3. **Continuous Streaming Updates**: The Top K rankings must refresh continuously (every 10–30 seconds) as new view events stream in.
-4. **Data Ingestion**: Ingest high-volume view telemetry pings without dropping events or slowing down video playback.
+
+**Core Requirements**
+1. **All-Time Top K Queries:** Return the top `K` most-viewed videos of all time (`K <= 1,000`).
+2. **Time-Windowed Top K Queries:** Return the top `K` most-viewed videos (`K <= 1,000`) over **1-hour (`1h`)**, **1-day (`1d`)**, **1-month (`1m`)**, and **all-time** lookback windows (with optional category/country segmentation if scoped).
+
+**Below the Line (Out of Scope)**
+- Arbitrary custom date ranges or arbitrary `(start, end)` intervals (lookback windows anchored at "now" only)
+- Personalized ML ranking, watch-history recommendations, or user-specific feeds
+- Exact real-time view counter display on individual video watch pages
+- Upstream client DRM, ad-view billing, and multi-channel attribution
+
+<TryItYourselfPrompt
+  title="First Question — Pause & Think"
+  question="Before scrolling further, what Non-Functional Requirements and capacity numbers turn 'Top K videos' from a trivial SQL query into a Staff-level distributed systems problem?"
+  hint="Think about global view ingestion QPS, 10-year corpus cardinality, window tabulation lag, and why exact hash maps or naive GROUP BY queries collapse."
+>
+  <ul>
+    <li><strong>Massive write throughput:</strong> ~70B views/day averages <strong>~700k–810k views/sec</strong> and spikes past <strong>1M+ events/sec</strong> during global live events.</li>
+    <li><strong>Billion-scale key cardinality:</strong> ~1M new videos uploaded/day grows to <strong>~3.6B–4B distinct videos</strong> over 10 years (~64 GB just for naive ID + count pairs, before indexes or time buckets).</li>
+    <li><strong>Sub-minute tabulation delay:</strong> New viral surges must reflect in leaderboards within <strong>&le;1 minute</strong>.</li>
+    <li><strong>Millisecond read SLA:</strong> Leaderboard endpoints must respond in <strong>tens of milliseconds</strong> (<code>&lt;20 ms</code> p99, <code>&lt;5 ms</code> from Redis).</li>
+    <li><strong>Exactness vs. bounded approximation:</strong> Clarify early whether exact counts are strictly required or if a <strong>Count-Min Sketch</strong> (<code>&epsilon; &le; 0.1%</code>) is acceptable to slash state memory from gigabytes to megabytes.</li>
+  </ul>
+</TryItYourselfPrompt>
 
 ### Non-Functional Requirements
-- **High Ingestion Throughput**: Process up to **1 Million events per second** at peak.
-- **Low Query Latency**: Returning the current Top K list must take `< 10ms` (served from memory).
-- **Bounded Memory Footprint**: Ingesting billions of events must not exhaust cluster memory; algorithm must run in sub-linear space $O(K)$.
-- **Controlled Error Bound (Approximation)**: For big data streaming, exact counts are computationally prohibitive. An approximation error $\epsilon \le 0.1\%$ is acceptable as long as heavy hitters are reliably surfaced.
 
-### Capacity Estimations & Sizing
-- **Event Volume**: 10 Billion view events per day.
-- **Average Ingestion QPS**: $10\text{B} / 86,400 \approx$ **115,000 events/sec** (peaking at **1,000,000 events/sec** during global live events).
-- **Unique Videos Active Daily**: 100 Million distinct video IDs.
-- **The Memory Impossibility of Exact Hash Maps**:
-  - Tracking 100M videos in a single in-memory hash map with timestamps over a sliding 24-hour window requires **hundreds of gigabytes of RAM** and suffers from severe single-node CPU bottleneck and garbage collection pauses.
-  - Requires **Two-Stage Distributed Stream Processing (MapReduce / Apache Flink)** and **Probabilistic Data Structures (Count-Min Sketch + Min-Heap)**.
+**Back-of-the-Envelope Scale**
+- **Daily view volume:** ~70 Billion views/day &rarr; **~700,000+ transactions/sec (TPS)** average (peaking past **1,000,000+ events/sec** during global premieres).
+- **Video corpus growth:** ~1 hour of video uploaded every second &rarr; **~1M new videos/day** &rarr; **~3.6B–4B distinct videos** over 10 years (~100M active videos daily).
+- **Naive table footprint:** `4B videos × 16 bytes` (`videoId` + `BIGINT count`) ≈ **64 GB** uncompressed—before B-Tree indexes, replication, or multiplying row count across hourly/minute time windows.
+
+**Core Requirements**
+1. **Low Tabulation Delay:** Surface shifting viral trends within **&le;1 minute** of view occurrence.
+2. **Tens-of-Milliseconds Read Latency:** Serve `GET /views/top-k` in **`&lt;20 ms` p99** (`&lt;5 ms` typical from in-memory leaderboards).
+3. **High Write Throughput & Bounded Memory:** Sustain **700k–1M+ events/sec** across billions of distinct `videoId`s without single-node locks, GC stalls, or OOM crashes.
+4. **Count Precision (or Controlled Approximation):** Maintain exact/precise counts when backed by partitioned window aggregates, or mathematically bounded error (`ε ≤ 0.1%` at 99.9% confidence) when trading exactness for sub-MB probabilistic sketches.
+
+**Below the Line (Out of Scope)**
+- Cross-region strong linearizability across continental edges
+- Ad-hoc analytical slicing across arbitrary unindexed user demographics
 
 ---
 
 ## 2. The Set Up
 
-### Defining the Core Data Structures & Schemas
+### Planning the Approach
 
-```
-┌────────────────────────────────────────────────────────┐
-│                      VIEW_EVENT                        │
-├──────────────────┬──────────────┬──────────────────────┤
-│ event_id         │ UUID         │ PRIMARY KEY          │
-│ video_id         │ VARCHAR(16)  │ PARTITION KEY        │
-│ country_code     │ CHAR(2)      │ ISO 3166             │
-│ category_id      │ INT          │ Category             │
-│ timestamp        │ TIMESTAMP    │ Event Time           │
-└──────────────────┴──────────────┴──────────────────────┘
+A Top K system has extreme **read/write asymmetry**: 700,000+ raw view writes every second versus read queries that only ever ask for at most `1,000` winning IDs. Rather than indexing billions of raw rows on every write, structure your design around:
+1. A clean **read interface** and partitioned **upstream view stream** contract.
+2. Separating **stream aggregation** (reducing 700k TPS into small window deltas) from **leaderboard serving** (O(1)/O(K) memory reads).
+3. Solving **sliding window state explosion** and **hot-video skew** systematically.
 
-┌────────────────────────────────────────────────────────┐
-│                   TOP_K_RANKING_SNAPSHOT               │
-├──────────────────┬──────────────┬──────────────────────┤
-│ window_start     │ TIMESTAMP    │ COMPOSITE PK         │
-│ dimension        │ VARCHAR(64)  │ "GLOBAL", "JP_MUSIC" │
-│ rank_position    │ INT          │ 1 to K               │
-│ video_id         │ VARCHAR(16)  │ NOT NULL             │
-│ estimated_views  │ BIGINT       │ NOT NULL             │
-└──────────────────┴──────────────┴──────────────────────┘
-```
+### System Interface & API Contracts
 
-### The API Design
+Assume an upstream playback telemetry gateway emits validated view events onto a partitioned **Kafka `ViewEvent` stream**.
 
-#### 1. Ingest View Event (Async Beacon)
 ```http
-POST /api/v1/telemetry/view
-Content-Type: application/json
-
-{
-  "video_id": "dQw4w9WgXcQ",
-  "country_code": "US",
-  "category_id": 10,
-  "timestamp": 1774301980000
-}
+# 1. Query Top K Videos for a Lookback Window (Client -> Leaderboard API)
+GET /v1/views/top-k?window=1h&k=100
 ```
 
-#### 2. Query Current Top K Videos
-```http
-GET /api/v1/trending?k=100&timeframe=1h&country=US&category=music
-```
-**Response (`200 OK`)**:
+Example response (`200 OK`):
+
 ```json
 {
-  "timeframe": "1h",
-  "country": "US",
-  "category": "music",
-  "last_updated": "2026-09-22T22:30:00Z",
-  "top_k": [
-    {"rank": 1, "video_id": "dQw4w9WgXcQ", "estimated_views": 1420500},
-    {"rank": 2, "video_id": "9bZkp7q19f0", "estimated_views": 982100}
+  "window": "1h",
+  "k": 100,
+  "generatedAt": "2027-01-01T14:30:00Z",
+  "items": [
+    { "rank": 1, "videoId": "dQw4w9WgXcQ", "views": 1420500 },
+    { "rank": 2, "videoId": "9bZkp7q19f0", "views": 982100 }
   ]
 }
 ```
+
+Upstream Kafka `ViewEvent` message payload (partitioned by `videoId` unless salted for viral skew):
+
+```json
+{
+  "eventId": "evt_9f82c1a4",
+  "videoId": "dQw4w9WgXcQ",
+  "watchedAt": "2027-01-01T14:29:42.183Z",
+  "countryCode": "US",
+  "categoryId": 10
+}
+```
+
+### Data Flow & Core Entities
+
+1. **Ingest:** Playback clients emit view beacons; gateways publish `ViewEvent` records to a partitioned Kafka topic.
+2. **Aggregate:** Stream processors (Apache Flink) consume partitions, group counts by `videoId` within event-time buckets (plus watermarks for late mobile pings), and optionally update a Count-Min Sketch + local Min-Heap.
+3. **Reduce & Materialize:** Per-window candidate counts merge into global Top-K leaderboards (`K <= 1,000`) written to Redis Sorted Sets (`ZSET`) and/or per-window aggregate stores.
+4. **Serve:** `GET /v1/views/top-k` reads precomputed rankings from Redis in `&lt;5 ms` with zero database scans on the user read path.
+
+| Entity | Key Fields | Storage Engine | Purpose |
+| :--- | :--- | :--- | :--- |
+| `ViewEvent` | `eventId`, `videoId`, `watchedAt`, `countryCode` | Kafka (1–30d retention) | Durable partitioned ingestion & replay log |
+| `WindowVideoViews` | `(windowType, videoId)`, `viewCount`, `updatedAt` | Flink RocksDB / Sharded OLTP / OLAP | Exact or rolled-up per-window video counts |
+| `TopKLeaderboard` | `top-k:{window}:{bucket}`, `rank`, `videoId`, `views` | Redis `ZSET` | Sub-5 ms precomputed serving leaderboard (`K <= 1,000`) |
 
 ---
 
 ## 3. High-Level Design
 
+Iterate cleanly from naive single-database designs to a production two-stage streaming architecture against each Functional Requirement.
+
+### 1) Query All-Time Top K Videos (K &le; 1,000)
+
+<SolutionTierAccordion
+  tier="bad"
+  title="Direct Unbatched Upserts into a Single Postgres Table"
+  summary="Every Kafka ViewEvent triggers an immediate row lock and B-Tree index update on VideoViews."
+>
+  <p><strong>Approach:</strong> A view consumer reads <code>ViewEvent</code> records and executes <code>INSERT INTO video_views (video_id, views) ... ON CONFLICT DO UPDATE SET views = views + 1</code> on a single Postgres instance, indexed on <code>views DESC</code> so <code>ORDER BY views DESC LIMIT k</code> reads in <code>O(k)</code>.</p>
+  <p><strong>Challenges:</strong> Even though reads are fast <code>O(k)</code> index scans, maintaining a global B-Tree index on <code>views</code> costs <code>O(log n)</code> random page writes per update. At <strong>700,000 TPS</strong> across 4B rows (~64 GB table + massive index), single-node IOPS, WAL fsync, and hot-row lock contention on viral videos collapse immediately.</p>
+</SolutionTierAccordion>
+
+<SolutionTierAccordion
+  tier="good"
+  title="Micro-Batched Consumer Writes + Read Cache"
+  summary="Buffer increments in consumer memory for a few seconds before flushing bulk updates to Postgres."
+>
+  <p><strong>Approach:</strong> Consumers aggregate deltas in memory over 5–10 second batches and flush bulk <code>views = views + delta</code> updates into a sharded <code>VideoViews</code> table while caching top-K reads.</p>
+  <p><strong>Challenges:</strong> Collapses duplicate increments on popular videos, but raw consumer crashes lose unbuffered deltas unless offsets commit only after DB flush, and extending this pattern directly to overlapping time windows explodes table size and scan cost.</p>
+</SolutionTierAccordion>
+
+### 2) Query 1-Hour, 1-Day, and 1-Month Top K Windows
+
+<SolutionTierAccordion
+  tier="bad"
+  title="Add Hourly Timestamp Column and Run GROUP BY at Query Time"
+  summary="Store (videoId, hourBucket, views) in one table and aggregate across time ranges per API call."
+>
+  <p><strong>Approach:</strong> Partition rows by hour bucket and run <code>SELECT video_id, SUM(views) FROM video_views WHERE bucket &gt;= NOW() - INTERVAL '30 days' GROUP BY video_id ORDER BY 2 DESC LIMIT 100</code>.</p>
+  <p><strong>Challenges:</strong> Storing an hourly row for every active video multiplies storage by <code>24 × 30 = 720</code>+ rows per month, while every 1-month query triggers multi-gigabyte hash aggregations and top-N sorts—blowing past the <code>&lt;20 ms</code> latency SLA under any read concurrency.</p>
+</SolutionTierAccordion>
+
+<SolutionTierAccordion
+  tier="great"
+  title="Two-Stage Partitioned Stream Aggregation (Kafka + Flink -> Redis ZSET / Window Aggregates)"
+  summary="Collapse 700k TPS in Flink event-time windows, merge local Top-K candidates, and serve from Redis ZSET."
+  defaultOpen={true}
+>
+  <p><strong>Approach:</strong> Partition Kafka by <code>videoId</code> and process events in <strong>Apache Flink</strong> using event time and bounded watermarks:</p>
+  <ol>
+    <li><strong>Stage 1 (Map / Partitioned Local Aggregation):</strong> Parallel Flink task slots track per-window counts (exact in RocksDB or compact via Count-Min Sketch + local Min-Heap of size <code>K</code>) and emit only top candidates or aggregated minute deltas every 10–60 seconds.</li>
+    <li><strong>Stage 2 (Reduce / Global Leaderboard Merge):</strong> A lightweight reducer merges candidate lists across shards into the global top <code>K &le; 1,000</code> and atomically swaps/updates a <strong>Redis Sorted Set (<code>ZSET</code>)</strong> per window (<code>topk:1h</code>, <code>topk:1d</code>, <code>topk:1m</code>, <code>topk:all</code>).</li>
+    <li><strong>Read Path:</strong> API servers execute <code>ZREVRANGE topk:1h 0 99 WITHSCORES</code> in <strong><code>&lt;2 ms</code></strong> with zero database hits.</li>
+  </ol>
+</SolutionTierAccordion>
+
 <SystemDesignArchitectureDiagram systemType="stream-analytics" title="YouTube Top K Real-Time Streaming & Aggregation Topology" />
 
-### Walkthrough of the Two-Stage Stream Processing Pipeline
-
-#### Stage 1: Partitioned Local Aggregation (Map Phase)
-1. Ingestion gateways publish raw view events into **Apache Kafka** partitioned by `hash(video_id) % num_partitions`.
-2. A cluster of **Stream Processing Workers (Apache Flink / Spark Streaming)** consumes from Kafka.
-3. Each worker maintains an in-memory **Count-Min Sketch** and a local **Min-Heap of size K**:
-   - For every event, the worker increments the frequency in the Count-Min Sketch.
-   - If the new estimated count exceeds the smallest element in the local Min-Heap, the Min-Heap is updated.
-4. Every **1 minute** (tumbling window), each worker outputs its local Top K candidates (e.g. top 100 videos) to an intermediate Kafka topic: `local-top-k`.
-
-#### Stage 2: Central Global Reduction (Reduce Phase)
-1. A single **Global Aggregator Service** consumes the small, consolidated local Top K lists from all workers.
-2. It merges the candidate lists into a global **Min-Heap of size K**.
-3. Writes the verified Top K rankings into **Redis Sorted Sets (ZSET)**:
-   - Key: `topk:1h:GLOBAL`
-   - Score: `estimated_views`
-   - Member: `video_id`
-4. When a user requests trending videos via `GET /trending`, the API Gateway reads directly from Redis in `< 2ms` via `ZREVRANGEBYSCORE topk:1h:GLOBAL +inf -inf LIMIT 0 100`.
+<PatternCallout
+  pattern="Scaling Writes"
+  href="/technical-knowledge/system-design/scaling-writes"
+  summary="Absorbing 700,000+ view events/sec requires collapsing raw writes before they touch persistent indexes: partitioned Kafka ingestion, in-stream window pre-aggregation in Flink, and serving precomputed K <= 1,000 leaderboards straight from Redis."
+/>
 
 ---
 
-## 4. Potential Deep Dives & Bottlenecks
+## 4. Potential Deep Dives
 
-### Deep Dive 1: Algorithmic Foundations (Exact vs Count-Min Sketch + Min-Heap)
-How does a Count-Min Sketch track frequencies of 100 Million videos in only 2 MB of RAM?
+### 1) Eliminating Database Read Hotspots & Cache Stampedes
 
-```
-Count-Min Sketch: 2D Array of integers (d rows, w columns).
-Uses d independent hash functions: h1, h2, ..., hd.
+Even if Top K queries only inspect `1,000` items, serving viral dashboards straight from a database fails under high read QPS or cold window rollovers.
 
-When video "V101" arrives:
-  Row 1: index = h1("V101") % w ➔ array[1][index]++
-  Row 2: index = h2("V101") % w ➔ array[2][index]++
-  Row 3: index = h3("V101") % w ➔ array[3][index]++
+<SolutionTierAccordion
+  tier="good"
+  title="On-Demand Redis / Memcached Cache with Window-Aligned Keys"
+  summary="Cache top-k:{window}:{truncated_ts} with multi-minute/hour TTL and request coalescing."
+>
+  <p><strong>Approach:</strong> Key Redis entries by truncated boundary (e.g., <code>top-k:1h:202701011400</code>) and coalesce concurrent misses with singleflight locking so only one request queries the backing store.</p>
+  <p><strong>Challenges:</strong> At the exact moment a window key expires or rolls over, the first wave of callers still suffers a synchronous cold-cache latency spike (violating the tens-of-milliseconds SLA) while waiting for an expensive backing query.</p>
+</SolutionTierAccordion>
 
-Query Frequency of "V101":
-  Frequency = min(array[1][h1("V101")], array[2][h2("V101")], array[3][h3("V101")])
-```
-- **Why minimum?** Due to hash collisions, counters can only **over-estimate** frequency, never under-estimate. Taking the minimum across independent rows minimizes the collision error.
-- **Space Complexity**: With $w = 2,000$ and $d = 5$, the 2D array requires only **$2,000 \times 5 \times 4\text{ bytes} \approx \mathbf{40\text{ KB of RAM}}$** per worker while guaranteeing an error bound $\epsilon \le 0.1\%$ with $99.9\%$ confidence!
+<SolutionTierAccordion
+  tier="great"
+  title="Proactive Precomputation + Stale-While-Revalidate Fallback"
+  summary="Flink/cron pipeline warms the next leaderboard key ahead of window rollovers and keeps stale fallback."
+  defaultOpen={true}
+>
+  <p><strong>Approach:</strong> Never compute Top K lazily on user request. Either Flink emits updated rankings continuously every 10–30 seconds into a standby Redis key followed by atomic <code>RENAME</code>, or a scheduled precomputation worker materializes the next boundary key <em>before</em> the clock flips. Keep the prior snapshot with a long fallback TTL so transient pipeline delays serve slightly stale data in <code>&lt;5 ms</code> rather than timing out.</p>
+</SolutionTierAccordion>
 
-### Deep Dive 2: Sliding Window Aggregation Mechanics
-How do we calculate Top K over a **rolling 1-hour window** that slides every **1 minute**?
-- **The Problem**: A raw 1-hour window doesn't naturally forget events that occurred 61 minutes ago without re-evaluating the full raw log.
-- **Solution (1-Minute Bucket Aggregation)**:
-  1. Divide the 1-hour window into **60 discrete 1-minute tumbling buckets**.
-  2. Each 1-minute bucket stores its own frequency counts (or Count-Min Sketch snapshot).
-  3. The current 1-hour window is simply the sum of the last 60 1-minute buckets:
-     $W_{\text{1 hour}} = \sum_{i=0}^{59} B_{t - i}$.
-  4. When minute 61 arrives, we simply **drop bucket $B_{t - 60}$** and add the new bucket $B_{t+1}$ in $O(1)$ time!
+### 2) Scaling to 700,000+ Views/Second & Viral Skew
 
-```
-[Bucket 00] [Bucket 01] ... [Bucket 58] [Bucket 59] ➔ Sum = 1-Hour Window
-     ▲                                       ▲
-  Oldest                                  Newest
-(Dropped next min)                    (Added this min)
-```
+Walk the write pipeline end to end:
+- **Naive Sharding Ceiling:** Sharding both Kafka and Postgres by `videoId` at ~10k TPS per Postgres primary requires **~70 database shards** plus a **70-way scatter-gather merge** on every Top K recomputation. Worse, a single viral premiere (e.g., 150k views/sec on one `videoId`) overwhelms its single partition and database shard.
+- **Stream Pre-Aggregation (10–100x Write Reduction):** Inserting **Apache Flink** with **`BoundedOutOfOrdernessWatermarkStrategy`** (30 s–2 min tolerance for delayed mobile telemetry) and **1-minute tumbling pre-aggregation** collapses 150,000 raw increments for one viral video into **1 single aggregated delta per minute**, shrinking storage pressure down to **~5–10 shards** (or eliminating Postgres entirely in favor of Redis `ZSET`s).
+- **Mitigating Hot Kafka Partitions:** For mega-viral videos, attach a deterministic/random salt (`videoId:0` … `videoId:N`) at the gateway so ingestion fans out across `N` Kafka partitions and Flink subtasks; Stage 1 sums each salted partial count independently, and Stage 2 strips `:salt` before adding into the global video total.
 
-### Deep Dive 3: Out-of-Order Events & Network Latency (Watermarking)
-What happens if mobile devices on slow 3G networks upload view events with a 5-minute network delay?
-- If we process events strictly by arrival time (wall-clock time), delayed events will artificially inflate the current minute's bucket.
-- **Event-Time vs Processing-Time**:
-  - We aggregate using **Event Time** (the timestamp recorded when the user actually watched the video).
-  - **Flink Watermarks**: We define a bounded out-of-orderness watermark (e.g. 2 minutes).
-  - Events arriving up to 2 minutes late are incorporated into their correct historical 1-minute bucket. Events arriving later than 2 minutes are redirected to a side-output dead-letter queue to preserve real-time streaming pipeline throughput.
+### 3) Optimizing Top-K Storage & Exact Sliding Window Mechanics
+
+How do we compute a **rolling 1-hour or 1-month window** refreshed every **1 minute** without blowing up memory?
+
+- **Why Naive Flink Sliding Windows Fail:** Configuring native `SlidingEventTimeWindows.of(Time.days(30), Time.minutes(1))` forces Flink to assign every single `ViewEvent` into `30 × 24 × 60 = 43,200` overlapping windows simultaneously—multiplying state memory by **`43,200x`**!
+- **Discrete 1-Minute Bucket Ring Buffer (`+(T)` / `-(T - window)` Deltas):**
+  1. Partition each rolling window into discrete 1-minute tumbling buckets: `60` buckets for `1h`, `1,440` for `1d`, or `43,200` for `1m` (alternatively, negotiate tumbling `1d`/`1m` with sliding `1h` to bound bucket retention).
+  2. As minute `T` closes, **add `+(T)`** and **subtract `-(T - window)`** in `O(1)` per active video: `W(1h) = Σ B[t - i]` for `i = 0..59`.
+  3. **Lagged Kafka Consumer Pattern (Zero Long-Lived RocksDB Buckets):** Retain raw/1m-aggregated `ViewEvent`s in Kafka for 30 days. A primary consumer group reads at `now` (`+1`), while a lagged consumer group reads at `now - 1h` or `now - 1m` (`-1`), keeping sliding counters exact without storing 30 days of per-minute RocksDB arrays!
+
+<SolutionTierAccordion
+  tier="good"
+  title="Per-Window Aggregate Tables (VideoViewsLastHour / Day / Month)"
+  summary="Maintain separate materialized Postgres/OLAP tables indexed on views, updated in bulk by Flink."
+>
+  <p><strong>Approach:</strong> Flink writes bulk minute/window deltas into dedicated <code>video_views_1h</code>, <code>video_views_1d</code>, and <code>video_views_1m</code> tables (using unlogged tables or relaxed fsync for speed), each indexed on <code>views DESC</code>.</p>
+  <p><strong>Trade-Off vs. Pure Flink + Redis:</strong> Maintaining exact tables supports arbitrary drill-downs and auditability, whereas keeping state solely inside <strong>Flink + RocksDB -&gt; local Min-Heap -&gt; Redis ZSET</strong> removes an entire database tier—at the cost of RocksDB disk sizing and steeper operational recovery tuning.</p>
+</SolutionTierAccordion>
+
+### 4) Sub-Linear Memory with Count-Min Sketch (CMS) & Min-Heap
+
+When exactness across 4 billion videos is relaxed to bounded approximation (`ε ≤ 0.1%`), **Count-Min Sketch + Min-Heap (`K <= 1,000`)** replaces gigabytes of hash maps with **kilobytes**.
+
+- **Mechanics:** A CMS is a `d × w` 2D integer matrix paired with `d` independent hash functions (`h1 … hd`). On each view of `videoId`, increment `matrix[r][hr(videoId) % w]` across all `d` rows.
+- **Why `min()` Bounds Collisions:** Hash collisions can only *inflate* counters—never shrink them. Querying `min_r(matrix[r][hr(videoId) % w])` cancels worst-case collision noise.
+- **Space Math:** Choosing `w = ceil(e / ε)` and `d = ceil(ln(1 / δ))`: for `ε = 0.001` (0.1% error) and `δ = 0.001` (99.9% confidence), `w ≈ 2,718` and `d ≈ 7` requires just **`2,718 × 7 × 4 bytes ≈ 76 KB`** per window bucket! Pair it with a bounded Min-Heap of size `K = 1,000` updated whenever `CMS.estimate(videoId) > heap.peek().views`.
+
+<SolutionTierAccordion
+  tier="good"
+  title="Redis Stack Count-Min Sketch (CMS.INCRBY) + Trimmed ZSET"
+  summary="Offload CMS matrix and top-1,000 ZSET directly to Redis Stack modules."
+>
+  <p><strong>Approach:</strong> Workers execute <code>CMS.INCRBY</code> and <code>CMS.QUERY</code> in Redis, updating a <code>ZSET</code> trimmed to 1,000 members via <code>ZREMRANGEBYRANK</code>.</p>
+  <p><strong>Challenges:</strong> Weak durability linkage between Kafka consumer offsets and Redis in-memory mutations—if Redis fails over mid-batch, replay can double-count increments in the non-idempotent sketch.</p>
+</SolutionTierAccordion>
+
+<SolutionTierAccordion
+  tier="great"
+  title="In-Memory CMS + Min-Heap Inside Checkpointed Flink Operators"
+  summary="Embed CMS + heap directly in Flink operator state tied to Kafka offsets; sink only Top-K snapshots to Redis."
+  defaultOpen={true}
+>
+  <p><strong>Approach:</strong> Each Flink task slot maintains compact 1-minute CMS arrays (and supports sliding window expiration via element-wise subtraction of expiring minute sketches) plus a local <code>K=1,000</code> Min-Heap inside Flink's checkpointed state. Checkpoints align atomically with Kafka consumer offsets, and only final merged Top-K snapshots publish to Redis—yielding deterministic replay with sub-MB per-bucket memory.</p>
+</SolutionTierAccordion>
+
+### 5) Specialized Storage: Time-Series DBs vs. Real-Time OLAP
+
+| Engine Class | Examples | Behavior at 4B `videoId` Cardinality | Verdict |
+| :--- | :--- | :--- | :--- |
+| **Classic TSDB** | InfluxDB, Prometheus | Indexes every unique `videoId` tag combination in RAM; billions of series cause inverted-index explosion and OOM. | **Avoid** for per-video Top K |
+| **Relational TSDB** | TimescaleDB | Hypertables + continuous aggregates + columnar compression reduce disk, but 700k TPS still demands sharding + Redis cache. | **Good** with pre-aggregation |
+| **Real-Time OLAP** | Apache Druid, Apache Pinot, ClickHouse | Druid ingest rollups, Pinot star-tree indexes, and ClickHouse `SummingMergeTree` absorb high cardinality and aggregate fast; watch background compaction SLAs under heavy update churn. | **Great** for multi-dimensional slicing (country/category) |
 
 ---
 
-## 5. Architectural Trade-Off Matrix
+## 5. What is Expected at Each Level?
 
-| Design Area | Option A | Option B | Selected Choice & Rationale |
-|---|---|---|---|
-| **Accuracy Strategy** | Exact Counting (Global Hash Map) | Approximate Counting (Count-Min Sketch) | **Count-Min Sketch**: Exact counting requires hundreds of GBs of RAM and chokes on garbage collection. Count-Min Sketch uses `< 1 MB` RAM with 99.9% heavy hitter accuracy. |
-| **Aggregation Topology** | Single Central Aggregator Node | Two-Stage (Local Flink $\to$ Global Reducer) | **Two-Stage**: Single node collapses at 1M events/sec. Partitioned local aggregation reduces event volume by 99% before hitting the global reducer. |
-| **Serving Layer** | Query DB on every user click | Pre-computed Redis Sorted Set (ZSET) | **Redis ZSET**: Serves Top K queries in `< 2ms` directly from RAM. Eliminates database CPU thrashing during viral trending events. |
+<LevelExpectationsGrid
+  mid={{
+    ratio: '80% breadth / 20% depth',
+    summary: 'Identifies why naive SQL fails at 700k TPS and proposes a working partitioned + cached pipeline.',
+    bar: [
+      'Replaces synchronous DB row-per-view writes with Kafka ingestion and batched aggregation.',
+      'Uses Redis Sorted Sets (ZSET) to serve Top K reads in milliseconds.',
+      'Spots basic bottlenecks (single DB limit, hot videos) when guided.',
+    ],
+  }}
+  senior={{
+    ratio: '60% breadth / 40% depth',
+    summary: 'Drives streaming vs. batch choices proactively and solves sliding windows and hot-key skew.',
+    bar: [
+      'Applies Flink event-time tumbling/bucketed deltas (+T / -(T-window)) with watermarks instead of naive native sliding windows.',
+      'Solves viral hot shards with two-stage local/global reduction or selective key salting.',
+      'Prevents cache stampedes via proactive precomputation before window boundaries.',
+    ],
+  }}
+  staff={{
+    ratio: '40% breadth / 60% depth',
+    summary: 'Navigates the full algorithmic and storage trade-off space with production-grade precision.',
+    bar: [
+      'Quantifies Count-Min Sketch + Min-Heap error/space bounds (KB vs. 64 GB exact maps) and checkpointed Flink durability.',
+      'Evaluates TSDB cardinality failure vs. Pinot/Druid/ClickHouse OLAP vs. pure Flink+RocksDB.',
+      'Addresses operational Day-2 concerns: lagged-consumer sliding deltas, stale-cache fallback, and bot-burst anomaly filtering.',
+    ],
+  }}
+/>
 
 ---
 
-## 6. What is Expected at Each Level?
+## 🧠 Senior/Staff Interview Playbook: How to Ace YouTube Top K Interviews
 
-### Mid-Level (L4 / IC4)
-- Understands that real-time heavy hitter counting cannot be done with simple SQL `GROUP BY video_id ORDER BY COUNT(*) DESC`.
-- Designs basic two-stage MapReduce aggregation.
-- Uses Redis Sorted Sets for caching the top K list.
-- Explains basic event batching.
+### 1. The 60-Second Senior Framing Strategy
+1. **Quantify the Asymmetry Immediately:** State the gap between **700k–1M+ writes/sec** across **4B historical videos** (~64 GB raw ID+count) versus tiny **`K <= 1,000`** reads expected in **`&lt;20 ms`**.
+2. **Clarify Two Pivots Early:** Ask whether counts must be **exact** or **bounded-approximate** (`Count-Min Sketch`), and whether windows are **tumbling** or **1-minute sliding lookbacks**—these two answers dictate your entire state footprint.
+3. **Decouple Stream Aggregation from Memory Serving:** Use partitioned Kafka + Flink two-stage reduction so user-facing `GET /views/top-k` queries never touch raw event storage or run `GROUP BY`.
+4. **Build in Day-2 Resilience:** Address viral hot-key salting, watermarks for late mobile telemetry, and precomputed Redis snapshots with stale fallback.
 
-### Senior (L5 / IC5)
-- Details the **Count-Min Sketch** probabilistic data structure and its mathematical error guarantees ($w = e/\epsilon, d = \ln(1/\delta)$).
-- Implements sliding window aggregation using discrete 1-minute tumbling bucket ring buffers.
-- Combines Count-Min Sketch with a Min-Heap of size K to track top candidates in $O(1)$ time.
-- Handles out-of-order events using Apache Flink watermarking.
+### 2. Classic Interviewer Traps & Principal Rebuttals
 
-### Staff+ (L6 / Principal)
-- Evaluates alternative heavy hitter streaming algorithms (Space-Saving algorithm, Lossy Counting, Misra-Gries).
-- Designs multi-dimensional dimensional rollup (Top K by Country, Top K by Category, Top K by Demographics) without duplicating raw event streams.
-- Solves anti-gaming and bot view manipulation: Integrating real-time anomaly detection into the Flink pipeline to disqualify bot-farm coordinated click bursts before they pollute trending charts.
+#### Trap 1: "Just call `ZINCRBY` on a single Redis Sorted Set for every video view and `ZREVRANGE` on read!"
+* **Junior/Mid Answer:** *"Redis `ZINCRBY` is O(log N) and in-memory, so it handles Top K reads and writes easily."*
+* **Principal Rebuttal:** *"Single-threaded Redis caps out around ~100k ops/sec—far below **700k–1M TPS**—and holding **4 billion distinct `videoId`s** in one `ZSET` blows past 300+ GB of RAM with dangerous BGSAVE/failover pauses. Use **Kafka + Flink two-stage aggregation** to collapse 700k TPS into small deltas or a `K=1,000` heap, and treat Redis strictly as the **serving cache**."*
+
+#### Trap 2: "In Flink, just use a built-in sliding window of size 1 month and slide 1 minute!"
+* **Junior/Mid Answer:** *"Flink supports sliding windows natively, so a 1-month window sliding every 1 minute solves FR2 cleanly."*
+* **Principal Rebuttal:** *"A native Flink 1-minute slide over a 30-day window assigns every view to **43,200 overlapping panes simultaneously**, multiplying RocksDB/heap state by **43,200x** and crashing the job. Instead, aggregate **1-minute tumbling buckets** and apply `+(T)` / `-(T - window)` deltas (or use a **lagged Kafka consumer group** reading at `now - 30d` against 30-day Kafka retention)."*
+
+#### Trap 3: "Let's store per-video view counts in InfluxDB or Prometheus since it's time-series metrics!"
+* **Junior/Mid Answer:** *"Yes, views over time are time-series metrics, so InfluxDB or Prometheus fits naturally."*
+* **Principal Rebuttal:** *"Both engines suffer catastrophic **tag cardinality explosion** when `videoId` has hundreds of millions or billions of unique values—inverted series indexes exhaust RAM and degrade into full scans. Use **Flink + RocksDB / Count-Min Sketch** for Top K, or a **columnar real-time OLAP** store (ClickHouse `SummingMergeTree`, Druid, or Pinot) if multi-dimensional slicing is required."*
+
+#### Trap 4: "Use Redis `CMS.INCRBY` directly from stateless ingestion pods so we don't even need Flink!"
+* **Junior/Mid Answer:** *"Redis Stack has native Count-Min Sketch commands, which removes Flink complexity."*
+* **Principal Rebuttal:** *"Calling `CMS.INCRBY` directly from stateless pods severs **offset-to-state atomicity**—if a pod crashes after incrementing Redis but before committing Kafka offsets, replay **double-counts non-idempotent CMS buckets**; if it commits first, crashes lose views. Embedding compact 1-minute CMS arrays inside **checkpointed Flink operators** couples state snapshots directly to Kafka offsets for deterministic recovery."*
+
+### 3. Mid-Level vs. Principal Candidate Cheat Sheet
+
+| Concept / Scenario | Mid-Level Candidate Says | Principal Candidate Demonstrates |
+| :--- | :--- | :--- |
+| **Counting at 700k TPS** | "Write views to Postgres or one Redis ZSET." | "Collapse 700k TPS in **Kafka + Flink**; keep Redis strictly as a `K <= 1,000` serving cache." |
+| **1-month sliding window** | "Use native Flink 1m sliding windows." | "Avoid `43,200x` state blowup via **1m bucket deltas `+(T)/-(T-W)`** or a **lagged Kafka consumer**." |
+| **Memory at 4B videos** | "Shard hash maps across 100 servers." | "Use **Count-Min Sketch (`~76 KB`/bucket) + Min-Heap** inside checkpointed Flink for `ε ≤ 0.1%`." |
+| **Cache boundary rollover** | "Expire Redis key on TTL and recompute on miss." | "**Precompute next window key proactively** and retain stale snapshot fallback for `&lt;5 ms` SLA." |
+| **Viral video hot shard** | "Add more Kafka partitions by `videoId`." | "1 viral video still hammers 1 partition; **selectively salt `videoId:0..N`** and merge in Stage 2." |
+
+---
+
+## 🔗 Related Knowledge & Canonical Deep Dives
+
+- [Scaling Writes](/technical-knowledge/system-design/scaling-writes)
+- [Scaling Reads](/technical-knowledge/system-design/scaling-reads)
+- [Caching Strategies](/technical-knowledge/system-design/caching-strategies)
+- [Apache Kafka Overview](/technical-knowledge/kafka/core/kafka-overview)
+- [Data Warehousing & OLAP](/technical-knowledge/database/data-warehousing-olap)

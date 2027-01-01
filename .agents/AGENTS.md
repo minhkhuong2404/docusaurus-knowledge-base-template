@@ -311,6 +311,7 @@ Before creating a new component, check whether one already exists for the concep
 | `JavaBlockingQueueBackpressureDiagram` | 32-thread `println` contention vs async queue, ring buffer + dual `Condition`s, 3-bound backpressure |
 | `KafkaMultiPodDuplicateDiagram` | Scaling Kafka workers 1→2 pods check-then-act race, 3-layer DB fix without Redis locks, short-TX flow |
 | `KafkaConsumerPollLoopDiagram` | 6 steps inside `poll()`, Java vs `librdkafka` auto-commit truth, KIP-62 dual timer matrix |
+| `AdClickAggregatorDiagram` | Bad/Good/Great evolution, hot-shard key salting, Lambda reconciliation, HMAC impression dedup & final design |
 
 ## MANDATORY: Register Every New Page in sidebars.ts
 
