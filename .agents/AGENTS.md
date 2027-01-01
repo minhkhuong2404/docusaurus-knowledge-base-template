@@ -119,8 +119,21 @@ The following files in `docs/technical-knowledge/interview-questions/grokking-ja
 
 ## Build Verification Guidelines
 - Do not run `yarn build` automatically to verify changes unless explicitly requested by the user, as the build process is very slow and compiles the entire website.
-- Always run `yarn test` to verify code correctness and test invariants quickly (~1s).
-- Use `npx tsc --noEmit` to verify TypeScript type correctness for React diagram components quickly.
+- Run `node scripts/checkstyle.js --quiet` (Babel AST + style check across all `.js/.ts/.tsx` files) and `node scripts/run_tests.js` (unit, AST, diagram readability, and cross-reference suites) directly before declaring completion.
+- Note: `tsc` is not installed locally in `node_modules/.bin` (so `npx tsc --noEmit` fails offline), and `yarn` hits `EPERM` on `~/.yarnrc` inside sandboxed runs — invoke `node scripts/...` directly. When verifying a full production build on request, run `DOCUSAURUS_IGNORE_SSG_WARNINGS=true ./node_modules/.bin/docusaurus build`.
+
+## MANDATORY: MDX 3, Route & Compile-Safety Invariants
+
+Every `.md` / `.mdx` page added or edited must satisfy these MDX 3 and Docusaurus routing rules to prevent build/compile failures:
+
+1. **Escape `<digit` in prose**: Write `&lt;1 ms`, `&lt;2%`, `&lt;100 MB` (or wrap in backticks `` `<1 ms` ``). Bare `<digit` crashes MDX 3 with `Unexpected character '<digit>' before name`.
+2. **Wrap generics and brace expressions**: Keep angle-bracket generics (`List<String>`, `BlockingQueue<E>`) and template braces (`{foo}`, `${key}`) inside backticks or fenced code blocks so MDX 3 never parses them as JSX tags or JS expressions.
+3. **Zero HTML comments**: Omit `<!-- ... -->` completely — MDX 3 rejects `<!--` (`Unexpected character '!'`).
+4. **Balanced fences & escaped currency**: Pair every triple-backtick code fence, and escape literal dollar signs in prose (`\$100`) so KaTeX never swallows prose between two `$` characters.
+5. **Exact Docusaurus internal routes**:
+   - `index.md` / `index.mdx` files resolve to `/<dir>` (e.g., `docs/technical-knowledge/database/index.md` → `/technical-knowledge/database`), even when frontmatter defines a custom `id:`.
+   - Files with frontmatter `slug:` resolve to their `slug:` path (e.g., `docs/technical-knowledge/system-design/intro.md` → `/system-design`).
+   - Under `## 🔗 Related Knowledge & Canonical Deep Dives`, use exact verified absolute internal routes (no `../`, no `.md` suffix).
 
 ## Diagram Styling & Animation Guidelines
 - Prefer custom interactive React SVG components (like [CircuitBreakerDiagram.tsx](file:///Users/lukhuong/Desktop/docusaurus-knowledge-base-template/src/components/CircuitBreakerDiagram.tsx)) for core system architectures, state machines, and key visual assets.
@@ -151,10 +164,10 @@ Replace static content (ASCII art, ```` ```mermaid ``` ```` blocks, plain markdo
 6. **CSS variables for text**: Always use `var(--ifm-color-content)` and `var(--ifm-color-content-secondary)` for body text — this handles light/dark mode automatically.
 7. **No emoji in JSX headers**: Use inline `<svg>` icons from the icon library in DESIGNS.md Section 6.
 8. **Ternary safety**: Always resolve all branches in nested ternaries. Dangling ternaries cause Rspack build failures.
-9. **SVG markers**: Always set `fill="context-fill"` on `<marker>` path elements for hover-aware arrowheads. When using colored paths, define specific colored `<marker>` elements in `<defs>` and apply them dynamically to ensure the arrowhead color matches the path body color exactly.
+9. **SVG markers & readability invariants**: Use the canonical `6x6` arrowhead marker geometry on every `<marker>` (`viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"` with `<path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="..." />`). Use `fill="context-fill"` or color-matched marker IDs (including dynamic JSX fills when colors toggle). Keep every SVG `<text>` at `fontSize >= 10` (never `<= 9.5px`) with crisp light/accent fills (`#f8fafc`, `#e2e8f0`, `#94a3b8`, or curated palette hex — never dim slate `#475569`, `#334155`, `#1e293b`, `#64748b`).
 10. **Responsive Grid Columns**: In multi-column (split pane) layouts, avoid flexible fractional columns like `1.2fr 1fr` which shift when text content wraps. Use fixed percentage grids (e.g., `55% 45%`, `58% 42%`, `50% 50%`, `align-items: start`) and embed an inline `<style>` media query block to wrap columns to `1fr` on screens smaller than `768px` (`@media (max-width: 768px)`).
 11. **Node & Lifeline Spacing**: For both sequence diagrams and state/flow charts, add gap offsets to arrow coordinates (e.g. `+6px` start, `-12px` target) so that path lines and arrowhead tips float cleanly and do not overlap or touch vertical sequence lifelines or block nodes.
-12. **TypeScript Validation**: Always verify new components with `npx tsc --noEmit` before declaring completion.
+12. **AST & Readability Validation**: Always verify new components with `node scripts/checkstyle.js --quiet` and `node --test tests/diagram-readability-invariants.test.js` before declaring completion (do not rely on `npx tsc --noEmit`, which is not installed locally).
 13. **Descendant Heading Placement**: Always place interactive diagram component tags directly under the specific descendant section heading (`## ...` or `### ...`) that describes the topic, NOT loosely under the main top-level H1 page title (`# ...`). Remove old static ASCII blocks under that descendant section.
     - *Example*: In `kafka-exactly-once.md` (`docs/technical-knowledge/kafka/advanced/exactly-once.md`), place `<KafkaExactlyOnceDiagram initialTab="steps" />` under `## How the Transaction Coordinator Works` and `<KafkaExactlyOnceDiagram initialTab="zombie" />` under `## Zombie Producer Fencing`. In `consumer-lag.md`, place `<KafkaConsumerLagPoisonDiagram initialScenario="normal" />` under `## Part 1: Consumer Lag Mechanics` and `<KafkaConsumerLagPoisonDiagram initialScenario="poison" />` under `## Part 2: Poison Messages & Dead Letter Queues (DLQ)`.
 14. **No Monospace Schema Inspectors**: **NEVER** generate Monospace Schema Inspector diagrams. All schemas, wire protocols, byte layouts, message formats, and system flows must be rendered as genuine visual interactive diagrams with moving/flowing arrows (`.interactive-diagram-flowing-path` or animated step-by-step directional arrows).
@@ -180,7 +193,7 @@ import MyDiagram from '@site/src/components/MyDiagram';
 
 - Imports go immediately after the frontmatter `---` block.
 - Replace the static block (ASCII, code block, or table) entirely with the JSX tag.
-- Verify with `npx tsc --noEmit` and check dev server logs for `client (Rspack) compiled successfully`.
+- Verify with `node scripts/checkstyle.js --quiet` and `node scripts/run_tests.js` (and `DOCUSAURUS_IGNORE_SSG_WARNINGS=true ./node_modules/.bin/docusaurus build` when requested).
 
 ### Existing component index
 
@@ -290,6 +303,14 @@ Before creating a new component, check whether one already exists for the concep
 | `VirtualThreadLifecycleDiagram` | Carrier worker threads, continuation yield/unmount, pinning gotchas (`synchronized` vs `ReentrantLock`) |
 | `SeniorArchitectureDeepDiveDiagram` | Principal engineer architectural evaluation rubric, non-functional trade-off matrices |
 | `SeniorDevCodingLawsDiagram` | Practical application of Conway, Hyrum, Postel, and Gall laws in system architecture |
+| `JsonColumnsStorageDiagram` | EAV vs JSON locality, TOAST/LOB 3 size zones, MySQL partial updates vs PG MVCC rewrite, GIN vs B-Tree |
+| `NonDeterministicOrderByDiagram` | Non-deterministic ORDER BY page-boundary swap, priority-queue heap sort, tie-breaker + keyset fix |
+| `SqlVsNosqlAccessPatternsDiagram` | 5 NoSQL families by access pattern, 8-rung scaling ladder, MySQL EAV → CDC → MongoDB/OpenSearch |
+| `PostgresRlsMultiTenantDiagram` | PostgreSQL RLS `USING`/`WITH CHECK`, `SET LOCAL` pool bleed, MySQL AST tenant guard (GORM/Hibernate) |
+| `EodStatementPipelineDiagram` | 5 dual-write bugs in EOD statement pipeline, 2-of-3 PDF rebalance race, PG `SKIP LOCKED` state machine |
+| `JavaBlockingQueueBackpressureDiagram` | 32-thread `println` contention vs async queue, ring buffer + dual `Condition`s, 3-bound backpressure |
+| `KafkaMultiPodDuplicateDiagram` | Scaling Kafka workers 1→2 pods check-then-act race, 3-layer DB fix without Redis locks, short-TX flow |
+| `KafkaConsumerPollLoopDiagram` | 6 steps inside `poll()`, Java vs `librdkafka` auto-commit truth, KIP-62 dual timer matrix |
 
 ## MANDATORY: Register Every New Page in sidebars.ts
 

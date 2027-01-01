@@ -133,21 +133,26 @@ When behavior, state, enforcement, or risk carries meaning, choose the **semanti
    - NEVER use light theme card tokens (`#F7FDF9`, `#D9D9D9`, `#0f172a` text, `#F2F2F2`, or white backgrounds) inside interactive diagrams.
    - Text inside diagrams must ALWAYS be light and high-contrast: `#ffffff` for titles/active labels, `#e2e8f0` for body/code, and `#94a3b8` for subtitles/hints.
 6. Grid responsiveness: Use fixed percentage columns (e.g. `55% 45%`, `58% 42%`, `50% 50%`, `align-items: start`) and embed an inline `<style>` media query block (`@media (max-width: 768px)`) to collapse columns to `1fr` on small screens.
+7. Test-enforced SVG invariants (checked by `tests/diagram-readability-invariants.test.js`):
+   - **Canonical arrowhead marker geometry:** Every `<marker>` must use `viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"` and `<path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="..." />`.
+   - **Minimum SVG `<text>` font size:** Use `fontSize >= 10` on all `<text>` nodes (never `8`, `8.5`, `9`, or `9.5`).
+   - **High-contrast SVG `<text>` fills:** Use `#f8fafc`, `#e2e8f0`, `#94a3b8`, or curated palette hex tokens (never dim dark-slate fills `#475569`, `#334155`, `#1e293b`, `#64748b` or plain CSS color names).
 
 ---
 
-### Step 5 — Verify Compilation & Type Safety
+### Step 6 — Verify AST, Readability & Build Safety
 
-Run TypeScript validation to catch syntax or type errors:
+Run checkstyle and the diagram readability suite locally (note: `tsc` is not installed in `node_modules/.bin`, and `yarn` hits `EPERM` on `~/.yarnrc` in sandboxed runs):
 ```bash
-npx tsc --noEmit
+node scripts/checkstyle.js --quiet
+node --test tests/diagram-readability-invariants.test.js
 ```
 
-Ensure output returns 0 errors for the target component.
+Ensure both exit `0` with 0 errors.
 
 ---
 
-### Step 6 — Integrate into Documentation Markdown
+### Step 7 — Integrate into Documentation Markdown
 
 1. Add import after frontmatter in `docs/.../<page>.md`:
    ```markdown
@@ -167,6 +172,6 @@ Ensure output returns 0 errors for the target component.
 
 ---
 
-### Step 7 — MANDATORY: Register Any New Markdown Page in sidebars.ts
+### Step 8 — MANDATORY: Register Any New Markdown Page in sidebars.ts
 
 If your task created a new `.md` page (not just a React component), register its doc ID in `sidebars.ts` under the matching category. See [AGENTS.md](../../AGENTS.md#mandatory-register-every-new-page-in-sidebarsts) for details.

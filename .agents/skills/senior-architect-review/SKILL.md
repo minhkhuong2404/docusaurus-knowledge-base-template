@@ -100,10 +100,11 @@ Every technical knowledge page added or updated in `docs/technical-knowledge/` M
 - **Classic Interviewer Traps & Principal Rebuttals**: 3–5 probing traps contrasting the naive `Junior/Mid Answer` against the `Principal Rebuttal` backed by physical engine truth.
 - **Mid-Level vs. Principal Candidate Cheat Sheet**: Markdown comparison table upgrading surface statements into Staff-level architectural depth.
 
-### Step 6: Navigation & Workspace Verification
+### Step 6: MDX 3 Compile-Safety, Route & Workspace Verification
 - **Sidebar Registration**: Confirm the document ID is added to [`sidebars.ts`](file:///Users/lukhuong/Desktop/docusaurus-knowledge-base-template/sidebars.ts) in the proper category.
-- **Topic Index Link**: Ensure the topic is linked in the relevant category hub page (e.g. `docs/technical-knowledge/database/index.md`).
-- **TypeScript Check**: Run Babel AST check or `npx tsc --noEmit` on any new React diagrams.
+- **Topic Index & Cross-Reference Routes**: Link in the relevant category hub page (e.g., `docs/technical-knowledge/database/index.md`). Remember Docusaurus resolves `index.md` to `/<dir>` (even with a custom frontmatter `id:`) and `slug:` overrides to that exact slug — never guess `/<dir>/<id>`.
+- **MDX 3 Compile-Safety**: Follow `.agents/AGENTS.md` (*MDX 3, Route & Compile-Safety Invariants*): escape `<digit` in prose as `&lt;`, wrap angle-bracket generics (`List<String>`) and `{...}` placeholders in backticks/fences, omit `<!--` HTML comments, escape literal `\$`, and balance code fences.
+- **AST & Test Verification**: Run `node scripts/checkstyle.js --quiet` and `node scripts/run_tests.js` (do not rely on `npx tsc --noEmit`, which is not installed locally).
 
 ---
 

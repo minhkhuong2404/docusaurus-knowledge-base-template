@@ -83,8 +83,10 @@ Include a concise comparison table contrasting how a mid-level developer talks a
    - Identify the **top 3–5 questions** a Staff interviewer at Google, Stripe, Netflix, Amazon, or Meta would ask to stress-test a candidate on this specific topic.
    - Consult [references/INTERVIEW_PLAYBOOK_GUIDELINES.md](./references/INTERVIEW_PLAYBOOK_GUIDELINES.md) for domain benchmarks.
    - Write the **Senior Framing Strategy**, **Interviewer Traps & Principal Rebuttals**, and **Cheat Sheet Table**.
-3. **Verify Code & Math Formatting**:
-   - Ensure any inline currency (`\$100`) escapes the dollar sign so KaTeX does not misinterpret prose as math.
+3. **Verify MDX 3, Code & Math Formatting**:
+   - Escape `<digit` tokens in prose/rebuttals (`&lt;10 ms`, `&lt;2%`) so MDX 3 never parses them as malformed JSX tags.
+   - Wrap Java generics (`List<T>`, `BlockingQueue<E>`) and `{...}`/`${...}` placeholders in backticks or fenced code blocks.
+   - Omit `<!--` HTML comments, keep triple-backtick code fences balanced, and escape literal currency (`\$100`) so KaTeX does not misinterpret prose as math.
    - Ensure code snippets inside rebuttals are syntactically valid and memory-safe.
 4. **Add/Update Automated Tests**:
    - Verify or add test coverage in `tests/` confirming the new documentation and interview playbook sections exist and compile cleanly with MDX.
